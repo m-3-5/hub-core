@@ -95,7 +95,7 @@ SYS;
         $has = fn (array $words) => collect($words)->contains(fn ($w) => str_contains($m, $w));
 
         return match (true) {
-            $has(['prezz', 'cost', 'quanto', 'abbonament', 'gratis', 'pagare']) => ['reply' => 'Niente abbonamento: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi 1 € l\'uno (meno se ne pubblichi di più), addebitati tutti insieme dopo '.(int) config('services.hub_billing.pay_per_use.bill_after_days', 30).' giorni.', 'action' => 'prices'],
+            $has(['prezz', 'cost', 'quanto', 'abbonament', 'gratis', 'pagare']) => ['reply' => 'Niente abbonamento: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi 1 € l\'uno (meno se ne pubblichi di più), si pagano col credito. La prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 €.', 'action' => 'prices'],
             $has(['registr', 'iscri', 'account', 'creare un account']) => ['reply' => 'La registrazione si fa a passi, una domanda alla volta: ci vuole circa un minuto.', 'action' => 'register'],
             $has(['ospite', 'prova', 'provare', 'demo']) => ['reply' => 'Puoi provare subito come ospite: crei una promo e solo all\'ultimo passo ti registri con l\'email per pubblicarla.', 'action' => 'guest'],
             $has(['paypal', 'bonifico', 'iban', 'incass', 'ricevere i soldi', 'stripe', 'vendere', 'vendo']) => ['reply' => 'Puoi ricevere i soldi con i pagamenti protetti di Hub Core oppure direttamente (Stripe, PayPal, bonifico). Nelle guide trovi come aprire i conti passo passo.', 'action' => 'guides'],

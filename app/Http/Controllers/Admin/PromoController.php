@@ -51,7 +51,6 @@ class PromoController extends Controller
                 'used' => TenantPromoQuota::usedCount($tenant),
                 'remaining' => TenantPromoQuota::remaining($tenant),
             ],
-            'aiFlyerPrice' => config('hub.promo_ai_flyer_price', 24),
         ]);
     }
 
@@ -67,7 +66,7 @@ class PromoController extends Controller
     ): RedirectResponse {
         $request->validate([
             'promo_source' => ['required', 'in:upload,generate,svg'],
-            'visual_tier' => ['required', 'in:base,ai_flyer'],
+            'visual_tier' => ['required', 'in:base'],
             'image' => ['required_if:promo_source,upload', 'nullable', 'image', 'max:10240'],
             'brand_mode' => ['required_if:promo_source,generate', 'nullable', 'in:tenant,once,save'],
             'logo' => ['nullable', 'image', 'max:5120'],
@@ -89,15 +88,6 @@ class PromoController extends Controller
             'guest_email.email' => 'Controlla l\'indirizzo email.',
             'guest_email.unique' => 'Questa email è già registrata: accedi con il tuo account.',
         ]);
-
-        if ($request->input('visual_tier') === 'ai_flyer') {
-            return back()
-                ->withInput()
-                ->withErrors([
-                    'visual_tier' => 'Il volantino generato con IA (€'.config('hub.promo_ai_flyer_price', 24).') richiede il pagamento del servizio. '
-                        .'Pagamento online in arrivo — per ora usa «Promo base» con il tuo volantino o le illustrazioni incluse.',
-                ]);
-        }
 
         if ($request->input('promo_source') === 'generate') {
             return back()

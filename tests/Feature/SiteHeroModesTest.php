@@ -159,4 +159,13 @@ class SiteHeroModesTest extends TestCase
         $this->assertNotNull($path);
         Storage::disk('public')->assertExists($path);
     }
+
+    public function test_the_place_chip_never_shows_only_the_house_number(): void
+    {
+        $tenant = $this->site();
+        $url = route('site.public.show', $tenant);
+        $this->get($url)->assertSee('<span>📍 Senise PZ</span>', false);
+        $tenant->update(['address' => 'Via F.lli Grimm, 40']);
+        $this->get($url)->assertDontSee('<span>📍 40</span>', false)->assertSee('<span>📍 Via F.lli Grimm, 40</span>', false);
+    }
 }

@@ -472,7 +472,7 @@
         @if ($ratingCount || $tenant->address)
             <div class="hero-trust">
                 @if ($ratingCount)<a href="#recensioni"><b class="hero-stars">★★★★★</b> {{ $ratingCount }} {{ $t($ratingCount === 1 ? 'recensione' : 'recensioni') }}</a>@endif
-                @if ($tenant->address)<span>📍 {{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::afterLast(trim(preg_replace('/\d{5}/', '', $tenant->address)), ','), 40) ?: $tenant->address }}</span>@endif
+                @if ($tenant->address)<span>📍 {{ preg_match('/\p{L}/u', $town = trim(\Illuminate\Support\Str::afterLast(trim(preg_replace('/\d{5}/', '', $tenant->address)), ','))) ? \Illuminate\Support\Str::limit($town, 40) : \Illuminate\Support\Str::limit($tenant->address, 40) }}</span>@endif
             </div>
         @endif
         @if ($heroMode === 'brand' && count($services))

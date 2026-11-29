@@ -181,7 +181,7 @@
         @endif
     </div>
 
-    <p class="iva">Prezzi IVA esclusa (+{{ $modulePricing['iva_percent'] }}%)</p>
+    <p class="iva">Dal credito si scala esattamente il prezzo indicato: 1 € è 1 €, senza aggiunte.</p>
 
     @php $feeEx = \M35\HubPayments\Support\StripeFees::example(); @endphp
     <div class="group-title">Se vendi: pagamenti protetti e trattenute</div>

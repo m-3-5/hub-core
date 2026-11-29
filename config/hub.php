@@ -49,7 +49,6 @@ return [
 
     'promo_included_quota' => (int) env('PROMO_INCLUDED_QUOTA', 20),
 
-    'promo_ai_flyer_price' => (int) env('PROMO_AI_FLYER_PRICE', 9),
 
     'workspace' => [
         'beauty-of-image' => [

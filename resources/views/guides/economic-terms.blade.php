@@ -24,11 +24,16 @@
     <li><strong>Annunci:</strong> sempre gratis, per tutti.</li>
     <li><strong>Promo, prodotti e servizi:</strong> {{ $stepsText }}. Si paga una volta sola: modificare o ripubblicare non costa.</li>
     <li><strong>Con il sito web:</strong> i primi {{ $ppu['included_with_site'] }} promo, {{ $ppu['included_with_site'] }} prodotti e {{ $ppu['included_with_site'] }} servizi sono inclusi.</li>
-    <li><strong>Come paghi:</strong> con il <strong>credito prepagato</strong>. La prima volta ti regaliamo {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::welcomeCents()) }} di credito (una sola volta per attività, offerto da noi). Poi ricarichi da {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::topUpMinCents()) }} in su con la carta, con bonifico o in contanti; il credito non scade.</li>
-    <li><strong>In alternativa la carta:</strong> salvi una carta sulla pagina sicura di Stripe, senza addebito; quando il credito non basta, dopo {{ $ppu['bill_after_days'] }} giorni addebitiamo tutto insieme. Se l'addebito non va a buon fine, per pubblicare altro serve un'altra carta o una ricarica.</li>
-    <li><strong>Fido:</strong> se il credito finisce e non hai la carta, puoi andare avanti fino a {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::overdraftCents()) }} sotto zero; ti avvisiamo per email e lo saldi con la ricarica successiva.</li>
+    <li><strong>Come paghi:</strong> con il <strong>credito prepagato</strong>. La prima volta ti regaliamo {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::welcomeCents()) }} di credito (una sola volta per titolare, anche se ha più attività: è una prova gratuita offerta da noi, non si converte in denaro). Poi ricarichi da {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::topUpMinCents()) }} in su con la carta, con bonifico o in contanti; il credito non scade.</li>
+    <li><strong>Prezzi e credito:</strong> dal credito si scala esattamente il prezzo indicato, senza aggiunte: una cosa da 1 € scala 1 €.</li>
+    <li><strong>Credito vinto ai giochi di piramide35.com:</strong> i primi {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents()) }} si usano subito; il resto si sblocca con la prima ricarica da {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::topUpMinCents()) }} in su.</li>
+    @if (\App\Support\Packages::enabled())
+    <li><strong>Pacchetti facoltativi:</strong> @foreach (\App\Support\Packages::plans() as $plan){{ $plan['label'] }} {{ $eur($plan['cents']) }} al mese ({{ $plan['items'] }} promo, prodotti e servizi){{ $loop->last ? '.' : '; ' }}@endforeach Un mese sono 30 giorni; oltre il numero incluso, {{ $eur(\App\Support\Packages::overCents()) }} l'uno. Si pagano solo con credito ricaricato (non in regalo né dei giochi), per 1, 3, 6 o 12 mesi. Si rinnovano da soli per la stessa durata se il credito ricaricato basta; puoi fermarli quando vuoi da «Pagamenti». Se cambi pacchetto, la parte non usata torna nel credito. Dopo la fine, per 30 giorni paghi al massimo {{ $eur(\App\Support\Packages::exitCents()) }} a pubblicazione.</li>
+    @endif
+    <li><strong>Fido:</strong> finito il credito puoi andare avanti fino a {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::overdraftCents()) }} sotto zero; ti avvisiamo per email e lo saldi con la ricarica successiva. Non è disponibile finché hai credito dei giochi da sbloccare o se il credito in regalo è già stato usato con un'altra attività e non hai ancora ricaricato.</li>
+    <li><strong>Carta salvata in passato:</strong> non si può più salvare una carta per pagare dopo. Chi l'aveva fatto paga con quella carta solo ciò che aveva già pubblicato.</li>
     <li><strong>Ricevute:</strong> a ogni acquisto e ricarica ti mandiamo per email una ricevuta non fiscale. Se ti serve la fattura, chiedila a {{ config('company.email') }}.</li>
-    <li>Chi ha già un abbonamento attivo lo mantiene alle sue condizioni. Dettagli nella pagina <a href="{{ route('pricing.show') }}">Prezzi</a>. Prezzi IVA esclusa.</li>
+    <li>Chi ha già un abbonamento attivo lo mantiene alle sue condizioni. Dettagli nella pagina <a href="{{ route('pricing.show') }}">Prezzi</a>.</li>
 </ul>
 
 <h2>2. Trattenute di Stripe sui pagamenti con carta</h2>
@@ -82,7 +87,7 @@
 <p>PayPal, banche, conti online e carte hanno le loro tariffe e condizioni, che non dipendono da noi e possono cambiare: controlla sempre il sito ufficiale.</p>
 
 <h2>8. Tasse, fatture e obblighi di vendita</h2>
-<p>Gli importi di Hub Core sono IVA esclusa. Le tasse, le fatture, le ricevute e gli obblighi verso i consumatori (informazioni sul prodotto, garanzia legale, diritto di recesso di 14 giorni nelle vendite a distanza quando previsto) restano di tua responsabilità: per dubbi rivolgiti a un commercialista. Per le piattaforme come Hub Core può esserci l'obbligo di comunicare all'Agenzia delle Entrate i dati dei venditori e dei loro incassi: ci impegniamo a farlo quando richiesto.</p>
+<p>Le tasse, le fatture, le ricevute e gli obblighi verso i consumatori (informazioni sul prodotto, garanzia legale, diritto di recesso di 14 giorni nelle vendite a distanza quando previsto) restano di tua responsabilità: per dubbi rivolgiti a un commercialista. Per le piattaforme come Hub Core può esserci l'obbligo di comunicare all'Agenzia delle Entrate i dati dei venditori e dei loro incassi: ci impegniamo a farlo quando richiesto.</p>
 
 <p class="small">Versione {{ \M35\HubPayments\Support\SellerTerms::VERSION }}. Per domande chiedi a Max o scrivici su WhatsApp.</p>
 @endsection

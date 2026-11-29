@@ -11,6 +11,7 @@ Quando cambi, aggiungi o accendi una funzione per i clienti, aggiorna **nello st
 | `/cosa-puoi-fare` | `resources/views/guides/features.blade.php` | Le funzioni **attive**, una riga ciascuna, più «In arrivo» |
 | `/guida/app` | `resources/views/guides/app.blade.php` | Passo passo, con i **nomi veri dei tasti** dell'app |
 | `/guida/facebook` | `resources/views/guides/facebook.blade.php` | Collegamento della pagina Facebook e hashtag |
+| `/condizioni-economiche` | `resources/views/guides/economic-terms.blade.php` | **Testo che fa fede**: prezzi, credito, fido, pacchetti |
 | `/prezzi` | `resources/views/pricing.blade.php` | Prezzi e come si paga |
 | Max in chat | prompt in `app/Http/Controllers/MaxChatController.php` | Le stesse regole, scritte per l'IA. Dentro ci sono i prezzi scritti a mano, come i prezzi e i tetti dei pacchetti: aggiornali se cambi la config |
 | Questo file | `docs/FUNZIONI-INM35.md` | Promemoria per chi lavora sul codice |
@@ -95,7 +96,7 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 - **Stato salvato** in `settings.ppu_premium`: `plan`, `months`, `paid_cents`, `bought_at`, `until`, `renew`, `started_at`, `ended_at`.
 - **Non è un abbonamento obbligatorio.** Max: «non si pagherà mai un euro al mese». Nelle guide va scritto sempre così: se un mese non pubblichi niente, non paghi niente.
 - **Menu:** dal 28/11 la voce «Abbonamento» non c'è più; si usa solo «Pagamenti» (`admin.credit.show`). Il vecchio abbonamento Stripe (`admin.billing.show`) resta solo per chi lo aveva già.
-- **Non in vendita (Max, 30/11/2026):** volantini con l'IA a pagamento e «In evidenza» non esistono ancora: non metterli in pacchetti o Prezzi finché non funzionano. Nel modulo avanzato delle promo resta solo «Presto».
+- **Non in vendita (Max, 30/11/2026):** volantini con l'IA a pagamento e «In evidenza» non esistono ancora: non metterli in pacchetti o Prezzi finché non funzionano. Tolti anche dal modulo avanzato delle promo.
 
 **Servizi in più del sito** (`SiteAddons`, `SiteTranslations`). Costano 1 € l'uno, una volta sola; nei pacchetti Premium e Business sono inclusi.
 
@@ -109,6 +110,8 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 
 **Abbonamenti vecchi:** chi ha un abbonamento attivo e lo staff non pagano (`exempt`).
+
+**IVA e credito (Max, 30/11/2026):** il credito si gestisce senza IVA: 15 € in regalo sono una prova gratuita (niente fattura), il sito scala 1 € tondo. Non scrivere «IVA esclusa» per le cose pagate col credito.
 
 **Fattura elettronica:** la ricevuta è non fiscale. Max è stato avvisato.
 
