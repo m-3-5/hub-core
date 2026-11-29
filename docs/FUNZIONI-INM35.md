@@ -84,7 +84,6 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 | SEO, «Fatti trovare dall'IA», «Indicizza» | — | inclusi | inclusi |
 | Lingue del sito | — | 2 | tutte |
 | «Lo facciamo noi» e assistenza prioritaria | — | — | sì |
-| Volantini IA e «In evidenza» | — | in arrivo (solo testo) | in arrivo (solo testo) |
 
 - **Pagamento:** solo con soldi ricaricati (`PayPerUse::rechargedCents`, `Packages::buy`), mai col regalo o coi buoni dei giochi, per 1, 3, 6 o 12 mesi, con sconto del 0, 10, 15 o 20% (prezzo arrotondato ai 10 centesimi).
 - **Tetto mensile:** il «mese» dura 30 giorni dall'acquisto (`periodStart`). Oltre il tetto si paga `over_cents` (0,50 €).
@@ -96,7 +95,7 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 - **Stato salvato** in `settings.ppu_premium`: `plan`, `months`, `paid_cents`, `bought_at`, `until`, `renew`, `started_at`, `ended_at`.
 - **Non è un abbonamento obbligatorio.** Max: «non si pagherà mai un euro al mese». Nelle guide va scritto sempre così: se un mese non pubblichi niente, non paghi niente.
 - **Menu:** dal 28/11 la voce «Abbonamento» non c'è più; si usa solo «Pagamenti» (`admin.credit.show`). Il vecchio abbonamento Stripe (`admin.billing.show`) resta solo per chi lo aveva già.
-- **Da collegare quando ci saranno:** i volantini con l'IA da mettere in pagamento (oggi «in arrivo» in `PromoController`) e la pubblicità «In evidenza».
+- **Non in vendita (Max, 30/11/2026):** volantini con l'IA a pagamento e «In evidenza» non esistono ancora: non metterli in pacchetti o Prezzi finché non funzionano. Nel modulo avanzato delle promo resta solo «Presto».
 
 **Servizi in più del sito** (`SiteAddons`, `SiteTranslations`). Costano 1 € l'uno, una volta sola; nei pacchetti Premium e Business sono inclusi.
 

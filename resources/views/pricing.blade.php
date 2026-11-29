@@ -181,17 +181,6 @@
         @endif
     </div>
 
-    <div class="group-title">Extra facoltativi (solo se ti servono)</div>
-    <div class="stack modules">
-        <div class="module">
-            <div class="body">
-                <div class="stats">
-                    <div class="stat"><div class="n">€{{ number_format($aiFlyerPrice, 0) }}</div><div class="l">Volantino con IA su misura</div></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <p class="iva">Prezzi IVA esclusa (+{{ $modulePricing['iva_percent'] }}%)</p>
 
     @php $feeEx = \M35\HubPayments\Support\StripeFees::example(); @endphp

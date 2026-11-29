@@ -130,11 +130,11 @@ return [
                 // mesi comprati insieme => sconto in %
                 'months' => [1 => 0, 3 => 10, 6 => 15, 12 => 20],
                 // Pacchetti (Max 28/11/2026). items = promo+prodotti+servizi al mese; addons = SEO, IA, indicizza inclusi;
-                // langs = lingue del sito incluse (99 = tutte); flyers/featured_weeks = in arrivo; done_for_you = lo facciamo noi.
+                // langs = lingue del sito incluse (99 = tutte); done_for_you = lo facciamo noi.
                 'plans' => [
-                    'base' => ['label' => 'Base', 'stars' => '⭐', 'cents' => (int) env('HUB_PACK_BASE_CENTS', 900), 'items' => 15, 'addons' => false, 'langs' => 0, 'flyers' => 0, 'featured_weeks' => 0, 'done_for_you' => false, 'priority' => false],
-                    'premium' => ['label' => 'Premium', 'stars' => '⭐⭐', 'cents' => (int) env('HUB_PPU_PREMIUM_CENTS', 1900), 'items' => 50, 'addons' => true, 'langs' => 2, 'flyers' => 1, 'featured_weeks' => 1, 'done_for_you' => false, 'priority' => false],
-                    'business' => ['label' => 'Business', 'stars' => '⭐⭐⭐', 'cents' => (int) env('HUB_PACK_BUSINESS_CENTS', 3900), 'items' => 150, 'addons' => true, 'langs' => 99, 'flyers' => 3, 'featured_weeks' => 4, 'done_for_you' => true, 'priority' => true],
+                    'base' => ['label' => 'Base', 'stars' => '⭐', 'cents' => (int) env('HUB_PACK_BASE_CENTS', 900), 'items' => 15, 'addons' => false, 'langs' => 0, 'done_for_you' => false, 'priority' => false],
+                    'premium' => ['label' => 'Premium', 'stars' => '⭐⭐', 'cents' => (int) env('HUB_PPU_PREMIUM_CENTS', 1900), 'items' => 50, 'addons' => true, 'langs' => 2, 'done_for_you' => false, 'priority' => false],
+                    'business' => ['label' => 'Business', 'stars' => '⭐⭐⭐', 'cents' => (int) env('HUB_PACK_BUSINESS_CENTS', 3900), 'items' => 150, 'addons' => true, 'langs' => 99, 'done_for_you' => true, 'priority' => true],
                 ],
             ],
         ],

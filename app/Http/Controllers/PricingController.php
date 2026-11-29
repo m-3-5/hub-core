@@ -15,7 +15,6 @@ class PricingController extends Controller
         return view('pricing', [
             'hubBilling' => config('services.hub_billing'),
             'modulePricing' => config('module_pricing'),
-            'aiFlyerPrice' => config('hub.promo_ai_flyer_price'),
             'comingSoon' => $comingSoon,
         ]);
     }

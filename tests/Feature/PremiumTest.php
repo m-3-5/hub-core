@@ -170,7 +170,7 @@ class PremiumTest extends TestCase
     public function test_client_can_stop_and_resume_the_renewal_and_sees_the_plans(): void
     {
         [$tenant, $user] = $this->business(2000);
-        $this->actingAs($user)->get(route('admin.credit.show', $tenant))->assertOk()->assertSee('Base')->assertSee('Premium')->assertSee('Business')->assertSee('−20%');
+        $this->actingAs($user)->get(route('admin.credit.show', $tenant))->assertOk()->assertSee('Base')->assertSee('Premium')->assertSee('Business')->assertSee('−20%')->assertDontSee('in arrivo')->assertDontSee('volantin');
 
         $this->post(route('admin.credit.premium', $tenant), ['plan' => 'premium', 'months' => 1]);
         $this->get(route('admin.credit.show', $tenant))->assertSee('Premium attivo fino al')->assertSee('Non rinnovare');
