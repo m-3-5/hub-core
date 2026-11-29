@@ -166,7 +166,7 @@
             @foreach (\App\Support\Packages::plans() as $pk => $plan)
             <div class="plan">
                 <h3>{{ $plan['stars'] }} {{ $plan['label'] }} <small>(facoltativo)</small></h3>
-                <div class="price">{{ $eur($plan['cents']) }} <small>al mese, dal credito</small></div>
+                <div class="price">{{ $eur($plan['cents']) }} <small>al mese, dal credito ricaricato</small></div>
                 <ul>
                     <li><b>{{ $plan['items'] }}</b> promo, prodotti e servizi al mese, poi {{ $eur(\App\Support\Packages::overCents()) }} l'una</li>
                     <li>Sito web incluso</li>
@@ -218,8 +218,8 @@
 
     <div class="group-title">Domande frequenti</div>
     <details><summary>Devo pagare per registrarmi?</summary><p>No. Ti registri gratis e prepari tutto quello che vuoi. Paghi solo quando pubblichi una promo, un prodotto o un servizio.</p></details>
-    <details><summary>Come pago?</summary><p>Solo con il credito: la prima volta ti regaliamo 15 €, poi ricarichi da 5 € con la carta, con bonifico o in contanti. Puoi anche vincere credito ai giochi di piramide35.com: i primi {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents()) }} si usano subito, il resto dopo la prima ricarica da 5 €. Se il credito finisce mentre lavori non ti blocchiamo: puoi andare avanti fino a 5 € e saldi con la ricarica. A ogni acquisto ricevi la ricevuta per email; nella pagina «Pagamenti» dell'app vedi sempre credito e movimenti.</p></details>
-    <details><summary>C'è un abbonamento?</summary><p>No. Niente canone e niente da disdire: se un mese non pubblichi niente, non paghi niente. Solo se pubblichi tantissimo puoi scegliere un <b>pacchetto</b> (Base 9 €, Premium 19 €, Business 39 € al mese, scalati dal credito) con tante pubblicazioni incluse; lo fermi quando vuoi.</p></details>
+    <details><summary>Come pago?</summary><p>Solo con il credito: la prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 € con la carta, con bonifico o in contanti. Puoi anche vincere credito ai giochi di piramide35.com: i primi {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents()) }} si usano subito, il resto dopo la prima ricarica da 5 €. Se il credito finisce mentre lavori non ti blocchiamo: puoi andare avanti fino a 5 € e saldi con la ricarica. A ogni acquisto ricevi la ricevuta per email; nella pagina «Pagamenti» dell'app vedi sempre credito e movimenti.</p></details>
+    <details><summary>C'è un abbonamento?</summary><p>No. Niente canone e niente da disdire: se un mese non pubblichi niente, non paghi niente. Solo se pubblichi tantissimo puoi scegliere un <b>pacchetto</b> (Base 9 €, Premium 19 €, Business 39 € al mese, con credito ricaricato) con tante pubblicazioni incluse; lo fermi quando vuoi.</p></details>
     <details><summary>Quanto mi trattiene Stripe quando vendo?</summary><p>Su ogni pagamento con carta Stripe applica una commissione, indicativamente {{ \M35\HubPayments\Support\StripeFees::rateLabel() }} (di più per carte extra-UE). È un costo di Stripe e viene sottratto dall'incasso: nel pannello vedi sempre quanto ricevi netto.</p></details>
     <details><summary>Posso vendere anche direttamente, senza Hub Core?</summary><p>Sì. Sul tuo sito puoi continuare a incassare con il tuo conto Stripe. I pagamenti protetti valgono per le vendite fatte tramite inm35.it, dove chi compra e chi vende sono tutelati.</p></details>
     <details><summary>Sono un privato: pago qualcosa?</summary><p>Gli annunci sono sempre gratis. Se pubblichi una promo paghi come tutti: {{ $eur($steps[1] ?? 100) }}, dopo {{ $billDays }} giorni.</p></details>

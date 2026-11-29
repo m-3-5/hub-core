@@ -57,7 +57,8 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 4. altrimenti `false`: l'oggetto resta da pubblicare (vedi `PendingPublication`).
 
 **Credito:**
-- benvenuto di 15 € una volta sola (`grantWelcome`);
+- benvenuto di 15 € una volta per titolare: stesso account o telefono, staff escluso (`ownerAlreadyGifted`, `welcome_denied_at`); agli ospiti solo dopo la registrazione;
+- fido (`overdraftFor`): zero con credito dei giochi bloccato, o se il regalo è stato negato e non c'è una ricarica vera;
 - ricariche da 5 € in su: carta su Stripe Checkout (`CreditTopUp`), oppure bonifico o contanti segnati da Max in «Pagamenti» (`manualTopUp`);
 - per ogni acquisto e ricarica parte una ricevuta non fiscale al cliente e a Max (`CreditNotices`).
 
@@ -85,7 +86,7 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 | «Lo facciamo noi» e assistenza prioritaria | — | — | sì |
 | Volantini IA e «In evidenza» | — | in arrivo (solo testo) | in arrivo (solo testo) |
 
-- **Pagamento:** dal credito spendibile (`Packages::buy`), per 1, 3, 6 o 12 mesi, con sconto del 0, 10, 15 o 20% (prezzo arrotondato ai 10 centesimi).
+- **Pagamento:** solo con soldi ricaricati (`PayPerUse::rechargedCents`, `Packages::buy`), mai col regalo o coi buoni dei giochi, per 1, 3, 6 o 12 mesi, con sconto del 0, 10, 15 o 20% (prezzo arrotondato ai 10 centesimi).
 - **Tetto mensile:** il «mese» dura 30 giorni dall'acquisto (`periodStart`). Oltre il tetto si paga `over_cents` (0,50 €).
 - **Movimenti:** quelli dentro il pacchetto hanno `reason = premium` e contano per il tetto. Le lingue si contano dall'inizio del pacchetto (`started_at`).
 - **Allungare:** stesso pacchetto, i mesi si aggiungono in coda.

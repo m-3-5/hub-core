@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Pacchetti Base / Premium / Business (Max 28/11/2026): facoltativi, per chi pubblica tanto.
- * - Si pagano dal credito (si paga solo con le ricariche), per 1, 3, 6 o 12 mesi con sconto.
+ * - Si pagano solo con soldi ricaricati (non col regalo né coi buoni dei giochi), per 1, 3, 6 o 12 mesi con sconto.
  * - Ogni «mese» (30 giorni dall'acquisto) ha un tetto di promo+prodotti+servizi inclusi; oltre si paga over_cents (0,50 €).
  * - Premium e Business includono le opzioni del sito (SEO, IA, indicizza) e alcune lingue; il sito stesso è incluso in tutti.
  * - Si rinnovano da soli (hub:renew-premium) finché il cliente vuole e c'è credito.
@@ -171,7 +171,7 @@ class Packages
     }
 
     /**
-     * Compra (o rinnova) un pacchetto per $months mesi, dal credito spendibile.
+     * Compra (o rinnova) un pacchetto per $months mesi, solo con soldi ricaricati (PayPerUse::rechargedCents).
      * Stesso pacchetto attivo: i mesi si aggiungono in coda. Pacchetto diverso: la parte non usata del vecchio torna in credito.
      * false = credito non basta (o pacchetto/mesi non validi).
      */
@@ -197,7 +197,7 @@ class Packages
                 $refund = (int) floor((int) ($old['paid_cents'] ?? 0) * max(0, now()->diffInSeconds($end)) / $total);
             }
 
-            if (PayPerUse::spendableCents($tenant) + $refund < $price) {
+            if (PayPerUse::rechargedCents($tenant) + $refund < $price) {
                 return null;
             }
 

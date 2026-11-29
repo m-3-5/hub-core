@@ -141,6 +141,45 @@ class PrepaidCreditTest extends TestCase
         $this->post(route('admin.credit.checkout', $tenant))->assertSessionHasErrors('credit');
     }
 
+    public function test_overdraft_cannot_unlock_game_credit(): void
+    {
+        config(['services.hub_billing.pay_per_use.card_enabled' => false, 'services.hub_billing.pay_per_use.welcome_credit_cents' => 0]);
+        [$tenant] = $this->business();
+        PayPerUse::addVoucher($tenant, 500, 'A');
+        PayPerUse::addVoucher($tenant, 300, 'B');
+        $ok = collect(range(1, 10))->filter(fn ($i) => PayPerUse::charge($tenant->fresh(), 'promo', $i, 'x'))->count();
+        $this->assertSame(3, $ok); // fido acceso (5 €), ma non sblocca i giochi
+        PayPerUse::topUp($tenant->fresh(), 500, 'bonifico', 'm');
+        $this->assertTrue(PayPerUse::canPay($tenant->fresh()));
+    }
+
+    public function test_welcome_gift_and_overdraft_once_per_owner(): void
+    {
+        [$first, $user] = $this->business();
+        $this->assertSame(1500, PayPerUse::creditCents($first));
+        $make = fn (string $slug, array $x = []) => Tenant::create($x + ['name' => $slug, 'slug' => $slug, 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now()]);
+
+        $second = $make('seconda');
+        $second->users()->attach($user, ['role' => 'admin']);
+        $this->assertSame(0, PayPerUse::creditCents($second->fresh()));
+        $this->assertFalse(PayPerUse::canPay($second->fresh())); // nemmeno il fido
+
+        $first->update(['phone' => '333 1234567']);
+        $this->assertSame(0, PayPerUse::creditCents($make('terza', ['phone' => '+39 3331234567'])));
+        $this->assertSame(1500, PayPerUse::creditCents($make('altra', ['phone' => '333 7654321'])));
+
+        $admin = User::factory()->create(['is_super_admin' => true]);
+        foreach (['c1', 'c2'] as $slug) { // clienti creati da Max: il regalo spetta a tutti
+            $t = $make($slug);
+            $t->users()->attach($admin, ['role' => 'admin']);
+            $this->assertSame(1500, PayPerUse::creditCents($t->fresh()));
+        }
+        $guest = $make('ospite', ['guest_verified_at' => null]);
+        $this->assertSame(0, PayPerUse::creditCents($guest));
+        $guest->update(['guest_verified_at' => now()]);
+        $this->assertSame(1500, PayPerUse::creditCents($guest->fresh()));
+    }
+
     public function test_game_credit_is_spendable_up_to_three_euro_until_a_real_top_up(): void
     {
         config(['services.hub_billing.pay_per_use.card_enabled' => false, 'services.hub_billing.pay_per_use.overdraft_cents' => 0, 'services.hub_billing.pay_per_use.game_free_cents' => 300]);

@@ -35,7 +35,8 @@ class PremiumTest extends TestCase
     private function business(int $credit): array
     {
         $tenant = Tenant::create(['name' => 'SOS Phone', 'slug' => 'sos-phone', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now(),
-            'settings' => ['ppu_credit' => ['cents' => $credit, 'welcome_at' => now()->toIso8601String()]]]);
+            'settings' => ['ppu_credit' => ['cents' => 0, 'welcome_at' => now()->toIso8601String()]]]);
+        PayPerUse::topUp($tenant, $credit, 'bonifico', 'start');
         $user = User::factory()->create();
         $user->tenants()->attach($tenant, ['role' => 'admin']);
 
@@ -48,6 +49,21 @@ class PremiumTest extends TestCase
         $this->actingAs($user)->post(route('admin.promos.publish', [$tenant, $promo]));
 
         return $promo->fresh();
+    }
+
+    public function test_packages_cannot_be_paid_with_gift_or_game_credit(): void
+    {
+        config(['services.hub_billing.pay_per_use.welcome_credit_cents' => 1500, 'services.hub_billing.pay_per_use.overdraft_cents' => 500]);
+        $tenant = Tenant::create(['name' => 'Nuova', 'slug' => 'nuova', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now()]);
+        $this->assertSame(1500, PayPerUse::creditCents($tenant));
+        $this->assertFalse(Packages::buy($tenant, 'base', 1));
+        PayPerUse::addVoucher($tenant->fresh(), 300, 'V');
+        PayPerUse::topUp($tenant->fresh(), 2000, 'regalo', 'r');
+        $this->assertFalse(Packages::buy($tenant->fresh(), 'base', 1));
+        PayPerUse::topUp($tenant->fresh(), 1000, 'contanti', 'c');
+        $this->assertTrue(Packages::buy($tenant->fresh(), 'base', 1));
+        $this->assertSame(100, PayPerUse::rechargedCents($tenant->fresh()));
+        $this->assertFalse(Packages::buy($tenant->fresh(), 'base', 1)); // soldi veri finiti
     }
 
     public function test_prices_for_more_months_have_a_discount(): void

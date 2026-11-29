@@ -39,7 +39,9 @@ class CreditController extends Controller
             'monthOptions' => Packages::monthOptions(),
             'overCents' => Packages::overCents(),
             'exitCents' => Packages::exitCents(),
-            'overdraft' => PayPerUse::overdraftCents(),
+            'overdraft' => PayPerUse::overdraftFor($tenant),
+            'recharged' => PayPerUse::rechargedCents($tenant),
+            'welcomeDenied' => ! empty($tenant->settings['ppu_credit']['welcome_denied_at']),
             'topUpMin' => PayPerUse::topUpMinCents(),
             'canPayPending' => $pending ? PayPerUse::canPay($tenant, PayPerUse::priceCents($tenant, $pending['kind'])) : false,
             'card' => $tenant->settings['ppu_card'] ?? null,
@@ -162,7 +164,7 @@ class CreditController extends Controller
         $months = (int) $data['months'];
 
         if (! Packages::buy($tenant, $data['plan'], $months)) {
-            return back()->withErrors(['credit' => 'Per il pacchetto '.Packages::plan($data['plan'])['label'].' servono '.PayPerUse::euro(Packages::priceCents($data['plan'], $months)).' di credito: ricarica qui sotto e riprova.']);
+            return back()->withErrors(['credit' => 'Per il pacchetto '.Packages::plan($data['plan'])['label'].' servono '.PayPerUse::euro(Packages::priceCents($data['plan'], $months)).' ricaricati (il credito in regalo e quello dei giochi non valgono per i pacchetti): ricarica qui sotto e riprova.']);
         }
 
         if ($done = PendingPublication::resume($tenant->fresh())) {

@@ -172,7 +172,7 @@ class PayPerUse
                 $price === 0 => 'free',
                 $credit >= $price => 'credit',
                 self::hasCard($tenant) => 'pending',
-                $credit - $price >= -self::overdraftCents() => 'owed',
+                $credit - $price >= -self::overdraftFor($tenant) => 'owed',
                 default => null,
             };
 
@@ -251,6 +251,47 @@ class PayPerUse
         return max(0, (int) config('services.hub_billing.pay_per_use.overdraft_cents', 500));
     }
 
+    /**
+     * Fido di questa attività. Niente fido se ha credito dei giochi ancora bloccato (sarebbe un modo di spenderlo)
+     * o se il regalo di benvenuto le è stato negato e non ha mai ricaricato (seconda attività dello stesso titolare).
+     */
+    public static function overdraftFor(Tenant $tenant): int
+    {
+        $denied = ! empty($tenant->fresh()->settings['ppu_credit']['welcome_denied_at']) && ! self::hasRealTopUp($tenant);
+
+        return $denied || self::gameLockedCents($tenant) > 0 ? 0 : self::overdraftCents();
+    }
+
+    /**
+     * Soldi veri ricaricati e non ancora spesi in pacchetti: i pacchetti si pagano solo con questi
+     * (non col regalo di benvenuto, i regali segnati da Max o i buoni dei giochi).
+     */
+    public static function rechargedCents(Tenant $tenant): int
+    {
+        $sum = fn (string $reason) => TenantUsageEntry::where('tenant_id', $tenant->id)->where('reason', $reason);
+        $in = (int) $sum('topup')->where('description', 'not like', '%(regalo)%')->sum('amount_cents');
+        $left = $in + (int) $sum('premium_refund')->sum('amount_cents') - (int) $sum('premium_fee')->sum('amount_cents');
+
+        return max(0, min($left, self::spendableCents($tenant)));
+    }
+
+    /** Il titolare (stesso account o stesso telefono) ha già avuto il regalo con un'altra attività? Lo staff non conta. */
+    private static function ownerAlreadyGifted(Tenant $tenant): bool
+    {
+        $phone = fn (?string $p) => ($d = preg_replace('/\D+/', '', (string) $p)) !== '' && strlen($d) >= 9 ? substr($d, -9) : null;
+        $owners = $tenant->users()->where('is_super_admin', false)->get();
+        $phones = $owners->pluck('phone')->push($tenant->phone)->map($phone)->filter()->unique();
+
+        return Tenant::query()->whereKeyNot($tenant->id)->with('users')->get()
+            ->filter(fn (Tenant $t) => ! empty($t->settings['ppu_credit']['welcome_at']) && empty($t->settings['ppu_credit']['welcome_denied_at']))
+            ->contains(function (Tenant $t) use ($owners, $phones, $phone) {
+                $others = $t->users->where('is_super_admin', false);
+
+                return $others->pluck('id')->intersect($owners->pluck('id'))->isNotEmpty()
+                    || $others->pluck('phone')->push($t->phone)->map($phone)->filter()->intersect($phones)->isNotEmpty();
+            });
+    }
+
     /** Ricarica minima. */
     public static function topUpMinCents(): int
     {
@@ -302,7 +343,15 @@ class PayPerUse
 
     public static function grantWelcome(Tenant $tenant): void
     {
-        if (! empty($tenant->settings['ppu_credit']['welcome_at']) || self::welcomeCents() === 0 || ! self::enabled()) {
+        if (! empty($tenant->settings['ppu_credit']['welcome_at']) || self::welcomeCents() === 0 || ! self::enabled() || $tenant->isGuestPending()) {
+            return; // agli ospiti il regalo arriva quando si registrano
+        }
+
+        if (self::ownerAlreadyGifted($tenant)) {
+            $settings = $tenant->settings ?? [];
+            $settings['ppu_credit'] = ['cents' => (int) ($settings['ppu_credit']['cents'] ?? 0), 'welcome_at' => now()->toIso8601String(), 'welcome_denied_at' => now()->toIso8601String()];
+            $tenant->forceFill(['settings' => $settings])->save();
+
             return;
         }
 
@@ -340,7 +389,7 @@ class PayPerUse
             self::grantWelcome($tenant);
             self::moveCredit($tenant, $cents);
 
-            if (self::creditCents($tenant->fresh()) >= 0) {
+            if (self::spendableCents($tenant->fresh()) >= 0) {
                 TenantUsageEntry::where('tenant_id', $tenant->id)->where('status', 'owed')->update(['status' => 'credit']);
             }
 
@@ -373,7 +422,7 @@ class PayPerUse
             self::grantWelcome($tenant);
             self::moveCredit($tenant, $cents);
 
-            if (self::creditCents($tenant->fresh()) >= 0) {
+            if (self::spendableCents($tenant->fresh()) >= 0) {
                 TenantUsageEntry::where('tenant_id', $tenant->id)->where('status', 'owed')->update(['status' => 'credit']);
             }
 
@@ -403,7 +452,7 @@ class PayPerUse
     {
         return self::exempt($tenant)
             || self::hasCard($tenant)
-            || self::spendableCents($tenant) - $cents >= -self::overdraftCents();
+            || self::spendableCents($tenant) - $cents >= -self::overdraftFor($tenant);
     }
 
     public static function label(string $kind): string

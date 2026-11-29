@@ -99,11 +99,11 @@
 
 <h2 id="credito">💶 Credito e ricariche</h2>
 <ul>
-    <li>🎁 La prima volta: <strong>15 € di credito in regalo</strong>. Ogni cosa a 1 € si scala da lì.</li>
+    <li>🎁 La prima volta: <strong>15 € di credito in regalo</strong>, una volta per titolare. Ogni cosa a 1 € si scala da lì.</li>
     <li>💳 <strong>Ricarica</strong> da 5 € in «Pagamenti»: con la carta (pagina sicura di Stripe), con bonifico o in contanti.</li>
     <li>🎮 <strong>Buoni dei giochi</strong> di <a href="https://piramide35.com" target="_blank" rel="noopener">piramide35.com</a>: scrivi il codice in «Pagamenti» → «Hai un codice buono?». I primi {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents()) }} li usi subito, il resto dopo la prima ricarica da 5 €.</li>
-    <li>⏳ Credito finito? Puoi andare avanti fino a 5 € e saldi con la prossima ricarica.</li>
-    <li>⭐ <strong>Pacchetti</strong>, facoltativi, per chi pubblica tanto (in «Pagamenti»), scalati dal credito:
+    <li>⏳ Credito finito? Puoi andare avanti fino a 5 € e saldi con la prossima ricarica (non se hai credito dei giochi da sbloccare).</li>
+    <li>⭐ <strong>Pacchetti</strong>, facoltativi, per chi pubblica tanto (in «Pagamenti»), pagati con soldi ricaricati (non col regalo o i buoni dei giochi):
         <ul>
             @foreach (\App\Support\Packages::plans() as $plan)
                 <li>{{ $plan['stars'] }} <strong>{{ $plan['label'] }}</strong> {{ \App\Support\PayPerUse::euro($plan['cents']) }} al mese: {{ $plan['items'] }} pubblicazioni al mese incluse{{ $plan['addons'] ? ', SEO, IA e Google/Bing' : '' }}{{ $plan['langs'] >= 99 ? ', tutte le lingue' : ($plan['langs'] > 0 ? ', '.$plan['langs'].' lingue' : '') }}{{ $plan['done_for_you'] ? ', lo facciamo noi' : '' }}.</li>
