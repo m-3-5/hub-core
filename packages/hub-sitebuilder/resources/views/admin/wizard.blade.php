@@ -7,7 +7,11 @@
     $hasOld = old('tagline') !== null;
     // Sito pronto ma non ancora online perché manca la carta: si riparte dal riepilogo.
     $awaitingCard = $site && $site->status === 'awaiting_card';
-    $start = ($hasOld || $awaitingCard) ? 'review' : ($published && ! request()->boolean('rifai') ? 'done' : 'describe');
+    $preview = $site && $site->isPreview();
+    $start = old('change_message') !== null || $errors->has('change_message') ? ($preview ? 'ready' : 'done')
+        : ($hasOld ? 'review' : (request()->boolean('rifai') ? 'describe' : ($published ? 'done' : ($preview ? 'ready' : 'describe'))));
+    $siteCents = \App\Support\PayPerUse::exempt($tenant) ? 0 : \App\Support\PayPerUse::priceCents($tenant, \App\Support\PayPerUse::SITE);
+    $isMax = (bool) auth()->user()?->isSuperAdmin();
     $ctaChoices = ['Chiamaci', 'Scrivici su WhatsApp', 'Prenota ora', 'Richiedi un preventivo', 'Vieni a trovarci'];
     $media = $answers['media'] ?? [];
     $info = $answers['info'] ?? [];
@@ -41,6 +45,16 @@
         .pv-body p { color: #444; margin: 12px 0 0; line-height: 1.5; }
         .pv-more { display: grid; gap: 6px; margin-top: 12px; font-size: .92rem; }
         .pv-more:empty { display: none; }
+        .pv-phone { width: min(340px, 100%); height: min(560px, 68vh); margin: 14px auto 18px; border: 9px solid #1d1d2b; border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 18px 44px rgba(20,20,50,.2); }
+        .pv-phone iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
+        .figs button { border: 2px solid transparent; border-radius: 14px; background: #fff; padding: 4px 4px 8px; cursor: pointer; font-family: inherit; font-size: .74rem; font-weight: 600; color: #16162a; }
+        .figs button:hover { border-color: var(--c); }
+        .figs img { width: 100%; aspect-ratio: 5/4; object-fit: contain; display: block; }
+        .ask textarea { margin: 10px 0; }
+        .ask .chip { position: relative; }
+        .ask .chip input { position: absolute; opacity: 0; pointer-events: none; }
+        .ask .chip:has(input:checked) { border-color: var(--c); background: var(--c-soft); color: var(--c-dark); }
         .pv-more b { display: block; margin-top: 6px; }
         .pv-more span { display: block; color: var(--muted); }
         .pv-more i { color: var(--c-dark); }
@@ -130,6 +144,7 @@
             <div class="ok">Richiesta inviata! Ti contattiamo per il sito Pro.</div>
         @endif
 
+        @unless ($published)<input type="hidden" name="intent" value="anteprima">@endunless
         <input type="hidden" name="tagline" id="f-tagline" value="{{ old('tagline', $answers['tagline'] ?? '') }}">
         <input type="hidden" name="services" id="f-services" value="{{ old('services', implode(', ', $answers['services'] ?? [])) }}">
         <input type="hidden" name="brands" id="f-brands" value="{{ old('brands', implode(', ', $answers['brands'] ?? [])) }}">
@@ -163,19 +178,13 @@
             </div>
             @if ($site?->isPublished())
             @if ($site?->isPublished())
+            @include('hub-sitebuilder::admin.partials.ask-max')
             <div class="box">
                 <p><b>{{ $site->isOffline() ? '⏸️ Sito offline' : '🟢 Sito online' }}</b> · {{ $site->isOffline() ? 'nessuno lo vede tranne te.' : 'lo vedono tutti.' }} Puoi cambiarlo quando vuoi, gratis.</p>
-                <form method="POST" action="{{ route('admin.sitebuilder.visibility', $tenant) }}" @unless ($site->isOffline()) onsubmit="return confirm('Mettere il sito offline? Nessuno lo vedrà finché non lo rimetti online.')" @endunless>@csrf
-                    <button type="submit" class="btn {{ $site->isOffline() ? 'main' : 'ghost' }}" style="width:100%">{{ $site->isOffline() ? 'Rimetti online' : 'Metti offline' }}</button>
-                </form>
+                <button type="submit" form="f-visibility" class="btn {{ $site->isOffline() ? 'main' : 'ghost' }}" style="width:100%">{{ $site->isOffline() ? 'Rimetti online' : ($isMax ? 'Blocca il sito (solo Max lo riapre)' : 'Metti offline') }}</button>
             </div>
             @endif
-            <div class="box">
-                <p><b>🎨 Il disegno in alto</b> · lo crea l'IA a tema, coi colori del tuo sito. Non ti piace? Fanne un altro, è gratis.</p>
-                <form method="POST" action="{{ route('admin.sitebuilder.art', $tenant) }}" data-art>@csrf
-                    <button type="submit" class="btn alt" style="width:100%">{{ $site?->hero_svg_path && str_contains($site->hero_svg_path, '/art-') ? 'Fai un altro disegno' : 'Crea il disegno in alto' }}</button>
-                </form>
-            </div>
+            @include('hub-sitebuilder::admin.partials.figures')
             @endif
             <div class="box langs-box">
                 @php
@@ -236,6 +245,36 @@
                 <button type="submit" class="btn ghost" style="width:100%" form="f-pro">Chiedi un sito Pro</button>
             </div>
         </section>
+
+        @if ($preview)
+        {{-- Anteprima vera: si guarda, si chiede a Max o si mette online --}}
+        <section class="wz-step" data-step="ready">
+            @if ($site->isWithMax())
+                <span class="ai">✋ Ci lavora Max</span>
+                <h1>Max sta sistemando il tuo sito</h1>
+                <p class="sub">Appena ha finito ti arriva un'email: lo guardi e lo metti online. Intanto puoi aggiungere foto o testi.</p>
+            @else
+                <span class="ai">👀 Anteprima: la vedi solo tu</span>
+                <h1>Ecco il tuo sito!</h1>
+                <p class="sub">Scorrilo qui sotto. Ti piace? Mettilo online. Vuoi qualcosa di speciale? Lo fa Max.</p>
+            @endif
+            <div class="pv-phone"><iframe src="{{ $siteUrl }}" title="Anteprima del sito" loading="lazy"></iframe></div>
+            <div class="stack">
+                @if (! $site->isWithMax())
+                    <button type="submit" form="f-publish" class="btn main" data-once="Un attimo…">🚀 Metti online{{ $siteCents > 0 ? ' · '.\App\Support\PayPerUse::euro($siteCents).' dal credito' : '' }}</button>
+                @elseif ($isMax)
+                    <button type="submit" form="f-max-done" class="btn main" data-once="Un attimo…">✅ Ho finito: avvisa il cliente</button>
+                @endif
+                <button type="button" class="btn ghost" data-goto="review">✏️ Modifico io</button>
+                <a class="btn ghost" href="{{ $siteUrl }}" target="_blank" rel="noopener">Guardalo a schermo intero</a>
+                @if ($site->isWithMax() && ! $isMax)
+                    <button type="submit" form="f-cancel" class="linkish">Ci ho ripensato: lo pubblico così</button>
+                @endif
+            </div>
+            @unless ($site->isWithMax())@include('hub-sitebuilder::admin.partials.ask-max')@endunless
+            @include('hub-sitebuilder::admin.partials.figures')
+        </section>
+        @endif
 
         <section class="wz-step" data-step="describe">
             <span class="ai">✨ Scrive l'IA</span>
@@ -361,8 +400,8 @@
         </section>
 
         <section class="wz-step" data-step="review">
-            <h1>Ecco il tuo sito</h1>
-            <p class="sub">Controlla e premi «Metti online».</p>
+            <h1>{{ $published ? 'Controlla le modifiche' : 'Ci siamo quasi' }}</h1>
+            <p class="sub">{{ $published ? 'Poi premi «Salva».' : 'Tocca «Modifica» per cambiare qualcosa, poi guardi l\'anteprima vera.' }}</p>
             <div class="pv">
                 <div class="pv-hero"><small>{{ $tenant->name }}</small><h2 id="pv-tagline"></h2><span id="pv-cta"></span></div>
                 <div class="pv-body"><div class="chips" id="pv-services"></div><p id="pv-about"></p><div class="pv-more" id="pv-more"></div></div>
@@ -378,6 +417,12 @@
             <p class="hint">Prima di andare online l'IA controlla che i testi siano seri (niente spam o cose vietate).</p>
         </section>
     </form>
+    <form id="f-visibility" method="POST" action="{{ route('admin.sitebuilder.visibility', $tenant) }}" hidden @unless ($site?->isOffline()) onsubmit="return confirm('Mettere il sito offline? Nessuno lo vedrà finché non lo rimetti online.')" @endunless>@csrf</form>
+    <form id="f-art" method="POST" action="{{ route('admin.sitebuilder.art', $tenant) }}" data-art hidden>@csrf</form>
+    <form id="f-publish" method="POST" action="{{ route('admin.sitebuilder.publish', $tenant) }}" hidden>@csrf</form>
+    <form id="f-cancel" method="POST" action="{{ route('admin.sitebuilder.cancel-max', $tenant) }}" hidden>@csrf</form>
+    @if ($isMax)<form id="f-max-done" method="POST" action="{{ route('admin.sitebuilder.max-done', $tenant) }}" hidden>@csrf</form>@endif
+    <form id="f-ask" method="POST" action="{{ route('admin.sitebuilder.ask-max', $tenant) }}" hidden>@csrf</form>
     <form id="f-addon" method="POST" action="{{ route('admin.sitebuilder.show', $tenant) }}" hidden>@csrf</form>
     <form id="f-langs" method="POST" action="{{ route('admin.sitebuilder.languages', $tenant) }}" hidden>@csrf</form>
     <form id="f-link" method="POST" action="{{ route('admin.sitebuilder.edit-link', $tenant) }}" hidden>@csrf</form>
@@ -406,7 +451,10 @@
     const SUGGEST = @json(route('admin.sitebuilder.suggest', $tenant));
     const SITE_URL = @json($siteUrl);
     const sections = Object.fromEntries([...document.querySelectorAll('[data-step]')].map(s => [s.dataset.step, s]));
-    const ORDER = ['describe', 'tagline', 'services', 'about', 'cta', 'phone', 'photos', 'where', 'social', 'review'];
+    // Pochi passi: il resto (chi siete, pulsante, orari, social) si aggiunge dal riepilogo.
+    const LONG = ['describe', 'tagline', 'services', 'phone', 'photos', 'review'], SHORT = ['describe', 'phone', 'photos', 'review'];
+    const PUBLISHED = @json((bool) $published), END = ['done', 'ready'];
+    let ORDER = LONG, editing = false;
     const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     const state = {
@@ -429,12 +477,12 @@
         sections[id].classList.add('on');
         if (back) sections[id].classList.add('back');
         const i = ORDER.indexOf(id);
-        $('wz-bar').style.width = id === 'done' ? '100%' : ((i + 1) / ORDER.length * 100) + '%';
-        $('wz-count').textContent = id === 'done' ? '' : (i + 1) + '/' + ORDER.length;
+        $('wz-bar').style.width = END.includes(id) ? '100%' : ((i < 0 ? ORDER.length : i + 1) / ORDER.length * 100) + '%';
+        $('wz-count').textContent = END.includes(id) || i < 0 ? '' : (i + 1) + '/' + ORDER.length;
         // Sul primo passo e sulla pagina finale i tasti sono dentro la schermata.
-        $('wz-bar-actions').hidden = id === 'done' || id === 'describe';
-        $('b-back').hidden = i <= 0;
-        $('b-next').textContent = id === 'review' ? 'Metti online' : 'Avanti';
+        $('wz-bar-actions').hidden = END.includes(id) || id === 'describe';
+        $('b-back').hidden = i === 0;
+        $('b-next').textContent = id === 'review' ? (PUBLISHED ? 'Salva' : 'Guarda l\'anteprima') : (editing || i < 0 ? 'Fatto' : 'Avanti');
         if (id === 'tagline') $('in-tagline').value = state.tagline;
         if (id === 'services') { $('in-services').value = state.services.join('\n'); $('in-brands').value = state.brands.join('\n'); }
         if (id === 'about') $('in-about').value = state.about;
@@ -448,6 +496,8 @@
 
     function go(delta) {
         const i = ORDER.indexOf(current);
+        // Aperto da «Modifica»: si torna al riepilogo.
+        if (editing || i < 0) { editing = false; return show('review', delta < 0); }
         show(ORDER[Math.max(0, Math.min(i + delta, ORDER.length - 1))], delta < 0);
     }
 
@@ -559,7 +609,7 @@
         row('P.IVA', $('in-vat').value.trim(), 'social');
         row('Frasi clienti', String([...document.querySelectorAll('[name$="[text]"]')].filter(t => t.value.trim()).length || ''), 'social');
         $('sum-rows').innerHTML = rows.join('');
-        $('sum-rows').querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => show(a.dataset.go)));
+        $('sum-rows').querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { editing = true; show(a.dataset.go); }));
     }
 
     function veil(on, title, text) {
@@ -588,7 +638,9 @@
             state.cta = data.cta_label || state.cta;
             state.extras = data.extras || {};
             $('ai-tag').hidden = false;
-            show('tagline');
+            // Ha scritto tutto l'IA: restano numero e foto, i testi si rivedono nel riepilogo.
+            ORDER = SHORT;
+            show('phone');
         } catch (e) {
             err('describe', 'Connessione assente: riprova tra poco, oppure scrivi tu i testi.');
         } finally {
@@ -606,7 +658,7 @@
         $('f-cta').value = state.cta;
         $('f-phone').value = state.phone;
         $('f-extras').value = JSON.stringify(state.extras || {});
-        veil(true, 'Sto creando il tuo sito…', 'Controllo i testi e disegno la grafica: fino a un minuto.');
+        veil(true, PUBLISHED ? 'Salvo le modifiche…' : 'Sto creando la tua anteprima…', 'Controllo testi e foto: fino a un minuto.');
         form.submit();
     }
 
@@ -630,7 +682,9 @@
     document.querySelectorAll('[data-cta]').forEach(c => c.addEventListener('click', () => {
         state.cta = c.dataset.cta; $('in-cta').value = state.cta; markCta();
     }));
-    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => show(b.dataset.goto)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { if (b.dataset.goto === 'tagline') ORDER = LONG; show(b.dataset.goto); }));
+    document.querySelectorAll('[data-once]').forEach(b => b.addEventListener('click', () => setTimeout(() => { b.disabled = true; b.textContent = b.dataset.once; }, 0)));
+    if ($('ask-open')) $('ask-open').addEventListener('click', () => { $('ask-open').hidden = true; $('ask-body').hidden = false; $('in-ask').focus(); });
     $('b-ai').addEventListener('click', () => { if (!busy) askAi(); });
     $('b-next').addEventListener('click', next);
     $('b-back').addEventListener('click', () => { if (!busy) go(-1); });
@@ -651,7 +705,7 @@
     }
     document.querySelectorAll('[data-addon]').forEach((b) => b.addEventListener('click', () => { setTimeout(() => { b.disabled = true; b.textContent = 'Un attimo…'; }, 0); }));
     if (bLangs) {
-        document.querySelectorAll('[data-art]').forEach(f => f.addEventListener('submit', () => { const b = f.querySelector('button'); b.disabled = true; b.textContent = "L'IA sta disegnando… (circa 30 secondi)"; }));
+        
         $('f-langs').addEventListener('submit', () => { bLangs.disabled = true; bLangs.textContent = 'L\'IA sta traducendo…'; });
     }
     form.addEventListener('keydown', (e) => {

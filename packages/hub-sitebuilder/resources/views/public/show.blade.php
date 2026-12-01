@@ -147,10 +147,11 @@
     <link rel="apple-touch-icon" href="{{ $logo ?: asset('pwa/apple-touch-icon.png') }}">
     <meta name="twitter:title" content="{{ $tenant->name }}">
     <meta name="twitter:image" content="{{ $shareImage }}">
+    @unless ($site->isLive())<meta name="robots" content="noindex">@endunless
     <meta name="theme-color" content="{{ $primary }}">
     <script type="application/ld+json">{!! json_encode(array_filter([
         '@'.'context' => 'https://schema.org',
-        '@type' => $tenant->type === 'ente' ? 'Organization' : 'LocalBusiness',
+        '@type' => ['ente' => 'Organization', 'privato' => 'Person'][$tenant->type] ?? 'LocalBusiness',
         'name' => $tenant->name,
         'description' => $tagline,
         'url' => $siteUrl,
@@ -743,7 +744,7 @@
             </div>
         </div>
         <div class="legal">
-            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('privacy') }}">Privacy</a> · <a href="{{ route('privacy') }}#cookie">Cookie</a></span>
+            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('privacy') }}">Privacy</a> · <a href="{{ route('privacy') }}#cookie">Cookie</a> · <a href="mailto:{{ config('company.email') }}?subject={{ rawurlencode('Segnalazione sito '.$tenant->slug) }}" rel="nofollow">{{ $t('Segnala') }}</a></span>
             <a class="made" href="{{ route('site.start', ['ref' => 'sito-'.$tenant->slug]) }}">{{ $t("Sito creato con l'IA di") }} <b>Hub Core</b> · {{ $t('crea il tuo') }}</a>
         </div>
     </div>

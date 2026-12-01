@@ -25,6 +25,9 @@
                 </span>
             </div>
             <p style="color:#444;margin:0 0 8px">{{ $ticket->message }}</p>
+            @if (str_starts_with((string) $ticket->context_type, 'site-'))
+                <p style="margin:0 0 8px"><a href="{{ route('admin.sitebuilder.show', $ticket->tenant) }}">Apri il sito di {{ $ticket->tenant->name }} →</a></p>
+            @endif
             @if ($ticket->context_label)
                 <p style="font-size:12px;color:#888;margin:0 0 10px">📎 {{ $ticket->context_label }}</p>
             @elseif ($ticket->context_type)

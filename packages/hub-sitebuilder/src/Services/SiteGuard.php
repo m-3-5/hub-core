@@ -3,7 +3,12 @@
 namespace M35\HubSitebuilder\Services;
 
 use App\Models\Tenant;
+use App\Models\Ticket;
+use App\Models\User;
+use App\Notifications\NewTicketNotification;
 use App\Services\ContentModerator;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\RateLimiter;
 
 /**
  * Filtro dei siti creati con Max: solo attività serie. Niente spam, volgarità, truffe o cose vietate.
@@ -24,6 +29,7 @@ class SiteGuard
             'Nome attività: '.$tenant->name,
             'Frase principale: '.($answers['tagline'] ?? ''),
             'Servizi: '.implode(', ', (array) ($answers['services'] ?? [])),
+            'Marchi: '.implode(', ', (array) ($answers['brands'] ?? [])),
             'Pulsante: '.($answers['cta_label'] ?? ''),
             'Altro: '.($answers['extra'] ?? ''),
             // Anche i testi in più scritti dall'IA (l'utente potrebbe averli cambiati prima di pubblicare).
@@ -44,6 +50,30 @@ class SiteGuard
             'unavailable' => $result['unavailable'],
             'reason' => $result['reason'],
         ];
+    }
+
+    /** Tre rifiuti in 24 ore: stop fino a domani. */
+    public static function locked(Tenant $tenant): bool
+    {
+        return RateLimiter::tooManyAttempts('site-refused:'.$tenant->id, 3);
+    }
+
+    /** Contenuto rifiutato: si conta e al terzo si avvisa Max. */
+    public static function refused(Tenant $tenant, string $reason): void
+    {
+        if (RateLimiter::hit('site-refused:'.$tenant->id, 86400) !== 3) {
+            return;
+        }
+
+        $ticket = Ticket::create([
+            'tenant_id' => $tenant->id, 'user_id' => auth()->id(), 'context_type' => 'site-abuse', 'context_label' => 'Controllo contenuti',
+            'message' => 'Tre tentativi rifiutati di pubblicare un sito non adatto. Ultimo motivo: '.$reason, 'status' => 'open',
+        ]);
+        try {
+            Notification::send(User::where('is_super_admin', true)->get(), new NewTicketNotification($ticket));
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 
     private static function infoText(?array $info): string

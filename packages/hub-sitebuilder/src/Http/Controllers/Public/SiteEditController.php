@@ -33,15 +33,23 @@ class SiteEditController extends Controller
         $validated = $request->validate(SiteContent::rules());
         $answers = SiteContent::answers($validated);
 
+        if (SiteGuard::locked($tenant)) {
+            return back()->withInput()->withErrors(['tagline' => 'Per oggi non posso controllare altri testi: Max è stato avvisato.']);
+        }
+
         $check = $guard->check($tenant, $answers);
 
         if (! $check['ok']) {
+            if (! $check['unavailable']) {
+                SiteGuard::refused($tenant, $check['reason']);
+            }
+
             return back()->withInput()->withErrors(['tagline' => $check['unavailable']
                 ? $check['reason']
                 : 'Non posso pubblicare questo sito: '.$check['reason']]);
         }
 
-        $site = SiteContent::save($tenant, $answers);
+        $site = SiteContent::save($tenant, $answers, draft: ! $site->isPublished());
         // Lingue già pagate: si ritraducono da sole (gratis).
         app(\M35\HubSitebuilder\Services\SiteTranslations::class)->refresh($site->fresh());
         app(\M35\HubSitebuilder\Services\SiteAddons::class)->refresh($tenant, $site->fresh());

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
 use M35\HubSitebuilder\Notifications\SiteEditLinkNotification;
-use M35\HubSitebuilder\Services\SiteBuilderHeroGenerator;
+use M35\HubSitebuilder\Services\SiteArtLibrary;
 use M35\HubSitebuilder\Services\SiteContent;
 use M35\HubSitebuilder\Services\SiteCopyWriter;
 use M35\HubSitebuilder\Services\SiteGuard;
@@ -38,7 +38,7 @@ class SiteBuilderController extends Controller
         ]);
     }
 
-    public function generate(Request $request, Tenant $tenant, SiteBuilderHeroGenerator $heroGenerator, SiteGuard $guard, SiteTranslations $translations): RedirectResponse
+    public function generate(Request $request, Tenant $tenant, SiteGuard $guard, SiteTranslations $translations): RedirectResponse
     {
         if ($locked = $this->premiumOnly($tenant)) {
             return $locked;
@@ -53,6 +53,11 @@ class SiteBuilderController extends Controller
             ...SiteContent::rules(),
             'phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+()\s.\-]{6,30}$/'],
         ], ['phone.regex' => 'Controlla il numero di telefono: usa solo cifre.', ...SiteContent::messages()]);
+        // Troppi contenuti rifiutati in un giorno: ci si ferma e decide Max (niente prove a ripetizione per passare il filtro).
+        if (SiteGuard::locked($tenant) && ! auth()->user()?->isSuperAdmin()) {
+            return back()->withInput()->withErrors(['tagline' => 'Per oggi non posso controllare altri testi o foto: Max è stato avvisato e guarda il tuo sito di persona.']);
+        }
+
         $answers = SiteContent::answers($validated);
         $newFiles = [];
         $images = [];
@@ -73,6 +78,9 @@ class SiteBuilderController extends Controller
 
         if (! $check['ok']) {
             \Illuminate\Support\Facades\Storage::disk('public')->delete($newFiles);
+            if (! $check['unavailable']) {
+                SiteGuard::refused($tenant, $check['reason']);
+            }
 
             return back()->withInput()->withErrors(['tagline' => $check['unavailable']
                 ? $check['reason']
@@ -92,18 +100,29 @@ class SiteBuilderController extends Controller
         // le foto vere vanno in «Chi siamo» e nella galleria. Si può rifare gratis dal riepilogo.
         $hero = null;
         if (! $tenant->generatedSite?->hero_svg_path) {
-            $art = $heroGenerator->illustration($tenant, $answers, SiteContent::heroDir($tenant));
+            // Figura pronta per settore, già coi colori del sito: immediata, senza chiamare l'IA.
+            $art = SiteArtLibrary::make($tenant, $answers, SiteContent::heroDir($tenant));
             $hero = $art ? ['svg_path' => $art, 'video_path' => null] : null;
         }
         // «Paghi quello che pubblichi»: il sito costa 1 € una volta sola, alla prima messa online (le modifiche no).
+        if (isset($answers['extras']) && empty($answers['extras']['style'])) {
+            $answers['extras']['style'] = $tenant->settings['brand']['font'] ?? SiteArtLibrary::style(SiteArtLibrary::sector($tenant, $answers));
+        }
         $firstTime = ! $tenant->generatedSite?->published_at;
-        $site = SiteContent::save($tenant, $answers, $hero);
+        // Prima volta: si salva l'anteprima. Online ci va il titolare, dopo averla guardata (SiteReviewController).
+        // Finché Max sta facendo le modifiche chieste non si pubblica mai da qui.
+        $draft = $firstTime && ($request->input('intent') === 'anteprima' || $tenant->generatedSite?->isWithMax());
+        $site = SiteContent::save($tenant, $answers, $hero, $draft);
 
         // Foto e logo sostituiti o tolti: via dal disco.
         if (isset($answers['media'])) {
             $kept = array_filter([$answers['media']['logo'] ?? null, ...($answers['media']['photos'] ?? [])]);
             $gone = array_diff(array_filter([$oldMedia['logo'] ?? null, ...($oldMedia['photos'] ?? [])]), $kept);
             \Illuminate\Support\Facades\Storage::disk('public')->delete(array_values($gone));
+        }
+
+        if ($draft) {
+            return redirect()->route('admin.sitebuilder.show', $tenant);
         }
 
         // Manca la carta: il sito resta salvato ma non online; dopo aver salvato la carta va online da solo.
@@ -222,11 +241,15 @@ class SiteBuilderController extends Controller
         abort_unless($site && $site->isPublished(), 404);
 
         $answers = $site->answers ?? [];
+        $max = (bool) auth()->user()?->isSuperAdmin();
+        if ($site->isBlocked() && ! $max) {
+            return back()->withErrors(['tagline' => 'Abbiamo messo offline questo sito: scrivi a Max per sapere perché e rimetterlo online.']);
+        }
         if ($site->isOffline()) {
-            unset($answers['offline_at']);
+            unset($answers['offline_at'], $answers['blocked_at']);
             $msg = 'Il tuo sito è di nuovo online.';
         } else {
-            $answers['offline_at'] = now()->toIso8601String();
+            $answers[$max ? 'blocked_at' : 'offline_at'] = now()->toIso8601String();
             $msg = 'Il tuo sito è offline: lo vedi solo tu. Lo rimetti online quando vuoi.';
         }
         $site->forceFill(['answers' => $answers])->save();
@@ -234,20 +257,32 @@ class SiteBuilderController extends Controller
         return back()->with('success', $msg);
     }
 
-    /** Nuovo disegno in alto creato dall'IA (gratis): se non piace, se ne fa un altro. */
-    public function art(Tenant $tenant, SiteBuilderHeroGenerator $heroGenerator): RedirectResponse
+    /** Cambia la figura in alto (gratis, senza IA): quella scelta nella galleria o quella adatta al settore. */
+    public function art(Request $request, Tenant $tenant): RedirectResponse
     {
         $site = $tenant->generatedSite;
-        abort_unless($site && $site->isPublished(), 404);
+        abort_unless($site && ($site->isPublished() || $site->isPreview()), 404);
 
-        $path = $heroGenerator->illustration($tenant, $site->answers ?? [], SiteContent::heroDir($tenant));
+        $request->validate(['figura' => ['nullable', 'string', 'in:'.implode(',', array_keys(SiteArtLibrary::all()))]]);
+        $path = SiteArtLibrary::make($tenant, $site->answers ?? [], SiteContent::heroDir($tenant), $request->input('figura'));
         if (! $path) {
-            return back()->withErrors(['tagline' => 'L\'IA non è riuscita a disegnare adesso: riprova tra un minuto.']);
+            return back()->withErrors(['tagline' => 'Non trovo una figura adatta: scegline una dalla galleria.']);
         }
 
         SiteContent::replaceArt($site, $path);
 
-        return back()->with('success', 'Fatto! Nuovo disegno in alto sul tuo sito.');
+        return back()->with('success', 'Fatto! Nuova figura in alto sul tuo sito.');
+    }
+
+    /** Miniatura di una figura della galleria, coi colori del sito. */
+    public function figure(Tenant $tenant, string $sector, string $file): \Illuminate\Http\Response
+    {
+        $key = $sector.'/'.$file;
+        abort_unless(isset(SiteArtLibrary::all()[$key]), 404);
+
+        $types = ['svg' => 'image/svg+xml', 'webp' => 'image/webp', 'png' => 'image/png', 'jpg' => 'image/jpeg'];
+
+        return response(SiteArtLibrary::content($key, $tenant->primary_color), 200, ['Content-Type' => $types[pathinfo($file, PATHINFO_EXTENSION)], 'Cache-Control' => 'private, max-age=3600']);
     }
 
     /** Opzioni del sito a 1 € l'una (SEO, IA, indicizza): automatiche. Senza carta si chiede la carta e poi si attiva da sola. */

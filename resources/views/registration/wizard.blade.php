@@ -136,8 +136,9 @@
     };
     // Il privato non sceglie il modulo e usa lo stesso nome per tutto.
     // Chi arriva per il sito non sceglie il modulo: è già «Sito web».
-    const steps = () => state.type === 'privato' ? ['type', 'company', 'email', 'phone', 'review']
-        : (FOR_SITE ? ['type', 'company', 'contact', 'email', 'phone', 'review'] : ['type', 'module', 'company', 'contact', 'email', 'phone', 'review']);
+    // Per il sito il nome del titolare e il telefono non servono adesso: meno passi, meno abbandoni.
+    const steps = () => FOR_SITE ? ['type', 'company', 'email', 'review'] : state.type === 'privato' ? ['type', 'company', 'email', 'phone', 'review']
+        : ['type', 'module', 'company', 'contact', 'email', 'phone', 'review'];
     let current = state.type && state.email ? 'review' : 'type';
     let busy = false;
 
@@ -200,18 +201,18 @@
         const rows = [];
         const row = (label, value, step) => rows.push(`<div class="row"><span>${label}</span><b>${esc(value || '—')}</b><a data-go="${step}">Modifica</a></div>`);
         row('Tipo', TYPES[state.type], 'type');
-        if (state.type !== 'privato') row('Primo modulo', MODULES[state.module], 'module');
+        if (state.type !== 'privato' && !FOR_SITE) row('Primo modulo', MODULES[state.module], 'module');
         row(state.type === 'privato' ? 'Nome' : 'Attività', state.company, 'company');
-        if (state.type !== 'privato') row('Tuo nome', state.contact, 'contact');
+        if (state.type !== 'privato' && !FOR_SITE) row('Tuo nome', state.contact, 'contact');
         row('Email', state.email, 'email');
-        row('Telefono', state.phone, 'phone');
+        if (!FOR_SITE) row('Telefono', state.phone, 'phone');
         $('sum-rows').innerHTML = rows.join('');
         $('sum-rows').querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => show(a.dataset.go)));
         $('sub-review').textContent = 'Ti mando un\'email: un clic e il tuo spazio è attivo.';
         $('note-offer').textContent = state.type === 'privato' && !FOR_SITE
             ? 'Registrarsi è gratis, come gli annunci. Paghi col credito solo se pubblichi altro o ti fai il sito.'
             : FOR_SITE
-            ? 'Sito web a 1 €, con promo, prodotti e servizi inclusi. Niente abbonamento.'
+            ? 'Il sito costa 1 €, già coperto dai 15 € di credito in regalo. Niente carta, niente abbonamento.'
             : 'Registrarsi è gratis. Paghi col credito solo quello che pubblichi. Gli annunci sono gratis.';
     }
 
@@ -226,7 +227,7 @@
         $('f-type').value = state.type;
         $('f-module').value = state.type === 'privato' && !FOR_SITE ? '' : state.module;
         $('f-company').value = state.company;
-        $('f-contact').value = state.type === 'privato' ? state.company : state.contact;
+        $('f-contact').value = state.type === 'privato' || FOR_SITE ? state.company : state.contact;
         $('f-email').value = state.email;
         $('f-phone').value = state.phone;
         if (state.type === 'privato' && !FOR_SITE) $('f-module').disabled = true;

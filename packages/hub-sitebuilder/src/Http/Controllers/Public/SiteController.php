@@ -28,7 +28,7 @@ class SiteController extends Controller
         $user = auth()->user();
         $preview = $user && ($user->isSuperAdmin() || $user->belongsToTenant($tenant));
 
-        abort_unless($site && ($site->isLive() || ($preview && $site->isPublished())), 404);
+        abort_unless($site && ($site->isLive() || ($preview && ($site->isPublished() || $site->isPreview()))), 404);
 
         // Altre lingue: solo quelle pagate e già tradotte.
         $lang = $lang ?: 'it';

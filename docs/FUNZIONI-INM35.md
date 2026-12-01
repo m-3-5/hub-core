@@ -42,6 +42,12 @@ Sono richieste di Max, salvate in memoria.
 
 **Natale:** lucine, neve e cappello dal 1° dicembre al 6 gennaio, solo sulle nostre pagine (`App\SupportNatale`, `layouts/partials/natale`); si spegne con `HUB_NATALE=false`. Mai su siti, promo e prodotti dei clienti.
 
+**Anteprima e «Chiedi modifiche a Max» (Max 01/12/2026):** la prima volta il sito si salva come anteprima (`draft`, la vede solo il titolare) e si paga solo con «Metti online». Con «Chiedi modifiche a Max» passa a `with_max`: arriva un ticket, non si pubblica finché Max non preme «Ho finito» (il cliente riceve l'email) o il cliente ci ripensa. Codice: `SiteReviewController`. Se il superadmin mette offline un sito è un blocco (`blocked_at`): il titolare non può riaprirlo. Tre contenuti rifiutati in 24 ore: stop e ticket a Max (`SiteGuard`).
+
+**Figure pronte:** `resources/site-art/{settore}/` (svg, webp, png, jpg): basta aggiungere un file nella cartella. Le sceglie `SiteArtLibrary` dalle parole del sito, senza IA, e colora gli SVG (segnaposto #c00001…#c00005).
+
+**Mai un modulo (`<form>`) dentro un altro nella pagina del sito:** i browser perdono i campi. Si usa `form="id"` con i moduli in fondo alla pagina (c'è un test).
+
 Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitti, Gift card, Card clienti. **Non** presentarle come attive nelle guide.
 
 ## Soldi: si paga solo col credito (`app/Support/PayPerUse.php`)

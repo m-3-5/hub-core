@@ -119,11 +119,18 @@ class SiteHeroModesTest extends TestCase
         $tenant = $this->site();
         $user = User::factory()->create();
         $user->tenants()->attach($tenant, ['role' => 'admin']);
-        Storage::disk('public')->put('sites/ufficio-pratiche/y/art-new.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>');
-        $this->mock(SiteBuilderHeroGenerator::class, fn ($m) => $m->shouldReceive('illustration')->once()->andReturn('sites/ufficio-pratiche/y/art-new.svg'));
+        \Illuminate\Support\Facades\Http::fake(); // nessuna chiamata all'IA
 
         $this->actingAs($user)->post(route('admin.sitebuilder.art', $tenant))->assertRedirect()->assertSessionHas('success');
-        $this->assertSame('sites/ufficio-pratiche/y/art-new.svg', $tenant->generatedSite->fresh()->hero_svg_path);
+        $first = $tenant->generatedSite->fresh()->hero_svg_path;
+        Storage::disk('public')->assertExists($first);
+        $this->post(route('admin.sitebuilder.art', $tenant), ['figura' => 'bar/1.svg'])->assertSessionHas('success');
+        $this->assertNotSame($first, $tenant->generatedSite->fresh()->hero_svg_path);
+        Storage::disk('public')->assertMissing($first);
+        $this->post(route('admin.sitebuilder.art', $tenant), ['figura' => '../../.env'])->assertSessionHasErrors('figura');
+        $this->get(route('admin.sitebuilder.figure', [$tenant, 'bar', '1.svg']))->assertOk()->assertHeader('Content-Type', 'image/svg+xml');
+        $this->get(route('admin.sitebuilder.figure', [$tenant, 'bar', 'x.svg']))->assertNotFound();
+        \Illuminate\Support\Facades\Http::assertNothingSent();
     }
 
     public function test_owner_can_put_the_site_offline_and_back_online(): void

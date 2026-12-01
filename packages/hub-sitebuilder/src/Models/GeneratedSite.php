@@ -48,6 +48,18 @@ class GeneratedSite extends Model
         return $this->status === 'published';
     }
 
+    /** Max sta facendo le modifiche chieste: non si pubblica finché non ha finito. */
+    public function isWithMax(): bool
+    {
+        return $this->status === 'with_max';
+    }
+
+    /** Anteprima salvata (testi e foto già controllati) ma non ancora online. */
+    public function isPreview(): bool
+    {
+        return in_array($this->status, ['draft', 'awaiting_card', 'with_max'], true) && filled($this->answers['tagline'] ?? null);
+    }
+
     public function isReady(): bool
     {
         return in_array($this->status, ['ready', 'published'], true);
@@ -85,7 +97,13 @@ class GeneratedSite extends Model
     /** Messo offline dal titolare: resta salvato, lo vede solo lui in anteprima. */
     public function isOffline(): bool
     {
-        return ! empty($this->answers['offline_at']);
+        return ! empty($this->answers['offline_at']) || $this->isBlocked();
+    }
+
+    /** Messo offline da Max (contenuti non permessi): il titolare non può rimetterlo online. */
+    public function isBlocked(): bool
+    {
+        return ! empty($this->answers['blocked_at']);
     }
 
     public function isLive(): bool

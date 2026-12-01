@@ -101,9 +101,9 @@
 
     <h2>Come funziona</h2>
     <div class="ss-steps">
-        <div class="ss-step"><span class="n">👤</span><div><b>1. Registrati</b><small>Nome, email: un minuto.</small></div></div>
+        <div class="ss-step"><span class="n">👤</span><div><b>1. Registrati</b><small>Nome ed email, o Google: un minuto.</small></div></div>
         <div class="ss-step"><span class="n">✍️</span><div><b>2. Racconta cosa fai</b><small>L'IA scrive frase, servizi e «chi siamo».</small></div></div>
-        <div class="ss-step"><span class="n">🚀</span><div><b>3. È online</b><small>Un link da mandare su WhatsApp e social.</small></div></div>
+        <div class="ss-step"><span class="n">🚀</span><div><b>3. Guardalo e pubblica</b><small>Vedi l'anteprima vera. Vuoi di più? Chiedi a Max.</small></div></div>
     </div>
 
     <h2>Cosa c'è dentro</h2>

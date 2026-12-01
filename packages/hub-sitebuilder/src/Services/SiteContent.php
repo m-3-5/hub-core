@@ -373,7 +373,7 @@ class SiteContent
     }
 
     /** Salva i testi dopo il controllo: il sito è modificato adesso, quindi ogni avviso di rimozione decade. */
-    public static function save(Tenant $tenant, array $answers, ?array $hero = null): GeneratedSite
+    public static function save(Tenant $tenant, array $answers, ?array $hero = null, bool $draft = false): GeneratedSite
     {
         $site = $tenant->generatedSite ?: new GeneratedSite(['tenant_id' => $tenant->id]);
 
@@ -386,7 +386,7 @@ class SiteContent
 
         // Le lingue pagate restano sempre (si ritraducono a parte se i testi cambiano).
         // Così come le novità e i lavori arrivati da Facebook (#novita, #evento, #blog, #lavori).
-        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at'] as $key) {
+        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at', 'blocked_at'] as $key) {
             if (isset($site->answers[$key])) {
                 $answers[$key] = $site->answers[$key];
             }
@@ -394,8 +394,9 @@ class SiteContent
 
         $site->fill([
             'answers' => $answers,
-            'status' => 'published',
-            'published_at' => $site->published_at ?? now(),
+            // Anteprima: non va online (e resta a Max, se sta facendo le modifiche chieste).
+            'status' => $draft ? ($site->status === 'with_max' ? 'with_max' : 'draft') : 'published',
+            'published_at' => $draft ? null : ($site->published_at ?? now()),
             'last_edited_at' => now(),
             'warned_at' => null,
             'delete_after' => null,

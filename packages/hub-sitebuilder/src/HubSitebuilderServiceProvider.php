@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use M35\HubSitebuilder\Http\Controllers\Admin\SiteArchiveController;
 use M35\HubSitebuilder\Http\Controllers\Admin\SiteBuilderController;
+use M35\HubSitebuilder\Http\Controllers\Admin\SiteReviewController;
 use M35\HubSitebuilder\Http\Controllers\Public\SiteController;
 use M35\HubSitebuilder\Http\Controllers\Public\SiteEditController;
 
@@ -27,10 +28,15 @@ class HubSitebuilderServiceProvider extends ServiceProvider
             ->group(function () {
                 Route::get('/sitebuilder', [SiteBuilderController::class, 'show'])->name('sitebuilder.show');
                 Route::post('/sitebuilder', [SiteBuilderController::class, 'generate'])->middleware('throttle:10,1')->name('sitebuilder.generate');
+                Route::post('/sitebuilder/pubblica', [SiteReviewController::class, 'publish'])->middleware('throttle:10,1')->name('sitebuilder.publish');
+                Route::post('/sitebuilder/chiedi-a-max', [SiteReviewController::class, 'ask'])->middleware('throttle:5,10')->name('sitebuilder.ask-max');
+                Route::post('/sitebuilder/annulla-richiesta', [SiteReviewController::class, 'cancel'])->middleware('throttle:10,1')->name('sitebuilder.cancel-max');
+                Route::post('/sitebuilder/max-ha-finito', [SiteReviewController::class, 'done'])->name('sitebuilder.max-done');
                 Route::post('/sitebuilder/scrivi', [SiteBuilderController::class, 'suggest'])->middleware('throttle:8,1')->name('sitebuilder.suggest');
                 Route::post('/sitebuilder/opzione/{name}', [SiteBuilderController::class, 'addon'])->where('name', 'seo|ai|index')->middleware('throttle:6,1')->name('sitebuilder.addon');
                 Route::post('/sitebuilder/visibilita', [SiteBuilderController::class, 'visibility'])->middleware('throttle:10,1')->name('sitebuilder.visibility');
-                Route::post('/sitebuilder/disegno', [SiteBuilderController::class, 'art'])->middleware('throttle:4,1')->name('sitebuilder.art');
+                Route::post('/sitebuilder/disegno', [SiteBuilderController::class, 'art'])->middleware('throttle:20,1')->name('sitebuilder.art');
+                Route::get('/sitebuilder/figure/{sector}/{file}', [SiteBuilderController::class, 'figure'])->name('sitebuilder.figure');
                 Route::post('/sitebuilder/lingue', [SiteBuilderController::class, 'languages'])->middleware('throttle:6,1')->name('sitebuilder.languages');
                 Route::post('/sitebuilder/link', [SiteBuilderController::class, 'editLink'])->middleware('throttle:5,10')->name('sitebuilder.edit-link');
             });
