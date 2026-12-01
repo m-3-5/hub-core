@@ -157,7 +157,7 @@ class GoogleLoginController extends Controller
         $forSite = ($signup['per'] ?? null) === 'sito';
 
         $validated = $request->validate([
-            'type' => ['required', $forSite ? 'in:azienda,ente' : 'in:azienda,privato,ente'],
+            'type' => ['required', 'in:azienda,privato,ente'],
             'company_name' => ['required', 'string', 'min:2', 'max:120'],
             'contact_name' => ['nullable', 'string', 'max:120'],
         ], [

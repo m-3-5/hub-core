@@ -50,7 +50,7 @@
             @endif
             <div class="choices">
                 <button type="button" class="choice" data-type="azienda"><span class="ico">🏢</span><span><b>Azienda</b><small>Negozio, studio, attività con clienti</small></span></button>
-                @unless ($forSite)<button type="button" class="choice" data-type="privato"><span class="ico">👤</span><span><b>Privato</b><small>Sempre gratis: annunci, affitti, idee</small></span></button>@endunless
+                <button type="button" class="choice" data-type="privato"><span class="ico">👤</span><span><b>Privato</b><small>{{ $forSite ? 'Il tuo sito personale' : 'Annunci gratis, e il tuo sito a 1 €' }}</small></span></button>
                 <button type="button" class="choice" data-type="ente"><span class="ico">🏛️</span><span><b>Ente o associazione</b><small>Eventi, comunicazioni, iniziative</small></span></button>
             </div>
             <div class="err" id="err-type"></div>
@@ -208,11 +208,11 @@
         $('sum-rows').innerHTML = rows.join('');
         $('sum-rows').querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => show(a.dataset.go)));
         $('sub-review').textContent = 'Ti mando un\'email: un clic e il tuo spazio è attivo.';
-        $('note-offer').textContent = state.type === 'privato'
-            ? 'Per i privati Hub Core è sempre gratis.'
+        $('note-offer').textContent = state.type === 'privato' && !FOR_SITE
+            ? 'Registrarsi è gratis, come gli annunci. Paghi col credito solo se pubblichi altro o ti fai il sito.'
             : FOR_SITE
             ? 'Sito web a 1 €, con promo, prodotti e servizi inclusi. Niente abbonamento.'
-            : 'Registrarsi è gratis. Paghi solo quello che pubblichi, dopo un mese. Gli annunci sono gratis.';
+            : 'Registrarsi è gratis. Paghi col credito solo quello che pubblichi. Gli annunci sono gratis.';
     }
 
     function next() {
@@ -224,12 +224,12 @@
     function submit() {
         busy = true;
         $('f-type').value = state.type;
-        $('f-module').value = state.type === 'privato' ? '' : state.module;
+        $('f-module').value = state.type === 'privato' && !FOR_SITE ? '' : state.module;
         $('f-company').value = state.company;
         $('f-contact').value = state.type === 'privato' ? state.company : state.contact;
         $('f-email').value = state.email;
         $('f-phone').value = state.phone;
-        if (state.type === 'privato') $('f-module').disabled = true;
+        if (state.type === 'privato' && !FOR_SITE) $('f-module').disabled = true;
         $('veil').classList.add('on');
         form.submit();
     }

@@ -61,7 +61,7 @@ class RegistrationController extends Controller
         $pending = PendingRegistration::create([
             'token' => Str::random(48),
             'type' => $validated['type'],
-            'first_module' => $validated['type'] === 'privato' ? null : ($validated['first_module'] ?? null),
+            'first_module' => self::moduleFor($validated['type'], $validated['first_module'] ?? null),
             'source' => self::cleanSource($request->input('source')),
             'name' => $validated['company_name'],
             'contact_name' => $validated['contact_name'],
@@ -170,7 +170,7 @@ class RegistrationController extends Controller
         $isPrivato = $type === 'privato';
 
         $settings = array_filter([
-            'first_module' => $isPrivato ? null : $firstModule,
+            'first_module' => self::moduleFor($type, $firstModule),
             'source' => $source,
             // Solo chi si registra con il periodo gratuito riceve il promemoria dell'euro di lancio.
             'free_week' => $isPrivato ? null : true,
@@ -199,6 +199,12 @@ class RegistrationController extends Controller
         $tenant->users()->attach($user->id, ['role' => 'admin']);
 
         return [$tenant, $user];
+    }
+
+    /** Il privato non sceglie il modulo, tranne quando arriva apposta per farsi il sito. */
+    private static function moduleFor(string $type, ?string $module): ?string
+    {
+        return $type === 'privato' && $module !== 'website' ? null : $module;
     }
 
     private static function uniqueTenantSlug(string $companyName): string

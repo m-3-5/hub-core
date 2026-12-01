@@ -40,9 +40,7 @@
         <div class="choices">
             <label class="choice"><input type="radio" name="type" value="azienda" @checked(old('type', 'azienda') === 'azienda')><span class="ico">🏢</span><span><b>Azienda</b><small>Negozio, studio, attività con clienti</small></span></label>
             <label class="choice"><input type="radio" name="type" value="ente" @checked(old('type') === 'ente')><span class="ico">🏛️</span><span><b>Ente o associazione</b><small>Eventi, comunicazioni, iniziative</small></span></label>
-            @unless ($forSite)
-                <label class="choice"><input type="radio" name="type" value="privato" @checked(old('type') === 'privato')><span class="ico">👤</span><span><b>Privato</b><small>Sempre gratis: annunci, affitti, idee</small></span></label>
-            @endunless
+                <label class="choice"><input type="radio" name="type" value="privato" @checked(old('type') === 'privato')><span class="ico">👤</span><span><b>Privato</b><small>{{ $forSite ? 'Il tuo sito personale' : 'Annunci gratis, e il tuo sito a 1 €' }}</small></span></label>
         </div>
 
         <label class="q" for="company">Come si chiama?</label>

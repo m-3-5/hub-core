@@ -73,7 +73,7 @@ class GoogleLoginTest extends TestCase
         $this->get('/accedi/google/ritorno?code=abc&state='.$state)->assertRedirect(route('google.signup'));
         $this->assertGuest();
 
-        $this->get(route('google.signup'))->assertOk()->assertSee('rocco@gmail.com')->assertDontSee('value="privato"', false);
+        $this->get(route('google.signup'))->assertOk()->assertSee('rocco@gmail.com')->assertSee('value="privato"', false);
 
         $this->post(route('google.signup.store'), ['type' => 'azienda', 'company_name' => 'Pizzeria Da Rocco'])->assertRedirect();
 

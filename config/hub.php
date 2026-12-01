@@ -65,6 +65,9 @@ return [
         ],
     ],
 
+    // Decorazioni natalizie (1 dicembre - 6 gennaio): HUB_NATALE=false per spegnerle. Vedi App\SupportNatale.
+    'natale' => (bool) env('HUB_NATALE', true),
+
     // 'for_types' elenca a chi è rivolto il modulo (azienda, privato, ente).
     // Se un tenant non rientra, il modulo compare comunque in home ma come suggerimento
     // ("Solo per Aziende/Enti"), non cliccabile — vedi HubModules::forTenant().
@@ -128,10 +131,10 @@ return [
         'website' => [
             'key' => 'website',
             'label' => 'Crea sito',
-            'description' => 'Sito web della tua attività',
+            'description' => 'Il tuo sito web',
             'emoji' => '🌐',
             'active' => true,
-            'for_types' => ['azienda', 'ente'],
+            'for_types' => ['azienda', 'privato', 'ente'],
         ],
         'classifieds' => [
             'key' => 'classifieds',

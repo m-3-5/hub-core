@@ -109,13 +109,16 @@ class AppHomeTest extends TestCase
         $this->get(route('admin.quotes.index', $tenant))->assertSee('+ Nuovo preventivo');
     }
 
-    public function test_a_private_account_has_no_website_banner(): void
+    public function test_a_private_account_can_make_a_website_too(): void
     {
         [$tenant, $user] = $this->tenant('privato');
 
         $this->actingAs($user)->get(route('app.home', $tenant))->assertOk()
-            ->assertDontSee('Sito web a 1 €')
+            ->assertSee('Sito web a 1 €')
             ->assertSee('Annunci');
+        $this->get(route('admin.sitebuilder.show', $tenant))->assertOk();
+        // prodotti, servizi e preventivi restano di aziende ed enti
+        $this->get(route('admin.products.index', $tenant))->assertForbidden();
     }
 
     public function test_the_app_without_an_account_shows_all_services_and_lets_you_start_as_a_guest(): void

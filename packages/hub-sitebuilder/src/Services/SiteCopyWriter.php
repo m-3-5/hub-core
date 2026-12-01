@@ -25,12 +25,15 @@ class SiteCopyWriter
             return null;
         }
 
-        $kind = $tenant->type === 'ente' ? 'ente o associazione' : 'attività';
+        $kind = ['ente' => 'piccola associazione o piccolo ente', 'privato' => 'persona privata (non un’impresa)'][$tenant->type] ?? 'piccola attività';
+        $person = $tenant->type === 'privato'
+            ? 'È il sito personale di un privato: scrivi in prima persona singolare, non presentarlo come azienda, negozio o professionista; i «servizi» sono ciò che fa o sa fare.'
+            : '';
         $where = $city ? "Città/zona: {$city}." : '';
         $styles = implode(', ', array_keys(BrandFonts::PRESETS));
 
         $prompt = <<<PROMPT
-Scrivi i testi del sito vetrina di una piccola {$kind} italiana.
+Scrivi i testi del sito vetrina di: {$kind}, in Italia. {$person}
 Nome: "{$tenant->name}". {$where}
 Cosa fa, con le parole del titolare: "{$description}"
 
@@ -38,7 +41,7 @@ Rispondi SOLO con un JSON con queste chiavi:
 - "tagline": frase principale per la prima pagina, max 80 caratteri, concreta e calda, senza punto esclamativo, senza il nome.
 - "services": da 3 a 6 servizi o prodotti principali, ognuno un oggetto {"name": max 40 caratteri, "line": una frase che lo spiega, max 90 caratteri, "icon": UNA sola emoji adatta}.
 - "strengths": esattamente 3 punti di forza, ognuno {"title": max 30 caratteri, "text": max 90 caratteri, "icon": UNA sola emoji}. Solo cose ricavabili dalla descrizione, niente promesse inventate.
-- "about": testo "Chi siamo" di 2-3 frasi brevi (max 350 caratteri), in prima persona plurale.
+- "about": testo "Chi siamo" di 2-3 frasi brevi (max 350 caratteri), in prima persona (plurale per attività ed enti, singolare per un privato).
 - "faq": da 3 a 4 domande frequenti che un cliente farebbe, ognuna {"q": max 80 caratteri, "a": max 200 caratteri}. Se la risposta dipende dal titolare (prezzi esatti, orari) invita a contattare.
 - "closing": frase finale che invita a contattare, max 90 caratteri.
 - "cta_label": testo del pulsante principale, max 25 caratteri (es. "Chiamaci", "Prenota ora", "Richiedi un preventivo").

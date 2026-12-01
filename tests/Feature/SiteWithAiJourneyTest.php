@@ -57,7 +57,20 @@ class SiteWithAiJourneyTest extends TestCase
             ->assertSee('Per chi è il sito?')
             ->assertSee('name="source" value="piramide35"', false)
             ->assertSee('value="website"', false)
-            ->assertDontSee('data-type="privato"', false);
+            ->assertSee('data-type="privato"', false);
+    }
+
+    public function test_a_private_person_registers_for_a_site_and_lands_on_it(): void
+    {
+        Notification::fake();
+        $this->post(route('registration.store'), [
+            'type' => 'privato', 'first_module' => 'website', 'company_name' => 'Caterina Prova', 'contact_name' => 'Caterina Prova', 'email' => 'caterina@example.com',
+        ])->assertRedirect(route('welcome'));
+        $this->get(route('registration.confirm', PendingRegistration::sole()->token))->assertRedirect();
+
+        $tenant = Tenant::where('name', 'Caterina Prova')->sole();
+        $this->assertSame('privato', $tenant->type);
+        $this->actingAs($tenant->users()->sole())->get(route('admin.login'))->assertRedirect(route('admin.sitebuilder.show', $tenant));
     }
 
     public function test_an_email_already_registered_gets_a_clear_italian_message(): void

@@ -38,6 +38,10 @@ Sono richieste di Max, salvate in memoria.
 | Messaggi clienti | «Messaggi» | `customerTickets` (da promo e annunci) | Arrivano anche per email |
 | «Scrivi a Max» | ticket verso Max | `Admin/TicketController` | Solo dal cliente a Max: la risposta resta salvata ma **non** parte un'email |
 
+**Privati e sito (Max 01/12/2026):** il sito con l'IA è aperto anche ai privati (1 € dal credito, testi in prima persona); prodotti, servizi e preventivi restano di aziende ed enti.
+
+**Natale:** lucine, neve e cappello dal 1° dicembre al 6 gennaio, solo sulle nostre pagine (`App\SupportNatale`, `layouts/partials/natale`); si spegne con `HUB_NATALE=false`. Mai su siti, promo e prodotti dei clienti.
+
 Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitti, Gift card, Card clienti. **Non** presentarle come attive nelle guide.
 
 ## Soldi: si paga solo col credito (`app/Support/PayPerUse.php`)

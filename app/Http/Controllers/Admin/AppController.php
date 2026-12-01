@@ -53,7 +53,7 @@ class AppController extends Controller
 
         $overview = TenantOverview::summaries(collect([$tenant]))[$tenant->id];
 
-        // Riquadro grande «Sito web a 1 €» (solo per chi può avere un sito: aziende ed enti)
+        // Riquadro grande «Sito web a 1 €» (aziende, enti e anche privati)
         $website = collect($hubModules)->firstWhere('key', 'website');
         $showSite = $website && $website['fits_type'];
         $hasSite = $showSite && class_exists(GeneratedSite::class)

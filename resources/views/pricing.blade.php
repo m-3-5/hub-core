@@ -211,7 +211,7 @@
     <details><summary>C'è un abbonamento?</summary><p>No. Niente canone e niente da disdire: se un mese non pubblichi niente, non paghi niente. Solo se pubblichi tantissimo puoi scegliere un <b>pacchetto</b> (Base 9 €, Premium 19 €, Business 39 € al mese, con credito ricaricato) con tante pubblicazioni incluse; lo fermi quando vuoi.</p></details>
     <details><summary>Quanto mi trattiene Stripe quando vendo?</summary><p>Su ogni pagamento con carta Stripe applica una commissione, indicativamente {{ \M35\HubPayments\Support\StripeFees::rateLabel() }} (di più per carte extra-UE). È un costo di Stripe e viene sottratto dall'incasso: nel pannello vedi sempre quanto ricevi netto.</p></details>
     <details><summary>Posso vendere anche direttamente, senza Hub Core?</summary><p>Sì. Sul tuo sito puoi continuare a incassare con il tuo conto Stripe. I pagamenti protetti valgono per le vendite fatte tramite inm35.it, dove chi compra e chi vende sono tutelati.</p></details>
-    <details><summary>Sono un privato: pago qualcosa?</summary><p>Gli annunci sono sempre gratis. Se pubblichi una promo paghi come tutti: {{ $eur($steps[1] ?? 100) }}, dopo {{ $billDays }} giorni.</p></details>
+    <details><summary>Sono un privato: pago qualcosa?</summary><p>Gli annunci sono sempre gratis. Puoi farti anche il sito (1 €) e pubblicare promo ({{ $eur($steps[1] ?? 100) }}): paghi col credito, come tutti.</p></details>
 </div>
 
 @include('layouts.partials.share-bar', ['shareTitle' => 'Prezzi — Hub Core', 'shareUrl' => route('pricing.show'), 'shareSection' => true, 'shareLabel' => 'Condividi questa pagina'])
