@@ -19,12 +19,12 @@ class NataleTest extends TestCase
         foreach (['2026-11-30 22:59' => false, '2026-11-30 23:01' => true, '2027-01-06 12:00' => true, '2027-01-07 12:00' => false] as $utc => $on) {
             $this->travelTo(\Illuminate\Support\Carbon::parse($utc, 'UTC'));
             $html = $this->get(route('pricing.show'))->assertOk()->getContent();
-            $this->assertSame($on, str_contains($html, 'nt-lights'), $utc);
-            $this->get(route('site.public.show', $tenant))->assertOk()->assertDontSee('nt-lights', false);
+            $this->assertSame($on, str_contains($html, 'nt-sleigh'), $utc);
+            $this->get(route('site.public.show', $tenant))->assertOk()->assertDontSee('nt-sleigh', false);
         }
 
         $this->travelTo('2026-12-10 12:00');
         config(['hub.natale' => false]);
-        $this->get(route('pricing.show'))->assertDontSee('nt-lights', false);
+        $this->get(route('pricing.show'))->assertDontSee('nt-sleigh', false);
     }
 }

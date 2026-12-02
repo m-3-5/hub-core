@@ -40,7 +40,7 @@ Sono richieste di Max, salvate in memoria.
 
 **Privati e sito (Max 01/12/2026):** il sito con l'IA è aperto anche ai privati (1 € dal credito, testi in prima persona); prodotti, servizi e preventivi restano di aziende ed enti.
 
-**Natale:** lucine, neve e cappello dal 1° dicembre al 6 gennaio, solo sulle nostre pagine (`App\SupportNatale`, `layouts/partials/natale`); si spegne con `HUB_NATALE=false`. Mai su siti, promo e prodotti dei clienti.
+**Natale:** slitta di Babbo Natale (una volta per visita), neve leggera e cappello dal 1° dicembre al 6 gennaio, solo sulle nostre pagine (`App\SupportNatale`, `layouts/partials/natale`); si spegne con `HUB_NATALE=false`. Mai su siti, promo e prodotti dei clienti.
 
 **Anteprima e «Chiedi modifiche a Max» (Max 01/12/2026):** la prima volta il sito si salva come anteprima (`draft`, la vede solo il titolare) e si paga solo con «Metti online». Con «Chiedi modifiche a Max» passa a `with_max`: arriva un ticket, non si pubblica finché Max non preme «Ho finito» (il cliente riceve l'email) o il cliente ci ripensa. Codice: `SiteReviewController`. Se il superadmin mette offline un sito è un blocco (`blocked_at`): il titolare non può riaprirlo. Tre contenuti rifiutati in 24 ore: stop e ticket a Max (`SiteGuard`).
 
