@@ -141,12 +141,18 @@ class RicercaLocale
         return self::contiene($scheda, $radici) ? ($t->settore ?: $t->name) : null;
     }
 
-    /** Tutte le radici (o almeno una, se $basta) sono nel testo. */
+    /** Almeno metà delle radici (o almeno una, se $basta) sono nel testo: «vorrei del metano per la macchina» trova il distributore; serve sempre la parola più precisa. */
     private static function contiene(string $testo, array $radici, bool $basta = false): bool
     {
         $dentro = array_filter($radici, fn ($r) => str_contains($testo, $r));
 
-        return $basta ? count($dentro) > 0 : count($dentro) === count($radici);
+        if ($basta) {
+            return count($dentro) > 0;
+        }
+        // La parola più lunga (la più precisa: «saldatrice», non «elettrica») deve esserci sempre
+        $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
+
+        return in_array($principale, $dentro, true) && count($dentro) >= max(1, (int) ceil(count($radici) / 2));
     }
 
     private static function prefisso(string $comune): string

@@ -87,6 +87,7 @@ class RicercaLocaleTest extends TestCase
         Notification::assertSentTo(new AnonymousNotifiable, RichiestaRicercaMaxNotification::class);
 
         $this->cerca(['q' => 'caldaia rotta', 'comune' => 'Senise'])->assertJsonPath('attivita.0.nome', 'Acqua Srl')->assertJsonPath('attivita.0.cosa', 'Riparazione caldaie');
+        $this->cerca(['q' => 'vorrei comprare dei trapani nuovi', 'comune' => 'Senise', 'salva' => false])->assertJsonPath('attivita.0.nome', 'Ferramenta Rossi');
         $this->cerca(['q' => 'trapano', 'comune' => 'Matera'])->assertJsonPath('attivita.0.nome', 'Ferramenta Lontana');
         $this->assertNotNull($ferramenta);
     }
