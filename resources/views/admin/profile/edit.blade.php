@@ -126,6 +126,32 @@
                     <label for="address">Indirizzo</label>
                     <input type="text" name="address" id="address" value="{{ old('address', $tenant->address) }}">
                 </div>
+                @if ($tenant->type !== 'privato')
+                <div class="pfield" style="margin-top:14px;padding:14px;border-radius:14px;background:#f5f3ff">
+                    <p style="margin:0 0 8px;font-weight:700">📍 Fatti trovare da chi cerca nel tuo paese</p>
+                    <p style="margin:0 0 10px;font-size:.85rem;color:#555">Chi cerca un prodotto o un servizio su inm35.it e piramide35.com trova te. Il cliente non vede il tuo catalogo: vede solo che ce l'hai e come contattarti.</p>
+                    <div class="prow">
+                        <div class="pfield">
+                            <label for="comune">Comune</label>
+                            <input type="text" name="comune" id="comune" maxlength="80" value="{{ old('comune', $tenant->comune) }}" placeholder="Es. Senise" autocomplete="address-level2">
+                        </div>
+                        <div class="pfield">
+                            <label for="settore">Settore</label>
+                            <input type="text" name="settore" id="settore" maxlength="80" value="{{ old('settore', $tenant->settore) }}" placeholder="Es. Ferramenta, Idraulico, Comune">
+                        </div>
+                    </div>
+                    <div class="pfield">
+                        <label for="cosa_facciamo">Cosa vendete e cosa fate (una parola o una riga per cosa)</label>
+                        <textarea name="cosa_facciamo" id="cosa_facciamo" rows="4" maxlength="3000" placeholder="Es. trapani, viti, vernici, chiavi, riparazione tapparelle">{{ old('cosa_facciamo', $tenant->cosa_facciamo) }}</textarea>
+                        <p style="margin:4px 0 0;font-size:.78rem;color:#999">Non si vede da nessuna parte: serve solo alla ricerca.</p>
+                    </div>
+                    <label style="display:flex;gap:10px;align-items:flex-start;min-height:48px;font-weight:600">
+                        <input type="hidden" name="riceve_domande" value="0">
+                        <input type="checkbox" name="riceve_domande" value="1" style="width:22px;height:22px;flex:none" @checked(old('riceve_domande', $tenant->riceve_domande))>
+                        <span>Avvisami per email quando un cliente del mio paese cerca qualcosa che potrei avere (al massimo 5 al giorno)</span>
+                    </label>
+                </div>
+                @endif
                 <div class="prow">
                     <div class="pfield">
                         <label for="phone">Telefono</label>

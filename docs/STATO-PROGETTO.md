@@ -226,3 +226,10 @@ Stessi annunci su inm35.it e piramide35.com, due grafiche. I dati vivono solo qu
 - **Lettura pubblica**: `GET /api/annunci` ora accetta anche `categoria`, `q`, `pagina` (risponde `altri`, `categorie`, e per ogni annuncio `categoria_chiave`, `icona`, `origine`); `GET /api/annunci/{id}` = scheda completa (mai l'email).
 - **Scrittura da piramide35** (firmata, `X-Hub-Timestamp` + `X-Hub-Signature: sha256=HMAC(ts.corpo, ANNUNCI_CONDIVISI_SEGRETO)`): `POST /api/annunci-condivisi/{nuovo,miei,rinnova,togli,contatto}`. piramide35 manda solo l'email di chi è entrato da lei, quindi l'annuncio va subito «In controllo» da Max (stessa email di sempre). Foto in base64 (max 5). I libri restano solo su inm35.
 - **.env** (lo scrive Max): `ANNUNCI_CONDIVISI_SEGRETO=` (stessa chiave lunga e casuale anche nel .env di piramide35), facoltativo `PIRAMIDE_URL`.
+
+## Ricerca nel comune (2/12/2026), ramo `claude/annunci-condivisi`
+Il cittadino chiede «c'è questo a Senise?» (da piramide35.com «Il tuo paese»): niente cataloghi da sfogliare.
+- Profilo attività: **Comune, Settore, «Cosa vendete e fate»** (nascosto, solo per la ricerca) e **«Avvisami quando un cliente del mio paese cerca qualcosa»** (`riceve_domande`, spento di default). Colonne nuove in `tenants` → `migrate --force`.
+- `App\Support\RicercaLocale`: prima aziende/enti del comune (nome, settore, cosa_facciamo, parole_imparate, servizi/prodotti attivi anche NON pubblicati, promo attive), poi annunci dei privati. Escono nome, contatti e la cosa trovata.
+- `POST /api/annunci-condivisi/cerca` (firmata): salva in `richieste_ricerca`, email a Max sempre (`HUB_RICERCA_AVVISA_MAX`). Se non trova: domanda alle aziende del comune con avviso acceso e una parola in comune (max 5 al giorno ciascuna, non ripete la stessa ricerca per 7 giorni né a chi ha detto «no»), solo con `HUB_DOMANDE_AZIENDE=true` (decide Max).
+- Email all'azienda con «Sì / No» (link firmati `/ricerca/risposta/{domanda}/{si|no}`, 14 giorni): con «Sì» la ricerca impara la parola, il cittadino che ha lasciato l'email riceve i contatti, Max una copia.

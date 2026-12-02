@@ -36,6 +36,10 @@ class ProfileController extends Controller
             'brand_font' => ['required', Rule::in(array_keys(BrandFonts::PRESETS))],
             'logo' => ['nullable', 'image', 'max:5120'],
             'tagline' => ['nullable', 'string', 'max:160'],
+            'comune' => ['nullable', 'string', 'max:80'],
+            'settore' => ['nullable', 'string', 'max:80'],
+            'cosa_facciamo' => ['nullable', 'string', 'max:3000'],
+            'riceve_domande' => ['nullable', 'boolean'],
         ]);
 
         $settings = $tenant->settings ?? [];
@@ -44,6 +48,11 @@ class ProfileController extends Controller
         $tenant->update([
             'name' => $validated['name'],
             'address' => $validated['address'] ?? null,
+            // Ricerca nel comune: dove lavori, che settore, cosa vendi e fai (anche senza pubblicarlo) e se vuoi le domande dei clienti
+            'comune' => trim((string) ($validated['comune'] ?? '')) ?: null,
+            'settore' => trim((string) ($validated['settore'] ?? '')) ?: null,
+            'cosa_facciamo' => trim((string) ($validated['cosa_facciamo'] ?? '')) ?: null,
+            'riceve_domande' => $request->boolean('riceve_domande'),
             'phone' => $validated['phone'] ?? null,
             'website' => $validated['website'] ?? null,
             'primary_color' => $validated['brand_color'] ?? $tenant->primary_color,

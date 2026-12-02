@@ -15,6 +15,14 @@ return [
 
     // Annunci condivisi con piramide35.com: stessi annunci, due grafiche. piramide35 chiama /api/annunci-condivisi/*
     // con la firma X-Hub-Signature = sha256=HMAC(timestamp.corpo, ANNUNCI_CONDIVISI_SEGRETO). La chiave la scrive Max nei due .env.
+    // Ricerca nel comune («c'è questo a Senise?»): domande alle aziende che l'hanno chiesto quando non si trova niente,
+    // e una copia di ogni ricerca a Max. Le domande alle aziende si accendono con HUB_DOMANDE_AZIENDE=true (Max).
+    'ricerca' => [
+        'domande_aziende' => (bool) env('HUB_DOMANDE_AZIENDE', false),
+        'domande_al_giorno' => (int) env('HUB_DOMANDE_AL_GIORNO', 5),
+        'avvisa_max' => (bool) env('HUB_RICERCA_AVVISA_MAX', true),
+    ],
+
     'annunci_condivisi' => [
         'secret' => env('ANNUNCI_CONDIVISI_SEGRETO'),
         'piramide_url' => rtrim((string) env('PIRAMIDE_URL', 'https://piramide35.com'), '/'),

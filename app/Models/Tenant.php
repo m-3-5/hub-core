@@ -22,6 +22,11 @@ class Tenant extends Model
         'website',
         'phone',
         'address',
+        'comune',
+        'settore',
+        'cosa_facciamo',
+        'parole_imparate',
+        'riceve_domande',
         'primary_color',
         'plan',
         'workspace_database',
@@ -41,6 +46,7 @@ class Tenant extends Model
     {
         return [
             'settings' => 'array',
+            'riceve_domande' => 'boolean',
             'trial_ends_at' => 'datetime',
             'guest_verified_at' => 'datetime',
             'guest_email_token_expires_at' => 'datetime',

@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\RichiestaDomanda;
+use App\Models\RichiestaRicerca;
+use App\Notifications\DomandaAziendaNotification;
+use App\Notifications\RichiestaRicercaMaxNotification;
+use App\Support\CreditNotices;
+use App\Support\RicercaLocale;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
+use Throwable;
+
+/**
+ * POST /api/annunci-condivisi/cerca (firmata): «c'è questo nel mio comune?».
+ * Risponde con le aziende/enti che ce l'hanno (prima) e gli annunci dei privati (poi). Salva la richiesta;
+ * se non c'è niente, manda la domanda alle aziende del comune che l'hanno chiesto (HUB_DOMANDE_AZIENDE) e avvisa Max.
+ */
+class RicercaLocaleController extends Controller
+{
+    public function cerca(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'q' => ['required', 'string', 'min:3', 'max:300'],
+            'comune' => ['nullable', 'string', 'max:80'],
+            'email' => ['nullable', 'email', 'max:190'],
+            'origine' => ['nullable', 'regex:/^[a-z0-9_-]{1,40}$/i'],
+            'lingua' => ['nullable', 'in:it,en,fr'],
+            'salva' => ['nullable', 'boolean'],
+        ]);
+        $testo = trim(strip_tags($d['q']));
+        $comune = isset($d['comune']) ? trim((string) preg_replace('/\s*\(.*$/', '', $d['comune'])) ?: null : null;
+
+        $risultati = RicercaLocale::cerca($testo, $comune);
+        $trovati = count($risultati['attivita']) + count($risultati['annunci']);
+        $risposta = $risultati + ['trovato' => $trovati > 0, 'chiesto_a' => 0, 'richiesta_id' => null];
+
+        if (! ($d['salva'] ?? true)) {
+            return response()->json($risposta);
+        }
+
+        $richiesta = RichiestaRicerca::create([
+            'testo' => Str::limit($testo, 300, ''),
+            'comune' => $comune,
+            'email' => isset($d['email']) ? Str::lower(trim($d['email'])) : null,
+            'origine' => $d['origine'] ?? 'piramide35',
+            'lingua' => $d['lingua'] ?? 'it',
+            'trovati' => $trovati,
+            'stato' => $trovati ? 'trovata' : 'aperta',
+        ]);
+        $risposta['richiesta_id'] = $richiesta->id;
+
+        $nomi = [];
+        if ($trovati) {
+            $nomi = array_column($risultati['attivita'], 'nome');
+        } elseif (config('hub.ricerca.domande_aziende')) {
+            $nomi = $this->chiediAlleAziende($richiesta);
+            $risposta['chiesto_a'] = count($nomi);
+        }
+
+        $this->avvisaMax($richiesta, $trovati ? 'trovata' : 'non_trovata', $nomi);
+
+        return response()->json($risposta);
+    }
+
+    /** @return array<int, string> nomi delle aziende a cui è partita la domanda */
+    private function chiediAlleAziende(RichiestaRicerca $richiesta): array
+    {
+        // La stessa ricerca nello stesso paese negli ultimi 7 giorni ha già fatto partire domande: non si ripete.
+        $giaChiesta = RichiestaRicerca::query()->where('id', '!=', $richiesta->id)
+            ->whereRaw('LOWER(testo) = ?', [Str::lower($richiesta->testo)])->where('comune', $richiesta->comune)
+            ->where('created_at', '>=', now()->subDays(7))->whereHas('domande')->exists();
+        if ($giaChiesta) {
+            return [];
+        }
+
+        $max = (int) config('hub.ricerca.domande_al_giorno', 5);
+        $nomi = [];
+        foreach (RicercaLocale::daInterpellare($richiesta->testo, $richiesta->comune)->take(10) as $tenant) {
+            if (RichiestaDomanda::where('tenant_id', $tenant->id)->where('created_at', '>=', now()->subDay())->count() >= $max) {
+                continue;
+            }
+            // Ha già risposto «no» a questa stessa cosa: non si richiede
+            $giaNo = RichiestaDomanda::where('tenant_id', $tenant->id)->where('risposta', 'no')
+                ->whereHas('richiesta', fn ($q) => $q->whereRaw('LOWER(testo) = ?', [Str::lower($richiesta->testo)]))->exists();
+            if ($giaNo) {
+                continue;
+            }
+            $destinatari = CreditNotices::owners($tenant->loadMissing('users'));
+            if ($destinatari->isEmpty()) {
+                continue;
+            }
+            $domanda = RichiestaDomanda::create(['richiesta_id' => $richiesta->id, 'tenant_id' => $tenant->id]);
+            try {
+                Notification::send($destinatari, new DomandaAziendaNotification($domanda->load('richiesta', 'tenant')));
+                $nomi[] = $tenant->name;
+            } catch (Throwable $e) {
+                Log::warning('Domanda all\'azienda non inviata', ['tenant' => $tenant->id, 'message' => $e->getMessage()]);
+            }
+        }
+
+        return $nomi;
+    }
+
+    /** @param  array<int, string>  $nomi */
+    public static function avvisaMax(RichiestaRicerca $richiesta, string $evento, array $nomi): void
+    {
+        if (! config('hub.ricerca.avvisa_max', true)) {
+            return;
+        }
+        try {
+            if ($max = CreditNotices::maxEmail()) {
+                Notification::route('mail', $max)->notify(new RichiestaRicercaMaxNotification($richiesta, $evento, $nomi));
+            }
+        } catch (Throwable $e) {
+            Log::warning('Ricerca: email a Max non inviata', ['richiesta' => $richiesta->id, 'message' => $e->getMessage()]);
+        }
+    }
+}
