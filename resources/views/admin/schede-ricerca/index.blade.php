@@ -14,6 +14,27 @@
     @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
     @if ($errors->any())<p class="alert" style="background:#fde8e8;color:#8a1c1c">{{ $errors->first() }}</p>@endif
 
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-radius:16px;padding:12px 14px;margin-bottom:14px;background:{{ $domandeAccese ? '#e8f8ef' : '#f4f4f8' }}">
+        <div style="flex:1;min-width:220px"><strong>{{ $domandeAccese ? '🔔 Domande alle aziende: ACCESE' : '🔕 Domande alle aziende: spente' }}</strong>
+            <div style="color:#555;font-size:.88rem">Quando una ricerca non trova niente, l'email «ce l'hai?» parte solo alle aziende del paese che hanno spuntato «Avvisami» nel Profilo (max 5 al giorno ciascuna).</div></div>
+        <form method="POST" action="{{ route('admin.schede-ricerca.domande') }}">@csrf
+            <input type="hidden" name="accese" value="{{ $domandeAccese ? '0' : '1' }}">
+            <button class="btn {{ $domandeAccese ? 'btn-secondary' : '' }}" type="submit" style="min-height:48px">{{ $domandeAccese ? 'Spegni' : 'Accendi' }}</button>
+        </form>
+    </div>
+
+    @if ($ricerche->isNotEmpty())
+        <details style="border:1px solid #e5e5ee;border-radius:16px;padding:12px 14px;margin-bottom:14px">
+            <summary style="cursor:pointer;font-weight:700;min-height:32px">🔎 Ultime ricerche dei cittadini ({{ $ricerche->count() }})</summary>
+            @foreach ($ricerche as $r)
+                <div style="padding:8px 0;border-top:1px solid #f0f0f4;font-size:.92rem">
+                    <strong>«{{ $r->testo }}»</strong> · {{ $r->comune ?: '—' }} · {{ $r->created_at->timezone(config('app.timezone'))->format('d/m H:i') }}
+                    · {{ ['aperta' => '⏳ non trovata', 'trovata' => '✅ trovata', 'risposta' => '✅ un\'azienda ha risposto', 'trovata_dopo' => '✅ trovata dopo', 'chiusa' => 'chiusa'][$r->stato] ?? $r->stato }}{{ $r->email ? ' · ✉️' : '' }}
+                </div>
+            @endforeach
+        </details>
+    @endif
+
     <details style="border:2px dashed #c7c2f5;border-radius:16px;padding:12px 14px;margin-bottom:18px" @if ($errors->any()) open @endif>
         <summary style="cursor:pointer;font-weight:700;min-height:32px">＋ Aggiungi una scheda (cliente di piramide35, Comune, Pro Loco, ditta del paese…)</summary>
         <form method="POST" action="{{ route('admin.schede-ricerca.store') }}">@csrf

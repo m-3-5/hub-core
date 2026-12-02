@@ -260,6 +260,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Schede per la ricerca nel comune (solo Max): comune/settore di tutti e schede «solo ricerca» senza account
         Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
         Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');
+        Route::post('/schede-ricerca/domande', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'domande'])->name('schede-ricerca.domande');
         Route::put('/schede-ricerca/{tenant}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'update'])->name('schede-ricerca.update');
         Route::get('/annunci-da-controllare', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'index'])->name('classified-review.index');
         Route::post('/annunci-da-controllare/{classifiedAd}/approva', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'approve'])->name('classified-review.approve');

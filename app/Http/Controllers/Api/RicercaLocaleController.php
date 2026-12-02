@@ -8,6 +8,7 @@ use App\Models\RichiestaRicerca;
 use App\Notifications\DomandaAziendaNotification;
 use App\Notifications\RichiestaRicercaMaxNotification;
 use App\Support\CreditNotices;
+use App\Support\Impostazioni;
 use App\Support\RicercaLocale;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -58,7 +59,7 @@ class RicercaLocaleController extends Controller
         $nomi = [];
         if ($trovati) {
             $nomi = array_column($risultati['attivita'], 'nome');
-        } elseif (config('hub.ricerca.domande_aziende')) {
+        } elseif (Impostazioni::domandeAziende()) {
             $nomi = $this->chiediAlleAziende($richiesta);
             $risposta['chiesto_a'] = count($nomi);
         }

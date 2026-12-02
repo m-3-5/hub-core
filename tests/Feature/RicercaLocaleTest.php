@@ -10,6 +10,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Notifications\DomandaAziendaNotification;
 use App\Notifications\RichiestaRicercaMaxNotification;
+use App\Notifications\RichiestaTrovataDopoNotification;
 use App\Notifications\RispostaCittadinoNotification;
 use App\Support\EmailLogin;
 use App\Support\RicercaLocale;
@@ -163,5 +164,42 @@ class RicercaLocaleTest extends TestCase
 
         $altro = User::factory()->create();
         $this->actingAs($altro)->get(route('admin.schede-ricerca.index'))->assertForbidden();
+    }
+
+    public function test_abbinamento_dopo_avvisa_una_volta_chi_cercava_quando_la_cosa_arriva(): void
+    {
+        $this->cerca(['q' => 'cerco bombole gas', 'comune' => 'Senise', 'email' => 'luca@example.com'])->assertJsonPath('trovato', false);
+        $this->cerca(['q' => 'cerco un violino', 'comune' => 'Senise'])->assertJsonPath('trovato', false);
+
+        $this->artisan('ricerca:abbina')->assertSuccessful();
+        Notification::assertNotSentTo(new AnonymousNotifiable, RichiestaTrovataDopoNotification::class);
+
+        // Arriva un'azienda che ha le bombole
+        $this->azienda('Gas Sud', 'gas@example.com', ['comune' => 'Senise', 'settore' => 'Distribuzione gas', 'cosa_facciamo' => 'bombole gas, GPL']);
+        $this->artisan('ricerca:abbina --prova')->assertSuccessful();
+        Notification::assertNotSentTo(new AnonymousNotifiable, RichiestaTrovataDopoNotification::class);
+
+        $this->artisan('ricerca:abbina')->assertSuccessful();
+        Notification::assertSentToTimes(new AnonymousNotifiable, RichiestaTrovataDopoNotification::class, 1);
+        $this->assertSame('trovata_dopo', RichiestaRicerca::where('testo', 'cerco bombole gas')->first()->stato);
+        $this->assertSame('aperta', RichiestaRicerca::where('testo', 'cerco un violino')->first()->stato);
+
+        // Una volta sola
+        $this->artisan('ricerca:abbina')->assertSuccessful();
+        Notification::assertSentToTimes(new AnonymousNotifiable, RichiestaTrovataDopoNotification::class, 1);
+    }
+
+    public function test_interruttore_domande_dal_pannello_vince_sul_env(): void
+    {
+        $this->azienda('Ferramenta Rossi', 'rossi@example.com', ['comune' => 'Senise', 'settore' => 'Ferramenta elettrica', 'riceve_domande' => true]);
+        $max = User::factory()->create(['email' => 'staff@example.com', 'is_super_admin' => true]);
+
+        $this->actingAs($max)->get(route('admin.schede-ricerca.index'))->assertSee('Domande alle aziende: ACCESE');
+        $this->post(route('admin.schede-ricerca.domande'), ['accese' => '0'])->assertRedirect();
+        $this->get(route('admin.schede-ricerca.index'))->assertSee('Domande alle aziende: spente');
+        $this->cerca(['q' => 'saldatrice elettrica', 'comune' => 'Senise'])->assertJsonPath('chiesto_a', 0);
+
+        $this->post(route('admin.schede-ricerca.domande'), ['accese' => '1']);
+        $this->cerca(['q' => 'trapano elettrico speciale', 'comune' => 'Senise'])->assertJsonPath('chiesto_a', 1);
     }
 }

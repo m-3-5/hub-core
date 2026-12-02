@@ -34,4 +34,6 @@ Schedule::command('hub:weekly-tips')->weeklyOn(2, '10:00')->when(fn () => (bool)
 Schedule::command('piramide:sync')->dailyAt('05:15')->withoutOverlapping();
 
 // Annunci (anche quelli pubblicati da piramide35.com): 7 giorni prima della scadenza, email con «Rinnova per 3 mesi».
+// Ricerca nel comune: le ricerche senza risposta si riprovano ogni ora; se ora c'è, avviso a chi cercava e a Max.
+Schedule::command('ricerca:abbina')->hourly()->withoutOverlapping();
 Schedule::command('annunci:avvisa-scadenza')->dailyAt('09:15')->withoutOverlapping();

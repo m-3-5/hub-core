@@ -24,6 +24,7 @@ class RichiestaRicercaMaxNotification extends Notification
         $titolo = match ($this->evento) {
             'trovata' => 'Ricerca trovata',
             'risposta' => 'Un\'azienda ha risposto «sì»',
+            'trovata_dopo' => 'Ricerca trovata DOPO',
             default => 'Ricerca NON trovata',
         };
         $m = (new MailMessage)
@@ -34,6 +35,8 @@ class RichiestaRicercaMaxNotification extends Notification
 
         if ($this->evento === 'trovata') {
             $m->line('Trovati: '.$r->trovati.' ('.implode(', ', $this->aziende ?: ['solo annunci']).').');
+        } elseif ($this->evento === 'trovata_dopo') {
+            $m->line('Prima non c\'era, adesso sì: '.implode(', ', $this->aziende).'.'.($r->email ? ' Il cittadino è stato avvisato.' : ''));
         } elseif ($this->evento === 'risposta') {
             $m->line('Ha risposto «sì»: '.implode(', ', $this->aziende).'.');
         } else {

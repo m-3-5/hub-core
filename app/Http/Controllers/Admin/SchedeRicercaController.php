@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\RichiestaRicerca;
 use App\Models\Tenant;
+use App\Support\Impostazioni;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -23,7 +25,21 @@ class SchedeRicercaController extends Controller
         return view('admin.schede-ricerca.index', [
             'schede' => Tenant::query()->where('type', '!=', 'privato')->withCount('users')
                 ->orderByRaw('comune IS NULL')->orderBy('comune')->orderBy('name')->get(),
+            'domandeAccese' => Impostazioni::domandeAziende(),
+            'ricerche' => RichiestaRicerca::query()->latest()->limit(15)->get(),
         ]);
+    }
+
+    /** Interruttore «domande alle aziende» (vince sul .env). */
+    public function domande(Request $request): RedirectResponse
+    {
+        abort_unless($request->user()->isSuperAdmin(), 403);
+        $accese = $request->boolean('accese');
+        Impostazioni::set('ricerca.domande_aziende', $accese ? '1' : '0');
+
+        return redirect()->route('admin.schede-ricerca.index')->with('success', $accese
+            ? 'Domande alle aziende ACCESE: partono solo a chi ha spuntato «Avvisami» nel Profilo.'
+            : 'Domande alle aziende spente.');
     }
 
     public function store(Request $request): RedirectResponse
