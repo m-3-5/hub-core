@@ -114,7 +114,7 @@ class SeoSchema
 
         // Il tipo schema.org segue la categoria: non tutto è un immobile.
         $type = match ($ad->category) {
-            'oggetti' => 'Product',
+            'oggetti', 'motori' => 'Product',
             'libri' => 'Book',
             'servizi' => 'Service',
             default => 'RealEstateListing',

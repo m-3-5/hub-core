@@ -18,6 +18,8 @@ class ClassifiedAd extends Model
         'vendita' => 'Vendita immobili',
         // Oggetti e beni usati o nuovi: l'unica categoria acquistabile online con il pagamento protetto.
         'oggetti' => 'Oggetti in vendita',
+        // Auto, moto, scooter, ricambi (sezione «Motori» della bacheca condivisa con piramide35.com, Max 2/12/2026).
+        'motori' => 'Auto e moto',
         // Servizi offerti da persone e professionisti: traduzioni, lezioni, ripetizioni… (nessun pagamento protetto).
         'servizi' => 'Servizi e lezioni',
         // Libri e altri prodotti che si comprano altrove (es. Amazon): l'annuncio porta al link, non c'è pagamento da noi.
@@ -29,7 +31,7 @@ class ClassifiedAd extends Model
 
     /** I tre tipi semplici dei privati (link da piramide35.com e API) → categorie vere. */
     public const PRIVATE_TYPES = [
-        'vendo' => ['label' => 'Vendo', 'icon' => '🏷️', 'category' => 'oggetti', 'categories' => ['oggetti', 'vendita']],
+        'vendo' => ['label' => 'Vendo', 'icon' => '🏷️', 'category' => 'oggetti', 'categories' => ['oggetti', 'motori', 'vendita']],
         'cerco' => ['label' => 'Cerco', 'icon' => '🔎', 'category' => 'cerco', 'categories' => ['cerco']],
         'lavoro' => ['label' => 'Lavoro', 'icon' => '💼', 'category' => 'lavoro', 'categories' => ['lavoro']],
     ];
@@ -63,6 +65,8 @@ class ClassifiedAd extends Model
             'hint' => "Descrivi l'immobile: zona, piano, stato, spese, dotazioni..."],
         'oggetti' => ['icon' => '🛍️', 'fields' => ['condition'], 'units' => [''],
             'hint' => "Descrivi l'oggetto: marca, stato, misure, motivo della vendita, ritiro o spedizione..."],
+        'motori' => ['icon' => '🚗', 'fields' => ['condition'], 'units' => [''],
+            'hint' => 'Marca, modello, anno, chilometri, alimentazione, revisione, stato...'],
         'servizi' => ['icon' => '🎓', 'fields' => ['mode'], 'units' => ['', 'ora', 'pagina'],
             'hint' => 'Descrivi il servizio: cosa offri, per chi, come lavori, come prenotare...'],
         'libri' => ['icon' => '📚', 'fields' => ['author', 'buy_url'], 'units' => [''],

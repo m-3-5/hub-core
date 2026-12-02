@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 
 /**
  * Elenco pubblico degli annunci online, per piramide35.com (bacheca dell'app con la sua grafica, chat «Il tuo paese»).
- * GET /api/annunci?zona=Senise&tipo=vendo|cerco|lavoro&categoria=oggetti&q=bici&pagina=1&limit=12
+ * GET /api/annunci?zona=Senise&tipo=vendo|cerco|lavoro&categoria=oggetti[,motori…]&q=bici&pagina=1&limit=12
  * GET /api/annunci/{id}  → scheda completa (solo se online)
  * Cache 5 minuti; dati pubblici (CORS aperto come tutte le /api).
  */
@@ -22,7 +22,10 @@ class ClassifiedFeedController extends Controller
     {
         $zone = mb_substr(trim((string) $request->query('zona')), 0, 80);
         $type = array_key_exists((string) $request->query('tipo'), ClassifiedAd::PRIVATE_TYPES) ? (string) $request->query('tipo') : null;
-        $category = array_key_exists((string) $request->query('categoria'), ClassifiedAd::CATEGORIES) ? (string) $request->query('categoria') : null;
+        // Una o più categorie separate da virgola (le sezioni della bacheca di piramide35: Motori, Market, Immobili, Lavoro)
+        $categories = array_values(array_intersect(array_map('trim', explode(',', (string) $request->query('categoria'))), array_keys(ClassifiedAd::CATEGORIES)));
+        sort($categories);
+        $category = $categories ? implode(',', $categories) : null;
         $search = mb_substr(trim(preg_replace('/\s+/', ' ', (string) $request->query('q'))), 0, 60);
         $limit = max(1, min(50, (int) ($request->query('limit') ?: 12)));
         $page = max(1, min(100, (int) ($request->query('pagina') ?: 1)));
@@ -41,7 +44,7 @@ class ClassifiedFeedController extends Controller
                 $query->whereIn('category', ClassifiedAd::PRIVATE_TYPES[$type]['categories']);
             }
             if ($category) {
-                $query->where('category', $category);
+                $query->whereIn('category', explode(',', $category));
             }
             foreach (array_slice(array_filter(explode(' ', str_replace(['%', '_'], '', mb_strtolower($search)))), 0, 5) as $word) {
                 $query->where(fn ($q) => $q->whereRaw('LOWER(title) LIKE ?', ['%'.$word.'%'])->orWhereRaw('LOWER(description) LIKE ?', ['%'.$word.'%']));
@@ -105,6 +108,7 @@ class ClassifiedFeedController extends Controller
             'prezzo_centesimi' => $ad->price !== null ? $ad->priceCents() : null,
             'zona' => $ad->zone,
             'foto' => ($url = $ad->thumbUrl()) ? url($url) : null,
+            'foto_n' => count($ad->images ?? []),
             'url' => $ad->tenant ? $ad->publicUrl() : null,
             'origine' => $ad->origin(),
             'data' => $ad->published_at?->toIso8601String(),

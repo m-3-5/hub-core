@@ -111,9 +111,13 @@ class SharedAdsTest extends TestCase
 
         $this->getJson('/api/annunci?zona=senise')->assertJsonCount(2, 'annunci')->assertJsonPath('altri', false);
         $this->getJson('/api/annunci?zona=Senise&categoria=oggetti')->assertJsonCount(1, 'annunci')->assertJsonPath('annunci.0.categoria_chiave', 'oggetti');
+        $this->publishedAd(['title' => 'Fiat Panda', 'category' => 'motori', 'slug' => 'panda-1', 'images' => ['a.jpg', 'b.jpg']]);
+        $this->getJson('/api/annunci?zona=Senise&categoria=motori,oggetti,inventata')->assertJsonCount(2, 'annunci')
+            ->assertJsonPath('categoria', 'motori,oggetti')->assertJsonPath('annunci.0.foto_n', 2)->assertJsonPath('annunci.0.categoria_chiave', 'motori');
+        $this->getJson('/api/annunci?zona=Senise&tipo=vendo')->assertJsonCount(2, 'annunci');
         $this->getJson('/api/annunci?q=bici rossa')->assertJsonCount(1, 'annunci');
         $this->getJson('/api/annunci?limit=1')->assertJsonCount(1, 'annunci')->assertJsonPath('altri', true);
-        $this->getJson('/api/annunci?limit=1&pagina=3')->assertJsonCount(1, 'annunci')->assertJsonPath('altri', false);
+        $this->getJson('/api/annunci?limit=1&pagina=4')->assertJsonCount(1, 'annunci')->assertJsonPath('altri', false);
         $this->getJson('/api/annunci')->assertJsonPath('categorie.oggetti.nome', 'Oggetti in vendita');
 
         $this->getJson('/api/annunci/'.$bike->id)->assertOk()
