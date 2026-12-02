@@ -148,4 +148,19 @@ class RicercaLocaleTest extends TestCase
         $t->refresh();
         $this->assertSame(['Senise', 'Ferramenta', 'trapani', true], [$t->comune, $t->settore, $t->cosa_facciamo, $t->riceve_domande]);
     }
+
+    public function test_schede_solo_ricerca_senza_account_si_trovano_e_non_mandano_email(): void
+    {
+        $max = User::factory()->create(['email' => 'staff@example.com', 'is_super_admin' => true]);
+        $this->actingAs($max)->get(route('admin.schede-ricerca.index'))->assertOk()->assertSee('Schede per la ricerca');
+        $this->post(route('admin.schede-ricerca.store'), ['name' => 'IFLEM', 'type' => 'azienda', 'comune' => 'Colobraro', 'settore' => 'Infissi', 'cosa_facciamo' => 'finestre'])->assertRedirect();
+        $t = Tenant::where('name', 'IFLEM')->firstOrFail();
+        $this->assertSame(0, $t->users()->count());
+        $this->assertTrue($t->settings['solo_ricerca']);
+        $this->put(route('admin.schede-ricerca.update', $t), ['comune' => 'Colobraro', 'settore' => 'Infissi', 'cosa_facciamo' => 'finestre, porte'])->assertRedirect();
+        $this->cerca(['q' => 'porte', 'comune' => 'Colobraro', 'salva' => false])->assertJsonPath('attivita.0.nome', 'IFLEM');
+
+        $altro = User::factory()->create();
+        $this->actingAs($altro)->get(route('admin.schede-ricerca.index'))->assertForbidden();
+    }
 }

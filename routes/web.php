@@ -257,6 +257,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/tenants/{tenant}/classifieds/{classifiedAd}', [ClassifiedAdController::class, 'destroy'])->name('classifieds.destroy');
 
         // Annunci dei privati da controllare (solo Max)
+        // Schede per la ricerca nel comune (solo Max): comune/settore di tutti e schede «solo ricerca» senza account
+        Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
+        Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');
+        Route::put('/schede-ricerca/{tenant}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'update'])->name('schede-ricerca.update');
         Route::get('/annunci-da-controllare', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'index'])->name('classified-review.index');
         Route::post('/annunci-da-controllare/{classifiedAd}/approva', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'approve'])->name('classified-review.approve');
         Route::post('/annunci-da-controllare/{classifiedAd}/rifiuta', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'reject'])->name('classified-review.reject');

@@ -23,6 +23,7 @@
         <a class="tile" href="{{ route('admin.classified-review.index') }}"><span class="ti">📋</span>Annunci da controllare
             @if ($adsToReview > 0)<span class="tb">{{ $adsToReview }}</span>@endif
         </a>
+        <a class="tile" href="{{ route('admin.schede-ricerca.index') }}"><span class="ti">📍</span>Schede per la ricerca</a>
         <a class="tile" href="{{ route('pricing.show') }}" target="_blank"><span class="ti">🏷️</span>Listino prezzi</a>
     </div>
 
