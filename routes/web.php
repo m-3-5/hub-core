@@ -145,6 +145,8 @@ Route::get('/entra/link', [\App\Http\Controllers\EmailLoginController::class, 'g
 // Annunci dei privati (Vendo / Cerco / Lavoro): link precompilato anche da piramide35.com.
 Route::get('/annunci/nuovo', [\App\Http\Controllers\PrivateAdController::class, 'create'])->name('classifieds.private.create');
 Route::post('/annunci/nuovo', [\App\Http\Controllers\PrivateAdController::class, 'store'])->middleware('throttle:10,10')->name('classifieds.private.store');
+// Tasto «Rinnova per 3 mesi» dell'email di avviso: link firmato, non serve entrare.
+Route::get('/annunci/{classifiedAd}/rinnova-subito', [\App\Http\Controllers\PrivateAdController::class, 'renewFromLink'])->middleware(['signed', 'throttle:20,1'])->name('classifieds.renew-link');
 Route::middleware('auth')->group(function () {
     Route::get('/annunci/miei', [\App\Http\Controllers\PrivateAdController::class, 'mine'])->name('classifieds.private.mine');
     Route::get('/annunci/conferma/{classifiedAd}', [\App\Http\Controllers\PrivateAdController::class, 'confirm'])->name('classifieds.private.confirm');

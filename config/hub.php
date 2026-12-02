@@ -13,6 +13,13 @@ return [
   */
     'bridge_secret' => env('HUB_BRIDGE_SECRET'),
 
+    // Annunci condivisi con piramide35.com: stessi annunci, due grafiche. piramide35 chiama /api/annunci-condivisi/*
+    // con la firma X-Hub-Signature = sha256=HMAC(timestamp.corpo, ANNUNCI_CONDIVISI_SEGRETO). La chiave la scrive Max nei due .env.
+    'annunci_condivisi' => [
+        'secret' => env('ANNUNCI_CONDIVISI_SEGRETO'),
+        'piramide_url' => rtrim((string) env('PIRAMIDE_URL', 'https://piramide35.com'), '/'),
+    ],
+
     // Elenco pubblico di piramide35.com: piramide:sync lo legge e porta tra le promo di inm35.it SOLO le voci scelte qui
     // (slug delle pagine paese, "settore-..." per i tipi di attività, "servizio-..." per i servizi). Si cambia con PIRAMIDE_SELEZIONE.
     'piramide_feed' => env('PIRAMIDE_FEED_URL', 'https://piramide35.com/feed/inm35.json'),

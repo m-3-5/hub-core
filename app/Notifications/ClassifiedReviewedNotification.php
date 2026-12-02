@@ -6,7 +6,7 @@ use App\Models\ClassifiedAd;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/** Al privato: il suo annuncio è online (per 30 giorni) oppure non è stato approvato. */
+/** Al privato: il suo annuncio è online (per 3 mesi) oppure non è stato approvato. */
 class ClassifiedReviewedNotification extends Notification
 {
     public function __construct(private readonly ClassifiedAd $ad, private readonly bool $approved, private readonly ?string $reason = null) {}

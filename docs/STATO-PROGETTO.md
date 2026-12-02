@@ -217,3 +217,12 @@ Richiesta: prezzi uniformi, più bassi, con lo sconto che dura più a lungo. Non
 - Formato: `M35G-{centesimi}-{AAMMGG}-{6 A-Z0-9}-{firma}`; firma = primi 10 esadecimali MAIUSCOLI di `hash_hmac('sha256', "M35G|cent|AAMMGG|casuali", GIOCO_BUONI_SEGRETO)`.
 - `.env`: `GIOCO_BUONI_SEGRETO` (lo scrive Max, uguale su piramide35; senza segreto i buoni sono spenti), `GIOCO_BUONI_MAX_MESE=3`, `GIOCO_BUONI_MAX_CENTESIMI=500`.
 - Riscatto: riquadro in «Pagamenti» oppure `/buono?codice=...` (chi non è entrato passa dal link email e torna lì). Tabella `game_vouchers` (codice unico = una volta sola). Movimento «Buono gioco piramide35 + 1 €» (reason `voucher`).
+
+## Annunci condivisi con piramide35.com — Fase A (2/12/2026), ramo `claude/annunci-condivisi`, NON ancora online
+
+Stessi annunci su inm35.it e piramide35.com, due grafiche. I dati vivono solo qui (tabella `classified_ads`).
+- **Durata 3 mesi** per tutti (`ClassifiedAd::PRIVATE_DAYS = 90`), anche gli annunci delle attività quando li pubblicano. Quelli già online senza scadenza restano così.
+- **Avviso 7 giorni prima**: `annunci:avvisa-scadenza` (ogni giorno 09:15, `--prova` per vedere senza inviare), una email per scadenza con «Rinnova per 3 mesi» = link firmato `/annunci/{slug}/rinnova-subito` (vale fino a 30 giorni dopo la scadenza). Chi ha pubblicato da piramide35 torna su `piramide35.com/app/annunci/miei`. Colonna nuova `expiry_warned_at` → **serve `migrate --force`**.
+- **Lettura pubblica**: `GET /api/annunci` ora accetta anche `categoria`, `q`, `pagina` (risponde `altri`, `categorie`, e per ogni annuncio `categoria_chiave`, `icona`, `origine`); `GET /api/annunci/{id}` = scheda completa (mai l'email).
+- **Scrittura da piramide35** (firmata, `X-Hub-Timestamp` + `X-Hub-Signature: sha256=HMAC(ts.corpo, ANNUNCI_CONDIVISI_SEGRETO)`): `POST /api/annunci-condivisi/{nuovo,miei,rinnova,togli,contatto}`. piramide35 manda solo l'email di chi è entrato da lei, quindi l'annuncio va subito «In controllo» da Max (stessa email di sempre). Foto in base64 (max 5). I libri restano solo su inm35.
+- **.env** (lo scrive Max): `ANNUNCI_CONDIVISI_SEGRETO=` (stessa chiave lunga e casuale anche nel .env di piramide35), facoltativo `PIRAMIDE_URL`.

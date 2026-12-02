@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 
 class ClassifiedAd extends Model
 {
@@ -33,8 +34,11 @@ class ClassifiedAd extends Model
         'lavoro' => ['label' => 'Lavoro', 'icon' => '💼', 'category' => 'lavoro', 'categories' => ['lavoro']],
     ];
 
-    /** Quanto resta online un annuncio di un privato. */
-    public const PRIVATE_DAYS = 30;
+    /** Quanto resta online un annuncio (privati e attività): 3 mesi, poi si rinnova (Max 2/12/2026). */
+    public const PRIVATE_DAYS = 90;
+
+    /** Quanti giorni prima della scadenza parte l'avviso con il tasto «Rinnova». */
+    public const WARN_DAYS = 7;
 
     /** Stati in più per i privati: «email» = aspetta il clic sul link, «review» = lo controlla Max, «rejected» = non approvato. */
     public const STATUS_LABELS = [
@@ -100,7 +104,7 @@ class ClassifiedAd extends Model
     protected $fillable = [
         'tenant_id', 'slug', 'category', 'title', 'zone', 'price', 'price_unit', 'protected_sale', 'description',
         'features', 'images', 'thumb', 'videos', 'contact_name', 'contact_phone', 'contact_email', 'status', 'source',
-        'published_at', 'expires_at',
+        'published_at', 'expires_at', 'expiry_warned_at',
     ];
 
     protected function casts(): array
@@ -111,6 +115,7 @@ class ClassifiedAd extends Model
             'videos' => 'array',
             'published_at' => 'datetime',
             'expires_at' => 'datetime',
+            'expiry_warned_at' => 'datetime',
             'price' => 'decimal:2',
             'protected_sale' => 'boolean',
         ];
@@ -126,7 +131,7 @@ class ClassifiedAd extends Model
         return $this->belongsTo(Tenant::class);
     }
 
-    /** Online: pubblicato e non scaduto (gli annunci dei privati durano 30 giorni). */
+    /** Online: pubblicato e non scaduto (gli annunci durano 3 mesi, poi si rinnovano). */
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', 'published')
@@ -277,6 +282,32 @@ class ClassifiedAd extends Model
         $host = strtolower((string) parse_url((string) $this->buyUrl(), PHP_URL_HOST));
 
         return str_contains($host, 'amazon.') || str_contains($host, 'amzn.') ? 'Acquista su Amazon' : 'Vai al sito per acquistare';
+    }
+
+    /** Altri 3 mesi da oggi (o dalla scadenza, se è ancora futura) e un nuovo avviso alla prossima scadenza. */
+    public function renew(): void
+    {
+        $from = $this->expires_at && $this->expires_at->isFuture() ? $this->expires_at : now();
+
+        $this->update(['expires_at' => $from->copy()->addDays(self::PRIVATE_DAYS), 'expiry_warned_at' => null]);
+    }
+
+    /** Si può rinnovare: approvato e non scaduto da più di 30 giorni. */
+    public function canRenew(): bool
+    {
+        return $this->status === 'published' && $this->expires_at !== null && $this->expires_at->gt(now()->subDays(30));
+    }
+
+    /** Link firmato dell'email di avviso: rinnova senza entrare (valido fino a 30 giorni dopo la scadenza). */
+    public function renewLink(): string
+    {
+        return URL::temporarySignedRoute('classifieds.renew-link', ($this->expires_at ?? now())->copy()->addDays(30), ['classifiedAd' => $this]);
+    }
+
+    /** Da quale sito è nato (inm35 o piramide35): serve per gli avvisi e i link giusti. */
+    public function origin(): string
+    {
+        return $this->source === 'piramide35' ? 'piramide35' : 'inm35';
     }
 
     public function publicUrl(): string

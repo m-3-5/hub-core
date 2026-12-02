@@ -32,6 +32,25 @@ class AdImages
         return $path;
     }
 
+    /**
+     * Foto arrivata come byte (da piramide35.com, in base64 dentro una chiamata firmata): solo immagini vere, al massimo 1600 px.
+     * null se non è un'immagine.
+     */
+    public static function storeBytes(string $bytes, string $dir): ?string
+    {
+        $info = @getimagesizefromstring($bytes);
+        if ($info === false || ! in_array($info[2] ?? 0, [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_GIF], true)) {
+            return null;
+        }
+
+        $jpeg = self::resized($bytes, self::MAX_SIDE, 82);
+        $ext = $jpeg === null ? (image_type_to_extension($info[2], false) ?: 'jpg') : 'jpg';
+        $path = $dir.'/'.Str::random(32).'.'.$ext;
+        Storage::disk('public')->put($path, $jpeg ?? $bytes);
+
+        return $path;
+    }
+
     /** Foto piccola della prima immagine; null se non si riesce (si userà la foto grande). */
     public static function thumb(string $path, string $dir): ?string
     {

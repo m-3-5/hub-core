@@ -18,7 +18,7 @@ use Tests\TestCase;
 
 /**
  * Annunci dei privati: modulo da telefono (anche precompilato da piramide35.com), link via email senza password,
- * controllo di Max, 30 giorni online, elenco JSON per paese.
+ * controllo di Max, 3 mesi online, elenco JSON per paese.
  */
 class PrivateAdsTest extends TestCase
 {
@@ -63,7 +63,7 @@ class PrivateAdsTest extends TestCase
             ->assertSee('value="cerco" checked', false);
     }
 
-    public function test_guest_publishes_confirms_by_email_and_max_approves_for_30_days(): void
+    public function test_guest_publishes_confirms_by_email_and_max_approves_for_3_months(): void
     {
         $this->post('/annunci/nuovo', [
             'tipo' => 'vendo', 'title' => 'Bici da bambino', 'description' => 'Usata poco, ritiro a Senise.',
@@ -101,12 +101,12 @@ class PrivateAdsTest extends TestCase
         $this->post(route('admin.classified-review.approve', $ad))->assertRedirect();
         $ad->refresh();
         $this->assertTrue($ad->isPublished());
-        $this->assertEqualsWithDelta(now()->addDays(30)->timestamp, $ad->expires_at->timestamp, 5);
+        $this->assertEqualsWithDelta(now()->addDays(90)->timestamp, $ad->expires_at->timestamp, 5);
         Notification::assertSentTo(new AnonymousNotifiable, ClassifiedReviewedNotification::class, fn ($n, $c, $to) => $to->routes['mail'] === 'lucia@example.com');
         $this->get($ad->publicUrl())->assertOk()->assertSee('Bici da bambino');
 
-        // Dopo 30 giorni sparisce
-        $this->travel(31)->days();
+        // Dopo 3 mesi sparisce
+        $this->travel(91)->days();
         $this->get($ad->publicUrl())->assertNotFound();
         $this->assertSame(0, ClassifiedAd::published()->count());
     }

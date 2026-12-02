@@ -86,7 +86,7 @@
 <h2 id="annunci">📌 Annunci</h2>
 <ul>
     <li><strong>Attività:</strong> nell'app tocca <strong>«Annunci»</strong> e pubblica. Gratis.</li>
-    <li><strong>Privati:</strong> vai su <a href="{{ route('classifieds.private.create') }}">inm35.it/annunci/nuovo</a> (Vendo, Cerco, Lavoro), scrivi l'annuncio e conferma dal link che ti arriva per email. Lo controlliamo noi, resta online 30 giorni. Gratis.</li>
+    <li><strong>Privati:</strong> vai su <a href="{{ route('classifieds.private.create') }}">inm35.it/annunci/nuovo</a> (Vendo, Cerco, Lavoro), scrivi l'annuncio e conferma dal link che ti arriva per email. Lo controlliamo noi, resta online 3 mesi (ti avvisiamo prima della scadenza per rinnovarlo). Gratis.</li>
 </ul>
 
 <h2 id="facebook">📘 Pubblica da Facebook</h2>

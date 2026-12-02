@@ -88,7 +88,14 @@ class ClassifiedAdController extends Controller
     {
         $this->ensureOwned($tenant, $classifiedAd);
 
-        $classifiedAd->update(['status' => 'published', 'published_at' => $classifiedAd->published_at ?? now()]);
+        // Anche gli annunci delle attività durano 3 mesi (poi avviso e «Rinnova»), come quelli dei privati.
+        $stillValid = $classifiedAd->expires_at?->isFuture() ?? false;
+        $classifiedAd->update([
+            'status' => 'published',
+            'published_at' => $classifiedAd->published_at ?? now(),
+            'expires_at' => $stillValid ? $classifiedAd->expires_at : now()->addDays(ClassifiedAd::PRIVATE_DAYS),
+            'expiry_warned_at' => $stillValid ? $classifiedAd->expiry_warned_at : null,
+        ]);
 
         return back()->with('success', 'Annuncio pubblicato: '.$classifiedAd->publicUrl());
     }

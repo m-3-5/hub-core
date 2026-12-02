@@ -32,3 +32,6 @@ Schedule::command('hub:weekly-tips')->weeklyOn(2, '10:00')->when(fn () => (bool)
 
 // Voci scelte di piramide35.com (pagine paese, tipi di attività) → promo pubblicate su inm35.it.
 Schedule::command('piramide:sync')->dailyAt('05:15')->withoutOverlapping();
+
+// Annunci (anche quelli pubblicati da piramide35.com): 7 giorni prima della scadenza, email con «Rinnova per 3 mesi».
+Schedule::command('annunci:avvisa-scadenza')->dailyAt('09:15')->withoutOverlapping();

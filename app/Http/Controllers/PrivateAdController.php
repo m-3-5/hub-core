@@ -19,7 +19,7 @@ use Throwable;
 
 /**
  * Annunci dei privati: Vendo / Cerco / Lavoro, zona = paese. Niente password: chi non è entrato conferma con un link via email.
- * Poi lo controlla Max; approvato resta online 30 giorni. Il link precompilato arriva anche da piramide35.com:
+ * Poi lo controlla Max; approvato resta online 3 mesi. Il link precompilato arriva anche da piramide35.com:
  * /annunci/nuovo?zona=Senise&tipo=vendo&testo=...&ref=piramide35
  */
 class PrivateAdController extends Controller
@@ -155,16 +155,31 @@ class PrivateAdController extends Controller
         ]);
     }
 
-    /** Altri 30 giorni (solo per annunci già approvati). */
+    /** Altri 3 mesi (solo per annunci già approvati). */
     public function renew(Request $request, ClassifiedAd $classifiedAd): RedirectResponse
     {
         abort_unless($request->user()->belongsToTenant($classifiedAd->tenant), 403);
 
         if ($classifiedAd->status === 'published' && $classifiedAd->expires_at) {
-            $classifiedAd->update(['expires_at' => now()->addDays(ClassifiedAd::PRIVATE_DAYS)]);
+            $classifiedAd->renew();
         }
 
-        return back()->with('success', 'Rinnovato per altri '.ClassifiedAd::PRIVATE_DAYS.' giorni.');
+        return back()->with('success', 'Rinnovato per altri 3 mesi.');
+    }
+
+    /** Dal link firmato dell'email di avviso. Chi ha pubblicato da piramide35.com torna lì; gli altri vedono l'annuncio. */
+    public function renewFromLink(ClassifiedAd $classifiedAd): RedirectResponse|View
+    {
+        $renewed = $classifiedAd->canRenew();
+        if ($renewed) {
+            $classifiedAd->renew();
+        }
+
+        if ($classifiedAd->origin() === 'piramide35') {
+            return redirect()->away(config('hub.annunci_condivisi.piramide_url').'/app/annunci/miei?'.http_build_query(['rinnovato' => $renewed ? $classifiedAd->id : 0]));
+        }
+
+        return view('classifieds.renewed', ['ad' => $classifiedAd->fresh('tenant'), 'renewed' => $renewed]);
     }
 
     public function remove(Request $request, ClassifiedAd $classifiedAd): RedirectResponse

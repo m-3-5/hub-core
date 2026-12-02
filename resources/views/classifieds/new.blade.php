@@ -80,7 +80,7 @@
     @else
         <p class="m-muted m-small">Pubblichi come <b>{{ $user->name }}</b> · <a href="{{ route('classifieds.private.mine') }}">I miei annunci</a></p>
     @endguest
-    <p class="m-muted m-small">✅ Gratis · lo controlliamo prima di pubblicarlo · resta online {{ \App\Models\ClassifiedAd::PRIVATE_DAYS }} giorni</p>
+    <p class="m-muted m-small">✅ Gratis · lo controlliamo prima di pubblicarlo · resta online 3 mesi</p>
 
     <div class="m-bar">
         <button type="submit" class="m-btn" id="ad-submit">Pubblica annuncio</button>

@@ -51,7 +51,7 @@
                             @endif
                             @if (in_array($chip, ['online', 'expired'], true) && $ad->expires_at)
                                 <form method="POST" action="{{ route('classifieds.private.renew', $ad) }}">@csrf
-                                    <button class="m-btn m-btn--sm" type="submit">+{{ \App\Models\ClassifiedAd::PRIVATE_DAYS }} giorni</button>
+                                    <button class="m-btn m-btn--sm" type="submit">+3 mesi</button>
                                 </form>
                             @endif
                             <form method="POST" action="{{ route('classifieds.private.remove', $ad) }}" data-confirm="Togliere l'annuncio?">@csrf

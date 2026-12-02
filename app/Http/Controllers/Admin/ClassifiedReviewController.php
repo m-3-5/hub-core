@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 use Throwable;
 
-/** Max controlla gli annunci dei privati prima che vadano online (30 giorni). */
+/** Max controlla gli annunci dei privati prima che vadano online (3 mesi). */
 class ClassifiedReviewController extends Controller
 {
     public function index(Request $request): View

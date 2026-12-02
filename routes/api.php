@@ -18,6 +18,18 @@ Route::prefix('v1')->name('api.')->group(function () {
 
 // Annunci online per paese, letti da piramide35.com (cache 5 minuti, CORS per piramide35.com).
 Route::get('annunci', [\App\Http\Controllers\Api\ClassifiedFeedController::class, 'index'])->middleware('throttle:120,1')->name('api.classifieds.feed');
+Route::get('annunci/{id}', [\App\Http\Controllers\Api\ClassifiedFeedController::class, 'show'])->whereNumber('id')->middleware('throttle:120,1')->name('api.classifieds.show');
+
+// Annunci condivisi: piramide35.com pubblica, elenca, rinnova, toglie e contatta con la sua grafica (chiamate firmate).
+Route::prefix('annunci-condivisi')->name('api.shared-ads.')
+    ->middleware([\App\Http\Middleware\VerifySharedAdsSignature::class, 'throttle:120,1'])
+    ->controller(\App\Http\Controllers\Api\SharedAdsController::class)->group(function () {
+        Route::post('nuovo', 'store')->name('store');
+        Route::post('miei', 'mineIndex')->name('mine');
+        Route::post('rinnova', 'renew')->name('renew');
+        Route::post('togli', 'remove')->name('remove');
+        Route::post('contatto', 'contact')->name('contact');
+    });
 
 // Avvisi di Meta sui nuovi post delle pagine collegate (verifica + post firmati).
 Route::get('facebook/webhook', [\App\Http\Controllers\FacebookController::class, 'verify'])->name('facebook.webhook.verify');

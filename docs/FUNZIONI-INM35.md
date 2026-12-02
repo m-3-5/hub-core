@@ -32,7 +32,7 @@ Sono richieste di Max, salvate in memoria.
 | Servizi | «Servizi» | `packages/hub-payments`, wizard kind `service` | Come i prodotti, più la durata |
 | Preventivi | «Preventivi» | `hub-payments` QuoteController | Importo libero con link di pagamento |
 | Sito con l'IA | «Sito web», `/crea-sito` | `packages/hub-sitebuilder` (SiteBuilderController, SiteContent, show.blade.php) | Vedi la sezione sotto |
-| Annunci | «Annunci» (attività); `/annunci/nuovo` (privati) | `ClassifiedAdController`, `PrivateAdController`, `ClassifiedReviewController` | Gratis. I privati confermano con un link via email; li controlla Max; durano 30 giorni |
+| Annunci | «Annunci» (attività); `/annunci/nuovo` (privati) | `ClassifiedAdController`, `PrivateAdController`, `ClassifiedReviewController` | Gratis. I privati confermano con un link via email; li controlla Max; durano 3 mesi, avviso 7 giorni prima con «Rinnova» |
 | Facebook | «Facebook» | `FacebookController`, `Services/FacebookPages.php`, `Services/FacebookSections.php` | Vedi la sezione sotto |
 | Pagamenti protetti | «Pagamenti protetti» | `hub-payments`, Stripe Connect | Paga Hub Core; il venditore riceve dopo la conferma o dopo 7 giorni |
 | Messaggi clienti | «Messaggi» | `customerTickets` (da promo e annunci) | Arrivano anche per email |
