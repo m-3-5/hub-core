@@ -7,6 +7,7 @@ use App\Models\RichiestaRicerca;
 use App\Models\Tenant;
 use App\Support\Impostazioni;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -27,7 +28,18 @@ class SchedeRicercaController extends Controller
                 ->orderByRaw('comune IS NULL')->orderBy('comune')->orderBy('name')->get(),
             'domandeAccese' => Impostazioni::domandeAziende(),
             'ricerche' => RichiestaRicerca::query()->latest()->limit(15)->get(),
+            'proposti' => DB::table('mestieri_proposti')->where('stato', 'da_approvare')->get(),
+            'prodotti' => DB::table('prodotti_ricerca')->selectRaw('tenant_id, count(*) as n')->groupBy('tenant_id')->pluck('n', 'tenant_id'),
         ]);
+    }
+
+    /** Mestiere proposto dall'IA: approvato vale per tutte le aziende, scartato sparisce dall'elenco. */
+    public function mestiere(Request $request, string $chiave, string $azione): RedirectResponse
+    {
+        abort_unless($request->user()->isSuperAdmin(), 403);
+        DB::table('mestieri_proposti')->where('chiave', $chiave)->update(['stato' => $azione === 'approva' ? 'approvato' : 'scartato', 'updated_at' => now()]);
+
+        return redirect()->route('admin.schede-ricerca.index')->with('success', $azione === 'approva' ? 'Mestiere approvato: ora è nell\'elenco per tutti.' : 'Mestiere scartato.');
     }
 
     /** Interruttore «domande alle aziende» (vince sul .env). */

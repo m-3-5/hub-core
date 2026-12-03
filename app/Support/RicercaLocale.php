@@ -61,6 +61,8 @@ class RicercaLocale
                     'tipo' => $t->type === 'ente' ? 'ente' : 'azienda',
                     'settore' => $t->settore,
                     'comune' => $t->comune,
+                    // Ha la sede altrove ma lavora anche nel comune cercato
+                    'anche_qui' => $comune !== null && ! str_starts_with(Str::lower((string) $t->comune), rtrim(self::prefisso($comune), '%')),
                     'telefono' => $t->phone,
                     'sito' => $t->website,
                     'cosa' => $cosa,
@@ -97,7 +99,7 @@ class RicercaLocale
         }
 
         return self::aziendeDel($comune)->filter(fn (Tenant $t) => $t->riceve_domande
-            && self::contiene(Str::lower(Str::ascii($t->settore.' '.$t->cosa_facciamo.' '.$t->parole_imparate.' '.$t->name)), $radici, true))
+            && self::contiene(Str::lower(Str::ascii($t->settore.' '.$t->cosa_facciamo.' '.$t->parole_imparate.' '.$t->name.' '.Mestieri::testoServizi($t))), $radici, true))
             ->values();
     }
 
@@ -108,8 +110,11 @@ class RicercaLocale
             return collect();
         }
 
+        $nome = rtrim(self::prefisso($comune), '%');
+
+        // Il comune della sede oppure uno dei «comuni dove lavoro» della scheda a spunta
         return Tenant::query()->where('type', '!=', 'privato')->whereNotNull('comune')
-            ->whereRaw('LOWER(comune) LIKE ?', [self::prefisso($comune)])
+            ->where(fn ($q) => $q->whereRaw('LOWER(comune) LIKE ?', [self::prefisso($comune)])->orWhere('comuni_serviti', 'like', '%|'.$nome.'|%'))
             ->orderBy('name')->limit(500)->get();
     }
 
@@ -126,6 +131,14 @@ class RicercaLocale
             return $servizio;
         }
 
+        // Prodotti caricati da Excel/CSV (nascosti): basta la parola più precisa
+        $principale = collect($radici)->sortByDesc(fn ($x) => strlen($x))->first();
+        $prodotto = DB::table('prodotti_ricerca')->where('tenant_id', $t->id)->where('testo', 'like', '%'.$principale.'%')
+            ->value('nome');
+        if ($prodotto) {
+            return $prodotto;
+        }
+
         $promo = Promo::query()->active()->where('tenant_id', $t->id)
             ->where(function ($q) use ($radici) {
                 foreach ($radici as $r) {
@@ -136,9 +149,21 @@ class RicercaLocale
             return $promo;
         }
 
-        $scheda = Str::lower(Str::ascii($t->name.' '.$t->settore.' '.$t->cosa_facciamo.' '.$t->parole_imparate));
+        $scheda = Str::lower(Str::ascii($t->name.' '.$t->settore.' '.$t->cosa_facciamo.' '.$t->parole_imparate.' '.Mestieri::testoServizi($t)));
+        if (! self::contiene($scheda, $radici)) {
+            return null;
+        }
 
-        return self::contiene($scheda, $radici) ? ($t->settore ?: $t->name) : null;
+        // Il servizio spuntato che corrisponde, se c'è (es. «Guasti e riparazioni»)
+        $m = Mestieri::tutti(true)[$t->mestiere] ?? null;
+        foreach ((array) $t->servizi as $k) {
+            $s = $m[2][$k] ?? null;
+            if ($s && self::contiene(Str::lower(Str::ascii($s[0].' '.$s[1])), $radici, true)) {
+                return $s[0];
+            }
+        }
+
+        return $t->settore ?: ($m[1] ?? $t->name);
     }
 
     /** Almeno metà delle radici (o almeno una, se $basta) sono nel testo: «vorrei del metano per la macchina» trova il distributore; serve sempre la parola più precisa. */

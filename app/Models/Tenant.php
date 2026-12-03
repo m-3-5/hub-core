@@ -25,6 +25,10 @@ class Tenant extends Model
         'comune',
         'settore',
         'cosa_facciamo',
+        'mestiere',
+        'servizi',
+        'servizi_altro',
+        'comuni_serviti',
         'parole_imparate',
         'riceve_domande',
         'primary_color',
@@ -47,6 +51,7 @@ class Tenant extends Model
         return [
             'settings' => 'array',
             'riceve_domande' => 'boolean',
+            'servizi' => 'array',
             'trial_ends_at' => 'datetime',
             'guest_verified_at' => 'datetime',
             'guest_email_token_expires_at' => 'datetime',

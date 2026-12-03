@@ -145,6 +145,15 @@ Route::get('/entra/link', [\App\Http\Controllers\EmailLoginController::class, 'g
 // Annunci dei privati (Vendo / Cerco / Lavoro): link precompilato anche da piramide35.com.
 Route::get('/annunci/nuovo', [\App\Http\Controllers\PrivateAdController::class, 'create'])->name('classifieds.private.create');
 Route::post('/annunci/nuovo', [\App\Http\Controllers\PrivateAdController::class, 'store'])->middleware('throttle:10,10')->name('classifieds.private.store');
+// Scheda dell'azienda per la ricerca nel comune: link personale firmato (60 giorni), senza password.
+Route::middleware('signed')->controller(\App\Http\Controllers\SchedaAziendaController::class)->prefix('scheda/{tenant}')->name('scheda.')->group(function () {
+    Route::get('/', 'mostra')->name('mostra');
+    Route::post('/', 'salva')->middleware('throttle:20,10')->name('salva');
+    Route::post('/mestiere', 'mestiereNuovo')->middleware('throttle:5,10')->name('mestiere');
+    Route::post('/prodotti', 'prodotti')->middleware('throttle:10,10')->name('prodotti');
+    Route::post('/prodotti/conferma', 'confermaProdotti')->middleware('throttle:10,10')->name('prodotti.conferma');
+    Route::post('/prodotti/togli', 'togliProdotti')->middleware('throttle:10,10')->name('prodotti.togli');
+});
 // Tasti «Sì / No» dell'email «un cliente del tuo paese cerca…» (link firmato, non serve entrare).
 Route::get('/ricerca/risposta/{domanda}/{risposta}', [\App\Http\Controllers\RicercaRispostaController::class, 'risposta'])
     ->whereIn('risposta', ['si', 'no'])->middleware(['signed', 'throttle:20,1'])->name('ricerca.risposta');
@@ -260,6 +269,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Schede per la ricerca nel comune (solo Max): comune/settore di tutti e schede «solo ricerca» senza account
         Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
         Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');
+        Route::post('/schede-ricerca/mestieri/{chiave}/{azione}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'mestiere'])->whereIn('azione', ['approva', 'scarta'])->name('schede-ricerca.mestiere');
         Route::post('/schede-ricerca/domande', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'domande'])->name('schede-ricerca.domande');
         Route::put('/schede-ricerca/{tenant}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'update'])->name('schede-ricerca.update');
         Route::get('/annunci-da-controllare', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'index'])->name('classified-review.index');

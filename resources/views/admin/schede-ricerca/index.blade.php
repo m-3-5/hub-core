@@ -35,6 +35,17 @@
         </details>
     @endif
 
+    @foreach ($proposti as $p)
+        <div style="border:2px solid #f5c26b;border-radius:16px;padding:12px 14px;margin-bottom:14px;background:#fff8ec">
+            <strong>🤖 Mestiere nuovo proposto dall'IA: {{ $p->nome }}</strong>
+            <ul style="margin:6px 0 8px;padding-left:18px;font-size:.9rem">@foreach ((array) json_decode($p->servizi, true) as [$sn, $sp])<li>{{ $sn }} <span style="color:#888">({{ $sp }})</span></li>@endforeach</ul>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <form method="POST" action="{{ route('admin.schede-ricerca.mestiere', [$p->chiave, 'approva']) }}">@csrf<button class="btn" type="submit" style="min-height:44px">✅ Approva per tutti</button></form>
+                <form method="POST" action="{{ route('admin.schede-ricerca.mestiere', [$p->chiave, 'scarta']) }}">@csrf<button class="btn btn-secondary" type="submit" style="min-height:44px">Scarta</button></form>
+            </div>
+        </div>
+    @endforeach
+
     <details style="border:2px dashed #c7c2f5;border-radius:16px;padding:12px 14px;margin-bottom:18px" @if ($errors->any()) open @endif>
         <summary style="cursor:pointer;font-weight:700;min-height:32px">＋ Aggiungi una scheda (cliente di piramide35, Comune, Pro Loco, ditta del paese…)</summary>
         <form method="POST" action="{{ route('admin.schede-ricerca.store') }}">@csrf
@@ -57,6 +68,13 @@
                 <span style="color:#666;font-size:.9rem"> · {{ $t->comune ?: '⚠️ senza comune' }}{{ $t->settore ? ' · '.$t->settore : '' }}
                     · {{ ($t->settings['solo_ricerca'] ?? false) ? 'solo ricerca' : ($t->users_count ? 'iscritta' : 'senza utenti') }}{{ $t->riceve_domande ? ' · 🔔 avvisi' : '' }}</span>
             </summary>
+            @php $link = \App\Http\Controllers\SchedaAziendaController::link($t); @endphp
+            <div style="margin:4px 0 10px;padding:10px;border-radius:12px;background:#f5f3ff;font-size:.9rem">
+                🔗 <strong>Link per l'azienda</strong> (60 giorni, senza password): mestiere, servizi da spuntare, comuni, prodotti da Excel.
+                <input readonly value="{{ $link }}" onclick="this.select()" style="width:100%;min-height:44px;margin:6px 0;padding:8px;border:1px solid #d9d9e3;border-radius:10px;font-size:.8rem">
+                <a class="btn" href="{{ $link }}" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center">Apri la scheda</a>
+                <span style="color:#666">· {{ $t->mestiere ? count((array) $t->servizi).' servizi spuntati' : 'mestiere non scelto' }} · {{ $prodotti[$t->id] ?? 0 }} prodotti</span>
+            </div>
             <form method="POST" action="{{ route('admin.schede-ricerca.update', $t) }}">@csrf @method('PUT')
                 <label style="{{ $lab }}">Comune</label><input name="comune" value="{{ $t->comune }}" maxlength="80" required style="{{ $campo }}">
                 <label style="{{ $lab }}">Settore</label><input name="settore" value="{{ $t->settore }}" maxlength="80" style="{{ $campo }}">
