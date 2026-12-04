@@ -144,8 +144,10 @@ class RicercaLocale
 
         // Prodotti del Magazzino 35 «trovabili» (non si vedono in giro): basta la parola più precisa; prima quelli disponibili
         $principale = collect($radici)->sortByDesc(fn ($x) => strlen($x))->first();
+        // Tra quelli con la parola più precisa vince chi ha più parole della domanda («quintolo secchio» → il secchio, non la spugna)
         $prodotto = DB::table('prodotti_ricerca')->where('tenant_id', $t->id)->where('trovabile', true)->where('testo', 'like', '%'.$principale.'%')
-            ->orderByRaw('case when quantita = 0 then 1 else 0 end')->orderBy('id')->first(['id', 'nome']);
+            ->orderByRaw('case when quantita = 0 then 1 else 0 end')->orderBy('id')->limit(200)->get(['id', 'nome', 'testo'])
+            ->sortByDesc(fn ($p) => count(array_filter($radici, fn ($r) => str_contains($p->testo, $r))))->first();
         if ($prodotto) {
             self::$ultimoProdotto = (int) $prodotto->id;
 

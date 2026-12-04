@@ -119,6 +119,10 @@ class MagazzinoTest extends TestCase
         $p = ProdottoMagazzino::create(['tenant_id' => $t->id, 'nome' => 'Trapano Bosch 18V', 'quantita' => 2]);
 
         $this->cerca(['q' => 'cerco un trapano', 'comune' => 'Senise'])->assertJsonPath('attivita.0.cosa', 'Trapano Bosch 18V');
+        // Più prodotti con la stessa parola: esce quello che somiglia di più alla domanda
+        $colonna = ProdottoMagazzino::create(['tenant_id' => $t->id, 'nome' => 'Trapano a colonna Einhell', 'quantita' => 1]);
+        $this->cerca(['q' => 'trapano a colonna', 'comune' => 'Senise', 'salva' => false])->assertJsonPath('attivita.0.cosa', 'Trapano a colonna Einhell');
+        $colonna->delete();
         $this->cerca(['q' => 'trapano', 'comune' => 'Senise', 'salva' => false]); // prova tecnica: non conta
         $this->assertSame(1, DB::table('prodotti_cercati')->where('prodotto_id', $p->id)->count());
 
