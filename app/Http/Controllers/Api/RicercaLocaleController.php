@@ -37,7 +37,7 @@ class RicercaLocaleController extends Controller
         $testo = trim(strip_tags($d['q']));
         $comune = isset($d['comune']) ? trim((string) preg_replace('/\s*\(.*$/', '', $d['comune'])) ?: null : null;
 
-        $risultati = RicercaLocale::cerca($testo, $comune);
+        $risultati = RicercaLocale::cerca($testo, $comune, (bool) ($d['salva'] ?? true));
         $trovati = count($risultati['attivita']) + count($risultati['annunci']);
         $risposta = $risultati + ['trovato' => $trovati > 0, 'chiesto_a' => 0, 'richiesta_id' => null];
 

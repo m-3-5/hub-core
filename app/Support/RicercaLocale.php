@@ -23,6 +23,9 @@ class RicercaLocale
         'trovare', 'avere', 'fare', 'fa', 'fate', 'buongiorno', 'ciao', 'salve', 'grazie', 'senise', 'paese', 'zona', 'vicino', 'non', 'sono', 'ho', 'c', 'ce',
         'looking', 'for', 'need', 'the', 'an', 'je', 'cherche', 'besoin', 'de', 'des', 'du', 'une'];
 
+    /** Il prodotto del magazzino trovato dall'ultima trovaIn (per contare le ricerche). */
+    private static ?int $ultimoProdotto = null;
+
     /**
      * Radici delle parole utili (minuscole, senza accenti, senza l'ultima vocale: «trapani» e «trapano» → «trapan»).
      *
@@ -45,7 +48,10 @@ class RicercaLocale
     /**
      * @return array{attivita: array<int, array>, annunci: array<int, array>}
      */
-    public static function cerca(string $testo, ?string $comune): array
+    /**
+     * @param  bool  $registra  true per le ricerche vere dei cittadini: conta i prodotti trovati (resoconto del Magazzino 35)
+     */
+    public static function cerca(string $testo, ?string $comune, bool $registra = false): array
     {
         $radici = self::radici($testo);
         if (! $radici) {
@@ -55,6 +61,10 @@ class RicercaLocale
         $attivita = [];
         foreach (self::aziendeDel($comune) as $t) {
             if ($cosa = self::trovaIn($t, $radici)) {
+                if ($registra && self::$ultimoProdotto) {
+                    DB::table('prodotti_cercati')->insert(['tenant_id' => $t->id, 'prodotto_id' => self::$ultimoProdotto, 'testo' => Str::limit($testo, 200, ''),
+                        'comune' => $comune ? Str::limit($comune, 80, '') : null, 'created_at' => now()]);
+                }
                 $attivita[] = [
                     'id' => $t->id,
                     'nome' => $t->name,
@@ -121,6 +131,7 @@ class RicercaLocale
     /** Cosa ha trovato in quell'azienda («Trapano», «idraulico»…) o null. Guarda anche i servizi e prodotti non pubblicati. */
     private static function trovaIn(Tenant $t, array $radici): ?string
     {
+        self::$ultimoProdotto = null;
         $servizio = DB::table('payable_services')->where('tenant_id', $t->id)->where('status', 'active')
             ->where(function ($q) use ($radici) {
                 foreach ($radici as $r) {
@@ -131,12 +142,14 @@ class RicercaLocale
             return $servizio;
         }
 
-        // Prodotti caricati da Excel/CSV (nascosti): basta la parola più precisa
+        // Prodotti del Magazzino 35 «trovabili» (non si vedono in giro): basta la parola più precisa; prima quelli disponibili
         $principale = collect($radici)->sortByDesc(fn ($x) => strlen($x))->first();
-        $prodotto = DB::table('prodotti_ricerca')->where('tenant_id', $t->id)->where('testo', 'like', '%'.$principale.'%')
-            ->value('nome');
+        $prodotto = DB::table('prodotti_ricerca')->where('tenant_id', $t->id)->where('trovabile', true)->where('testo', 'like', '%'.$principale.'%')
+            ->orderByRaw('case when quantita = 0 then 1 else 0 end')->orderBy('id')->first(['id', 'nome']);
         if ($prodotto) {
-            return $prodotto;
+            self::$ultimoProdotto = (int) $prodotto->id;
+
+            return $prodotto->nome;
         }
 
         $promo = Promo::query()->active()->where('tenant_id', $t->id)

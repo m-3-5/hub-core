@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\MovimentoMagazzino;
+use App\Models\ProdottoMagazzino;
 use App\Models\Tenant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -11,13 +13,13 @@ use ZipArchive;
 /**
  * Elenco prodotti di un negozio «così come ce l'ha»: Excel (.xlsx) o CSV (anche dal gestionale).
  * Legge il primo foglio, riconosce le colonne (nome, codice, prezzo, quantità, categoria, descrizione) e salva i prodotti
- * nascosti in prodotti_ricerca: servono solo alla ricerca nel comune, nessuno sfoglia il catalogo.
+ * nel Magazzino 35 (prodotti_ricerca): servono alla ricerca nel comune, nessuno sfoglia il catalogo (la vetrina è a parte).
  */
 class ListinoFile
 {
     public const MAX_RIGHE = 5000;
 
-    public const CAMPI = ['nome' => 'Nome prodotto', 'codice' => 'Codice', 'prezzo' => 'Prezzo', 'quantita' => 'Quantità', 'categoria' => 'Categoria', 'descrizione' => 'Descrizione'];
+    public const CAMPI = ['nome' => 'Nome prodotto', 'codice' => 'Codice', 'prezzo' => 'Prezzo', 'quantita' => 'Quantità', 'categoria' => 'Categoria', 'descrizione' => 'Descrizione', 'scorta' => 'Scorta minima'];
 
     /** Intestazioni che riconosciamo da sole (minuscole, senza accenti). */
     private const SINONIMI = [
@@ -27,6 +29,7 @@ class ListinoFile
         'quantita' => ['quantita', 'qta', 'q.ta', 'qty', 'giacenza', 'disponibilita', 'pezzi', 'stock', 'esistenza'],
         'categoria' => ['categoria', 'reparto', 'famiglia', 'gruppo', 'tipo', 'category', 'marca', 'linea'],
         'descrizione' => ['descrizione', 'descrizione estesa', 'note', 'dettagli', 'description'],
+        'scorta' => ['scorta minima', 'scorta', 'minimo', 'sottoscorta', 'riordino', 'min'],
     ];
 
     /** @return array<int, array<int, string>> righe (la prima di solito è l'intestazione) */
@@ -69,43 +72,73 @@ class ListinoFile
     }
 
     /**
-     * Sostituisce i prodotti dell'azienda con quelli del file. Ritorna quanti ne ha salvati.
+     * Aggiorna il magazzino col file: stesso codice (o, senza codice, stesso nome) = stesso prodotto, che si aggiorna
+     * tenendo foto, interruttori e storico; i nuovi si aggiungono fino al limite del piano. Chi non è nel file resta.
      *
      * @param  array<int, array<int, string>>  $righe  senza intestazione
      * @param  array<string, int|null>  $mappa
+     * @return array{salvati: int, nuovi: int, aggiornati: int, oltre: int}
      */
-    public static function salva(Tenant $tenant, array $righe, array $mappa): int
+    public static function salva(Tenant $tenant, array $righe, array $mappa, ?string $chi = null): array
     {
-        $prendi = fn (array $r, string $c) => $mappa[$c] !== null ? trim((string) ($r[$mappa[$c]] ?? '')) : '';
-        $nuovi = [];
-        foreach (array_slice($righe, 0, self::MAX_RIGHE) as $r) {
-            $nome = Str::limit($prendi($r, 'nome'), 250, '');
-            if (mb_strlen($nome) < 2) {
-                continue;
-            }
-            $codice = Str::limit($prendi($r, 'codice'), 80, '') ?: null;
-            $categoria = Str::limit($prendi($r, 'categoria'), 120, '') ?: null;
-            $nuovi[] = [
-                'tenant_id' => $tenant->id,
-                'nome' => $nome,
-                'codice' => $codice,
-                'prezzo_centesimi' => self::centesimi($prendi($r, 'prezzo')),
-                'quantita' => is_numeric(str_replace(',', '.', $prendi($r, 'quantita'))) ? (int) round((float) str_replace(',', '.', $prendi($r, 'quantita'))) : null,
-                'categoria' => $categoria,
-                'testo' => Str::limit(Str::lower(Str::ascii($nome.' '.$categoria.' '.$codice.' '.$prendi($r, 'descrizione'))), 600, ''),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-        }
+        $prendi = fn (array $r, string $c) => ($mappa[$c] ?? null) !== null ? trim((string) ($r[$mappa[$c]] ?? '')) : '';
+        $numero = fn (string $v) => is_numeric(str_replace(',', '.', $v)) ? max(0, (int) round((float) str_replace(',', '.', $v))) : null;
+        $chiave = fn (?string $codice, string $nome) => $codice !== null && $codice !== '' ? 'c:'.Str::lower($codice) : 'n:'.Str::lower(Str::ascii($nome));
 
-        DB::transaction(function () use ($tenant, $nuovi) {
-            DB::table('prodotti_ricerca')->where('tenant_id', $tenant->id)->delete();
-            foreach (array_chunk($nuovi, 500) as $blocco) {
-                DB::table('prodotti_ricerca')->insert($blocco);
+        $esistenti = ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->get()
+            ->keyBy(fn (ProdottoMagazzino $p) => $chiave($p->codice, $p->nome));
+        $posti = max(0, Magazzino::limite($tenant) - $esistenti->count());
+        $esito = ['salvati' => 0, 'nuovi' => 0, 'aggiornati' => 0, 'oltre' => 0];
+        $visti = [];
+
+        DB::transaction(function () use ($righe, $prendi, $numero, $chiave, $esistenti, $tenant, $chi, &$posti, &$esito, &$visti) {
+            foreach (array_slice($righe, 0, self::MAX_RIGHE) as $r) {
+                $nome = Str::limit($prendi($r, 'nome'), 250, '');
+                if (mb_strlen($nome) < 2) {
+                    continue;
+                }
+                $codice = Str::limit($prendi($r, 'codice'), 80, '') ?: null;
+                $k = $chiave($codice, $nome);
+                if (isset($visti[$k])) {
+                    continue; // righe doppie nel file: vale la prima
+                }
+                $visti[$k] = true;
+
+                $dati = array_filter([
+                    'nome' => $nome,
+                    'codice' => $codice,
+                    'prezzo_centesimi' => self::centesimi($prendi($r, 'prezzo')),
+                    'categoria' => Str::limit($prendi($r, 'categoria'), 120, '') ?: null,
+                    'descrizione' => Str::limit($prendi($r, 'descrizione'), 2000, '') ?: null,
+                    'scorta_minima' => $numero($prendi($r, 'scorta')),
+                ], fn ($v) => $v !== null);
+                $quantita = $numero($prendi($r, 'quantita'));
+
+                $p = $esistenti->get($k);
+                if (! $p) {
+                    if ($posti <= 0) {
+                        $esito['oltre']++;
+
+                        continue;
+                    }
+                    $posti--;
+                    $p = ProdottoMagazzino::create($dati + ['tenant_id' => $tenant->id, 'quantita' => $quantita]);
+                    if ($quantita) {
+                        MovimentoMagazzino::create(['prodotto_id' => $p->id, 'tenant_id' => $tenant->id, 'variazione' => $quantita, 'quantita_dopo' => $quantita, 'nota' => 'Dal file', 'chi' => $chi]);
+                    }
+                    $esito['nuovi']++;
+                } else {
+                    $p->fill($dati)->save();
+                    if ($quantita !== null && $quantita !== $p->quantita) {
+                        $p->muovi($quantita - (int) $p->quantita, 'Dal file', $chi);
+                    }
+                    $esito['aggiornati']++;
+                }
+                $esito['salvati']++;
             }
         });
 
-        return count($nuovi);
+        return $esito;
     }
 
     /** «€ 1.234,50», «12.5», «12,50 €» → centesimi; null se non è un prezzo. */

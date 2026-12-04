@@ -13,7 +13,7 @@ class AppHomeTiles
 {
     /** chiave modulo => [icona, colore] */
     public const META = [
-        'promo' => ['promo', '#8b5cf6'], 'services' => ['services', '#ec4899'], 'products' => ['products', '#6366f1'],
+        'promo' => ['promo', '#8b5cf6'], 'services' => ['services', '#ec4899'], 'products' => ['products', '#6366f1'], 'magazzino' => ['products', '#0f766e'],
         'quotes' => ['quotes', '#0ea5e9'], 'shop' => ['orders', '#6366f1'], 'agenda' => ['calendar', '#14b8a6'],
         'rentals' => ['home', '#14b8a6'], 'website' => ['globe', '#8b5cf6'], 'classifieds' => ['classifieds', '#f59e0b'],
         'giftcard' => ['gift', '#ef4444'], 'loyalty' => ['card', '#0ea5e9'], 'billing' => ['card', '#64748b'],

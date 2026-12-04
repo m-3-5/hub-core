@@ -111,6 +111,14 @@ return [
             'active' => true,
             'for_types' => ['azienda', 'ente'],
         ],
+        'magazzino' => [
+            'key' => 'magazzino',
+            'label' => 'Magazzino',
+            'description' => 'Prodotti dal telefono: scansione, carico e scarico, ricerca nel paese',
+            'emoji' => '🏷️',
+            'active' => true,
+            'for_types' => ['azienda', 'ente'],
+        ],
         'quotes' => [
             'key' => 'quotes',
             'label' => 'Preventivi',

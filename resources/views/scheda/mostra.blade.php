@@ -89,12 +89,13 @@
 
     <div class="sc-box">
         <h2>5. I vostri prodotti (per i negozi)</h2>
-        <p class="m-muted">Caricate il vostro elenco così come lo avete: <strong>Excel (.xlsx) o CSV</strong>, anche esportato dal gestionale. Fino a 5.000 prodotti. Non si vede da nessuna parte: serve solo a rispondere «sì, ce l'hanno» a chi cerca.</p>
+        <p class="m-muted">Caricate il vostro elenco così come lo avete: <strong>Excel (.xlsx) o CSV</strong>, anche esportato dal gestionale. Fino a 500 prodotti (5.000 con Premium). Non si vede da nessuna parte: serve solo a rispondere «sì, ce l'hanno» a chi cerca.</p>
         <p><strong>Prodotti caricati: {{ number_format($prodotti, 0, ',', '.') }}</strong></p>
         <form method="POST" action="{{ $firma('scheda.prodotti') }}" enctype="multipart/form-data">@csrf
             <input type="file" name="file" accept=".xlsx,.csv,.txt" required style="{{ $campo }};padding:10px">
             <button class="m-btn sc-btn" type="submit">Carica e controlla</button>
         </form>
+        <a class="m-btn sc-btn" href="{{ route('magazzino.index', $t) }}" style="display:flex;align-items:center;justify-content:center;background:#0f766e">📦 Apri il Magazzino (scansione, carico e scarico)</a>
         @if ($prodotti > 0)
             <form method="POST" action="{{ $firma('scheda.prodotti.togli') }}">@csrf
                 <button class="m-btn m-btn--sm sc-btn" type="submit" style="background:#eee;color:#333">Togli tutti i prodotti</button>

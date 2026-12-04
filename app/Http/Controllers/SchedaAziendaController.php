@@ -29,6 +29,8 @@ class SchedaAziendaController extends Controller
     public function mostra(Request $request, Tenant $tenant): View
     {
         abort_if($tenant->type === 'privato', 404);
+        // Chi apre la scheda dal suo link personale può usare anche il Magazzino 35 (per questa sessione)
+        $request->session()->put('magazzino.'.$tenant->id, true);
 
         return view('scheda.mostra', [
             't' => $tenant,
@@ -132,9 +134,9 @@ class SchedaAziendaController extends Controller
         if ($mappa['nome'] === null) {
             return redirect()->to(self::link($tenant))->withErrors(['file' => 'Scegli quale colonna è il nome del prodotto.']);
         }
-        $n = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa);
+        $e = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa, 'File dalla scheda');
 
-        return redirect()->to(self::link($tenant))->with('ok', $n.' prodotti salvati. Non si vedono in giro: chi cerca uno di questi nel vostro comune trova voi.');
+        return redirect()->to(self::link($tenant))->with('ok', \App\Support\Magazzino::esito($e));
     }
 
     public function togliProdotti(Tenant $tenant): RedirectResponse

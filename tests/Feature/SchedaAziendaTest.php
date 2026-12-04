@@ -92,7 +92,7 @@ class SchedaAziendaTest extends TestCase
 
         $r = $this->post($this->firmato('scheda.prodotti', $t), ['file' => $file])->assertOk()->assertSee('Controlla il file')->assertSee('Trapano Bosch 18V');
         $mappa = ListinoFile::indovinaColonne(['Cod.', 'Descrizione articolo', 'Prezzo al pubblico', 'Giacenza', 'Reparto']);
-        $this->assertSame(['nome' => 1, 'codice' => 0, 'prezzo' => 2, 'quantita' => 3, 'categoria' => 4, 'descrizione' => null], $mappa);
+        $this->assertSame(['nome' => 1, 'codice' => 0, 'prezzo' => 2, 'quantita' => 3, 'categoria' => 4, 'descrizione' => null, 'scorta' => null], $mappa);
 
         preg_match('/name="token" value="([A-Za-z0-9]{32})"/', $r->getContent(), $m);
         preg_match('/action="([^"]+prodotti\/conferma[^"]*)"/', $r->getContent(), $a);

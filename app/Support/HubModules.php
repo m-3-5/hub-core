@@ -38,6 +38,7 @@ class HubModules
             'promo' => route('admin.promos.index', $tenant),
             'services' => route('admin.services.index', $tenant),
             'products' => route('admin.products.index', $tenant),
+            'magazzino' => route('magazzino.index', $tenant),
             'quotes' => route('admin.quotes.index', $tenant),
             'classifieds' => route('admin.classifieds.index', $tenant),
             'website' => route('admin.sitebuilder.show', $tenant),

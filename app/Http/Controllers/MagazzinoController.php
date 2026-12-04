@@ -1,0 +1,338 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\MovimentoMagazzino;
+use App\Models\ProdottoMagazzino;
+use App\Models\Tenant;
+use App\Support\ListinoFile;
+use App\Support\Magazzino;
+use App\Support\XlsxScrittore;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+use RuntimeException;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+/**
+ * Magazzino 35: il negozio tiene i suoi prodotti dal telefono (scansione del codice a barre, carico e scarico,
+ * scorta minima), decide cosa si trova nella ricerca del paese e cosa va in vetrina, e vede quante volte l'hanno cercato.
+ * Niente fatture né cassa: restano al gestionale del negozio (si importa ed esporta in Excel/CSV).
+ *
+ * Entra chi ha l'account dell'attività (o Max) e chi ha aperto la scheda dal suo link personale firmato.
+ */
+class MagazzinoController extends Controller
+{
+    public function index(Request $request, Tenant $tenant): View
+    {
+        $this->consenti($request, $tenant);
+        $q = trim((string) $request->query('q', ''));
+        $categoria = (string) $request->query('categoria', '');
+        $filtro = (string) $request->query('filtro', '');
+
+        $base = ProdottoMagazzino::query()->where('tenant_id', $tenant->id);
+        $prodotti = (clone $base)
+            ->when($q !== '', function ($w) use ($q) {
+                foreach (preg_split('/\s+/', Str::lower(Str::ascii($q))) as $parola) {
+                    $w->where('testo', 'like', '%'.str_replace(['%', '_'], '', $parola).'%');
+                }
+            })
+            ->when($categoria !== '', fn ($w) => $w->where('categoria', $categoria))
+            ->when($filtro === 'riordinare', fn ($w) => $w->daRiordinare())
+            ->when($filtro === 'vetrina', fn ($w) => $w->where('in_vetrina', true))
+            ->when($filtro === 'nascosti', fn ($w) => $w->where('trovabile', false))
+            ->orderBy('nome')->paginate(40)->withQueryString();
+
+        $da = now()->subDays(30);
+
+        return view('magazzino.index', [
+            't' => $tenant,
+            'prodotti' => $prodotti,
+            'q' => $q,
+            'categoria' => $categoria,
+            'filtro' => $filtro,
+            'totale' => (clone $base)->count(),
+            'riordinare' => (clone $base)->daRiordinare()->count(),
+            'categorie' => (clone $base)->whereNotNull('categoria')->distinct()->orderBy('categoria')->limit(40)->pluck('categoria'),
+            'limite' => Magazzino::limite($tenant),
+            'vetrina' => Magazzino::vetrinaAttiva($tenant),
+            'cercati' => DB::table('prodotti_cercati')->where('tenant_id', $tenant->id)->where('created_at', '>=', $da)->count(),
+            'piuCercati' => DB::table('prodotti_cercati')->join('prodotti_ricerca', 'prodotti_ricerca.id', '=', 'prodotti_cercati.prodotto_id')
+                ->where('prodotti_cercati.tenant_id', $tenant->id)->where('prodotti_cercati.created_at', '>=', $da)
+                ->selectRaw('prodotti_ricerca.nome, count(*) as n')->groupBy('prodotti_ricerca.nome')->orderByDesc('n')->limit(5)->get(),
+            'max' => (bool) $request->user()?->isSuperAdmin(),
+        ]);
+    }
+
+    public function nuovo(Request $request, Tenant $tenant): View
+    {
+        $this->consenti($request, $tenant);
+
+        return view('magazzino.prodotto', ['t' => $tenant, 'p' => new ProdottoMagazzino(['codice' => Str::limit((string) $request->query('codice', ''), 80, '') ?: null, 'trovabile' => true]), 'movimenti' => collect(), 'cercato' => 0, 'vetrina' => Magazzino::vetrinaAttiva($tenant)]);
+    }
+
+    public function salva(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if (ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->count() >= Magazzino::limite($tenant)) {
+            return back()->withInput()->withErrors(['nome' => 'Avete raggiunto i '.number_format(Magazzino::limite($tenant), 0, ',', '.').' prodotti del vostro piano. Con Premium arrivate a '.number_format(Magazzino::LIMITE_PREMIUM, 0, ',', '.').'.']);
+        }
+        $d = $this->dati($request, $tenant);
+        $quantita = $d['quantita'] ?? null;
+        $p = ProdottoMagazzino::create(['tenant_id' => $tenant->id, 'quantita' => $quantita] + $d);
+        if ($quantita) {
+            MovimentoMagazzino::create(['prodotto_id' => $p->id, 'tenant_id' => $tenant->id, 'variazione' => $quantita, 'quantita_dopo' => $quantita, 'nota' => 'Primo carico', 'chi' => $this->chi($request)]);
+        }
+        $this->foto($request, $tenant, $p);
+
+        return redirect()->route('magazzino.modifica', [$tenant, $p])->with('ok', 'Prodotto salvato.');
+    }
+
+    public function modifica(Request $request, Tenant $tenant, ProdottoMagazzino $prodotto): View
+    {
+        $this->consenti($request, $tenant, $prodotto);
+
+        return view('magazzino.prodotto', [
+            't' => $tenant,
+            'p' => $prodotto,
+            'movimenti' => $prodotto->movimenti()->limit(30)->get(),
+            'cercato' => DB::table('prodotti_cercati')->where('prodotto_id', $prodotto->id)->where('created_at', '>=', now()->subDays(30))->count(),
+            'vetrina' => Magazzino::vetrinaAttiva($tenant),
+        ]);
+    }
+
+    public function aggiorna(Request $request, Tenant $tenant, ProdottoMagazzino $prodotto): RedirectResponse
+    {
+        $this->consenti($request, $tenant, $prodotto);
+        $d = $this->dati($request, $tenant, $prodotto);
+        $quantita = array_key_exists('quantita', $d) ? $d['quantita'] : $prodotto->quantita;
+        unset($d['quantita']);
+        $prodotto->fill($d)->save();
+        if ($quantita !== null && $quantita !== $prodotto->quantita) {
+            $prodotto->muovi($quantita - (int) $prodotto->quantita, 'Correzione', $this->chi($request));
+        }
+        if ($request->boolean('togli_foto') && $prodotto->foto) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($prodotto->foto);
+            $prodotto->update(['foto' => null]);
+        }
+        $this->foto($request, $tenant, $prodotto);
+
+        return redirect()->route('magazzino.modifica', [$tenant, $prodotto])->with('ok', 'Modifiche salvate.');
+    }
+
+    /** +1 / −1 (o un numero) con una nota facoltativa: carico o scarico. */
+    public function muovi(Request $request, Tenant $tenant, ProdottoMagazzino $prodotto): RedirectResponse
+    {
+        $this->consenti($request, $tenant, $prodotto);
+        $d = $request->validate(['variazione' => ['required', 'integer', 'between:-100000,100000', 'not_in:0'], 'nota' => ['nullable', 'string', 'max:120']]);
+        $prodotto->muovi((int) $d['variazione'], $d['nota'] ?? null, $this->chi($request));
+        $msg = $prodotto->daRiordinare() ? 'Fatto. Attenzione: è sotto la scorta minima, da riordinare.' : 'Fatto: ora ne avete '.$prodotto->quantita.'.';
+
+        return back()->with('ok', $msg);
+    }
+
+    public function interruttore(Request $request, Tenant $tenant, ProdottoMagazzino $prodotto, string $quale): RedirectResponse
+    {
+        $this->consenti($request, $tenant, $prodotto);
+        if ($quale === 'in_vetrina' && ! $prodotto->in_vetrina && ! Magazzino::vetrinaAttiva($tenant)) {
+            return back()->withErrors(['vetrina' => 'La vetrina pubblica non è ancora attiva: è compresa in Premium, oppure chiedetecela.']);
+        }
+        $prodotto->update([$quale => ! $prodotto->{$quale}]);
+
+        return back()->with('ok', match ($quale) {
+            'trovabile' => $prodotto->trovabile ? 'Ora chi lo cerca nel paese vi trova.' : 'Nascosto: la ricerca non lo trova più.',
+            default => $prodotto->in_vetrina ? 'Messo in vetrina.' : 'Tolto dalla vetrina.',
+        });
+    }
+
+    public function togli(Request $request, Tenant $tenant, ProdottoMagazzino $prodotto): RedirectResponse
+    {
+        $this->consenti($request, $tenant, $prodotto);
+        $prodotto->delete();
+
+        return redirect()->route('magazzino.index', $tenant)->with('ok', 'Prodotto tolto dal magazzino.');
+    }
+
+    public function scansiona(Request $request, Tenant $tenant): View
+    {
+        $this->consenti($request, $tenant);
+
+        return view('magazzino.scansiona', ['t' => $tenant]);
+    }
+
+    /** Dopo la scansione (o il codice scritto a mano): il prodotto se c'è, altrimenti «nuovo» col codice già scritto. */
+    public function codice(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        $codice = Str::limit(trim((string) $request->query('c', '')), 80, '');
+        if ($codice === '') {
+            return redirect()->route('magazzino.scansiona', $tenant);
+        }
+        $p = ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->where('codice', $codice)->first();
+
+        return $p ? redirect()->route('magazzino.modifica', [$tenant, $p])
+            : redirect()->route('magazzino.nuovo', [$tenant, 'codice' => $codice])->with('ok', 'Codice nuovo: scrivete il nome e salvate.');
+    }
+
+    public function esporta(Request $request, Tenant $tenant, string $formato): StreamedResponse|BinaryFileResponse
+    {
+        $this->consenti($request, $tenant);
+        $righe = [Magazzino::INTESTAZIONI];
+        ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->orderBy('nome')->each(function (ProdottoMagazzino $p) use (&$righe) {
+            $righe[] = [$p->codice, $p->nome, $p->categoria, $p->prezzo_centesimi === null ? null : round($p->prezzo_centesimi / 100, 2), $p->quantita, $p->scorta_minima, $p->descrizione];
+        });
+
+        return $this->scarica($righe, 'magazzino-'.$tenant->slug.'-'.now()->format('Y-m-d'), $formato);
+    }
+
+    /** Modello Excel vuoto per settore: le colonne giuste e una riga d'esempio da cancellare. */
+    public function modello(Request $request, Tenant $tenant, string $settore): StreamedResponse|BinaryFileResponse
+    {
+        $this->consenti($request, $tenant);
+        [$nome, $categorie] = Magazzino::MODELLI[$settore] ?? abort(404);
+        $righe = [Magazzino::INTESTAZIONI, ['ESEMPIO-1', 'Esempio: scrivete qui il nome del prodotto (cancellate questa riga)', $categorie[0], null, null, null, null]];
+
+        return $this->scarica($righe, 'modello-magazzino-'.$settore, 'xlsx');
+    }
+
+    public function importa(Request $request, Tenant $tenant): View|RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        $request->validate(['file' => ['required', 'file', 'max:10240']], ['file.max' => 'Il file è troppo grande (massimo 10 MB).']);
+        $file = $request->file('file');
+        try {
+            $righe = ListinoFile::leggi($file->getRealPath(), $file->getClientOriginalName());
+        } catch (RuntimeException $e) {
+            return back()->withErrors(['file' => $e->getMessage()]);
+        }
+        if (count($righe) < 2) {
+            return back()->withErrors(['file' => 'Il file sembra vuoto.']);
+        }
+        $token = Str::random(32);
+        Cache::put('listino:'.$tenant->id.':'.$token, $righe, now()->addMinutes(30));
+
+        return view('scheda.prodotti', [
+            't' => $tenant,
+            'righe' => $righe,
+            'mappa' => ListinoFile::indovinaColonne($righe[0]),
+            'token' => $token,
+            'azione' => route('magazzino.importa.conferma', $tenant),
+            'indietro' => route('magazzino.index', $tenant),
+        ]);
+    }
+
+    public function confermaImporta(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        $d = $request->validate(['token' => ['required', 'alpha_num', 'size:32'], 'mappa' => ['array'], 'intestazione' => ['nullable', 'boolean']]);
+        $righe = Cache::pull('listino:'.$tenant->id.':'.$d['token']);
+        if (! $righe) {
+            return redirect()->route('magazzino.index', $tenant)->withErrors(['file' => 'Il caricamento è scaduto: caricate di nuovo il file.']);
+        }
+        $mappa = [];
+        foreach (array_keys(ListinoFile::CAMPI) as $c) {
+            $v = $d['mappa'][$c] ?? '';
+            $mappa[$c] = $v === '' || $v === null ? null : (int) $v;
+        }
+        if ($mappa['nome'] === null) {
+            return redirect()->route('magazzino.index', $tenant)->withErrors(['file' => 'Scegliete quale colonna è il nome del prodotto.']);
+        }
+        $e = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa, $this->chi($request));
+
+        return redirect()->route('magazzino.index', $tenant)->with('ok', Magazzino::esito($e));
+    }
+
+    /** Solo Max: accende o spegne la vetrina pubblica (dopo l'avvio «Vetrina e Google»). */
+    public function attivaVetrina(Request $request, Tenant $tenant): RedirectResponse
+    {
+        abort_unless($request->user()?->isSuperAdmin(), 403);
+        $settings = $tenant->settings ?? [];
+        $settings['vetrina'] = ! ($settings['vetrina'] ?? false);
+        $tenant->forceFill(['settings' => $settings])->save();
+
+        return back()->with('ok', $settings['vetrina'] ? 'Vetrina accesa.' : 'Vetrina spenta.');
+    }
+
+    private function consenti(Request $request, Tenant $tenant, ?ProdottoMagazzino $prodotto = null): void
+    {
+        abort_if($tenant->type === 'privato', 404);
+        abort_if($prodotto && $prodotto->tenant_id !== $tenant->id, 404);
+        $user = $request->user();
+        $ok = ($user && ($user->isSuperAdmin() || $user->belongsToTenant($tenant))) || $request->session()->get('magazzino.'.$tenant->id) === true;
+        abort_unless($ok, 403, 'Aprite il magazzino dalla vostra app inm35.it o dal link personale della scheda.');
+    }
+
+    private function chi(Request $request): string
+    {
+        return $request->user()?->name ?? 'Link della scheda';
+    }
+
+    private function dati(Request $request, Tenant $tenant, ?ProdottoMagazzino $p = null): array
+    {
+        $d = $request->validate([
+            'nome' => ['required', 'string', 'min:2', 'max:250'],
+            'codice' => ['nullable', 'string', 'max:80'],
+            'categoria' => ['nullable', 'string', 'max:120'],
+            'prezzo' => ['nullable', 'string', 'max:20'],
+            'quantita' => ['nullable', 'integer', 'min:0', 'max:10000000'],
+            'scorta_minima' => ['nullable', 'integer', 'min:0', 'max:10000000'],
+            'descrizione' => ['nullable', 'string', 'max:2000'],
+            'foto' => ['nullable', 'image', 'max:6144'],
+        ], ['foto.image' => 'La foto deve essere un\'immagine (JPG, PNG, WebP).', 'foto.max' => 'La foto è troppo grande (massimo 6 MB).']);
+
+        $codice = isset($d['codice']) ? trim($d['codice']) : null;
+        if ($codice && ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->where('codice', $codice)->when($p, fn ($q) => $q->where('id', '!=', $p->id))->exists()) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['codice' => 'C\'è già un prodotto con questo codice.']);
+        }
+
+        $out = [
+            'nome' => trim($d['nome']),
+            'codice' => $codice ?: null,
+            'categoria' => isset($d['categoria']) ? (trim($d['categoria']) ?: null) : null,
+            'prezzo_centesimi' => isset($d['prezzo']) && $d['prezzo'] !== '' ? ListinoFile::centesimi($d['prezzo']) : null,
+            'scorta_minima' => $d['scorta_minima'] ?? null,
+            'descrizione' => $d['descrizione'] ?? null,
+        ];
+        if ($request->filled('quantita')) {
+            $out['quantita'] = (int) $d['quantita'];
+        }
+
+        return $out;
+    }
+
+    private function foto(Request $request, Tenant $tenant, ProdottoMagazzino $p): void
+    {
+        if (! $request->hasFile('foto')) {
+            return;
+        }
+        $vecchia = $p->foto;
+        $p->update(['foto' => $request->file('foto')->store('magazzino/'.$tenant->slug, 'public')]);
+        if ($vecchia) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($vecchia);
+        }
+    }
+
+    private function scarica(array $righe, string $nome, string $formato): StreamedResponse|BinaryFileResponse
+    {
+        if ($formato === 'xlsx') {
+            $percorso = tempnam(sys_get_temp_dir(), 'mag').'.xlsx';
+            XlsxScrittore::scrivi($percorso, $righe);
+
+            return response()->download($percorso, $nome.'.xlsx', ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])->deleteFileAfterSend();
+        }
+
+        // CSV con «;» e BOM: Excel italiano lo apre già in colonne
+        return response()->streamDownload(function () use ($righe) {
+            $f = fopen('php://output', 'w');
+            fwrite($f, "\xEF\xBB\xBF");
+            foreach ($righe as $r) {
+                fputcsv($f, array_map(fn ($v) => is_float($v) ? str_replace('.', ',', (string) $v) : $v, $r), ';', '"', '\\');
+            }
+            fclose($f);
+        }, $nome.'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+}

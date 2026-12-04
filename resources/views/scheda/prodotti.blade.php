@@ -42,7 +42,7 @@
                 @endforeach
             </table>
         </div>
-        <p class="m-muted m-small">Salvando, i prodotti caricati prima vengono sostituiti da questi.</p>
+        <p class="m-muted m-small">Salvando, i prodotti con lo stesso codice (o lo stesso nome) si aggiornano, quelli nuovi si aggiungono. Foto e storico restano.</p>
         <button class="m-btn" type="submit" style="width:100%;min-height:52px;margin-top:10px">Salva i prodotti</button>
     </form>
     <p><a href="{{ $indietro }}">← Torna alla scheda</a></p>

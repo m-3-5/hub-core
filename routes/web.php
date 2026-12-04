@@ -158,6 +158,26 @@ Route::middleware('signed')->controller(\App\Http\Controllers\SchedaAziendaContr
 Route::get('/ricerca/risposta/{domanda}/{risposta}', [\App\Http\Controllers\RicercaRispostaController::class, 'risposta'])
     ->whereIn('risposta', ['si', 'no'])->middleware(['signed', 'throttle:20,1'])->name('ricerca.risposta');
 // Tasto «Rinnova per 3 mesi» dell'email di avviso: link firmato, non serve entrare.
+// Magazzino 35: prodotti dal telefono (account dell'attività, Max, o chi ha aperto la scheda dal link personale)
+Route::controller(\App\Http\Controllers\MagazzinoController::class)->prefix('magazzino/{tenant}')->name('magazzino.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/nuovo', 'nuovo')->name('nuovo');
+    Route::post('/', 'salva')->middleware('throttle:60,1')->name('salva');
+    Route::get('/scansiona', 'scansiona')->name('scansiona');
+    Route::get('/codice', 'codice')->name('codice');
+    Route::get('/esporta/{formato}', 'esporta')->whereIn('formato', ['csv', 'xlsx'])->name('esporta');
+    Route::get('/modello/{settore}', 'modello')->where('settore', '[a-z]+')->name('modello');
+    Route::post('/importa', 'importa')->middleware('throttle:10,10')->name('importa');
+    Route::post('/importa/conferma', 'confermaImporta')->middleware('throttle:10,10')->name('importa.conferma');
+    Route::post('/vetrina', 'attivaVetrina')->middleware('auth')->name('vetrina');
+    Route::get('/{prodotto}', 'modifica')->whereNumber('prodotto')->name('modifica');
+    Route::put('/{prodotto}', 'aggiorna')->whereNumber('prodotto')->middleware('throttle:60,1')->name('aggiorna');
+    Route::post('/{prodotto}/muovi', 'muovi')->whereNumber('prodotto')->middleware('throttle:120,1')->name('muovi');
+    Route::post('/{prodotto}/interruttore/{quale}', 'interruttore')->whereNumber('prodotto')->whereIn('quale', ['trovabile', 'in_vetrina'])->name('interruttore');
+    Route::delete('/{prodotto}', 'togli')->whereNumber('prodotto')->name('togli');
+});
+Route::get('/vetrina/{tenant}', [\App\Http\Controllers\VetrinaController::class, 'show'])->name('vetrina.show');
+
 Route::get('/annunci/{classifiedAd}/rinnova-subito', [\App\Http\Controllers\PrivateAdController::class, 'renewFromLink'])->middleware(['signed', 'throttle:20,1'])->name('classifieds.renew-link');
 Route::middleware('auth')->group(function () {
     Route::get('/annunci/miei', [\App\Http\Controllers\PrivateAdController::class, 'mine'])->name('classifieds.private.mine');
