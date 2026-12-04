@@ -74,6 +74,22 @@
                 <input readonly value="{{ $link }}" onclick="this.select()" style="width:100%;min-height:44px;margin:6px 0;padding:8px;border:1px solid #d9d9e3;border-radius:10px;font-size:.8rem">
                 <a class="btn" href="{{ $link }}" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center">Apri la scheda</a>
                 <span style="color:#666">· {{ $t->mestiere ? count((array) $t->servizi).' servizi spuntati' : 'mestiere non scelto' }} · {{ $prodotti[$t->id] ?? 0 }} prodotti</span>
+                @php
+                    // Invito pronto: lo manda Max, uno per volta, dal suo WhatsApp o dalla sua email (qui non parte niente)
+                    $invito = \App\Support\Magazzino::invito($t, $link);
+                    $telInvito = preg_replace('/\D+/', '', (string) $t->phone);
+                    $telInvito = $telInvito && ! str_starts_with($telInvito, '39') && strlen($telInvito) <= 11 ? '39'.$telInvito : $telInvito;
+                    $mailInvito = $t->users->first()?->email ?? $t->email ?? null;
+                @endphp
+                <details style="margin-top:8px">
+                    <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">✉️ Invito pronto (lo mandi tu)</summary>
+                    <textarea readonly rows="7" onclick="this.select()" style="{{ $campo }};font-size:.85rem">{{ $invito }}</textarea>
+                    <span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+                        @if ($telInvito)<a class="btn" href="https://wa.me/{{ $telInvito }}?text={{ rawurlencode($invito) }}" target="_blank" rel="noopener" style="min-height:48px;display:inline-flex;align-items:center">Apri WhatsApp</a>@endif
+                        @if ($mailInvito)<a class="btn" href="mailto:{{ $mailInvito }}?subject={{ rawurlencode('La vostra scheda gratuita nella ricerca del paese') }}&body={{ rawurlencode($invito) }}" style="min-height:48px;display:inline-flex;align-items:center">Apri email</a>@endif
+                    </span>
+                    <small style="color:#666">Si apre il tuo WhatsApp o la tua email col testo già scritto: controlli e premi tu «Invia».</small>
+                </details>
             </div>
             <form method="POST" action="{{ route('admin.schede-ricerca.update', $t) }}">@csrf @method('PUT')
                 <label style="{{ $lab }}">Comune</label><input name="comune" value="{{ $t->comune }}" maxlength="80" required style="{{ $campo }}">

@@ -50,4 +50,24 @@ class Magazzino
 
         return $t;
     }
+
+    /** Testo dell'invito alla scheda (bozza: la manda Max). Per O.M.A. e tutti: niente parole come «acconto» o «contratto». */
+    public static function invito(Tenant $t, string $link): string
+    {
+        $ente = $t->type === 'ente';
+        $dove = $t->comune ? ' a '.$t->comune : ' nel vostro paese';
+
+        return 'Buongiorno '.$t->name.",
+"
+            .'sono Massimo Castronuovo di M 3.5 (piramide35.com e inm35.it). Abbiamo preparato '.($ente ? 'la scheda del vostro ente' : 'la vostra scheda').' gratuita nella ricerca del paese: '
+            .'chi cerca'.$dove.' un servizio o un prodotto che avete trova voi, con i vostri contatti.'."
+
+"
+            .'Da questo link, senza password, potete spuntare cosa fate e i comuni dove lavorate'.($ente ? '' : ' e, se avete un negozio, tenere i prodotti dal telefono (anche da Excel)').":
+"
+            .$link."
+
+"
+            .'Per qualsiasi cosa rispondete pure qui. Grazie!';
+    }
 }

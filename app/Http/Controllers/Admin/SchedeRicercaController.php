@@ -24,7 +24,7 @@ class SchedeRicercaController extends Controller
         abort_unless($request->user()->isSuperAdmin(), 403);
 
         return view('admin.schede-ricerca.index', [
-            'schede' => Tenant::query()->where('type', '!=', 'privato')->withCount('users')
+            'schede' => Tenant::query()->where('type', '!=', 'privato')->withCount('users')->with('users:id,email')
                 ->orderByRaw('comune IS NULL')->orderBy('comune')->orderBy('name')->get(),
             'domandeAccese' => Impostazioni::domandeAziende(),
             'ricerche' => RichiestaRicerca::query()->latest()->limit(15)->get(),

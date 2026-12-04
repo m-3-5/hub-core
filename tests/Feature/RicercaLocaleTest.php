@@ -162,6 +162,11 @@ class RicercaLocaleTest extends TestCase
         $this->put(route('admin.schede-ricerca.update', $t), ['comune' => 'Colobraro', 'settore' => 'Infissi', 'cosa_facciamo' => 'finestre, porte'])->assertRedirect();
         $this->cerca(['q' => 'porte', 'comune' => 'Colobraro', 'salva' => false])->assertJsonPath('attivita.0.nome', 'IFLEM');
 
+        // Invito pronto da mandare a mano (WhatsApp col testo già scritto): niente parte da solo
+        $t->update(['phone' => '0835 123456']);
+        $this->get(route('admin.schede-ricerca.index'))->assertSee('Invito pronto')->assertSee('wa.me/390835123456?text=Buongiorno%20IFLEM', false)
+            ->assertSee('chi cerca a Colobraro');
+
         $altro = User::factory()->create();
         $this->actingAs($altro)->get(route('admin.schede-ricerca.index'))->assertForbidden();
     }
