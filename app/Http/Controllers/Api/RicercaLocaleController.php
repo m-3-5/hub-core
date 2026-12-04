@@ -69,6 +69,21 @@ class RicercaLocaleController extends Controller
         return response()->json($risposta);
     }
 
+    /**
+     * POST /api/annunci-condivisi/azienda (firmata): chi vuole offrire da piramide35 è già un'azienda iscritta?
+     * piramide35 manda solo l'email verificata di chi è entrato. Se sì, il link personale alla sua scheda (60 giorni).
+     */
+    public function azienda(Request $request): JsonResponse
+    {
+        $email = Str::lower(trim((string) $request->validate(['email' => ['required', 'email', 'max:190']])['email']));
+        $utente = \App\Models\User::whereRaw('LOWER(email) = ?', [$email])->first();
+        $tenant = $utente?->tenants()->where('type', '!=', 'privato')->orderBy('tenants.id')->first();
+
+        return response()->json($tenant
+            ? ['trovata' => true, 'nome' => $tenant->name, 'link' => \App\Http\Controllers\SchedaAziendaController::link($tenant)]
+            : ['trovata' => false, 'registrati' => route('registration.create', ['ref' => 'piramide35'])]);
+    }
+
     /** @return array<int, string> nomi delle aziende a cui è partita la domanda */
     private function chiediAlleAziende(RichiestaRicerca $richiesta): array
     {

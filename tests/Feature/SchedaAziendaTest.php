@@ -157,4 +157,24 @@ class SchedaAziendaTest extends TestCase
         $this->post(route('admin.schede-ricerca.mestiere', ['fotografo', 'approva']))->assertRedirect();
         $this->assertSame('approvato', DB::table('mestieri_proposti')->where('chiave', 'fotografo')->value('stato'));
     }
+
+    public function test_piramide35_riconosce_l_azienda_gia_iscritta(): void
+    {
+        $t = $this->azienda(['comune' => 'Senise']);
+        $firma = function (array $body) {
+            $json = json_encode($body);
+            $ts = (string) time();
+
+            return $this->call('POST', '/api/annunci-condivisi/azienda', [], [], [], [
+                'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json',
+                'HTTP_X_HUB_TIMESTAMP' => $ts, 'HTTP_X_HUB_SIGNATURE' => 'sha256='.hash_hmac('sha256', $ts.'.'.$json, self::SECRET),
+            ], $json);
+        };
+
+        $link = $firma(['email' => 'ROSSI@example.com'])->assertOk()->assertJsonPath('trovata', true)->assertJsonPath('nome', 'Elettrica Rossi')->json('link');
+        $this->get($link)->assertOk()->assertSee('Elettrica Rossi');
+        $firma(['email' => 'nessuno@example.com'])->assertJsonPath('trovata', false)->assertJsonPath('registrati', route('registration.create', ['ref' => 'piramide35']));
+        $this->postJson('/api/annunci-condivisi/azienda', ['email' => 'rossi@example.com'])->assertStatus(401);
+        $this->assertNotNull($t);
+    }
 }

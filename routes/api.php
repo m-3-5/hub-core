@@ -29,6 +29,7 @@ Route::prefix('annunci-condivisi')->name('api.shared-ads.')
         Route::post('rinnova', 'renew')->name('renew');
         Route::post('togli', 'remove')->name('remove');
         Route::post('contatto', 'contact')->name('contact');
+        Route::post('azienda', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'azienda'])->name('company');
         Route::post('cerca', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'cerca'])->name('search');
     });
 
