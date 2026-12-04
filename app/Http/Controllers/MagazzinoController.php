@@ -222,6 +222,7 @@ class MagazzinoController extends Controller
             'token' => $token,
             'azione' => route('magazzino.importa.conferma', $tenant),
             'indietro' => route('magazzino.index', $tenant),
+            'indietroTesto' => 'Torna al magazzino',
         ]);
     }
 
