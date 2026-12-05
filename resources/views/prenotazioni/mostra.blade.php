@@ -17,7 +17,7 @@
 <main class="m-wrap">
     <p style="margin:0 0 8px"><a href="{{ route('magazzino.prenotazioni', $t) }}" style="display:inline-flex;align-items:center;min-height:48px">← Prenotazioni</a></p>
     <h1 style="font-size:1.25rem;margin:0">🛒 {{ $p->quantita }} × {{ $p->prodotto_nome }}</h1>
-    <p class="m-muted" style="margin:4px 0">{{ $p->cliente_nome ?: 'Cliente' }} · {{ $p->cliente_email }}{{ $p->comune ? ' · '.$p->comune : '' }} · {{ $p->created_at->format('d/m/Y H:i') }}</p>
+    <p class="m-muted" style="margin:4px 0">{{ $p->cliente_nome ?: 'Cliente' }} · {{ $p->cliente_email }}{{ $p->comune ? ' · '.$p->comune : '' }} · {{ $p->created_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}</p>
     <p style="margin:4px 0"><strong>{{ $p->statoTesto() }}</strong>@if ($p->prodotto) · in magazzino: {{ $p->prodotto->quantita ?? '—' }} pezzi @endif</p>
     @if (session('ok'))<p class="m-ok">{{ session('ok') }}</p>@endif
     @if ($errors->any())<p class="mg-err">{{ $errors->first() }}</p>@endif
@@ -45,7 +45,7 @@
         @else
             <ul class="pr-chat">
                 @foreach ($p->messaggi as $m)
-                    <li class="{{ $m->da === 'azienda' ? 'az' : ($m->da === 'max' ? 'max' : '') }}">{{ $m->testo }}<small>{{ ['cliente' => 'Cliente', 'azienda' => $t->name, 'max' => 'M 3.5 (Max)'][$m->da] ?? $m->da }} · {{ $m->created_at?->format('d/m H:i') }}</small></li>
+                    <li class="{{ $m->da === 'azienda' ? 'az' : ($m->da === 'max' ? 'max' : '') }}">{{ $m->testo }}<small>{{ ['cliente' => 'Cliente', 'azienda' => $t->name, 'max' => 'M 3.5 (Max)'][$m->da] ?? $m->da }} · {{ $m->created_at?->timezone('Europe/Rome')->format('d/m H:i') }}</small></li>
                 @endforeach
             </ul>
         @endif

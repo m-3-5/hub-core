@@ -21,7 +21,7 @@
             @foreach ($prenotazioni as $p)
                 <li><a class="mg-p" style="grid-template-columns:minmax(0,1fr) auto" href="{{ route('prenotazione.mostra', $p) }}">
                     <span style="min-width:0"><b>{{ $p->tenant?->name }} · {{ $p->quantita }} × {{ $p->prodotto_nome }}</b>
-                        <small>{{ $p->cliente_email }}{{ $p->comune ? ' · '.$p->comune : '' }} · {{ $p->messaggi_count }} messaggi · {{ $p->updated_at->format('d/m H:i') }}</small></span>
+                        <small>{{ $p->cliente_email }}{{ $p->comune ? ' · '.$p->comune : '' }} · {{ $p->messaggi_count }} messaggi · {{ $p->updated_at->timezone('Europe/Rome')->format('d/m H:i') }}</small></span>
                     <span class="mg-q {{ $p->stato === 'in_attesa' ? 'mg-q--basso' : '' }}" style="font-size:.85rem">{{ $p->statoTesto() }}</span>
                 </a></li>
             @endforeach
