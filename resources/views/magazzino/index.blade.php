@@ -35,6 +35,7 @@
         @endif
     </div>
 
+    <a class="mg-b {{ $daRispondere ? 'mg-b--pieno' : '' }}" style="margin-bottom:12px" href="{{ route('magazzino.prenotazioni', $t) }}">🛒 Prenotazioni{{ $daRispondere ? ' · '.$daRispondere.' da rispondere' : '' }}</a>
     @if ($riordinare > 0)
         <a class="mg-b mg-b--rosso" style="margin-bottom:12px" href="{{ route('magazzino.index', [$t, 'filtro' => 'riordinare']) }}">⚠️ {{ $riordinare }} {{ $riordinare === 1 ? 'prodotto da riordinare' : 'prodotti da riordinare' }}</a>
     @endif
@@ -112,5 +113,6 @@
         @endif
     </div>
 </main>
+@include('magazzino._aiuto', ['pagina' => 'elenco'])
 </body>
 </html>

@@ -47,5 +47,6 @@
     </form>
     <p><a href="{{ $indietro }}" style="display:inline-flex;align-items:center;min-height:48px">← {{ $indietroTesto ?? 'Torna alla scheda' }}</a></p>
 </main>
+@includeWhen(str_contains($azione, 'magazzino'), 'magazzino._aiuto', ['pagina' => 'importa'])
 </body>
 </html>

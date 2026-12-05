@@ -106,5 +106,6 @@
         </form>
     @endunless
 </main>
+@include('magazzino._aiuto', ['pagina' => 'prodotto'])
 </body>
 </html>

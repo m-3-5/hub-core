@@ -31,6 +31,12 @@ Route::prefix('annunci-condivisi')->name('api.shared-ads.')
         Route::post('contatto', 'contact')->name('contact');
         Route::post('azienda', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'azienda'])->name('company');
         Route::post('cerca', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'cerca'])->name('search');
+        // Prenotazioni dalla ricerca nel paese (proposta d'acquisto + chat)
+        Route::post('prenota', [\App\Http\Controllers\Api\PrenotazioniApiController::class, 'prenota'])->name('booking.store');
+        Route::post('prenotazioni', [\App\Http\Controllers\Api\PrenotazioniApiController::class, 'mie'])->name('booking.mine');
+        Route::post('prenotazione', [\App\Http\Controllers\Api\PrenotazioniApiController::class, 'una'])->name('booking.show');
+        Route::post('prenotazione/scrivi', [\App\Http\Controllers\Api\PrenotazioniApiController::class, 'scrivi'])->name('booking.write');
+        Route::post('prenotazione/annulla', [\App\Http\Controllers\Api\PrenotazioniApiController::class, 'annulla'])->name('booking.cancel');
     });
 
 // Avvisi di Meta sui nuovi post delle pagine collegate (verifica + post firmati).

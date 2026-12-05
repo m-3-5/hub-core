@@ -31,6 +31,7 @@
         <button class="mg-b" type="submit" style="width:100%;margin-top:8px">Cerca il codice</button>
     </form>
 </main>
+@include('magazzino._aiuto', ['pagina' => 'scansiona'])
 <script>
 (function () {
     var cam = document.querySelector('[data-cam]'), video = cam.querySelector('video'), stato = document.querySelector('[data-stato]');

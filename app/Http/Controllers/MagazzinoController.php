@@ -65,7 +65,14 @@ class MagazzinoController extends Controller
                 ->where('prodotti_cercati.tenant_id', $tenant->id)->where('prodotti_cercati.created_at', '>=', $da)
                 ->selectRaw('prodotti_ricerca.nome, count(*) as n')->groupBy('prodotti_ricerca.nome')->orderByDesc('n')->limit(5)->get(),
             'max' => (bool) $request->user()?->isSuperAdmin(),
+            'daRispondere' => \App\Models\Prenotazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')->count(),
         ]);
+    }
+
+    /** Guida completa (pubblica), nella lingua scelta. */
+    public function guida(Request $request): View
+    {
+        return view('magazzino.guida', ['lingua' => \App\Support\AiutoMagazzino::lingua($request)]);
     }
 
     public function nuovo(Request $request, Tenant $tenant): View

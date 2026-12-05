@@ -76,6 +76,8 @@ class RicercaLocale
                     'telefono' => $t->phone,
                     'sito' => $t->website,
                     'cosa' => $cosa,
+                    // Il prodotto del magazzino trovato: si può mettere nei desideri o prenotare
+                    'prodotto_id' => self::$ultimoProdotto,
                 ];
             }
             if (count($attivita) >= 8) {

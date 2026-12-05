@@ -164,6 +164,7 @@ Route::controller(\App\Http\Controllers\MagazzinoController::class)->prefix('mag
     Route::get('/nuovo', 'nuovo')->name('nuovo');
     Route::post('/', 'salva')->middleware('throttle:60,1')->name('salva');
     Route::get('/scansiona', 'scansiona')->name('scansiona');
+    Route::get('/prenotazioni', [\App\Http\Controllers\PrenotazioneController::class, 'elenco'])->name('prenotazioni');
     Route::get('/codice', 'codice')->name('codice');
     Route::get('/esporta/{formato}', 'esporta')->whereIn('formato', ['csv', 'xlsx'])->name('esporta');
     Route::get('/modello/{settore}', 'modello')->where('settore', '[a-z]+')->name('modello');
@@ -175,6 +176,12 @@ Route::controller(\App\Http\Controllers\MagazzinoController::class)->prefix('mag
     Route::post('/{prodotto}/muovi', 'muovi')->whereNumber('prodotto')->middleware('throttle:120,1')->name('muovi');
     Route::post('/{prodotto}/interruttore/{quale}', 'interruttore')->whereNumber('prodotto')->whereIn('quale', ['trovabile', 'in_vetrina'])->name('interruttore');
     Route::delete('/{prodotto}', 'togli')->whereNumber('prodotto')->name('togli');
+});
+Route::get('/magazzino-guida', [\App\Http\Controllers\MagazzinoController::class, 'guida'])->name('magazzino.guida');
+Route::controller(\App\Http\Controllers\PrenotazioneController::class)->prefix('prenotazione/{prenotazione}')->name('prenotazione.')->group(function () {
+    Route::get('/', 'mostra')->name('mostra');
+    Route::post('/rispondi', 'rispondi')->middleware('throttle:30,1')->name('rispondi');
+    Route::post('/scrivi', 'scrivi')->middleware('throttle:30,1')->name('scrivi');
 });
 Route::get('/vetrina/{tenant}', [\App\Http\Controllers\VetrinaController::class, 'show'])->name('vetrina.show');
 
@@ -292,6 +299,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/schede-ricerca/mestieri/{chiave}/{azione}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'mestiere'])->whereIn('azione', ['approva', 'scarta'])->name('schede-ricerca.mestiere');
         Route::post('/schede-ricerca/domande', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'domande'])->name('schede-ricerca.domande');
         Route::put('/schede-ricerca/{tenant}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'update'])->name('schede-ricerca.update');
+        Route::get('/prenotazioni', [\App\Http\Controllers\PrenotazioneController::class, 'admin'])->name('prenotazioni.index');
+        Route::post('/prenotazioni/email-negozi', [\App\Http\Controllers\PrenotazioneController::class, 'interruttore'])->name('prenotazioni.email');
         Route::get('/annunci-da-controllare', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'index'])->name('classified-review.index');
         Route::post('/annunci-da-controllare/{classifiedAd}/approva', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'approve'])->name('classified-review.approve');
         Route::post('/annunci-da-controllare/{classifiedAd}/rifiuta', [\App\Http\Controllers\Admin\ClassifiedReviewController::class, 'reject'])->name('classified-review.reject');

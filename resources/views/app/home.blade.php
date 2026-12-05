@@ -11,6 +11,8 @@
     $todo = [];
     if (($overview['messages_new'] ?? 0) > 0) $todo[] = ['messages', $overview['messages_new'].' '.($overview['messages_new'] === 1 ? 'messaggio nuovo' : 'messaggi nuovi'), 'Rispondi ai tuoi clienti', route('admin.customer-tickets.index', $tenant), '#e65100'];
     if (($overview['promos_draft'] ?? 0) > 0) $todo[] = ['promo', $overview['promos_draft'].' '.($overview['promos_draft'] === 1 ? 'promo in bozza' : 'promo in bozza'), 'Rivedile e pubblicale', route('admin.promos.index', $tenant), '#8b5cf6'];
+    $daRispondere = \App\Models\Prenotazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')->count();
+    if ($daRispondere > 0) $todo[] = ['orders', $daRispondere.' '.($daRispondere === 1 ? 'prenotazione da rispondere' : 'prenotazioni da rispondere'), 'Un cliente vuole comprare da voi', route('magazzino.prenotazioni', $tenant), '#0f766e'];
     $daRiordinare = \App\Models\ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->daRiordinare()->count();
     if ($daRiordinare > 0) $todo[] = ['products', $daRiordinare.' '.($daRiordinare === 1 ? 'prodotto da riordinare' : 'prodotti da riordinare'), 'Sotto la scorta minima', route('magazzino.index', [$tenant, 'filtro' => 'riordinare']), '#0f766e'];
     if (($overview['frozen_count'] ?? 0) > 0) $todo[] = ['shield', $overview['frozen_count'].' '.($overview['frozen_count'] === 1 ? 'pagamento bloccato' : 'pagamenti bloccati'), 'C\'è un problema da risolvere', route('admin.orders.index', $tenant), '#dc2626'];
