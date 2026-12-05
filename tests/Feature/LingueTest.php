@@ -201,4 +201,25 @@ class LingueTest extends TestCase
         $this->app['auth']->guard()->logout();
         $this->get(route('app.index').'?lingua=en')->assertOk()->assertSee('All services')->assertSee('Start now');
     }
+
+    public function test_le_guide_si_aprono_in_tre_lingue(): void
+    {
+        $pagine = [
+            '/guida/app' => ['Crea una promo', 'Create a promo', 'Créer une promo'],
+            '/cosa-puoi-fare' => ['Hai bisogno di aiuto?', 'Need help?', "Besoin d'aide ?"],
+            '/guida/facebook' => ['Dove va il post', 'Where the post goes', 'Où va le post'],
+            '/privacy' => ['I tuoi diritti', 'Your rights', 'Vos droits'],
+            '/condizioni-economiche' => ['Quanto costa Hub Core', 'What Hub Core costs', 'Combien coûte Hub Core'],
+            '/condizioni-acquisto' => ['Chi è chi', 'Who is who', 'Qui est qui'],
+            '/guide/pagamenti' => ['Utile a tutti', 'Useful for everyone', 'Utile à tous'],
+        ];
+        foreach (['stripe', 'paypal', 'bonifico', 'carte-e-conti-online', 'pagamenti-protetti'] as $slug) {
+            $pagine['/guide/pagamenti/'.$slug] = ['Altre guide', 'Other guides', 'Autres guides'];
+        }
+        foreach ($pagine as $url => [$it, $en, $fr]) {
+            foreach (['it' => $it, 'en' => $en, 'fr' => $fr] as $lingua => $frase) {
+                $this->get($url.'?lingua='.$lingua)->assertOk()->assertSee($frase);
+            }
+        }
+    }
 }

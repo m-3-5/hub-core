@@ -1,18 +1,18 @@
 @extends('guides.layout')
 
 @section('title', __('Cosa puoi fare con inm35.it'))
-@section('description', 'Promo, prodotti, servizi, preventivi, sito web con l\'IA, annunci e pubblicazione da Facebook: tutto dal telefono, paghi solo quello che pubblichi col credito.')
+@section('description', __('Promo, prodotti, servizi, preventivi, sito web con l\'IA, annunci e pubblicazione da Facebook: tutto dal telefono, paghi solo quello che pubblichi col credito.'))
 @section('back_url', route('welcome'))
-@section('top', 'Cosa puoi fare')
+@section('top', __('Cosa puoi fare'))
 
 {{-- Solo le funzioni ATTIVE (config/hub.php «active» => true). Quando se ne accende una nuova, aggiungila qui e in guides/app.blade.php.
      Promemoria completo: docs/FUNZIONI-INM35.md --}}
 @section('content')
-<h1>Cosa puoi fare con inm35.it</h1>
-<p class="lead">Un'app sola per far conoscere la tua attività. Dal telefono, in pochi minuti.</p>
+<h1>{{ __('Cosa puoi fare con inm35.it') }}</h1>
+<p class="lead">{{ __('Un\'app sola per far conoscere la tua attività. Dal telefono, in pochi minuti.') }}</p>
 
-<p><a class="btn-main" href="{{ route('app.index') }}">📲 Scarica l'app</a> <a class="btn-ghost" href="{{ route('guides.app') }}">📖 Guida passo passo</a></p>
-<p class="small">Sul telefono apri il link e premi «Installa» (su iPhone: Condividi → «Aggiungi a Home»).</p>
+<p>{!! __('<a class="btn-main" href=":primo">📲 Scarica l\'app</a> <a class="btn-ghost" href=":secondo">📖 Guida passo passo</a>', ['primo' => e(route('app.index')), 'secondo' => e(route('guides.app'))]) !!}</p>
+<p class="small">{{ __('Sul telefono apri il link e premi «Installa» (su iPhone: Condividi → «Aggiungi a Home»).') }}</p>
 
 @php
     $features = [
@@ -39,17 +39,17 @@
     @endforeach
 </div>
 
-<h2>Quanto costa</h2>
+<h2>{{ __('Quanto costa') }}</h2>
 <div class="box ok">
-    <p>📌 <strong>Annunci: gratis.</strong> 🎯 Promo, prodotti e servizi: <strong>1 € l'uno</strong>, meno se ne pubblichi di più. 🌐 Sito: <strong>1 €</strong>.</p>
-    <p>🎁 La prima volta hai <strong>15 € di credito in regalo</strong>, una volta per titolare. Poi ricarichi da 5 € (carta, bonifico o contanti) o vinci credito ai giochi di <a href="https://piramide35.com" target="_blank" rel="noopener">piramide35.com</a>. Niente abbonamento.</p>
-    @if (\App\Support\Packages::enabled())<p>⭐ Pubblichi tantissimo? Scegli un <strong>pacchetto</strong>: Base 9 €, Premium 19 €, Business 39 € al mese con credito ricaricato, con tante pubblicazioni incluse. Lo fermi quando vuoi.</p>@endif
-    <p class="small"><a href="{{ route('pricing.show') }}">Tutti i prezzi</a></p>
+    <p>{!! __('📌 <strong>Annunci: gratis.</strong> 🎯 Promo, prodotti e servizi: <strong>1 € l\'uno</strong>, meno se ne pubblichi di più. 🌐 Sito: <strong>1 €</strong>.') !!}</p>
+    <p>{!! __('🎁 La prima volta hai <strong>15 € di credito in regalo</strong>, una volta per titolare. Poi ricarichi da 5 € (carta, bonifico o contanti) o vinci credito ai giochi di <a href="https://piramide35.com" target="_blank" rel="noopener">piramide35.com</a>. Niente abbonamento.') !!}</p>
+    @if (\App\Support\Packages::enabled())<p>{!! __('⭐ Pubblichi tantissimo? Scegli un <strong>pacchetto</strong>: Base 9 €, Premium 19 €, Business 39 € al mese con credito ricaricato, con tante pubblicazioni incluse. Lo fermi quando vuoi.') !!}</p>@endif
+    <p class="small">{!! __('<a href=":primo">Tutti i prezzi</a>', ['primo' => e(route('pricing.show'))]) !!}</p>
 </div>
 
-<h2>In arrivo</h2>
-<p class="small">🛒 Negozio online completo · 📅 Agenda e prenotazioni · 🏠 Affitti per B&amp;B · 🎁 Gift card · 💳 Card clienti</p>
+<h2>{{ __('In arrivo') }}</h2>
+<p class="small">{{ __('🛒 Negozio online completo · 📅 Agenda e prenotazioni · 🏠 Affitti per B&B · 🎁 Gift card · 💳 Card clienti') }}</p>
 
-<h2>Hai bisogno di aiuto?</h2>
-<p>Ti rispondiamo noi, con l'aiuto della nostra intelligenza artificiale: scrivi nella chat qui in basso a destra o a <a href="mailto:{{ config('company.email') }}">{{ config('company.email') }}</a>.</p>
+<h2>{{ __('Hai bisogno di aiuto?') }}</h2>
+<p>{!! __('Ti rispondiamo noi, con l\'aiuto della nostra intelligenza artificiale: scrivi nella chat qui in basso a destra o a <a href="mailto::primo">:secondo</a>.', ['primo' => e(config('company.email')), 'secondo' => e(config('company.email'))]) !!}</p>
 @endsection

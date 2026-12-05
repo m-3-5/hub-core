@@ -52,8 +52,8 @@
 <body>
 @include('layouts.partials.public-nav')
 <header class="top">
-    <a class="btn" href="@yield('back_url', route('guides.index'))" id="g-back">← Indietro</a>
-    <b>@yield('top', 'Guide')</b>
+    <a class="btn" href="@yield('back_url', route('guides.index'))" id="g-back">{{ __('← Indietro') }}</a>
+    <b>@yield('top', __('Guide'))</b>
     <a class="btn" href="{{ route('welcome') }}">🏠</a>
 </header>
 <main class="wrap">
@@ -62,8 +62,8 @@
     @include('layouts.partials.app-footer')
 </main>
 <div class="dock">
-    <a class="b" href="@yield('back_url', route('guides.index'))" id="g-back2">← Indietro</a>
-    <a class="m" href="{{ route('registration.create') }}">Registrati gratis</a>
+    <a class="b" href="@yield('back_url', route('guides.index'))" id="g-back2">{{ __('← Indietro') }}</a>
+    <a class="m" href="{{ route('registration.create') }}">{{ __('Registrati gratis') }}</a>
 </div>
 @include('partials.max-public-chat', ['autoOpen' => false, 'lift' => 72])
 <script>

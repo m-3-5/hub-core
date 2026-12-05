@@ -11,11 +11,11 @@ class GuideController extends Controller
     public static function guides(): array
     {
         return [
-            'pagamenti-protetti' => ['title' => 'Pagamenti protetti Hub Core', 'emoji' => '🛡️', 'level' => 'Consigliato', 'summary' => 'Il cliente paga tramite Hub Core e tu ricevi i soldi dopo la consegna. Compratore e venditore sono tutelati.'],
-            'stripe' => ['title' => 'Aprire un conto Stripe', 'emoji' => '💳', 'level' => 'Vendita diretta', 'summary' => 'Incassi con carta direttamente sul tuo sito, con il tuo conto Stripe.'],
-            'paypal' => ['title' => 'Aprire un conto PayPal', 'emoji' => '🅿️', 'level' => 'Vendita diretta', 'summary' => 'Ricevi pagamenti con PayPal: come aprire un conto business e cosa controllare.'],
-            'bonifico' => ['title' => 'Ricevere con bonifico', 'emoji' => '🏦', 'level' => 'Vendita diretta', 'summary' => 'Il cliente ti paga con bonifico sul tuo IBAN: come farlo in modo ordinato e sicuro.'],
-            'carte-e-conti-online' => ['title' => 'Carte prepagate e conti online', 'emoji' => '🪪', 'level' => 'Utile a tutti', 'summary' => 'Come avere un IBAN o una carta dedicata alle vendite, senza mescolare i soldi personali.'],
+            'pagamenti-protetti' => ['title' => __('Pagamenti protetti Hub Core'), 'emoji' => '🛡️', 'level' => __('Consigliato'), 'summary' => __('Il cliente paga tramite Hub Core e tu ricevi i soldi dopo la consegna. Compratore e venditore sono tutelati.')],
+            'stripe' => ['title' => __('Aprire un conto Stripe'), 'emoji' => '💳', 'level' => __('Vendita diretta'), 'summary' => __('Incassi con carta direttamente sul tuo sito, con il tuo conto Stripe.')],
+            'paypal' => ['title' => __('Aprire un conto PayPal'), 'emoji' => '🅿️', 'level' => __('Vendita diretta'), 'summary' => __('Ricevi pagamenti con PayPal: come aprire un conto business e cosa controllare.')],
+            'bonifico' => ['title' => __('Ricevere con bonifico'), 'emoji' => '🏦', 'level' => __('Vendita diretta'), 'summary' => __('Il cliente ti paga con bonifico sul tuo IBAN: come farlo in modo ordinato e sicuro.')],
+            'carte-e-conti-online' => ['title' => __('Carte prepagate e conti online'), 'emoji' => '🪪', 'level' => __('Utile a tutti'), 'summary' => __('Come avere un IBAN o una carta dedicata alle vendite, senza mescolare i soldi personali.')],
         ];
     }
 
