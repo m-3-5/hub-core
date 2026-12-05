@@ -156,7 +156,7 @@
             const res = await fetch(URL_CHAT, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF, 'X-Requested-With': 'XMLHttpRequest' },
-                body: JSON.stringify({ message: text, history: history.slice(-6) }),
+                body: JSON.stringify({ message: text, history: history.slice(-6), lingua: document.documentElement.lang }),
             });
             const data = await res.json();
             wait.remove();

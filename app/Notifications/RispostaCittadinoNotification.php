@@ -14,6 +14,9 @@ class RispostaCittadinoNotification extends Notification
     /** @return array<int, string> */
     public function via(object $notifiable): array
     {
+        // nella lingua in cui la persona ha cercato
+        $this->locale ??= \App\Support\Lingua::valida($this->domanda->richiesta->lingua);
+
         return ['mail'];
     }
 
@@ -21,18 +24,21 @@ class RispostaCittadinoNotification extends Notification
     {
         $r = $this->domanda->richiesta;
         $t = $this->domanda->tenant;
+        $sito = $r->origine === 'piramide35' ? 'piramide35.com' : 'inm35.it';
+
         $m = (new MailMessage)
-            ->subject('Trovato a '.($r->comune ?: 'zona').': «'.mb_strimwidth($r->testo, 0, 50, '…').'»')
-            ->greeting('Buone notizie!')
-            ->line('Avevi cercato «'.$r->testo.'». **'.$t->name.'**'.($t->comune ? ' ('.$t->comune.')' : '').' ci ha detto che ce l\'ha o lo fa.');
+            ->subject(__('Trovato a :zona: «:testo»', ['zona' => $r->comune ?: __('zona'), 'testo' => mb_strimwidth($r->testo, 0, 50, '…')]))
+            ->greeting(__('Buone notizie!'))
+            ->line(__('Avevi cercato «:testo». **:nome**:dove ci ha detto che ce l\'ha o lo fa.', ['testo' => $r->testo, 'nome' => $t->name, 'dove' => $t->comune ? ' ('.$t->comune.')' : '']));
+
         if ($t->phone) {
-            $m->line('Telefono: '.$t->phone);
+            $m->line(__('Telefono: :n', ['n' => $t->phone]));
         }
         if ($t->website) {
-            $m->action('Vai al sito', $t->website);
+            $m->action(__('Vai al sito'), $t->website);
         }
 
-        return $m->line('Hai ricevuto questa email perché l\'hai chiesto tu cercando su '.($r->origine === 'piramide35' ? 'piramide35.com' : 'inm35.it').'.')
-            ->salutation('A presto, M 3.5 S.R.L.');
+        return $m->line(__('Hai ricevuto questa email perché l\'hai chiesto tu cercando su :sito.', ['sito' => $sito]))
+            ->salutation(__('A presto, M 3.5 S.R.L.'));
     }
 }

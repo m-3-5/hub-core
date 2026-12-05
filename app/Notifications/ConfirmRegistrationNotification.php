@@ -23,19 +23,19 @@ class ConfirmRegistrationNotification extends Notification
         $url = route('registration.confirm', ['token' => $this->pending->token]);
 
         $typeLabel = match ($this->pending->type) {
-            'privato' => 'Privato',
-            'ente' => 'Ente',
-            default => 'Azienda',
+            'privato' => __('Privato'),
+            'ente' => __('Ente'),
+            default => __('Azienda'),
         };
 
         return (new MailMessage)
-            ->subject('Conferma la tua registrazione a Hub Core')
-            ->greeting('Ciao, '.$this->pending->contact_name.'!')
-            ->line('Hai richiesto di registrare **'.$this->pending->name.'** su Hub Core come **'.$typeLabel.'**.')
-            ->line('Clicca il pulsante qui sotto per confermare il tuo indirizzo email e completare la registrazione.')
-            ->action('Conferma email', $url)
-            ->line('Il link è valido per 48 ore.')
-            ->line('Se non hai richiesto tu questa registrazione, puoi ignorare questa email.')
-            ->salutation('A presto, il team Hub Core');
+            ->subject(__('Conferma la tua registrazione a Hub Core'))
+            ->greeting(__('Ciao, :nome!', ['nome' => $this->pending->contact_name]))
+            ->line(__('Hai richiesto di registrare **:nome** su Hub Core come **:tipo**.', ['nome' => $this->pending->name, 'tipo' => $typeLabel]))
+            ->line(__('Clicca il pulsante qui sotto per confermare il tuo indirizzo email e completare la registrazione.'))
+            ->action(__('Conferma email'), $url)
+            ->line(__('Il link è valido per 48 ore.'))
+            ->line(__('Se non hai richiesto tu questa registrazione, puoi ignorare questa email.'))
+            ->salutation(__('A presto, il team Hub Core'));
     }
 }

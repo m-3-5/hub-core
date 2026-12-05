@@ -31,12 +31,12 @@ class UsageReceiptNotification extends Notification
     public static function paidWith(TenantUsageEntry $entry): string
     {
         return match (true) {
-            $entry->reason === 'gift' => 'Regalo di Hub Core',
+            $entry->reason === 'gift' => __('Regalo di Hub Core'),
             $entry->reason === 'topup' => str_replace(['Ricarica del credito (', ')'], '', $entry->description),
-            $entry->status === 'credit' => 'Credito prepagato',
-            $entry->status === 'owed' => 'Fido: da saldare con una ricarica',
-            in_array($entry->status, ['pending', 'failed'], true) => 'Carta salvata, addebito il '.$entry->bill_after?->timezone(config('app.timezone'))->format('d/m/Y'),
-            $entry->status === 'billed' => 'Carta salvata',
+            $entry->status === 'credit' => __('Credito prepagato'),
+            $entry->status === 'owed' => __('Fido: da saldare con una ricarica'),
+            in_array($entry->status, ['pending', 'failed'], true) => __('Carta salvata, addebito il :data', ['data' => $entry->bill_after?->timezone(config('app.timezone'))->format('d/m/Y')]),
+            $entry->status === 'billed' => __('Carta salvata'),
             default => '—',
         };
     }
@@ -47,20 +47,25 @@ class UsageReceiptNotification extends Notification
         $isTopUp = $this->entry->reason === 'topup';
         $date = $this->entry->created_at->timezone(config('app.timezone'))->format('d/m/Y H:i');
         $name = $notifiable->name ?? null;
+        $numero = self::number($this->entry);
 
         return (new MailMessage)
-            ->subject('Ricevuta n. '.self::number($this->entry).' — '.($isTopUp ? 'ricarica del credito' : 'acquisto').' — '.$this->tenant->name)
-            ->greeting($name ? 'Ciao, '.$name.'!' : 'Ciao!')
-            ->line($isTopUp ? 'Grazie, la ricarica è arrivata.' : 'Ecco la ricevuta di quello che hai appena attivato su Hub Core.')
-            ->line('**Ricevuta n. '.self::number($this->entry).'** del '.$date)
-            ->line('Attività: **'.$this->tenant->name.'**')
-            ->line('Descrizione: '.$this->entry->description)
-            ->line('Importo: **'.PayPerUse::euro((int) $this->entry->amount_cents).'**')
-            ->line('Pagato con: '.self::paidWith($this->entry))
-            ->line('Credito rimasto: **'.PayPerUse::euro($this->creditCents).'**'.($this->creditCents < 0 ? ' (stai usando il fido)' : ''))
-            ->action('Vedi credito e movimenti', route('admin.credit.show', $this->tenant))
-            ->line('Emessa da '.$co['name'].' · P.IVA '.$co['vat'].' · '.$co['seat']['street'].', '.$co['seat']['zip'].' '.$co['seat']['city'].' ('.$co['seat']['province'].').')
-            ->line('_Documento non fiscale. Se ti serve la fattura, scrivi a '.$co['email'].'._')
-            ->salutation('Il team Hub Core');
+            ->subject($isTopUp
+                ? __('Ricevuta n. :numero — ricarica del credito — :nome', ['numero' => $numero, 'nome' => $this->tenant->name])
+                : __('Ricevuta n. :numero — acquisto — :nome', ['numero' => $numero, 'nome' => $this->tenant->name]))
+            ->greeting($name ? __('Ciao, :nome!', ['nome' => $name]) : __('Ciao!'))
+            ->line($isTopUp ? __('Grazie, la ricarica è arrivata.') : __('Ecco la ricevuta di quello che hai appena attivato su Hub Core.'))
+            ->line(__('**Ricevuta n. :numero** del :data', ['numero' => $numero, 'data' => $date]))
+            ->line(__('Attività: **:nome**', ['nome' => $this->tenant->name]))
+            ->line(__('Descrizione: :testo', ['testo' => $this->entry->description]))
+            ->line(__('Importo: **:n**', ['n' => PayPerUse::euro((int) $this->entry->amount_cents)]))
+            ->line(__('Pagato con: :modo', ['modo' => self::paidWith($this->entry)]))
+            ->line($this->creditCents < 0
+                ? __('Credito rimasto: **:n** (stai usando il fido)', ['n' => PayPerUse::euro($this->creditCents)])
+                : __('Credito rimasto: **:n**', ['n' => PayPerUse::euro($this->creditCents)]))
+            ->action(__('Vedi credito e movimenti'), route('admin.credit.show', $this->tenant))
+            ->line(__('Emessa da :ditta · P.IVA :piva · :indirizzo.', ['ditta' => $co['name'], 'piva' => $co['vat'], 'indirizzo' => $co['seat']['street'].', '.$co['seat']['zip'].' '.$co['seat']['city'].' ('.$co['seat']['province'].')']))
+            ->line(__('_Documento non fiscale. Se ti serve la fattura, scrivi a :email._', ['email' => $co['email']]))
+            ->salutation(__('Il team Hub Core'));
     }
 }

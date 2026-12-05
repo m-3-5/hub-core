@@ -19,12 +19,14 @@ class EmailLoginLinkNotification extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        $cosa = __($this->what);
+
         return (new MailMessage)
-            ->subject('Il tuo link per '.$this->what)
-            ->greeting('Ciao!')
-            ->line('Tocca il pulsante per '.$this->what.'. Niente password.')
-            ->action('Entra', $this->url)
-            ->line('Il link vale '.EmailLogin::MINUTES.' minuti. Se non sei stato tu, ignora questa email.')
-            ->salutation('A presto, Hub Core · inm35.it');
+            ->subject(__('Il tuo link per :cosa', ['cosa' => $cosa]))
+            ->greeting(__('Ciao!'))
+            ->line(__('Tocca il pulsante per :cosa. Niente password.', ['cosa' => $cosa]))
+            ->action(__('Entra'), $this->url)
+            ->line(__('Il link vale :n minuti. Se non sei stato tu, ignora questa email.', ['n' => EmailLogin::MINUTES]))
+            ->salutation(__('A presto, Hub Core · inm35.it'));
     }
 }

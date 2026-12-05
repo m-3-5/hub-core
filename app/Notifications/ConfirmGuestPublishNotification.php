@@ -26,12 +26,12 @@ class ConfirmGuestPublishNotification extends Notification
         $url = url(route('guest.confirm-publish', ['token' => $this->token], false));
 
         return (new MailMessage)
-            ->subject('Conferma per pubblicare «'.$this->promo->title.'»')
-            ->greeting('Ci siamo quasi!')
-            ->line('Hai creato **'.$this->promo->title.'** per **'.$this->tenant->name.'** su Hub Core.')
-            ->line('Clicca qui sotto per confermare la tua email e pubblicarla davvero.')
-            ->action('Conferma e pubblica', $url)
-            ->line('Il link è valido per 48 ore. Se non hai richiesto tu questa promo, ignora pure questa email.')
-            ->salutation('A presto, il team Hub Core');
+            ->subject(__('Conferma per pubblicare «:titolo»', ['titolo' => $this->promo->title]))
+            ->greeting(__('Ci siamo quasi!'))
+            ->line(__('Hai creato **:titolo** per **:nome** su Hub Core.', ['titolo' => $this->promo->title, 'nome' => $this->tenant->name]))
+            ->line(__('Clicca qui sotto per confermare la tua email e pubblicarla davvero.'))
+            ->action(__('Conferma e pubblica'), $url)
+            ->line(__('Il link è valido per 48 ore. Se non hai richiesto tu questa promo, ignora pure questa email.'))
+            ->salutation(__('A presto, il team Hub Core'));
     }
 }

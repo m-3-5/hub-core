@@ -194,6 +194,8 @@ class RegistrationController extends Controller
             'name' => $contactName,
             'email' => $email,
             'password' => Str::random(40),
+            // email automatiche (anche quelle notturne) nella lingua in cui si è registrato
+            'lingua' => app()->getLocale() !== \App\Support\Lingua::predefinita() ? app()->getLocale() : null,
         ]);
 
         $tenant->users()->attach($user->id, ['role' => 'admin']);

@@ -314,4 +314,68 @@ class LingueTest extends TestCase
             }
         }
     }
+
+    public function test_i_consigli_della_settimana_sono_tradotti(): void
+    {
+        $tenant = Tenant::create(['name' => 'Bar Sole', 'slug' => 'bar-sole-lingue', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now(), 'subscription_status' => 'active']);
+        $tradotte = ['en' => json_decode(file_get_contents(lang_path('en.json')), true), 'fr' => json_decode(file_get_contents(lang_path('fr.json')), true)];
+
+        foreach (\App\Support\MarketingEmails::catalog($tenant) as $chiave => [$varianti]) {
+            foreach ($varianti as [$titolo, $testo]) {
+                foreach ($tradotte as $lingua => $frasi) {
+                    $this->assertArrayHasKey($titolo, $frasi, "consiglio $chiave senza titolo in $lingua");
+                    $this->assertArrayHasKey($testo, $frasi, "consiglio $chiave senza testo in $lingua");
+                }
+            }
+        }
+    }
+
+    /** @return list<string> oggetti delle email partite (mailer «array» dei test) */
+    private function oggettiEmail(): array
+    {
+        return collect(app('mailer')->getSymfonyTransport()->messages())
+            ->map(fn ($m) => $m->getOriginalMessage()->getSubject())->values()->all();
+    }
+
+    public function test_le_email_arrivano_nella_lingua_di_chi_le_riceve(): void
+    {
+        $tenant = Tenant::create(['name' => 'Boulangerie Marie', 'slug' => 'boulangerie-marie', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now(), 'subscription_status' => 'active']);
+        $francese = User::factory()->create(['lingua' => 'fr']);
+        $italiano = User::factory()->create(['lingua' => null]);
+
+        $francese->notify(new \App\Notifications\CreditOverdraftNotification($tenant, -100));
+        $italiano->notify(new \App\Notifications\CreditOverdraftNotification($tenant, -100));
+        // le email per Max restano in italiano anche se chi le riceve ha scelto un'altra lingua
+        $francese->notify(new \App\Notifications\NewTicketNotification(\App\Models\Ticket::create(['tenant_id' => $tenant->id, 'message' => 'Aide', 'status' => 'open'])));
+
+        $oggetti = $this->oggettiEmail();
+        $this->assertContains('Crédit épuisé : rechargez pour continuer — Boulangerie Marie', $oggetti);
+        $this->assertContains('Credito finito: ricarica per continuare — Boulangerie Marie', $oggetti);
+        $this->assertContains('Nuovo ticket da Boulangerie Marie — rispondi entro 24 ore', $oggetti);
+    }
+
+    public function test_chi_si_registra_in_francese_riceve_le_email_in_francese(): void
+    {
+        $this->post(route('guest.start'), ['company_name' => 'Bar Italia', 'type' => 'azienda']);
+        $this->assertNull(User::where('name', 'Bar Italia')->firstOrFail()->preferredLocale());
+
+        auth()->logout(); // l'ospite resta dentro: si riparte da capo
+        $this->post(route('guest.start').'?lingua=fr', ['company_name' => 'Chez Paul', 'type' => 'azienda']);
+        $this->assertSame('fr', User::where('name', 'Chez Paul')->firstOrFail()->preferredLocale());
+    }
+
+    public function test_la_chat_di_max_risponde_nella_lingua_della_pagina(): void
+    {
+        config(['services.gemini.api_key' => null]); // senza IA: risposta di ripiego
+
+        $this->postJson(route('max.chat'), ['message' => 'Combien ça coûte ?', 'lingua' => 'fr'])
+            ->assertOk()->assertJsonPath('reply', __('Niente abbonamento: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi 1 € l\'uno (meno se ne pubblichi di più), si pagano col credito. La prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 €.', [], 'fr'))
+            ->assertJsonPath('actions.0.label', '💶 Voir les prix');
+
+        $this->postJson(route('max.chat'), ['message' => 'How much does it cost?', 'lingua' => 'en'])
+            ->assertOk()->assertJsonPath('actions.0.label', '💶 See prices');
+
+        $this->postJson(route('max.chat'), ['message' => 'Quanto costa?', 'lingua' => 'it'])
+            ->assertOk()->assertJsonPath('actions.0.label', '💶 Vedi i prezzi');
+    }
 }

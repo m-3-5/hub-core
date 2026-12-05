@@ -26,29 +26,27 @@ class PromoContactRequestNotification extends Notification
     {
         $mail = (new MailMessage)
             ->from(config('mail.from.address'), 'Hub Core - '.$this->promo->tenant->name)
-            ->subject('Nuovo contatto da «'.$this->promo->title.'»')
-            ->greeting('Hai un nuovo messaggio!')
-            ->line('**Da:** '.$this->visitorName);
+            ->subject(__('Nuovo contatto da «:titolo»', ['titolo' => $this->promo->title]))
+            ->greeting(__('Hai un nuovo messaggio!'))
+            ->line(__('**Da:** :nome', ['nome' => $this->visitorName]));
 
         if ($this->visitorEmail) {
-            $mail->line('**Email:** '.$this->visitorEmail);
+            $mail->line(__('**Email:** :email', ['email' => $this->visitorEmail]));
         }
-
         if ($this->visitorPhone) {
-            $mail->line('**Telefono:** '.$this->visitorPhone);
+            $mail->line(__('**Telefono:** :telefono', ['telefono' => $this->visitorPhone]));
         }
 
-        $mail->line('**Messaggio:**')
+        $mail->line(__('**Messaggio:**'))
             ->line($this->message)
-            ->line('Rispondi direttamente a questa email o contatta la persona ai recapiti sopra.')
-            ->line('Puoi rivedere questo e tutti gli altri messaggi ricevuti, e segnarli come gestiti una volta risposto, nella sezione "Messaggi clienti" del tuo pannello.')
-            ->action('Vai ai messaggi clienti', route('admin.customer-tickets.index', $this->promo->tenant))
+            ->line(__('Rispondi direttamente a questa email o contatta la persona ai recapiti sopra.'))
+            ->line(__('Puoi rivedere questo e tutti gli altri messaggi ricevuti, e segnarli come gestiti una volta risposto, nella sezione "Messaggi clienti" del tuo pannello.'))
+            ->action(__('Vai ai messaggi clienti'), route('admin.customer-tickets.index', $this->promo->tenant))
             ->salutation('Hub Core');
 
         if ($this->visitorEmail) {
             $mail->replyTo($this->visitorEmail, $this->visitorName);
         }
-
         if ($monitor = config('mail.leads_monitor_email')) {
             $mail->bcc($monitor);
         }

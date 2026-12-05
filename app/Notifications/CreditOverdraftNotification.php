@@ -24,13 +24,13 @@ class CreditOverdraftNotification extends Notification
         $left = PayPerUse::overdraftCents() + $this->creditCents;
 
         return (new MailMessage)
-            ->subject('Credito finito: ricarica per continuare — '.$this->tenant->name)
-            ->greeting($name ? 'Ciao, '.$name.'!' : 'Ciao!')
-            ->line('Il credito di **'.$this->tenant->name.'** è finito. Per non fermarti abbiamo pubblicato lo stesso: stai usando il fido (credito ora **'.PayPerUse::euro($this->creditCents).'**, puoi andare avanti ancora per '.PayPerUse::euro(max(0, $left)).').')
-            ->line('Per continuare scegli tu come:')
-            ->line('• **Ricarica** da '.PayPerUse::euro(PayPerUse::topUpMinCents()).' in su con la carta (paghi subito, una volta);')
-            ->line('• **Bonifico o contanti**: scrivi a '.config('company.email').' e lo segniamo noi.')
-            ->action('Ricarica il credito', route('admin.credit.show', $this->tenant))
-            ->salutation('Il team Hub Core');
+            ->subject(__('Credito finito: ricarica per continuare — :nome', ['nome' => $this->tenant->name]))
+            ->greeting($name ? __('Ciao, :nome!', ['nome' => $name]) : __('Ciao!'))
+            ->line(__('Il credito di **:nome** è finito. Per non fermarti abbiamo pubblicato lo stesso: stai usando il fido (credito ora **:credito**, puoi andare avanti ancora per :resto).', ['nome' => $this->tenant->name, 'credito' => PayPerUse::euro($this->creditCents), 'resto' => PayPerUse::euro(max(0, $left))]))
+            ->line(__('Per continuare scegli tu come:'))
+            ->line(__('• **Ricarica** da :n in su con la carta (paghi subito, una volta);', ['n' => PayPerUse::euro(PayPerUse::topUpMinCents())]))
+            ->line(__('• **Bonifico o contanti**: scrivi a :email e lo segniamo noi.', ['email' => config('company.email')]))
+            ->action(__('Ricarica il credito'), route('admin.credit.show', $this->tenant))
+            ->salutation(__('Il team Hub Core'));
     }
 }

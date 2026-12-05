@@ -23,16 +23,16 @@ class PromoDraftToApproveNotification extends Notification
 
         $mail = (new MailMessage)
             ->from(config('mail.from.address'), 'Hub Core - '.$tenant->name)
-            ->subject('Nuova promo da approvare: '.$this->promo->title)
-            ->greeting('Nuova promo da approvare')
-            ->line('Dal tuo post '.($this->promo->importedFromLabel() ?? 'online').' abbiamo preparato una bozza: **'.$this->promo->title.'**.');
+            ->subject(__('Nuova promo da approvare: :titolo', ['titolo' => $this->promo->title]))
+            ->greeting(__('Nuova promo da approvare'))
+            ->line(__('Dal tuo post :dove abbiamo preparato una bozza: **:titolo**.', ['dove' => $this->promo->importedFromLabel() ?? 'online', 'titolo' => $this->promo->title]));
 
         if ($image = $this->promo->imageUrl()) {
             $mail->line(new HtmlString('<img src="'.e($image).'" alt="'.e($this->promo->title).'" style="max-width:100%;height:auto;border-radius:12px">'));
         }
 
-        $mail->line('Non è ancora pubblica. Aprila, controllala e premi «Approva e pubblica»; se non va bene puoi modificarla o eliminarla.')
-            ->action('Apri la promo', route('admin.promos.show', [$tenant, $this->promo]))
+        $mail->line(__('Non è ancora pubblica. Aprila, controllala e premi «Approva e pubblica»; se non va bene puoi modificarla o eliminarla.'))
+            ->action(__('Apri la promo'), route('admin.promos.show', [$tenant, $this->promo]))
             ->salutation('Hub Core');
 
         if ($monitor = config('mail.leads_monitor_email')) {

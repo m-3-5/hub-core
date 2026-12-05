@@ -20,10 +20,10 @@ class SiteRemovedNotification extends Notification
     {
         return (new MailMessage)
             ->from(config('mail.from.address'), 'Hub Core')
-            ->subject('Il sito di '.$this->tenantName.' è stato rimosso')
-            ->greeting('Sito rimosso')
-            ->line('Il sito di '.$this->tenantName.' non è più online. Motivo: '.$this->reasonLabel.'.')
-            ->line('Se vuoi ricrearlo puoi farlo quando vuoi dalla tua area: ci vogliono pochi minuti.')
+            ->subject(__('Il sito di :nome è stato rimosso', ['nome' => $this->tenantName]))
+            ->greeting(__('Sito rimosso'))
+            ->line(__('Il sito di :nome non è più online. Motivo: :motivo.', ['nome' => $this->tenantName, 'motivo' => __($this->reasonLabel)]))
+            ->line(__('Se vuoi ricrearlo puoi farlo quando vuoi dalla tua area: ci vogliono pochi minuti.'))
             ->salutation('Hub Core');
     }
 }

@@ -39,6 +39,8 @@ class GuestController extends Controller
             'name' => $validated['company_name'],
             'email' => 'guest-'.Str::uuid().'@guest.hub-core.local',
             'password' => Str::random(40),
+            // email automatiche (anche quelle notturne) nella lingua in cui si è registrato
+            'lingua' => app()->getLocale() !== \App\Support\Lingua::predefinita() ? app()->getLocale() : null,
         ]);
 
         $tenant->users()->attach($user->id, ['role' => 'admin']);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\GeminiTextClient;
+use App\Support\Lingua;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -14,6 +15,11 @@ class MaxChatController extends Controller
     public function ask(Request $request, GeminiTextClient $gemini): JsonResponse
     {
         // JSON anche in errore: la chat deve poterlo leggere (l'app rende JSON solo per /api/*).
+        // risponde nella lingua della pagina da cui si scrive (la chat la manda insieme alla domanda)
+        if ($lingua = Lingua::valida($request->input('lingua'))) {
+            app()->setLocale($lingua);
+        }
+
         $validator = Validator::make($request->all(), [
             'message' => ['required', 'string', 'max:500'],
             'history' => ['nullable', 'array', 'max:6'],
@@ -22,7 +28,7 @@ class MaxChatController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return response()->json(['ok' => false, 'reply' => 'Scrivimi una domanda breve e ti rispondo.', 'actions' => []], 422);
+            return response()->json(['ok' => false, 'reply' => __('Scrivimi una domanda breve e ti rispondo.'), 'actions' => []], 422);
         }
 
         $message = trim(strip_tags($request->string('message')->toString()));
@@ -72,10 +78,11 @@ class MaxChatController extends Controller
         $billDays = (int) config('services.hub_billing.pay_per_use.bill_after_days', 30);
         $startDays = (int) config('landing.start.trial_days', 30);
         $startMonths = (int) config('landing.start.months', 12);
+        $lingua = self::LINGUE[app()->getLocale()] ?? Lingua::disponibili()[app()->getLocale()]['nome'] ?? 'italiano';
         $web = collect(config('landing.plans'))->map(fn ($p) => $p['name'].' '.$p['price_offer'].' € in offerta (listino '.$p['price_regular'].' €)')->implode('; ');
 
         return <<<SYS
-Sei Max, l'assistente simpatico di inm35.it (Hub Core, progetto Piramide 35 a brevetto di Antonio Massimo Castronuovo, di M 3.5 S.R.L., sede legale a Senise (PZ); riceve clienti anche a {$place}, {$city}). Rispondi sempre in italiano, in modo semplice e cordiale, in massimo 3 frasi brevi, senza elenchi lunghi.
+Sei Max, l'assistente simpatico di inm35.it (Hub Core, progetto Piramide 35 a brevetto di Antonio Massimo Castronuovo, di M 3.5 S.R.L., sede legale a Senise (PZ); riceve clienti anche a {$place}, {$city}). Rispondi sempre in {$lingua} (la lingua della pagina, anche se l'utente scrive in un'altra lingua rispondi in {$lingua} salvo che chieda esplicitamente un'altra lingua), in modo semplice e cordiale, in massimo 3 frasi brevi, senza elenchi lunghi.
 Cosa sai (NON inventare altro):
 - Hub Core è un'app per creare promo e volantini con l'IA, vendere servizi e prodotti con pagamento online, pubblicare annunci di affitti e avere il proprio sito, tutto da smartphone.
 - Magazzino digitale (nell'app «Magazzino»): il negozio carica i prodotti dal telefono, anche col codice a barre o da un file del gestionale, e segna carico e scarico. Chi cerca nel paese su piramide35.com trova il prodotto, lo mette nei desideri e lo prenota; il negozio risponde e scrive al cliente dall'app. Guida: inm35.it/magazzino-guida.
@@ -89,20 +96,23 @@ Rispondi SOLO con JSON: {"reply": "testo per l'utente", "action": "register|gues
 SYS;
     }
 
-    /** Risposta di ripiego (senza IA) in base a parole chiave. */
+    /** Come si chiama ogni lingua nelle istruzioni (scritte in italiano) per l'IA. */
+    private const LINGUE = ['it' => 'italiano', 'en' => 'inglese', 'fr' => 'francese', 'es' => 'spagnolo'];
+
+    /** Risposta di ripiego (senza IA) in base a parole chiave, anche in inglese e francese. */
     private function fallback(string $message): array
     {
         $m = mb_strtolower($message);
         $has = fn (array $words) => collect($words)->contains(fn ($w) => str_contains($m, $w));
 
         return match (true) {
-            $has(['prezz', 'cost', 'quanto', 'abbonament', 'gratis', 'pagare']) => ['reply' => 'Niente abbonamento: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi 1 € l\'uno (meno se ne pubblichi di più), si pagano col credito. La prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 €.', 'action' => 'prices'],
-            $has(['registr', 'iscri', 'account', 'creare un account']) => ['reply' => 'La registrazione si fa a passi, una domanda alla volta: ci vuole circa un minuto.', 'action' => 'register'],
-            $has(['ospite', 'prova', 'provare', 'demo']) => ['reply' => 'Puoi provare subito come ospite: crei una promo e solo all\'ultimo passo ti registri con l\'email per pubblicarla.', 'action' => 'guest'],
-            $has(['paypal', 'bonifico', 'iban', 'incass', 'ricevere i soldi', 'stripe', 'vendere', 'vendo']) => ['reply' => 'Puoi ricevere i soldi con i pagamenti protetti di Hub Core oppure direttamente (Stripe, PayPal, bonifico). Nelle guide trovi come aprire i conti passo passo.', 'action' => 'guides'],
-            $has(['sito', 'web', 'app ', 'applicazione', 'vetrina']) => ['reply' => 'Realizziamo siti web e app a '.config('landing.city').': si parte con 1 € e '.(int) config('landing.start.trial_days').' giorni di prova, poi rate mensili.', 'action' => 'web'],
-            $has(['promo', 'volantino', 'offerta']) => ['reply' => 'Con Hub Core crei una promo in pochi tocchi: carichi la foto e l\'IA scrive titolo e descrizione.', 'action' => 'guest'],
-            default => ['reply' => 'Non sono sicuro di aver capito. Puoi riformulare, oppure scrivere direttamente a una persona su WhatsApp.', 'action' => 'whatsapp'],
+            $has(['prezz', 'cost', 'quanto', 'abbonament', 'gratis', 'pagare', 'price', 'how much', 'free', 'subscription', 'prix', 'combien', 'gratuit', 'abonnement', 'payer']) => ['reply' => __('Niente abbonamento: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi 1 € l\'uno (meno se ne pubblichi di più), si pagano col credito. La prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 €.'), 'action' => 'prices'],
+            $has(['registr', 'iscri', 'account', 'creare un account', 'sign up', 'inscri', 'compte']) => ['reply' => __('La registrazione si fa a passi, una domanda alla volta: ci vuole circa un minuto.'), 'action' => 'register'],
+            $has(['ospite', 'prova', 'provare', 'demo', 'guest', 'try', 'invité', 'essai', 'essayer']) => ['reply' => __('Puoi provare subito come ospite: crei una promo e solo all\'ultimo passo ti registri con l\'email per pubblicarla.'), 'action' => 'guest'],
+            $has(['paypal', 'bonifico', 'iban', 'incass', 'ricevere i soldi', 'stripe', 'vendere', 'vendo', 'get paid', 'sell', 'virement', 'vendre', 'encaisser']) => ['reply' => __('Puoi ricevere i soldi con i pagamenti protetti di Hub Core oppure direttamente (Stripe, PayPal, bonifico). Nelle guide trovi come aprire i conti passo passo.'), 'action' => 'guides'],
+            $has(['sito', 'web', 'app ', 'applicazione', 'vetrina', 'site', 'appli']) => ['reply' => __('Realizziamo siti web e app a :citta: si parte con 1 € e :giorni giorni di prova, poi rate mensili.', ['citta' => config('landing.city'), 'giorni' => (int) config('landing.start.trial_days')]), 'action' => 'web'],
+            $has(['promo', 'volantino', 'offerta', 'flyer', 'offer', 'offre']) => ['reply' => __('Con Hub Core crei una promo in pochi tocchi: carichi la foto e l\'IA scrive titolo e descrizione.'), 'action' => 'guest'],
+            default => ['reply' => __('Non sono sicuro di aver capito. Puoi riformulare, oppure scrivere direttamente a una persona su WhatsApp.'), 'action' => 'whatsapp'],
         };
     }
 
@@ -112,13 +122,13 @@ SYS;
         $wa = preg_replace('/\D+/', '', (string) config('landing.whatsapp'));
 
         return match ($action) {
-            'register' => [['label' => '📝 Registrati', 'url' => route('registration.create')]],
-            'guest' => [['label' => '👋 Prova come ospite', 'key' => 'guest']],
-            'prices' => [['label' => '💶 Vedi i prezzi', 'url' => route('pricing.show')]],
-            'web' => [['label' => '🌐 Sito web a 1 €', 'url' => route('site.start')]],
-            'promos' => [['label' => '✨ Promo attive', 'url' => route('promo.hub-archive')]],
-            'guides' => [['label' => '📖 Guide su come ricevere i soldi', 'url' => route('guides.index')]],
-            'whatsapp' => $wa ? [['label' => '💬 Scrivi su WhatsApp', 'url' => 'https://wa.me/'.$wa]] : [],
+            'register' => [['label' => __('📝 Registrati'), 'url' => route('registration.create')]],
+            'guest' => [['label' => __('👋 Prova come ospite'), 'key' => 'guest']],
+            'prices' => [['label' => __('💶 Vedi i prezzi'), 'url' => route('pricing.show')]],
+            'web' => [['label' => __('🌐 Sito web a 1 €'), 'url' => route('site.start')]],
+            'promos' => [['label' => __('✨ Promo attive'), 'url' => route('promo.hub-archive')]],
+            'guides' => [['label' => __('📖 Guide su come ricevere i soldi'), 'url' => route('guides.index')]],
+            'whatsapp' => $wa ? [['label' => __('💬 Scrivi su WhatsApp'), 'url' => 'https://wa.me/'.$wa]] : [],
             default => [],
         };
     }

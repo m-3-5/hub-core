@@ -15,13 +15,13 @@ class ResetPasswordNotification extends ResetPassword
         ], false));
 
         return (new MailMessage)
-            ->subject('Accedi a Hub Core — imposta o reimposta password')
-            ->greeting('Ciao, '.$notifiable->name.'!')
-            ->line('Hai richiesto le istruzioni per accedere a **Hub Core**.')
-            ->line('Clicca il pulsante qui sotto per impostare la tua password e accedere alla piattaforma.')
-            ->action('Imposta password e accedi', $url)
-            ->line('Il link è valido per **'.config('auth.passwords.users.expire').' minuti**.')
-            ->line('Se non hai richiesto tu questa email, puoi ignorarla in sicurezza.')
-            ->salutation('A presto, il team Hub Core');
+            ->subject(__('Accedi a Hub Core — imposta o reimposta password'))
+            ->greeting(__('Ciao, :nome!', ['nome' => $notifiable->name]))
+            ->line(__('Hai richiesto le istruzioni per accedere a **Hub Core**.'))
+            ->line(__('Clicca il pulsante qui sotto per impostare la tua password e accedere alla piattaforma.'))
+            ->action(__('Imposta password e accedi'), $url)
+            ->line(__('Il link è valido per **:n minuti**.', ['n' => config('auth.passwords.users.expire')]))
+            ->line(__('Se non hai richiesto tu questa email, puoi ignorarla in sicurezza.'))
+            ->salutation(__('A presto, il team Hub Core'));
     }
 }

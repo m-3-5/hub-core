@@ -12,8 +12,11 @@ class SiteOrderPaidNotification extends Notification
     public function __construct(private readonly SiteOrder $order) {}
 
     /** @return array<int, string> */
+    /** Email per Max: sempre in italiano. */
     public function via(object $notifiable): array
     {
+        $this->locale = 'it';
+
         return ['mail'];
     }
 

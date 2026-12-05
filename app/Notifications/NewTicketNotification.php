@@ -13,8 +13,11 @@ class NewTicketNotification extends Notification
     ) {}
 
     /** @return array<int, string> */
+    /** Email per Max: sempre in italiano. */
     public function via(object $notifiable): array
     {
+        $this->locale = 'it';
+
         return ['mail'];
     }
 
