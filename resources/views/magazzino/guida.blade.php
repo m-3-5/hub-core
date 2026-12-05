@@ -9,14 +9,14 @@
 <!DOCTYPE html>
 <html lang="{{ $lingua }}">
 <head>
-    <title>{{ $intro[0] }} · inm35.it</title>
+    <title>{{ __(':primo · inm35.it', ['primo' => $intro[0]]) }}</title>
     <meta name="description" content="{{ \Illuminate\Support\Str::limit($intro[1], 155) }}">
     @include('magazzino._testa')
 </head>
 <body>
 @include('layouts.partials.public-nav')
 <main class="m-wrap">
-    <nav class="mg-chips" aria-label="Lingua">
+    <nav class="mg-chips" aria-label="{{ __('Lingua') }}">
         @foreach (\App\Support\AiutoMagazzino::LINGUE as $k => $nome)<a class="mg-chip" aria-current="{{ $k === $lingua ? 'true' : 'false' }}" href="{{ route('magazzino.guida', ['lingua' => $k]) }}" hreflang="{{ $k }}">{{ $nome }}</a>@endforeach
     </nav>
     <h1 style="font-size:1.4rem">📘 {{ $intro[0] }}</h1>

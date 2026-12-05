@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Pagamenti — '.$tenant->name)
+@section('title', __('Pagamenti — :nome', ['nome' => $tenant->name]))
 
 @php $eur = fn (int $c) => \App\Support\PayPerUse::euro($c); @endphp
 
@@ -33,7 +33,7 @@
 </style>
 
 <div class="card cr">
-    <h1 style="margin:0 0 14px">Pagamenti</h1>
+    <h1 style="margin:0 0 14px">{{ __('Pagamenti') }}</h1>
 
     @if (session('status'))<p class="alert">{{ session('status') }}</p>@endif
     @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
@@ -43,44 +43,44 @@
         <b>{{ $eur($credit) }}</b>
         <small>
             @if ($credit < 0)
-                Credito finito: stai usando il fido ({{ $eur($overdraft + $credit) }} rimasti). Ricarica per saldare.
+                {{ __('Credito finito: stai usando il fido (:n rimasti). Ricarica per saldare.', ['n' => $eur($overdraft + $credit)]) }}
             @else
-                Il tuo credito · ogni cosa a 1 € si scala da qui
+                {{ __('Il tuo credito · ogni cosa a 1 € si scala da qui') }}
             @endif
         </small>
     </div>
 
     @if ($gameLocked > 0)
         <div class="cr-wait">
-            <p>🎮 Hai altri <strong>{{ $eur($gameLocked) }}</strong> vinti ai giochi di piramide35.com. Dei buoni dei giochi ne puoi usare {{ $eur($gameFree) }} subito: <strong>il resto si sblocca con una ricarica da {{ $eur($topUpMin) }}</strong>.</p>
+            <p>{!! __('🎮 Hai altri <strong>:primo</strong> vinti ai giochi di piramide35.com. Dei buoni dei giochi ne puoi usare :secondo subito: <strong>il resto si sblocca con una ricarica da :terzo</strong>.', ['primo' => e($eur($gameLocked)), 'secondo' => e($eur($gameFree)), 'terzo' => e($eur($topUpMin))]) !!}</p>
         </div>
     @endif
 
     @if ($pending)
         <div class="cr-wait">
-            <p>Per pubblicare <strong>«{{ $pending['title'] }}»</strong>: <strong>{{ $eur($pendingPrice) }}</strong>.</p>
+            <p>{!! __('Per pubblicare <strong>«:primo»</strong>: <strong>:secondo</strong>.', ['primo' => e($pending['title']), 'secondo' => e($eur($pendingPrice))]) !!}</p>
             @if ($canPayPending)
                 <form method="POST" action="{{ route('admin.credit.publish', $tenant) }}" style="margin-top:10px">@csrf
-                    <button class="btn cr-cta" type="submit" data-busy="Pubblico…">🚀 Pubblica ora</button>
+                    <button class="btn cr-cta" type="submit" data-busy="{{ __('Pubblico…') }}">{{ __('🚀 Pubblica ora') }}</button>
                 </form>
             @else
-                <p style="margin-top:6px">Ricarica il credito qui sotto (da {{ $eur($topUpMin) }}): poi si pubblica da solo.</p>
+                <p style="margin-top:6px">{{ __('Ricarica il credito qui sotto (da :primo): poi si pubblica da solo.', ['primo' => $eur($topUpMin)]) }}</p>
             @endif
         </div>
     @endif
 
-    @if ($welcomeDenied)<p class="cr-note">Il credito in regalo vale una volta per titolare: l'hai già avuto con un'altra attività. Se è un errore scrivi a {{ config('company.email') }}.</p>@endif
+    @if ($welcomeDenied)<p class="cr-note">{{ __('Il credito in regalo vale una volta per titolare: l\'hai già avuto con un\'altra attività. Se è un errore scrivi a :primo.', ['primo' => config('company.email')]) }}</p>@endif
 
     @if ($premiumOn)
         @php
             $premiumUntil = ! empty($premium['until']) ? \Illuminate\Support\Carbon::parse($premium['until'])->timezone(config('app.timezone'))->format('d/m/Y') : null;
             $perks = function (array $p) use ($eur) {
-                $l = ['<b>'.$p['items'].'</b> promo, prodotti e servizi al mese', 'Sito web incluso'];
-                if ($p['addons']) $l[] = 'SEO, «Fatti trovare dall\'IA» e segnalazione a Google e Bing';
-                if ($p['langs'] >= 99) $l[] = 'Tutte le lingue del sito';
-                elseif ($p['langs'] > 0) $l[] = $p['langs'].' lingue del sito';
-                if ($p['done_for_you']) $l[] = '«Lo facciamo noi»: sito e prime promo';
-                if ($p['priority']) $l[] = 'Assistenza prioritaria';
+                $l = [__('<b>:n</b> promo, prodotti e servizi al mese', ['n' => e($p['items'])]), e(__('Sito web incluso'))];
+                if ($p['addons']) $l[] = e(__('SEO, «Fatti trovare dall\'IA» e segnalazione a Google e Bing'));
+                if ($p['langs'] >= 99) $l[] = e(__('Tutte le lingue del sito'));
+                elseif ($p['langs'] > 0) $l[] = e(__(':n lingue del sito', ['n' => $p['langs']]));
+                if ($p['done_for_you']) $l[] = e(__('«Lo facciamo noi»: sito e prime promo'));
+                if ($p['priority']) $l[] = e(__('Assistenza prioritaria'));
                 return $l;
             };
         @endphp
@@ -98,126 +98,126 @@
 
         @if ($package)
             <div class="pk-on">
-                <b style="font-size:1.15rem">{{ $package['stars'] }} {{ $package['label'] }} attivo fino al {{ $premiumUntil }}</b>
-                <p style="margin:6px 0">Questo mese ti restano <b>{{ $packageItemsLeft }}</b> pubblicazioni incluse su {{ $package['items'] }}; dopo, {{ $eur($overCents) }} l'una.</p>
+                <b style="font-size:1.15rem">{{ __(':primo :secondo attivo fino al :terzo', ['primo' => $package['stars'], 'secondo' => $package['label'], 'terzo' => $premiumUntil]) }}</b>
+                <p style="margin:6px 0">{!! __('Questo mese ti restano <b>:primo</b> pubblicazioni incluse su :secondo; dopo, :terzo l\'una.', ['primo' => e($packageItemsLeft), 'secondo' => e($package['items']), 'terzo' => e($eur($overCents))]) !!}</p>
                 <form method="POST" action="{{ route('admin.credit.premium.renewal', $tenant) }}">@csrf
                     @if (! empty($premium['renew']))
-                        <p style="margin:0 0 8px;font-size:.9rem">Si rinnova da solo dal credito.</p>
-                        <button type="submit" class="btn btn-secondary" style="width:100%;min-height:46px">Non rinnovare</button>
+                        <p style="margin:0 0 8px;font-size:.9rem">{{ __('Si rinnova da solo dal credito.') }}</p>
+                        <button type="submit" class="btn btn-secondary" style="width:100%;min-height:46px">{{ __('Non rinnovare') }}</button>
                     @else
                         <input type="hidden" name="renew" value="1">
-                        <p style="margin:0 0 8px;font-size:.9rem">Non si rinnova: dopo il {{ $premiumUntil }} paghi {{ $eur($exitCents) }} a pubblicazione per un mese, poi 1 €.</p>
-                        <button type="submit" class="btn btn-secondary" style="width:100%;min-height:46px">Rinnova da solo</button>
+                        <p style="margin:0 0 8px;font-size:.9rem">{{ __('Non si rinnova: dopo il :primo paghi :secondo a pubblicazione per un mese, poi 1 €.', ['primo' => $premiumUntil, 'secondo' => $eur($exitCents)]) }}</p>
+                        <button type="submit" class="btn btn-secondary" style="width:100%;min-height:46px">{{ __('Rinnova da solo') }}</button>
                     @endif
                 </form>
             </div>
         @endif
 
         <details class="cr-more" @if (! $package) open @endif>
-            <summary>⭐ {{ $package ? 'Cambia o allunga il pacchetto' : 'Pubblichi tanto? Scegli un pacchetto' }}</summary>
-            <p class="cr-note" style="margin-top:8px">Facoltativo: senza pacchetto paghi solo quello che pubblichi. Si paga solo con soldi ricaricati (adesso {{ $eur($recharged) }}), non col credito in regalo o dei giochi. Si rinnova da solo e lo fermi quando vuoi. Più mesi insieme costano meno.@if ($package) Se cambi pacchetto, la parte non usata di quello di adesso torna nel credito.@endif</p>
-            @if ($premiumExit)<p style="font-weight:700">Adesso paghi {{ $eur($exitCents) }} a pubblicazione (sei uscito da un pacchetto da poco).</p>@endif
+            <summary>⭐ {{ $package ? __('Cambia o allunga il pacchetto') : __('Pubblichi tanto? Scegli un pacchetto') }}</summary>
+            <p class="cr-note" style="margin-top:8px">{{ __('Facoltativo: senza pacchetto paghi solo quello che pubblichi. Si paga solo con soldi ricaricati (adesso :n), non col credito in regalo o dei giochi. Si rinnova da solo e lo fermi quando vuoi. Più mesi insieme costano meno.', ['n' => $eur($recharged)]) }}@if ($package) {{ __('Se cambi pacchetto, la parte non usata di quello di adesso torna nel credito.') }}@endif</p>
+            @if ($premiumExit)<p style="font-weight:700">{{ __('Adesso paghi :primo a pubblicazione (sei uscito da un pacchetto da poco).', ['primo' => $eur($exitCents)]) }}</p>@endif
             <div class="pk-grid">
                 @foreach ($plans as $key => $p)
                     <div class="pk {{ $key === 'premium' ? 'best' : '' }}">
                         <h3>{{ $p['stars'] }} {{ $p['label'] }}</h3>
-                        <div class="pr">{{ $eur($p['cents']) }} <small style="font-size:.8rem;font-weight:600">al mese</small></div>
+                        <div class="pr">{!! __(':primo <small style="font-size:.8rem;font-weight:600">al mese</small>', ['primo' => e($eur($p['cents']))]) !!}</div>
                         <ul>@foreach ($perks($p) as $perk)<li>{!! $perk !!}</li>@endforeach</ul>
                         <form method="POST" action="{{ route('admin.credit.premium', $tenant) }}">@csrf
                             <input type="hidden" name="plan" value="{{ $key }}">
-                            <select name="months" aria-label="Per quanti mesi">
+                            <select name="months" aria-label="{{ __('Per quanti mesi') }}">
                                 @foreach ($monthOptions as $m => $disc)
                                     <option value="{{ $m }}">{{ $m }} {{ $m === 1 ? 'mese' : 'mesi' }} · {{ $eur(\App\Support\Packages::priceCents($key, $m)) }}{{ $disc ? ' (−'.$disc.'%)' : '' }}</option>
                                 @endforeach
                             </select>
-                            <button type="submit" class="btn" data-busy="Attivo…">Attiva</button>
+                            <button type="submit" class="btn" data-busy="{{ __('Attivo…') }}">{{ __('Attiva') }}</button>
                         </form>
                     </div>
                 @endforeach
             </div>
-            <p class="cr-note">Oltre le pubblicazioni del mese: {{ $eur($overCents) }} l'una. Gli annunci sono sempre gratis.</p>
+            <p class="cr-note">{{ __('Oltre le pubblicazioni del mese: :primo l\'una. Gli annunci sono sempre gratis.', ['primo' => $eur($overCents)]) }}</p>
         </details>
     @endif
 
-    <h2 style="font-size:1rem;margin:0 0 8px">Ricarica il credito</h2>
+    <h2 style="font-size:1rem;margin:0 0 8px">{{ __('Ricarica il credito') }}</h2>
     <div class="cr-top">
         @foreach ([5, 10, 20] as $amount)
             @if ($amount * 100 >= $topUpMin)
                 <form method="POST" action="{{ route('admin.credit.topup', $tenant) }}">@csrf
                     <input type="hidden" name="amount" value="{{ $amount }}">
-                    <button type="submit" class="btn" data-busy="Apro…">+ {{ $amount }} €</button>
+                    <button type="submit" class="btn" data-busy="{{ __('Apro…') }}">+ {{ $amount }} €</button>
                 </form>
             @endif
         @endforeach
     </div>
     <form method="POST" action="{{ route('admin.credit.topup', $tenant) }}" class="cr-custom">@csrf
         <input type="number" name="amount" min="{{ $topUpMin / 100 }}" max="500" step="1" placeholder="Altro importo (da {{ $topUpMin / 100 }} €)" inputmode="numeric">
-        <button type="submit" class="btn btn-secondary" data-busy="Apro…">Ricarica</button>
+        <button type="submit" class="btn btn-secondary" data-busy="{{ __('Apro…') }}">{{ __('Ricarica') }}</button>
     </form>
-    <p class="cr-note">Paghi subito con la carta sulla pagina sicura di Stripe. Ricevuta per email a te e a noi.</p>
+    <p class="cr-note">{{ __('Paghi subito con la carta sulla pagina sicura di Stripe. Ricevuta per email a te e a noi.') }}</p>
 
     <form method="POST" action="{{ route('voucher.redeem') }}" class="cr-custom" style="margin-top:4px">@csrf
         <input type="hidden" name="attivita" value="{{ $tenant->slug }}">
-        <input type="text" name="codice" maxlength="80" placeholder="🎁 Hai un codice buono?" autocapitalize="characters" autocomplete="off" spellcheck="false" required value="{{ old('codice') }}">
-        <button type="submit" class="btn btn-secondary">Usa</button>
+        <input type="text" name="codice" maxlength="80" placeholder="{{ __('🎁 Hai un codice buono?') }}" autocapitalize="characters" autocomplete="off" spellcheck="false" required value="{{ old('codice') }}">
+        <button type="submit" class="btn btn-secondary">{{ __('Usa') }}</button>
     </form>
     @error('codice')<p class="error">{{ $message }}</p>@enderror
-    <p class="cr-note">I buoni vinti ai giochi di piramide35.com diventano credito: {{ $eur($gameFree) }} si usano subito, il resto dopo la prima ricarica da {{ $eur($topUpMin) }}.</p>
+    <p class="cr-note">{{ __('I buoni vinti ai giochi di piramide35.com diventano credito: :primo si usano subito, il resto dopo la prima ricarica da :secondo.', ['primo' => $eur($gameFree), 'secondo' => $eur($topUpMin)]) }}</p>
 
     <details class="cr-more" @if ($credit < 0) open @endif>
-        <summary>Altri modi per pagare</summary>
+        <summary>{{ __('Altri modi per pagare') }}</summary>
         @if ($cardEnabled || $toBill > 0)
-        <p><strong>💳 Carta salvata, paghi dopo:</strong> quando il credito finisce, quello che pubblichi lo paghi dopo {{ $billDays }} giorni, tutto insieme.</p>
+        <p>{!! __('<strong>💳 Carta salvata, paghi dopo:</strong> quando il credito finisce, quello che pubblichi lo paghi dopo :primo giorni, tutto insieme.', ['primo' => e($billDays)]) !!}</p>
         @if ($hasCard)
             <div class="cr-card"><span>💳 {{ ucfirst($card['brand'] ?? 'Carta') }} •••• {{ $card['last4'] ?? '' }}</span><span>✓</span></div>
             @if ($toBill > 0)
-                <p>Da pagare sulla carta: <strong>{{ $eur($toBill) }}</strong> il {{ \Illuminate\Support\Carbon::parse($nextBill)->timezone(config('app.timezone'))->format('d/m/Y') }}.</p>
+                <p>{!! __('Da pagare sulla carta: <strong>:primo</strong> il :secondo.', ['primo' => e($eur($toBill)), 'secondo' => e(\Illuminate\Support\Carbon::parse($nextBill)->timezone(config('app.timezone'))->format('d/m/Y'))]) !!}</p>
             @endif
         @endif
         @if (! empty($card['failed']))
-            <p class="error">L'ultimo addebito non è andato a buon fine: aggiungi un'altra carta.</p>
+            <p class="error">{{ __('L\'ultimo addebito non è andato a buon fine: aggiungi un\'altra carta.') }}</p>
         @endif
         @if ($cardEnabled)
         <form method="POST" action="{{ route('admin.credit.checkout', $tenant) }}" style="margin-bottom:12px">@csrf
-            <button type="submit" class="btn btn-secondary" style="width:100%;min-height:48px" data-busy="Apro…">{{ $hasCard ? 'Cambia carta' : 'Salva la carta' }}</button>
+            <button type="submit" class="btn btn-secondary" style="width:100%;min-height:48px" data-busy="{{ __('Apro…') }}">{{ $hasCard ? __('Cambia carta') : __('Salva la carta') }}</button>
         </form>
         @endif
         @endif
-        <p><strong>🏦 Bonifico o contanti:</strong> scrivi a <a href="mailto:{{ config('company.email') }}?subject={{ rawurlencode('Ricarica credito '.$tenant->name) }}">{{ config('company.email') }}</a> con il nome dell'attività: segniamo noi la ricarica e ti arriva la ricevuta.</p>
-        @if ($overdraft > 0)<p><strong>⏳ Credito finito?</strong> Puoi andare avanti lo stesso fino a {{ $eur($overdraft) }} (fido): ti avvisiamo per email e saldi con la prossima ricarica.</p>@endif
+        <p>{!! __('<strong>🏦 Bonifico o contanti:</strong> scrivi a <a href="mailto::primo?subject=:secondo">:terzo</a> con il nome dell\'attività: segniamo noi la ricarica e ti arriva la ricevuta.', ['primo' => e(config('company.email')), 'secondo' => e(rawurlencode('Ricarica credito '.$tenant->name)), 'terzo' => e(config('company.email'))]) !!}</p>
+        @if ($overdraft > 0)<p>{!! __('<strong>⏳ Credito finito?</strong> Puoi andare avanti lo stesso fino a :primo (fido): ti avvisiamo per email e saldi con la prossima ricarica.', ['primo' => e($eur($overdraft))]) !!}</p>@endif
     </details>
 
     @if (auth()->user()?->isSuperAdmin())
         <form method="POST" action="{{ route('admin.credit.manual', $tenant) }}" class="cr-custom" style="margin-top:12px">@csrf
-            <input type="number" name="amount" min="1" max="5000" step="0.5" placeholder="€ ricevuti" required>
-            <select name="method"><option value="bonifico">Bonifico</option><option value="contanti">Contanti</option><option value="regalo">Regalo</option></select>
-            <button type="submit" class="btn btn-secondary">Segna ricarica</button>
+            <input type="number" name="amount" min="1" max="5000" step="0.5" placeholder="{{ __('€ ricevuti') }}" required>
+            <select name="method"><option value="bonifico">{{ __('Bonifico') }}</option><option value="contanti">{{ __('Contanti') }}</option><option value="regalo">{{ __('Regalo') }}</option></select>
+            <button type="submit" class="btn btn-secondary">{{ __('Segna ricarica') }}</button>
         </form>
     @endif
 
-    <div class="cr-prices" aria-label="Quanto costa pubblicare adesso">
-        <div><small>Annuncio</small><b>Gratis</b></div>
+    <div class="cr-prices" aria-label="{{ __('Quanto costa pubblicare adesso') }}">
+        <div>{!! __('<small>Annuncio</small><b>Gratis</b>') !!}</div>
         @foreach (\App\Support\PayPerUse::KINDS as $kind => $label)
-            <div><small>{{ ucfirst($label) }}</small><b>{{ $prices[$kind] === 0 ? 'Incluso' : $eur($prices[$kind]) }}</b></div>
+            <div><small>{{ ucfirst(__($label)) }}</small><b>{{ $prices[$kind] === 0 ? __('Incluso') : $eur($prices[$kind]) }}</b></div>
         @endforeach
     </div>
 
     <p style="margin:0 0 18px">@include('layouts.partials.costs-link')</p>
 
     @if ($entries->isNotEmpty())
-        <h2 style="font-size:1rem;margin:0 0 6px">Movimenti</h2>
+        <h2 style="font-size:1rem;margin:0 0 6px">{{ __('Movimenti') }}</h2>
         <ul class="cr-log">
             @foreach ($entries as $e)
                 <li>
                     <span>{{ $e->description }}<br><small style="color:#94a3b8">{{ $e->created_at->timezone(config('app.timezone'))->format('d/m/Y') }}</small></span>
                     <b>
-                        @if ($e->reason === 'included') Incluso
+                        @if ($e->reason === 'included') {{ __('Incluso') }}
                         @elseif ($e->reason === 'premium') ⭐ Premium
                         @elseif (in_array($e->reason, ['topup', 'gift', 'voucher', 'premium_refund'], true)) <span style="color:#16a34a">+ {{ $eur($e->amount_cents) }}</span>
                         @elseif ($e->status === 'credit') − {{ $eur($e->amount_cents) }}
-                        @elseif ($e->status === 'owed') − {{ $eur($e->amount_cents) }} <small>(fido)</small>
+                        @elseif ($e->status === 'owed') − {{ $eur($e->amount_cents) }} <small>{{ __('(fido)') }}</small>
                         @elseif ($e->status === 'billed') ✓ {{ $eur($e->amount_cents) }}
-                        @else {{ $eur($e->amount_cents) }} <small>(carta)</small>
+                        @else {{ $eur($e->amount_cents) }} <small>{{ __('(carta)') }}</small>
                         @endif
                     </b>
                 </li>

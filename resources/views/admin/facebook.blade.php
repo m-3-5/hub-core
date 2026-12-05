@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Pubblica da Facebook — '.$tenant->name)
+@section('title', __('Pubblica da Facebook — :nome', ['nome' => $tenant->name]))
 
 @section('content')
 <style>
@@ -21,19 +21,19 @@
 </style>
 
 <div class="fb">
-    <div class="fb-hero"><b>📘 Pubblica da Facebook</b><small>Scrivi il post una volta sola: con #promo diventa una promo e va anche nel tuo sito.</small></div>
+    <div class="fb-hero">{!! __('<b>📘 Pubblica da Facebook</b><small>Scrivi il post una volta sola: con #promo diventa una promo e va anche nel tuo sito.</small>') !!}</div>
 
     @if (session('success'))<div class="fb-ok">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="fb-bad">{{ $errors->first() }}</div>@endif
 
     @if (! $enabled)
         <div class="fb-card">
-            <h2>In arrivo</h2>
-            <p>Stiamo completando l'approvazione con Facebook. Appena è pronta, qui trovi il tasto «Collega Facebook».</p>
+            <h2>{{ __('In arrivo') }}</h2>
+            <p>{{ __('Stiamo completando l\'approvazione con Facebook. Appena è pronta, qui trovi il tasto «Collega Facebook».') }}</p>
         </div>
     @elseif ($pages)
         <div class="fb-card">
-            <h2>Quale pagina colleghiamo?</h2>
+            <h2>{{ __('Quale pagina colleghiamo?') }}</h2>
             @foreach ($pages as $page)
                 <form method="POST" action="{{ route('admin.facebook.choose', $tenant) }}" style="margin-bottom:8px">
                     @csrf
@@ -44,52 +44,52 @@
         </div>
     @elseif ($fb)
         <div class="fb-card">
-            <div class="fb-page">✅ Collegata: {{ $fb['page_name'] }}</div>
-            <p style="margin-top:10px">Pubblica su questa pagina un post <b>con una foto</b> e con <b>{{ implode(' o ', $hashtags) }}</b> nel testo. Diventa una promo da sola:</p>
+            <div class="fb-page">{{ __('✅ Collegata: :primo', ['primo' => $fb['page_name']]) }}</div>
+            <p style="margin-top:10px">{!! __('Pubblica su questa pagina un post <b>con una foto</b> e con <b>:primo</b> nel testo. Diventa una promo da sola:', ['primo' => e(implode(' o ', $hashtags))]) !!}</p>
             <ul class="fb-steps">
-                <li>con il credito va subito online, anche nel tuo sito (1 €, come ogni promo);</li>
-                <li>se il credito non basta, o se il testo va controllato, resta una bozza e ti scriviamo per approvarla.</li>
+                <li>{{ __('con il credito va subito online, anche nel tuo sito (1 €, come ogni promo);') }}</li>
+                <li>{{ __('se il credito non basta, o se il testo va controllato, resta una bozza e ti scriviamo per approvarla.') }}</li>
             </ul>
         </div>
         <div class="fb-card">
-            <h2>Gli hashtag e dove va il post</h2>
+            <h2>{{ __('Gli hashtag e dove va il post') }}</h2>
             <ul class="fb-steps">
-                <li><b>{{ implode(' ', $hashtags) }}</b> → promo (1 €, con foto)</li>
-                <li><b>#prodotto</b> → prodotto in vetrina (1 €). Scrivi il prezzo, es. «25 €».</li>
-                <li><b>#servizio</b> → servizio in vetrina (1 €). Scrivi il prezzo, es. «40 €».</li>
-                <li><b>#novita</b> → «Novità ed eventi» del tuo sito (gratis)</li>
-                <li><b>#evento</b> → come evento, con la data se la scrivi: «24 ottobre alle 18:30» (gratis)</li>
-                <li><b>#blog</b> → un articolo: prima riga il titolo, poi il testo (gratis)</li>
-                <li><b>#lavori</b> → la foto va nella galleria del tuo sito (gratis)</li>
+                <li>{!! __('<b>:primo</b> → promo (1 €, con foto)', ['primo' => e(implode(' ', $hashtags))]) !!}</li>
+                <li>{!! __('<b>#prodotto</b> → prodotto in vetrina (1 €). Scrivi il prezzo, es. «25 €».') !!}</li>
+                <li>{!! __('<b>#servizio</b> → servizio in vetrina (1 €). Scrivi il prezzo, es. «40 €».') !!}</li>
+                <li>{!! __('<b>#novita</b> → «Novità ed eventi» del tuo sito (gratis)') !!}</li>
+                <li>{!! __('<b>#evento</b> → come evento, con la data se la scrivi: «24 ottobre alle 18:30» (gratis)') !!}</li>
+                <li>{!! __('<b>#blog</b> → un articolo: prima riga il titolo, poi il testo (gratis)') !!}</li>
+                <li>{!! __('<b>#lavori</b> → la foto va nella galleria del tuo sito (gratis)') !!}</li>
             </ul>
-            <p style="margin-top:10px">Senza prezzo, senza credito o se il testo va controllato, prodotti e servizi restano da completare nel pannello. Novità, eventi, blog e lavori vanno nel sito se ce l'hai. <a href="{{ route('guides.facebook') }}" target="_blank">Leggi la guida completa</a></p>
+            <p style="margin-top:10px">{!! __('Senza prezzo, senza credito o se il testo va controllato, prodotti e servizi restano da completare nel pannello. Novità, eventi, blog e lavori vanno nel sito se ce l\'hai. <a href=":primo" target="_blank">Leggi la guida completa</a>', ['primo' => e(route('guides.facebook'))]) !!}</p>
         </div>
         <div class="fb-card">
-            <h2>Hashtag delle promo</h2>
+            <h2>{{ __('Hashtag delle promo') }}</h2>
             <form method="POST" action="{{ route('admin.facebook.hashtags', $tenant) }}">
                 @csrf
-                <input class="fb-field" name="hashtags" value="{{ old('hashtags', implode(' ', $hashtags)) }}" placeholder="#promo #offerta" maxlength="120">
-                <button type="submit" class="fb-btn ghost">Salva hashtag</button>
+                <input class="fb-field" name="hashtags" value="{{ old('hashtags', implode(' ', $hashtags)) }}" placeholder="{{ __('#promo #offerta') }}" maxlength="120">
+                <button type="submit" class="fb-btn ghost">{{ __('Salva hashtag') }}</button>
             </form>
         </div>
         <form method="POST" action="{{ route('admin.facebook.disconnect', $tenant) }}" onsubmit="return confirm('Scollegare la pagina?')">
             @csrf
-            <button type="submit" class="fb-btn ghost">Scollega la pagina</button>
+            <button type="submit" class="fb-btn ghost">{{ __('Scollega la pagina') }}</button>
         </form>
     @else
         <div class="fb-card">
-            <h2>Come funziona</h2>
+            <h2>{{ __('Come funziona') }}</h2>
             <ol class="fb-steps">
-                <li>Premi «Collega Facebook» ed entra con il tuo Facebook.</li>
-                <li>Scegli la pagina della tua attività.</li>
-                <li>Fatto. Da ora un post con <b>#promo</b> e una foto diventa una promo; con <b>#prodotto</b>, <b>#servizio</b>, <b>#novita</b>, <b>#evento</b>, <b>#blog</b> o <b>#lavori</b> va nella sezione giusta.</li>
+                <li>{{ __('Premi «Collega Facebook» ed entra con il tuo Facebook.') }}</li>
+                <li>{{ __('Scegli la pagina della tua attività.') }}</li>
+                <li>{!! __('Fatto. Da ora un post con <b>#promo</b> e una foto diventa una promo; con <b>#prodotto</b>, <b>#servizio</b>, <b>#novita</b>, <b>#evento</b>, <b>#blog</b> o <b>#lavori</b> va nella sezione giusta.') !!}</li>
             </ol>
         </div>
         <form method="POST" action="{{ route('admin.facebook.connect', $tenant) }}">
             @csrf
-            <button type="submit" class="fb-btn">Collega Facebook</button>
+            <button type="submit" class="fb-btn">{{ __('Collega Facebook') }}</button>
         </form>
-        <p style="font-size:.85rem;color:#6b6b7b;margin-top:10px">Leggiamo solo i post della pagina che scegli, per trasformarli in promo, prodotti, servizi, novità e foto del sito. Non pubblichiamo niente su Facebook al posto tuo. Puoi scollegare quando vuoi.</p>
+        <p style="font-size:.85rem;color:#6b6b7b;margin-top:10px">{{ __('Leggiamo solo i post della pagina che scegli, per trasformarli in promo, prodotti, servizi, novità e foto del sito. Non pubblichiamo niente su Facebook al posto tuo. Puoi scollegare quando vuoi.') }}</p>
     @endif
 </div>
 @endsection

@@ -1,13 +1,13 @@
 @extends('layouts.admin')
 
-@section('title', 'Messaggi clienti — '.$tenant->name)
+@section('title', __('Messaggi clienti — :nome', ['nome' => $tenant->name]))
 
 @section('content')
 <div class="card">
-    <h1 style="margin:0 0 8px">Messaggi clienti — {{ $tenant->name }}</h1>
+    <h1 style="margin:0 0 8px">{{ __('Messaggi clienti — :primo', ['primo' => $tenant->name]) }}</h1>
 
     @if ($customerTickets->isEmpty())
-        <p style="color:#666">Nessun messaggio per ora.</p>
+        <p style="color:#666">{{ __('Nessun messaggio per ora.') }}</p>
     @endif
 
     @foreach ($customerTickets as $customerTicket)
@@ -32,14 +32,14 @@
             @if ($customerTicket->promo)
                 <p style="font-size:12px;color:#888;margin:0 0 10px">📎 {{ $customerTicket->promo->title }}</p>
             @elseif ($customerTicket->classifiedAd)
-                <p style="font-size:12px;color:#888;margin:0 0 10px">📋 Annuncio: {{ $customerTicket->classifiedAd->title }}</p>
+                <p style="font-size:12px;color:#888;margin:0 0 10px">{{ __('📋 Annuncio: :primo', ['primo' => $customerTicket->classifiedAd->title]) }}</p>
             @endif
             <p style="font-size:12px;color:#888;margin:0 0 12px">{{ $customerTicket->created_at->format('d/m/Y H:i') }}</p>
 
             <form method="POST" action="{{ route('admin.customer-tickets.toggle-status', [$tenant, $customerTicket]) }}">
                 @csrf
                 <button type="submit" class="btn btn-secondary">
-                    {{ $isNew ? 'Segna come gestito' : 'Segna come da gestire' }}
+                    {{ $isNew ? __('Segna come gestito') : __('Segna come da gestire') }}
                 </button>
             </form>
         </div>

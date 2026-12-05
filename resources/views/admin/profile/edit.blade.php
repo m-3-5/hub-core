@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Profilo — '.$tenant->name)
+@section('title', __('Profilo — :nome', ['nome' => $tenant->name]))
 
 @section('content')
 <style>
@@ -94,8 +94,8 @@
         @endif
     </div>
     <div>
-        <h1>Profilo — {{ $tenant->name }}</h1>
-        <p>Identità e brand di questa attività: come si presenta ai clienti su tutte le pagine pubbliche.</p>
+        <h1>{{ __('Profilo — :primo', ['primo' => $tenant->name]) }}</h1>
+        <p>{{ __('Identità e brand di questa attività: come si presenta ai clienti su tutte le pagine pubbliche.') }}</p>
     </div>
 </div>
 
@@ -109,56 +109,56 @@
                 <div class="pcard-head">
                     <span class="pcard-icon">🪪</span>
                     <div>
-                        <h2>Identità</h2>
-                        <p>I dati di base della tua attività</p>
+                        <h2>{{ __('Identità') }}</h2>
+                        <p>{{ __('I dati di base della tua attività') }}</p>
                     </div>
                 </div>
                 <div class="pfield">
-                    <label for="name">Nome attività</label>
+                    <label for="name">{{ __('Nome attività') }}</label>
                     <input type="text" name="name" id="name" value="{{ old('name', $tenant->name) }}" required>
                 </div>
                 <div class="pfield">
-                    <label for="tagline">Frase/slogan (facoltativo)</label>
-                    <input type="text" name="tagline" id="tagline" maxlength="160" value="{{ old('tagline', $tagline) }}" placeholder="Es. La qualità che cerchi, a due passi da te.">
-                    <p style="margin:4px 0 0;font-size:.78rem;color:#999">Compare nelle tue pagine promo pubbliche, sotto il nome dell'attività.</p>
+                    <label for="tagline">{{ __('Frase/slogan (facoltativo)') }}</label>
+                    <input type="text" name="tagline" id="tagline" maxlength="160" value="{{ old('tagline', $tagline) }}" placeholder="{{ __('Es. La qualità che cerchi, a due passi da te.') }}">
+                    <p style="margin:4px 0 0;font-size:.78rem;color:#999">{{ __('Compare nelle tue pagine promo pubbliche, sotto il nome dell\'attività.') }}</p>
                 </div>
                 <div class="pfield">
-                    <label for="address">Indirizzo</label>
+                    <label for="address">{{ __('Indirizzo') }}</label>
                     <input type="text" name="address" id="address" value="{{ old('address', $tenant->address) }}">
                 </div>
                 @if ($tenant->type !== 'privato')
                 <div class="pfield" style="margin-top:14px;padding:14px;border-radius:14px;background:#f5f3ff">
-                    <p style="margin:0 0 8px;font-weight:700">📍 Fatti trovare da chi cerca nel tuo paese</p>
-                    <p style="margin:0 0 10px;font-size:.85rem;color:#555">Chi cerca un prodotto o un servizio su inm35.it e piramide35.com trova te. Il cliente non vede il tuo catalogo: vede solo che ce l'hai e come contattarti.</p>
+                    <p style="margin:0 0 8px;font-weight:700">{{ __('📍 Fatti trovare da chi cerca nel tuo paese') }}</p>
+                    <p style="margin:0 0 10px;font-size:.85rem;color:#555">{{ __('Chi cerca un prodotto o un servizio su inm35.it e piramide35.com trova te. Il cliente non vede il tuo catalogo: vede solo che ce l\'hai e come contattarti.') }}</p>
                     <div class="prow">
                         <div class="pfield">
-                            <label for="comune">Comune</label>
-                            <input type="text" name="comune" id="comune" maxlength="80" value="{{ old('comune', $tenant->comune) }}" placeholder="Es. Senise" autocomplete="address-level2">
+                            <label for="comune">{{ __('Comune') }}</label>
+                            <input type="text" name="comune" id="comune" maxlength="80" value="{{ old('comune', $tenant->comune) }}" placeholder="{{ __('Es. Senise') }}" autocomplete="address-level2">
                         </div>
                         <div class="pfield">
-                            <label for="settore">Settore</label>
-                            <input type="text" name="settore" id="settore" maxlength="80" value="{{ old('settore', $tenant->settore) }}" placeholder="Es. Ferramenta, Idraulico, Comune">
+                            <label for="settore">{{ __('Settore') }}</label>
+                            <input type="text" name="settore" id="settore" maxlength="80" value="{{ old('settore', $tenant->settore) }}" placeholder="{{ __('Es. Ferramenta, Idraulico, Comune') }}">
                         </div>
                     </div>
                     <div class="pfield">
-                        <label for="cosa_facciamo">Cosa vendete e cosa fate (una parola o una riga per cosa)</label>
-                        <textarea name="cosa_facciamo" id="cosa_facciamo" rows="4" maxlength="3000" placeholder="Es. trapani, viti, vernici, chiavi, riparazione tapparelle">{{ old('cosa_facciamo', $tenant->cosa_facciamo) }}</textarea>
-                        <p style="margin:4px 0 0;font-size:.78rem;color:#999">Non si vede da nessuna parte: serve solo alla ricerca.</p>
+                        <label for="cosa_facciamo">{{ __('Cosa vendete e cosa fate (una parola o una riga per cosa)') }}</label>
+                        <textarea name="cosa_facciamo" id="cosa_facciamo" rows="4" maxlength="3000" placeholder="{{ __('Es. trapani, viti, vernici, chiavi, riparazione tapparelle') }}">{{ old('cosa_facciamo', $tenant->cosa_facciamo) }}</textarea>
+                        <p style="margin:4px 0 0;font-size:.78rem;color:#999">{{ __('Non si vede da nessuna parte: serve solo alla ricerca.') }}</p>
                     </div>
                     <label style="display:flex;gap:10px;align-items:flex-start;min-height:48px;font-weight:600">
                         <input type="hidden" name="riceve_domande" value="0">
                         <input type="checkbox" name="riceve_domande" value="1" style="width:22px;height:22px;flex:none" @checked(old('riceve_domande', $tenant->riceve_domande))>
-                        <span>Avvisami per email quando un cliente del mio paese cerca qualcosa che potrei avere (al massimo 5 al giorno)</span>
+                        <span>{{ __('Avvisami per email quando un cliente del mio paese cerca qualcosa che potrei avere (al massimo 5 al giorno)') }}</span>
                     </label>
                 </div>
                 @endif
                 <div class="prow">
                     <div class="pfield">
-                        <label for="phone">Telefono</label>
+                        <label for="phone">{{ __('Telefono') }}</label>
                         <input type="tel" name="phone" id="phone" value="{{ old('phone', $tenant->phone) }}">
                     </div>
                     <div class="pfield">
-                        <label for="website">Sito web</label>
+                        <label for="website">{{ __('Sito web') }}</label>
                         <input type="url" name="website" id="website" value="{{ old('website', $tenant->website) }}" placeholder="https://">
                     </div>
                 </div>
@@ -168,21 +168,21 @@
                 <div class="pcard-head">
                     <span class="pcard-icon">🎨</span>
                     <div>
-                        <h2>Brand</h2>
-                        <p>Colore, logo e carattere — usati su promo, servizi e tutte le pagine pubbliche</p>
+                        <h2>{{ __('Brand') }}</h2>
+                        <p>{{ __('Colore, logo e carattere — usati su promo, servizi e tutte le pagine pubbliche') }}</p>
                     </div>
                 </div>
 
                 <div class="pfield">
-                    <label>Colore principale</label>
+                    <label>{{ __('Colore principale') }}</label>
                     <div class="color-row">
                         <input type="color" name="brand_color" id="brand_color" value="{{ old('brand_color', $brandColor) }}">
-                        <span style="font-size:.85rem;color:#888">Usato per bottoni, sfondi e i volantini generati</span>
+                        <span style="font-size:.85rem;color:#888">{{ __('Usato per bottoni, sfondi e i volantini generati') }}</span>
                     </div>
                 </div>
 
                 <div class="pfield">
-                    <label>Logo</label>
+                    <label>{{ __('Logo') }}</label>
                     <div class="logo-row">
                         @if ($brandLogoUrl)
                             <img src="{{ $brandLogoUrl }}" alt="" class="logo-preview" id="logo-preview">
@@ -194,24 +194,24 @@
                 </div>
 
                 <div class="pfield">
-                    <label>Carattere</label>
+                    <label>{{ __('Carattere') }}</label>
                     <div class="font-grid">
                         @foreach ($fontPresets as $key => $preset)
                             <label class="font-option">
                                 <input type="radio" name="brand_font" value="{{ $key }}" data-display="{{ $preset['display'] }}" data-body="{{ $preset['body'] }}" data-fonts="{{ \App\Support\BrandFonts::cssUrl($key) }}" @checked(old('brand_font', $brandFont) === $key)>
-                                <strong>{{ $preset['label'] }}</strong>
-                                <p>{{ $preset['description'] }}</p>
+                                <strong>{{ __($preset['label']) }}</strong>
+                                <p>{{ __($preset['description']) }}</p>
                             </label>
                         @endforeach
                     </div>
                 </div>
             </div>
 
-            <button type="submit" class="psubmit">Salva profilo</button>
+            <button type="submit" class="psubmit">{{ __('Salva profilo') }}</button>
         </div>
 
         <div class="preview-sticky">
-            <p class="preview-label">Anteprima live</p>
+            <p class="preview-label">{{ __('Anteprima live') }}</p>
             <div class="preview-card" style="--pv-color: {{ $brandColor }}; --pv-display: {{ $fontPresets[$brandFont]['display'] }}; --pv-body: {{ $fontPresets[$brandFont]['body'] }}" id="preview-card">
                 <div class="preview-hero">
                     <div class="plogo" id="preview-logo">
@@ -222,11 +222,11 @@
                         @endif
                     </div>
                     <h3 id="preview-name">{{ $tenant->name }}</h3>
-                    <p>Promozioni e servizi</p>
+                    <p>{{ __('Promozioni e servizi') }}</p>
                 </div>
                 <div class="preview-body">
-                    <span class="pbtn">Scopri l'offerta</span>
-                    <p>Così apparirà il tuo brand su promo e pagine pubbliche.</p>
+                    <span class="pbtn">{{ __('Scopri l\'offerta') }}</span>
+                    <p>{{ __('Così apparirà il tuo brand su promo e pagine pubbliche.') }}</p>
                 </div>
             </div>
         </div>
@@ -253,7 +253,7 @@
     });
 
     nameInput.addEventListener('input', () => {
-        previewName.textContent = nameInput.value || 'La tua attività';
+        previewName.textContent = nameInput.value || {{ \Illuminate\Support\Js::from(__('La tua attività')) }};
     });
 
     fontRadios.forEach(radio => {

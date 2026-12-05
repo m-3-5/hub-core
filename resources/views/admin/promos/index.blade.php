@@ -1,19 +1,16 @@
 @extends('layouts.admin')
 
-@section('title', 'Promozioni — '.$tenant->name)
+@section('title', __('Promozioni — :nome', ['nome' => $tenant->name]))
 
 @section('content')
 <div class="card">
     <div class="ph-row">
         <div>
-            <h1>Promozioni — {{ $tenant->name }}</h1>
+            <h1>{{ __('Promozioni — :primo', ['primo' => $tenant->name]) }}</h1>
         </div>
         <div class="ph-act">
-            <div class="chips">
-                <a class="btn btn-secondary" href="{{ route('promo.archive', $tenant) }}" target="_blank">Vedi archivio pubblico ↗</a>
-                <a class="btn btn-secondary" href="{{ route('app.home', $tenant) }}">← Home</a>
-            </div>
-            <div class="fab-bar"><a class="btn" href="{{ route('admin.wizard.show', [$tenant, 'promo']) }}">+ Nuova promo</a></div>
+            <div class="chips">{!! __('<a class="btn btn-secondary" href=":primo" target="_blank">Vedi archivio pubblico ↗</a> <a class="btn btn-secondary" href=":secondo">← Home</a>', ['primo' => e(route('promo.archive', $tenant)), 'secondo' => e(route('app.home', $tenant))]) !!}</div>
+            <div class="fab-bar">{!! __('<a class="btn" href=":primo">+ Nuova promo</a>', ['primo' => e(route('admin.wizard.show', [$tenant, 'promo']))]) !!}</div>
         </div>
     </div>
 
@@ -30,7 +27,7 @@
             .appr__btns form { margin: 0; }
             .appr__btns .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
         </style>
-        <h2 style="font-size:1.1rem;margin:20px 0 12px;color:#b45309">Da approvare ({{ $toApprove->count() }})</h2>
+        <h2 style="font-size:1.1rem;margin:20px 0 12px;color:#b45309">{{ __('Da approvare (:primo)', ['primo' => $toApprove->count()]) }}</h2>
         <div class="appr">
             @foreach ($toApprove as $promo)
                 <article class="appr__card">
@@ -39,21 +36,21 @@
                         <div>
                             <span class="appr__tag">{{ $promo->importedFromLabel() }}</span>
                             <h3><a href="{{ route('admin.promos.show', [$tenant, $promo]) }}">{{ $promo->title }}</a></h3>
-                            @if ($promo->sourceUrl())<p><a href="{{ $promo->sourceUrl() }}" target="_blank" rel="noopener">Vedi il post originale ↗</a></p>@endif
-                            <p>{{ $promo->ends_at ? 'Scade il '.$promo->ends_at->format('d/m/Y') : 'Se approvata, vale un mese' }}</p>
+                            @if ($promo->sourceUrl())<p>{!! __('<a href=":primo" target="_blank" rel="noopener">Vedi il post originale ↗</a>', ['primo' => e($promo->sourceUrl())]) !!}</p>@endif
+                            <p>{{ $promo->ends_at ? __('Scade il :data', ['data' => $promo->ends_at->format('d/m/Y')]) : __('Se approvata, vale un mese') }}</p>
                         </div>
                     </div>
                     <div class="appr__btns">
-                        <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}">@csrf<button type="submit" class="btn">Approva e pubblica</button></form>
-                        <a class="btn btn-secondary" href="{{ route('admin.promos.edit', [$tenant, $promo]) }}">Modifica</a>
-                        <form method="POST" action="{{ route('admin.promos.destroy', [$tenant, $promo]) }}" onsubmit="return confirm('Scartare questa promo? Lo stesso post non tornerà.')">@csrf @method('DELETE')<button type="submit" class="btn btn-danger">Elimina</button></form>
+                        <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}">@csrf<button type="submit" class="btn">{{ __('Approva e pubblica') }}</button></form>
+                        <a class="btn btn-secondary" href="{{ route('admin.promos.edit', [$tenant, $promo]) }}">{{ __('Modifica') }}</a>
+                        <form method="POST" action="{{ route('admin.promos.destroy', [$tenant, $promo]) }}" onsubmit="return confirm('Scartare questa promo? Lo stesso post non tornerà.')">@csrf @method('DELETE')<button type="submit" class="btn btn-danger">{{ __('Elimina') }}</button></form>
                     </div>
                 </article>
             @endforeach
         </div>
     @endif
 
-    <h2 style="font-size:1.1rem;margin:20px 0 12px;color:#4f46e5">Attive ({{ $active->count() }})</h2>
+    <h2 style="font-size:1.1rem;margin:20px 0 12px;color:#4f46e5">{{ __('Attive (:primo)', ['primo' => $active->count()]) }}</h2>
     <div class="mgrid">
         @foreach ($active as $promo)
             @include('layouts.partials.media-card', [
@@ -69,11 +66,11 @@
                 'openUrl' => route('promo.show', [$tenant, $promo]),
             ])
         @endforeach
-        <div class="mcard mcard--new"><a href="{{ route('admin.wizard.show', [$tenant, 'promo']) }}"><span><b>＋</b>Nuova promo</span></a></div>
+        <div class="mcard mcard--new"><a href="{{ route('admin.wizard.show', [$tenant, 'promo']) }}"><span>{!! __('<b>＋</b>Nuova promo') !!}</span></a></div>
     </div>
 
     @if ($expired->isNotEmpty())
-        <h2 style="font-size:1.1rem;margin:20px 0 12px;color:#64748b">Archivio scadute ({{ $expired->count() }})</h2>
+        <h2 style="font-size:1.1rem;margin:20px 0 12px;color:#64748b">{{ __('Archivio scadute (:primo)', ['primo' => $expired->count()]) }}</h2>
         <div class="mgrid">
             @foreach ($expired as $promo)
                 @include('layouts.partials.media-card', [
@@ -94,7 +91,7 @@
     @endif
 
     @if ($drafts->isNotEmpty())
-        <h2 style="font-size:1.1rem;margin:20px 0 12px">Bozze ({{ $drafts->count() }})</h2>
+        <h2 style="font-size:1.1rem;margin:20px 0 12px">{{ __('Bozze (:primo)', ['primo' => $drafts->count()]) }}</h2>
         <div class="mgrid">
             @foreach ($drafts as $promo)
                 @include('layouts.partials.media-card', [

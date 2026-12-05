@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <title>Prenotazione n. {{ $p->id }} · {{ $t->name }}</title>
+    <title>{{ __('Prenotazione n. :primo · :secondo', ['primo' => $p->id, 'secondo' => $t->name]) }}</title>
     <meta name="robots" content="noindex">
     @include('magazzino._testa')
     <style>
@@ -15,49 +15,49 @@
 <body>
 @include('layouts.partials.public-nav')
 <main class="m-wrap">
-    <p style="margin:0 0 8px"><a href="{{ route('magazzino.prenotazioni', $t) }}" style="display:inline-flex;align-items:center;min-height:48px">← Prenotazioni</a></p>
+    <p style="margin:0 0 8px">{!! __('<a href=":primo" style="display:inline-flex;align-items:center;min-height:48px">← Prenotazioni</a>', ['primo' => e(route('magazzino.prenotazioni', $t))]) !!}</p>
     <h1 style="font-size:1.25rem;margin:0">🛒 {{ $p->quantita }} × {{ $p->prodotto_nome }}</h1>
     <p class="m-muted" style="margin:4px 0">{{ $p->cliente_nome ?: 'Cliente' }} · {{ $p->cliente_email }}{{ $p->comune ? ' · '.$p->comune : '' }} · {{ $p->created_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}</p>
-    <p style="margin:4px 0"><strong>{{ $p->statoTesto() }}</strong>@if ($p->prodotto) · in magazzino: {{ $p->prodotto->quantita ?? '—' }} pezzi @endif</p>
+    <p style="margin:4px 0"><strong>{{ $p->statoTesto(app()->getLocale()) }}</strong>@if ($p->prodotto) · {{ __('in magazzino: :n pezzi', ['n' => $p->prodotto->quantita ?? '—']) }} @endif</p>
     @if (session('ok'))<p class="m-ok">{{ session('ok') }}</p>@endif
     @if ($errors->any())<p class="mg-err">{{ $errors->first() }}</p>@endif
 
     @if ($p->aperta())
         <div class="mg-box">
-            <h2>Rispondi al cliente</h2>
+            <h2>{{ __('Rispondi al cliente') }}</h2>
             <div class="mg-azioni" style="margin:8px 0">
-                <form method="POST" action="{{ route('prenotazione.rispondi', $p) }}">@csrf<input type="hidden" name="stato" value="confermata"><button class="mg-b mg-b--pieno" type="submit" style="width:100%">✅ Confermo</button></form>
-                <form method="POST" action="{{ route('prenotazione.rispondi', $p) }}">@csrf<input type="hidden" name="stato" value="non_disponibile"><button class="mg-b mg-b--rosso" type="submit" style="width:100%">❌ Non disponibile</button></form>
+                <form method="POST" action="{{ route('prenotazione.rispondi', $p) }}">@csrf<input type="hidden" name="stato" value="confermata"><button class="mg-b mg-b--pieno" type="submit" style="width:100%">{{ __('✅ Confermo') }}</button></form>
+                <form method="POST" action="{{ route('prenotazione.rispondi', $p) }}">@csrf<input type="hidden" name="stato" value="non_disponibile"><button class="mg-b mg-b--rosso" type="submit" style="width:100%">{{ __('❌ Non disponibile') }}</button></form>
             </div>
             <form method="POST" action="{{ route('prenotazione.rispondi', $p) }}">@csrf
                 <input type="hidden" name="stato" value="proposta">
-                <label class="mg-l" for="pr-prop">💬 Propongo altro</label>
-                <textarea class="mg-campo" id="pr-prop" name="testo" rows="2" maxlength="2000" placeholder="Es. arriva giovedì · lo stesso in rosso a 12 € · ne ho solo 1"></textarea>
-                <button class="mg-b" type="submit" style="width:100%;margin-top:8px">Invia la proposta</button>
+                <label class="mg-l" for="pr-prop">{{ __('💬 Propongo altro') }}</label>
+                <textarea class="mg-campo" id="pr-prop" name="testo" rows="2" maxlength="2000" placeholder="{{ __('Es. arriva giovedì · lo stesso in rosso a 12 € · ne ho solo 1') }}"></textarea>
+                <button class="mg-b" type="submit" style="width:100%;margin-top:8px">{{ __('Invia la proposta') }}</button>
             </form>
         </div>
     @endif
 
     <div class="mg-box">
-        <h2>Chat con il cliente</h2>
+        <h2>{{ __('Chat con il cliente') }}</h2>
         @if ($p->messaggi->isEmpty())
-            <p class="m-muted">Nessun messaggio.</p>
+            <p class="m-muted">{{ __('Nessun messaggio.') }}</p>
         @else
             <ul class="pr-chat">
                 @foreach ($p->messaggi as $m)
-                    <li class="{{ $m->da === 'azienda' ? 'az' : ($m->da === 'max' ? 'max' : '') }}">{{ $m->testo }}<small>{{ ['cliente' => 'Cliente', 'azienda' => $t->name, 'max' => 'M 3.5 (Max)'][$m->da] ?? $m->da }} · {{ $m->created_at?->timezone('Europe/Rome')->format('d/m H:i') }}</small></li>
+                    <li class="{{ $m->da === 'azienda' ? 'az' : ($m->da === 'max' ? 'max' : '') }}">{{ $m->testo }}<small>{{ ['cliente' => __('Cliente'), 'azienda' => $t->name, 'max' => 'M 3.5 (Max)'][$m->da] ?? $m->da }} · {{ $m->created_at?->timezone('Europe/Rome')->format('d/m H:i') }}</small></li>
                 @endforeach
             </ul>
         @endif
         @if ($p->stato !== 'annullata')
             <form method="POST" action="{{ route('prenotazione.scrivi', $p) }}" style="margin-top:10px">@csrf
-                <label class="mg-l" for="pr-msg">Scrivi al cliente</label>
+                <label class="mg-l" for="pr-msg">{{ __('Scrivi al cliente') }}</label>
                 <textarea class="mg-campo" id="pr-msg" name="testo" rows="2" maxlength="2000" required></textarea>
-                <button class="mg-b mg-b--pieno" type="submit" style="width:100%;margin-top:8px">Invia</button>
+                <button class="mg-b mg-b--pieno" type="submit" style="width:100%;margin-top:8px">{{ __('Invia') }}</button>
             </form>
         @endif
     </div>
-    <p class="m-small m-muted">Il cliente vede la chat nell'app piramide35 e riceve un avviso. Il pagamento e il ritiro li decidete voi con lui.@if ($max) <a href="{{ route('admin.prenotazioni.index') }}">Tutte le prenotazioni (Max)</a>@endif</p>
+    <p class="m-small m-muted">{{ __('Il cliente vede la chat nell\'app piramide35 e riceve un avviso. Il pagamento e il ritiro li decidete voi con lui.') }}@if ($max) <a href="{{ route('admin.prenotazioni.index') }}">{{ __('Tutte le prenotazioni (Max)') }}</a>@endif</p>
 </main>
 @include('magazzino._aiuto', ['pagina' => 'prenotazione'])
 </body>

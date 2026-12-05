@@ -60,6 +60,11 @@ class LingueTest extends TestCase
                 $frasi[$frase][] = 'app/Models/ClassifiedAd.php';
             }
         }
+        // stili dei caratteri del profilo (App\Support\BrandFonts), tradotti dove si mostrano
+        foreach (\App\Support\BrandFonts::PRESETS as $preset) {
+            $frasi[$preset['label']][] = 'app/Support/BrandFonts.php';
+            $frasi[$preset['description']][] = 'app/Support/BrandFonts.php';
+        }
         // pacchetti della pagina «siti web» (config/landing.php), tradotti nel LandingController
         foreach (config('landing.plans') as $piano) {
             foreach (array_merge([$piano['name'], $piano['tagline'], $piano['prefix']], $piano['features']) as $frase) {
@@ -239,5 +244,29 @@ class LingueTest extends TestCase
         }
         // la chat pubblica di Max saluta nella lingua della pagina
         $this->get('/guida/app?lingua=fr')->assertSee('Je suis Max', false);
+    }
+
+    public function test_le_pagine_del_cliente_si_aprono_in_tre_lingue(): void
+    {
+        $tenant = Tenant::create(['name' => 'Ferramenta Rossi', 'slug' => 'ferramenta-rossi-2', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now(), 'subscription_status' => 'trialing', 'trial_ends_at' => now()->addDays(20)]);
+        $user = User::factory()->create();
+        $user->tenants()->attach($tenant, ['role' => 'admin']);
+
+        $pagine = [
+            route('admin.wizard.show', [$tenant, 'promo']) => ['Come vuoi cominciare?', 'How do you want to start?', 'Comment voulez-vous commencer ?'],
+            route('admin.credit.show', $tenant) => ['Ricarica il credito', 'Top up your credit', 'Recharger le crédit'],
+            route('admin.profile.edit', $tenant) => ['Salva profilo', 'Save profile', 'Enregistrer le profil'],
+            route('admin.facebook.show', $tenant) => ['Pubblica da Facebook', 'Publish from Facebook', 'Publier depuis Facebook'],
+            route('admin.promos.index', $tenant) => ['Nuova promo', 'New promo', 'Nouvelle promo'],
+            route('magazzino.index', $tenant) => ['Cerca nel magazzino', 'Search the stock', 'Chercher dans le stock'],
+            route('magazzino.nuovo', $tenant) => ['Dati del prodotto', 'Product details', 'Données du produit'],
+            route('magazzino.scansiona', $tenant) => ['Oppure scrivete il codice', 'Or type the code', 'Ou écrivez le code'],
+            route('magazzino.prenotazioni', $tenant) => ['Ancora nessuna prenotazione.', 'No bookings yet.', 'Encore aucune réservation.'],
+        ];
+        foreach ($pagine as $url => [$it, $en, $fr]) {
+            foreach (['it' => $it, 'en' => $en, 'fr' => $fr] as $lingua => $frase) {
+                $this->actingAs($user)->get($url.'?lingua='.$lingua)->assertOk()->assertSee($frase);
+            }
+        }
     }
 }
