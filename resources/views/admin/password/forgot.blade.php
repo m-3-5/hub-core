@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Recupera accesso — Hub Core</title>
+    <title>{{ __('Recupera accesso — Hub Core') }}</title>
     <style>
         body {
             font-family: "Segoe UI", system-ui, sans-serif;
@@ -35,8 +35,8 @@
 </head>
 <body>
 <div class="card">
-    <h1>Recupera accesso</h1>
-    <p class="sub">Inserisci la tua email: ti invieremo un messaggio con il link per impostare o reimpostare la password.</p>
+    <h1>{{ __('Recupera accesso') }}</h1>
+    <p class="sub">{{ __('Inserisci la tua email: ti invieremo un messaggio con il link per impostare o reimpostare la password.') }}</p>
 
     @if (session('status'))
         <p class="success">{{ session('status') }}</p>
@@ -50,10 +50,10 @@
         @csrf
         <label for="email">Email</label>
         <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus autocomplete="username">
-        <button type="submit">Invia istruzioni via email</button>
+        <button type="submit">{{ __('Invia istruzioni via email') }}</button>
     </form>
 
-    <a class="back" href="{{ route('admin.login') }}">← Torna al login</a>
+    <a class="back" href="{{ route('admin.login') }}">{{ __('← Torna al login') }}</a>
 </div>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <title>Vetrina · {{ $t->name }}{{ $t->comune ? ' · '.$t->comune : '' }}</title>
+    <title>{{ __('Vetrina · :primo:secondo', ['primo' => $t->name, 'secondo' => $t->comune ? ' · '.$t->comune : '']) }}</title>
     <meta name="description" content="I prodotti di {{ $t->name }}{{ $t->comune ? ' a '.$t->comune : '' }}: prezzi, foto e disponibilità.">
     <link rel="canonical" href="{{ route('vetrina.show', $t) }}">
     @include('magazzino._testa')
@@ -32,12 +32,12 @@
     <h1 style="font-size:1.35rem;margin:0">🛍️ {{ $t->name }}</h1>
     @if ($t->comune)<p class="m-muted" style="margin:4px 0 0">📍 {{ $t->comune }}</p>@endif
     <div class="mg-azioni">
-        @if ($tel)<a class="mg-b" href="tel:{{ $tel }}">📞 Chiama</a>@endif
-        @if ($wa)<a class="mg-b mg-b--pieno" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener">💬 WhatsApp</a>@endif
+        @if ($tel)<a class="mg-b" href="tel:{{ $tel }}">{{ __('📞 Chiama') }}</a>@endif
+        @if ($wa)<a class="mg-b mg-b--pieno" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener">{{ __('💬 WhatsApp') }}</a>@endif
     </div>
     @if ($categorie->count() > 1)
-        <nav class="mg-chips" aria-label="Categorie">
-            <a class="mg-chip" aria-current="{{ $categoria === '' ? 'true' : 'false' }}" href="{{ route('vetrina.show', $t) }}">Tutto</a>
+        <nav class="mg-chips" aria-label="{{ __('Categorie') }}">
+            <a class="mg-chip" aria-current="{{ $categoria === '' ? 'true' : 'false' }}" href="{{ route('vetrina.show', $t) }}">{{ __('Tutto') }}</a>
             @foreach ($categorie as $c)<a class="mg-chip" aria-current="{{ $categoria === $c ? 'true' : 'false' }}" href="{{ route('vetrina.show', [$t, 'categoria' => $c]) }}">{{ $c }}</a>@endforeach
         </nav>
     @endif
@@ -48,13 +48,13 @@
                 <div>
                     <b>{{ $p->nome }}</b>
                     @if ($p->prezzo())<div class="vt-p">{{ $p->prezzo() }}</div>@endif
-                    @if ($p->quantita !== null)<small class="m-muted">{{ $p->quantita === 0 ? 'Esaurito: chiedete' : 'Disponibile in negozio' }}</small>@endif
+                    @if ($p->quantita !== null)<small class="m-muted">{{ $p->quantita === 0 ? __('Esaurito: chiedete') : __('Disponibile in negozio') }}</small>@endif
                 </div>
             </article>
         @endforeach
     </div>
     <div style="margin-top:12px">{{ $prodotti->links() }}</div>
-    <p class="m-small m-muted">Prezzi e disponibilità sono indicati dal negozio: chiedete conferma prima di passare.</p>
+    <p class="m-small m-muted">{{ __('Prezzi e disponibilità sono indicati dal negozio: chiedete conferma prima di passare.') }}</p>
 </main>
 </body>
 </html>

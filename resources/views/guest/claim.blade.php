@@ -5,7 +5,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     @include('layouts.partials.favicon')
-    <title>Ultimo passo — Hub Core</title>
+    <title>{{ __('Ultimo passo — Hub Core') }}</title>
     <style>
         body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f5fb; color: #12122b; }
         .gc-top { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: #fff; border-bottom: 1px solid rgba(18,18,43,.09); }
@@ -30,14 +30,11 @@
 @include('layouts.partials.ui')
 </head>
 <body>
-<div class="gc-top">
-    <a class="gc-back" href="{{ $promo ? route('admin.promos.show', [$tenant, $promo]) : route('app.home', $tenant) }}" aria-label="Indietro">←</a>
-    <b>Ultimo passo</b>
-</div>
+<div class="gc-top">{!! __('<a class="gc-back" href=":primo" aria-label="Indietro">←</a> <b>Ultimo passo</b>', ['primo' => e($promo ? route('admin.promos.show', [$tenant, $promo]) : route('app.home', $tenant))]) !!}</div>
 <main>
     <div class="gc-ic" aria-hidden="true">🚀</div>
-    <h1>Registrati e pubblica</h1>
-    <p class="gc-sub">Una volta sola. Niente carta.</p>
+    <h1>{{ __('Registrati e pubblica') }}</h1>
+    <p class="gc-sub">{{ __('Una volta sola. Niente carta.') }}</p>
 
     @if ($googleEnabled)
         @include('layouts.partials.google-button', ['googleParams' => ['per' => 'pubblica']])
@@ -45,21 +42,21 @@
 
     <form method="POST" action="{{ route('guest.claim.store') }}">
         @csrf
-        <label class="gc-l" for="contact">Email o cellulare</label>
+        <label class="gc-l" for="contact">{{ __('Email o cellulare') }}</label>
         <input class="gc-in" id="contact" name="contact" type="text" inputmode="email" autocomplete="username" maxlength="190" required value="{{ old('contact') }}" placeholder="nome@esempio.it o 333 123 4567">
         @error('contact')<p class="gc-err">{{ $message }}</p>@enderror
 
-        <label class="gc-l" for="password">Scegli una password</label>
-        <input class="gc-in" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Almeno 8 caratteri">
+        <label class="gc-l" for="password">{{ __('Scegli una password') }}</label>
+        <input class="gc-in" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="{{ __('Almeno 8 caratteri') }}">
         @error('password')<p class="gc-err">{{ $message }}</p>@enderror
 
-        <label class="gc-ok"><input type="checkbox" name="consent" value="1" required @checked(old('consent'))> <span>Accetto che l'IA controlli i contenuti prima di pubblicarli e che il contatto serva per il mio account.</span></label>
+        <label class="gc-ok"><input type="checkbox" name="consent" value="1" required @checked(old('consent'))> <span>{{ __('Accetto che l\'IA controlli i contenuti prima di pubblicarli e che il contatto serva per il mio account.') }}</span></label>
         @error('consent')<p class="gc-err">{{ $message }}</p>@enderror
         @error('moderation')<p class="gc-err">{{ $message }}</p>@enderror
 
-        <button type="submit" class="gc-go" data-busy="Pubblico…">{{ $promo ? 'Registrati e pubblica' : 'Registrati' }}</button>
+        <button type="submit" class="gc-go" data-busy="{{ __('Pubblico…') }}">{{ $promo ? __('Registrati e pubblica') : __('Registrati') }}</button>
     </form>
-    <p class="gc-note">Poi entri con email o cellulare e la tua password.</p>
+    <p class="gc-note">{{ __('Poi entri con email o cellulare e la tua password.') }}</p>
 </main>
 </body>
 </html>

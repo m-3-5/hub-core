@@ -222,4 +222,22 @@ class LingueTest extends TestCase
             }
         }
     }
+
+    public function test_accesso_registrazione_e_buono_in_tre_lingue(): void
+    {
+        $pagine = [
+            '/admin/login' => ['Accedi alla tua attività', 'Log in to your business', 'Accédez à votre activité'],
+            '/admin/password/dimenticata' => ['Recupera accesso', 'Recover access', 'Récupérer'],
+            '/entra' => ['Mandami il link', 'Send me the link', 'Envoyez-moi le lien'],
+            '/registrati' => ['Come vuoi usare Hub Core?', 'How do you want to use Hub Core?', 'Comment voulez-vous utiliser Hub Core ?'],
+            '/buono' => ['Hai un codice buono?', 'Have a voucher code?', 'Vous avez un code bon ?'],
+        ];
+        foreach ($pagine as $url => [$it, $en, $fr]) {
+            foreach (['it' => $it, 'en' => $en, 'fr' => $fr] as $lingua => $frase) {
+                $this->get($url.'?lingua='.$lingua)->assertOk()->assertSee($frase);
+            }
+        }
+        // la chat pubblica di Max saluta nella lingua della pagina
+        $this->get('/guida/app?lingua=fr')->assertSee('Je suis Max', false);
+    }
 }

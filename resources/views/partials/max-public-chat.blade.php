@@ -37,21 +37,21 @@
     @media (max-width: 520px) { .pmax-panel { right: 8px; left: 8px; width: auto; bottom: calc(86px + var(--pmax-lift) + env(safe-area-inset-bottom)); } }
 </style>
 
-<button type="button" class="pmax-fab" id="pmax-fab" aria-label="Chiedi aiuto a Max">
+<button type="button" class="pmax-fab" id="pmax-fab" aria-label="{{ __('Chiedi aiuto a Max') }}">
     @include('app.partials.max-avatar', ['size' => 60, 'animated' => true])
     <span class="pmax-dot" id="pmax-dot" hidden></span>
 </button>
 
-<div class="pmax-panel" id="pmax-panel" role="dialog" aria-label="Chat con Max" hidden>
+<div class="pmax-panel" id="pmax-panel" role="dialog" aria-label="{{ __('Chat con Max') }}" hidden>
     <div class="pmax-head">
         <span class="pmax-ava">@include('app.partials.max-avatar', ['size' => 30, 'animated' => false])</span>
-        <span class="pmax-title"><b>Max</b><small>Chiedimi pure, ti aiuto io</small></span>
-        <button type="button" id="pmax-close" aria-label="Chiudi">✕</button>
+        <span class="pmax-title">{!! __('<b>Max</b><small>Chiedimi pure, ti aiuto io</small>') !!}</span>
+        <button type="button" id="pmax-close" aria-label="{{ __('Chiudi') }}">✕</button>
     </div>
     <div class="pmax-log" id="pmax-log" aria-live="polite"></div>
     <form class="pmax-form" id="pmax-form" autocomplete="off">
-        <input type="text" id="pmax-input" maxlength="500" placeholder="Scrivi qui la tua domanda…" aria-label="Scrivi a Max">
-        <button type="submit" id="pmax-send" aria-label="Invia">➤</button>
+        <input type="text" id="pmax-input" maxlength="500" placeholder="{{ __('Scrivi qui la tua domanda…') }}" aria-label="{{ __('Scrivi a Max') }}">
+        <button type="submit" id="pmax-send" aria-label="{{ __('Invia') }}">➤</button>
     </form>
 </div>
 
@@ -103,20 +103,20 @@
     function act(it) { if (it.key === 'guest') startGuest(); }
 
     function startGuest() {
-        bubble('👋 Provalo subito, senza registrarti: ti preparo uno spazio e crei la tua prima promo. Sei un\'azienda, un privato o un ente?', 'max');
+        bubble({{ \Illuminate\Support\Js::from(__('👋 Provalo subito, senza registrarti: ti preparo uno spazio e crei la tua prima promo. Sei un\'azienda, un privato o un ente?')) }}, 'max');
         chips([
-            { label: '🏢 Azienda', run: () => guestName('azienda') },
-            { label: '👤 Privato', run: () => guestName('privato') },
-            { label: '🏛️ Ente', run: () => guestName('ente') },
+            { label: {{ \Illuminate\Support\Js::from(__('🏢 Azienda')) }}, run: () => guestName('azienda') },
+            { label: {{ \Illuminate\Support\Js::from(__('👤 Privato')) }}, run: () => guestName('privato') },
+            { label: {{ \Illuminate\Support\Js::from(__('🏛️ Ente')) }}, run: () => guestName('ente') },
         ]);
     }
 
     function guestName(type) {
         $('pmax-g-type').value = type;
-        bubble(type === 'privato' ? 'Come ti chiami?' : 'Come si chiama la tua attività?', 'max');
+        bubble(type === 'privato' ? {{ \Illuminate\Support\Js::from(__('Come ti chiami?')) }} : {{ \Illuminate\Support\Js::from(__('Come si chiama la tua attività?')) }}, 'max');
         const box = document.createElement('div');
         box.className = 'pmax-guest';
-        box.innerHTML = '<input type="text" maxlength="120" id="pmax-name" placeholder="' + (type === 'privato' ? 'Es. Mario Rossi' : 'Es. Salone Anna') + '"><button type="button" class="pmax-go">Inizia →</button>';
+        box.innerHTML = '<input type="text" maxlength="120" id="pmax-name" placeholder="' + (type === 'privato' ? {{ \Illuminate\Support\Js::from(__('Es. Mario Rossi')) }} : {{ \Illuminate\Support\Js::from(__('Es. Salone Anna')) }}) + '"><button type="button" class="pmax-go">{{ __('Inizia →') }}</button>';
         log.appendChild(box);
         scroll();
         const field = box.querySelector('input');
@@ -134,13 +134,13 @@
     function greet() {
         if (started) return;
         started = true;
-        bubble('Ciao! Sono Max 👋 Ti aiuto a orientarti su Hub Core. Cosa vuoi fare?', 'max');
+        bubble({{ \Illuminate\Support\Js::from(__('Ciao! Sono Max 👋 Ti aiuto a orientarti su Hub Core. Cosa vuoi fare?')) }}, 'max');
         chips([
-            { label: '👋 Prova come ospite', run: startGuest },
-            { label: '📝 Registrati', url: URL_REGISTER },
-            { label: '🔑 Accedi', url: URL_LOGIN },
-            { label: '💶 Quanto costa?', run: () => ask('Quanto costa Hub Core?') },
-            { label: '🌐 Sito web a 1 €', url: URL_WEB },
+            { label: {{ \Illuminate\Support\Js::from(__('👋 Prova come ospite')) }}, run: startGuest },
+            { label: {{ \Illuminate\Support\Js::from(__('📝 Registrati')) }}, url: URL_REGISTER },
+            { label: {{ \Illuminate\Support\Js::from(__('🔑 Accedi')) }}, url: URL_LOGIN },
+            { label: {{ \Illuminate\Support\Js::from(__('💶 Quanto costa?')) }}, run: () => ask({{ \Illuminate\Support\Js::from(__('Quanto costa Hub Core?')) }}) },
+            { label: {{ \Illuminate\Support\Js::from(__('🌐 Sito web a 1 €')) }}, url: URL_WEB },
         ]);
     }
 
@@ -150,7 +150,7 @@
         bubble(text, 'me');
         const wait = document.createElement('div');
         wait.className = 'pmax-typing';
-        wait.textContent = 'Max sta scrivendo…';
+        wait.textContent = {{ \Illuminate\Support\Js::from(__('Max sta scrivendo…')) }};
         log.appendChild(wait); scroll();
         try {
             const res = await fetch(URL_CHAT, {
@@ -160,12 +160,12 @@
             });
             const data = await res.json();
             wait.remove();
-            bubble(data.reply || 'Scusa, non ho capito.', 'max');
+            bubble(data.reply || {{ \Illuminate\Support\Js::from(__('Scusa, non ho capito.')) }}, 'max');
             history.push({ role: 'user', text: text }, { role: 'max', text: data.reply || '' });
             if (data.actions && data.actions.length) chips(data.actions);
         } catch (e) {
             wait.remove();
-            bubble('Ops, non riesco a rispondere ora. Riprova tra poco!', 'max');
+            bubble({{ \Illuminate\Support\Js::from(__('Ops, non riesco a rispondere ora. Riprova tra poco!')) }}, 'max');
         }
         busy = false; send.disabled = false; input.focus();
     }

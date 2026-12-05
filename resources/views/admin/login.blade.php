@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Accedi — Hub Core</title>
+    <title>{{ __('Accedi — Hub Core') }}</title>
     <style>
         body {
             font-family: "Segoe UI", system-ui, sans-serif;
@@ -50,8 +50,8 @@
 <body>
 <div class="card">
     <h1>Hub Core</h1>
-    <p class="sub">Accedi alla tua attività</p>
-    <nav class="seg" aria-label="Accedi o registrati"><span aria-current="page">Accedi</span><a href="{{ route('registration.create') }}">Registrati</a></nav>
+    <p class="sub">{{ __('Accedi alla tua attività') }}</p>
+    <nav class="seg" aria-label="{{ __('Accedi o registrati') }}"><span aria-current="page">{{ __('Accedi') }}</span><a href="{{ route('registration.create') }}">{{ __('Registrati') }}</a></nav>
 
     @if (session('status'))
         <p class="success">{{ session('status') }}</p>
@@ -65,27 +65,21 @@
 
     <form method="POST" action="{{ route('admin.login.submit') }}">
         @csrf
-        <label for="email">Email o cellulare</label>
+        <label for="email">{{ __('Email o cellulare') }}</label>
         <input type="text" inputmode="email" name="email" id="email" value="{{ old('email') }}" required autofocus autocomplete="username" maxlength="190">
 
-        <label for="password">Password</label>
+        <label for="password">{{ __('Password') }}</label>
         <input type="password" name="password" id="password" required autocomplete="current-password">
 
         <label class="remember">
             <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
-            <span>
-                Ricordami su questo dispositivo
-                <small>Resta connesso anche dopo la chiusura del browser</small>
-            </span>
+            <span>{!! __('Ricordami su questo dispositivo <small>Resta connesso anche dopo la chiusura del browser</small>') !!}</span>
         </label>
 
-        <button type="submit">Accedi</button>
+        <button type="submit">{{ __('Accedi') }}</button>
     </form>
 
-    <div class="links">
-        <a href="{{ route('admin.password.request') }}">Password dimenticata? Ricevi istruzioni via email</a>
-        <a class="back" href="{{ route('welcome') }}">← Torna alla home</a>
-    </div>
+    <div class="links">{!! __('<a href=":primo">Password dimenticata? Ricevi istruzioni via email</a> <a class="back" href=":secondo">← Torna alla home</a>', ['primo' => e(route('admin.password.request')), 'secondo' => e(route('welcome'))]) !!}</div>
 </div>
 </body>
 </html>

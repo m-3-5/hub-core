@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Imposta password — Hub Core</title>
+    <title>{{ __('Imposta password — Hub Core') }}</title>
     <style>
         body {
             font-family: "Segoe UI", system-ui, sans-serif;
@@ -34,8 +34,8 @@
 </head>
 <body>
 <div class="card">
-    <h1>Imposta la password</h1>
-    <p class="sub">Scegli una password sicura per accedere a Hub Core.</p>
+    <h1>{{ __('Imposta la password') }}</h1>
+    <p class="sub">{{ __('Scegli una password sicura per accedere a Hub Core.') }}</p>
 
     @error('email')
         <p class="error">{{ $message }}</p>
@@ -48,14 +48,14 @@
         <label for="email">Email</label>
         <input type="email" name="email" id="email" value="{{ old('email', $email) }}" required readonly>
 
-        <label for="password">Nuova password</label>
-        <p class="hint">Minimo 8 caratteri</p>
+        <label for="password">{{ __('Nuova password') }}</label>
+        <p class="hint">{{ __('Minimo 8 caratteri') }}</p>
         <input type="password" name="password" id="password" required autofocus autocomplete="new-password">
 
-        <label for="password_confirmation">Conferma password</label>
+        <label for="password_confirmation">{{ __('Conferma password') }}</label>
         <input type="password" name="password_confirmation" id="password_confirmation" required autocomplete="new-password">
 
-        <button type="submit">Salva e accedi</button>
+        <button type="submit">{{ __('Salva e accedi') }}</button>
     </form>
 </div>
 </body>
