@@ -48,7 +48,7 @@
 </div>
 
 <h2>In arrivo</h2>
-<p class="small">🛒 Negozio online completo · 📅 Agenda e prenotazioni · 🏠 Affitti per B&amp;B · 🎁 Gift card · 💳 Card clienti</p>
+<p class="small">🏛️ Ente digitale (Comune, Pro Loco, associazioni) · 🛒 Negozio online completo · 📅 Agenda e prenotazioni · 🏠 Affitti per B&amp;B · 🎁 Gift card · 💳 Card clienti</p>
 
 <h2>Hai bisogno di aiuto?</h2>
 <p>Ti rispondiamo noi, con l'aiuto della nostra intelligenza artificiale: scrivi nella chat qui in basso a destra o a <a href="mailto:{{ config('company.email') }}">{{ config('company.email') }}</a>.</p>
