@@ -89,7 +89,7 @@ class WizardController extends Controller
         } catch (Throwable $e) {
             return response()->json([
                 'ok' => false,
-                'message' => 'Non sono riuscito a leggere la foto: scrivi tu il titolo, va benissimo.',
+                'message' => __('Non sono riuscito a leggere la foto: scrivi tu il titolo, va benissimo.'),
             ]);
         }
 

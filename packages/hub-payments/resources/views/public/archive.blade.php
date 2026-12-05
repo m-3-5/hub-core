@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Servizi e prodotti — {{ $tenant->name }}</title>
+    <title>{{ __('Servizi e prodotti — :primo', ['primo' => $tenant->name]) }}</title>
     <meta name="description" content="Servizi e prodotti acquistabili online di {{ $tenant->name }}.">
     <meta name="theme-color" content="{{ $tenant->primary_color }}">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -40,13 +40,13 @@
     <h1>{{ $tenant->name }}</h1>
 
     @if ($services->isEmpty() && $products->isEmpty())
-        <p class="empty">Nessun servizio o prodotto disponibile al momento.</p>
+        <p class="empty">{{ __('Nessun servizio o prodotto disponibile al momento.') }}</p>
     @endif
 
     @if ($services->isNotEmpty())
         <section id="servizi">
-            <h2 class="section-title">Servizi</h2>
-            <p class="lead">Scegli un servizio e prenota pagando subito online.</p>
+            <h2 class="section-title">{{ __('Servizi') }}</h2>
+            <p class="lead">{{ __('Scegli un servizio e prenota pagando subito online.') }}</p>
             <div class="grid">
                 @foreach ($services as $service)
                     @include('hub-payments::public._card', ['service' => $service, 'tenant' => $tenant])
@@ -57,8 +57,8 @@
 
     @if ($products->isNotEmpty())
         <section id="prodotti" style="margin-top:36px">
-            <h2 class="section-title">Prodotti</h2>
-            @if (\M35\HubPayments\Models\PayableService::sellableOnline($tenant))<p class="lead">Acquista online, pagamento sicuro.</p>@endif
+            <h2 class="section-title">{{ __('Prodotti') }}</h2>
+            @if (\M35\HubPayments\Models\PayableService::sellableOnline($tenant))<p class="lead">{{ __('Acquista online, pagamento sicuro.') }}</p>@endif
             <div class="grid">
                 @foreach ($products as $service)
                     @include('hub-payments::public._card', ['service' => $service, 'tenant' => $tenant])

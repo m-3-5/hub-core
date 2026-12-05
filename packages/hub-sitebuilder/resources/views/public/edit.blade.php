@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
     <meta name="theme-color" content="#6366f1">
-    <title>Modifica il tuo sito — {{ $tenant->name }}</title>
+    <title>{{ __('Modifica il tuo sito — :primo', ['primo' => $tenant->name]) }}</title>
     @include('layouts.partials.favicon')
     <style>
         * { box-sizing: border-box; }
@@ -32,12 +32,12 @@
 </head>
 <body>
 <div class="top">
-    <h1>Modifica il tuo sito</h1>
-    <p>{{ $tenant->name }} · senza password: questo link è solo tuo.</p>
+    <h1>{{ __('Modifica il tuo sito') }}</h1>
+    <p>{{ __(':primo · senza password: questo link è solo tuo.', ['primo' => $tenant->name]) }}</p>
 </div>
 <main>
     @if (session('saved'))
-        <div class="ok">Salvato! Il sito è già aggiornato.</div>
+        <div class="ok">{{ __('Salvato! Il sito è già aggiornato.') }}</div>
     @endif
     @if ($errors->any())
         <div class="err">{{ $errors->first() }}</div>
@@ -46,24 +46,24 @@
     <form method="POST" action="{{ route('site.edit.update', $token) }}" id="edit-form">
         @csrf
         <div class="card">
-            <label for="tagline">La frase in prima pagina <small>Quella che colpisce subito chi arriva.</small></label>
+            <label for="tagline">{!! __('La frase in prima pagina <small>Quella che colpisce subito chi arriva.</small>') !!}</label>
             <input id="tagline" name="tagline" maxlength="200" required value="{{ old('tagline', $answers['tagline'] ?? '') }}">
 
-            <label for="services">Servizi o prodotti principali <small>Separati da una virgola.</small></label>
+            <label for="services">{!! __('Servizi o prodotti principali <small>Separati da una virgola.</small>') !!}</label>
             <textarea id="services" name="services" maxlength="1000" required>{{ old('services', implode(', ', $answers['services'] ?? [])) }}</textarea>
 
-            <label for="cta_label">Cosa deve fare chi visita il sito? <small>Il testo del pulsante, es. «Chiamaci ora».</small></label>
+            <label for="cta_label">{!! __('Cosa deve fare chi visita il sito? <small>Il testo del pulsante, es. «Chiamaci ora».</small>') !!}</label>
             <input id="cta_label" name="cta_label" maxlength="60" value="{{ old('cta_label', $answers['cta_label'] ?? 'Contattaci') }}">
 
-            <label for="extra">Altro da far sapere <small>Facoltativo.</small></label>
+            <label for="extra">{!! __('Altro da far sapere <small>Facoltativo.</small>') !!}</label>
             <textarea id="extra" name="extra" maxlength="1000">{{ old('extra', $answers['extra'] ?? '') }}</textarea>
         </div>
-        <p class="note">Controlliamo che i testi siano adatti a un sito serio: niente spam, volgarità o cose vietate. Non inoltrare questo link a nessuno.</p>
+        <p class="note">{{ __('Controlliamo che i testi siano adatti a un sito serio: niente spam, volgarità o cose vietate. Non inoltrare questo link a nessuno.') }}</p>
     </form>
 </main>
 <div class="bar">
-    <a href="{{ route('site.public.show', $tenant) }}" target="_blank" rel="noopener">Vedi il sito</a>
-    <button type="submit" form="edit-form">Salva</button>
+    <a href="{{ route('site.public.show', $tenant) }}" target="_blank" rel="noopener">{{ __('Vedi il sito') }}</a>
+    <button type="submit" form="edit-form">{{ __('Salva') }}</button>
 </div>
 </body>
 </html>

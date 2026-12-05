@@ -98,7 +98,7 @@
                     'title' => $promo->title,
                     'href' => route('admin.promos.show', [$tenant, $promo]),
                     'image' => $promo->imageUrl(),
-                    'meta' => 'Non ancora pubblicata',
+                    'meta' => __('Non ancora pubblicata'),
                     'badge' => 'Bozza',
                     'tone' => 'warn',
                     'editUrl' => route('admin.promos.edit', [$tenant, $promo]),

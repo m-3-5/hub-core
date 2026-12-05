@@ -21,7 +21,7 @@ class LingueTest extends TestCase
     private function frasiNelCodice(): array
     {
         $frasi = [];
-        $finder = (new Finder)->files()->in([base_path('resources/views'), base_path('app'), base_path('config')])->name(['*.php']);
+        $finder = (new Finder)->files()->in([base_path('resources/views'), base_path('app'), base_path('config'), base_path('packages')])->name(['*.php']);
         foreach ($finder as $file) {
             $testo = $file->getContents();
             preg_match_all("/(?:__|@lang|trans)\\(\\s*'((?:[^'\\\\]|\\\\.)*)'/u", $testo, $m);
@@ -64,6 +64,11 @@ class LingueTest extends TestCase
         foreach (\App\Support\BrandFonts::PRESETS as $preset) {
             $frasi[$preset['label']][] = 'app/Support/BrandFonts.php';
             $frasi[$preset['description']][] = 'app/Support/BrandFonts.php';
+        }
+        // opzioni del costruttore del sito (SiteAddons::ADDONS), tradotte dove si mostrano
+        foreach (\M35\HubSitebuilder\Services\SiteAddons::ADDONS as [, $titolo, $testo]) {
+            $frasi[$titolo][] = 'packages/hub-sitebuilder/src/Services/SiteAddons.php';
+            $frasi[$testo][] = 'packages/hub-sitebuilder/src/Services/SiteAddons.php';
         }
         // pacchetti della pagina «siti web» (config/landing.php), tradotti nel LandingController
         foreach (config('landing.plans') as $piano) {
@@ -266,6 +271,46 @@ class LingueTest extends TestCase
         foreach ($pagine as $url => [$it, $en, $fr]) {
             foreach (['it' => $it, 'en' => $en, 'fr' => $fr] as $lingua => $frase) {
                 $this->actingAs($user)->get($url.'?lingua='.$lingua)->assertOk()->assertSee($frase);
+            }
+        }
+    }
+
+    public function test_servizi_prodotti_ordini_e_sito_in_tre_lingue(): void
+    {
+        $tenant = Tenant::create(['name' => 'Ferramenta Rossi', 'slug' => 'ferramenta-rossi-3', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now(), 'subscription_status' => 'trialing', 'trial_ends_at' => now()->addDays(20)]);
+        $user = User::factory()->create();
+        $user->tenants()->attach($tenant, ['role' => 'admin']);
+
+        // pagina => frase italiana che deve comparire tradotta
+        $pagine = [
+            route('admin.services.index', $tenant) => 'Nuovo servizio',
+            route('admin.products.index', $tenant) => 'Nuovo prodotto',
+            route('admin.services.create', $tenant) => 'Prezzo (€) *',
+            route('admin.orders.index', $tenant) => 'Ordini',
+            route('admin.quotes.index', $tenant) => 'Nuovo preventivo',
+            route('admin.payout.setup', $tenant) => 'Bonifico bancario',
+        ];
+        foreach ($pagine as $url => $frase) {
+            $this->actingAs($user)->get($url.'?lingua=it')->assertOk()->assertSee($frase);
+            foreach (['en', 'fr'] as $lingua) {
+                $tradotta = __($frase, [], $lingua);
+                $this->assertNotSame($frase, $tradotta, $frase.' non tradotta in '.$lingua);
+                $this->actingAs($user)->get($url.'?lingua='.$lingua)->assertOk()->assertSee($tradotta)->assertDontSee($frase);
+            }
+        }
+    }
+
+    public function test_il_costruttore_del_sito_in_tre_lingue(): void
+    {
+        $tenant = Tenant::create(['name' => 'Salone Anna', 'slug' => 'salone-anna-lingue', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now(), 'subscription_status' => 'active', 'settings' => ['tier' => 'premium']]);
+        $user = User::factory()->create();
+        $user->tenants()->attach($tenant, ['role' => 'admin']);
+
+        foreach (['Cosa fa :primo?' => ['primo' => 'Salone Anna'], 'Scrivi una frase (almeno 3 lettere).' => [], 'Lun,Mar,Mer,Gio,Ven,Sab,Dom' => []] as $frase => $valori) {
+            $this->actingAs($user)->get(route('admin.sitebuilder.show', $tenant).'?lingua=it')->assertOk()->assertSee(__($frase, $valori, 'it'));
+            foreach (['en', 'fr'] as $lingua) {
+                $this->actingAs($user)->get(route('admin.sitebuilder.show', $tenant).'?lingua='.$lingua)->assertOk()
+                    ->assertSee(__($frase, $valori, $lingua))->assertDontSee(__($frase, $valori, 'it'));
             }
         }
     }

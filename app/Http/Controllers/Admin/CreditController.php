@@ -59,13 +59,13 @@ class CreditController extends Controller
     public function checkout(Tenant $tenant): RedirectResponse
     {
         if (! PayPerUse::cardEnabled()) {
-            return back()->withErrors(['credit' => 'Si paga con il credito: ricarica da '.PayPerUse::euro(PayPerUse::topUpMinCents()).' in su.']);
+            return back()->withErrors(['credit' => __('Si paga con il credito: ricarica da :n in su.', ['n' => PayPerUse::euro(PayPerUse::topUpMinCents())])]);
         }
 
         $secretKey = config('services.hub_billing.secret_key');
 
         if (! $secretKey) {
-            return back()->withErrors(['credit' => 'I pagamenti non sono ancora attivi: riprova più tardi.']);
+            return back()->withErrors(['credit' => __('I pagamenti non sono ancora attivi: riprova più tardi.')]);
         }
 
         try {
@@ -75,7 +75,7 @@ class CreditController extends Controller
         } catch (RuntimeException $e) {
             report($e);
 
-            return back()->withErrors(['credit' => 'Non riesco ad aprire la pagina della carta: riprova tra un momento.']);
+            return back()->withErrors(['credit' => __('Non riesco ad aprire la pagina della carta: riprova tra un momento.')]);
         }
 
         return redirect()->away($session['url']);
@@ -88,14 +88,14 @@ class CreditController extends Controller
         $tenant->refresh();
 
         if (! PayPerUse::hasCard($tenant)) {
-            return redirect()->route('admin.credit.show', $tenant)->withErrors(['credit' => 'La carta non risulta salvata: riprova.']);
+            return redirect()->route('admin.credit.show', $tenant)->withErrors(['credit' => __('La carta non risulta salvata: riprova.')]);
         }
 
         if ($done = PendingPublication::resume($tenant)) {
             return $done;
         }
 
-        return redirect()->route('admin.credit.show', $tenant)->with('status', 'Carta salvata. Non paghi niente adesso.');
+        return redirect()->route('admin.credit.show', $tenant)->with('status', __('Carta salvata. Non paghi niente adesso.'));
     }
 
     /** Ricarica il credito con la carta: pagamento subito, minimo 5 €. */
@@ -108,7 +108,7 @@ class CreditController extends Controller
         $secretKey = config('services.hub_billing.secret_key');
 
         if (! $secretKey) {
-            return back()->withErrors(['credit' => 'I pagamenti con la carta non sono ancora attivi: scrivici per il bonifico.']);
+            return back()->withErrors(['credit' => __('I pagamenti con la carta non sono ancora attivi: scrivici per il bonifico.')]);
         }
 
         try {
@@ -118,7 +118,7 @@ class CreditController extends Controller
         } catch (RuntimeException $e) {
             report($e);
 
-            return back()->withErrors(['credit' => 'Non riesco ad aprire la pagina di pagamento: riprova tra un momento.']);
+            return back()->withErrors(['credit' => __('Non riesco ad aprire la pagina di pagamento: riprova tra un momento.')]);
         }
 
         return redirect()->away($session['url']);
@@ -134,7 +134,7 @@ class CreditController extends Controller
             return $done;
         }
 
-        return redirect()->route('admin.credit.show', $tenant)->with('status', 'Ricarica fatta: credito '.PayPerUse::euro(PayPerUse::creditCents($tenant)).'. Ti abbiamo mandato la ricevuta per email.');
+        return redirect()->route('admin.credit.show', $tenant)->with('status', __('Ricarica fatta: credito :n. Ti abbiamo mandato la ricevuta per email.', ['n' => PayPerUse::euro(PayPerUse::creditCents($tenant))]));
     }
 
     /** Max segna una ricarica arrivata con bonifico o in contanti (solo staff). */
@@ -149,7 +149,7 @@ class CreditController extends Controller
 
         PayPerUse::topUp($tenant, (int) round(((float) $data['amount']) * 100), $data['method'], 'manual-'.now()->format('YmdHis').'-'.$request->user()->id);
 
-        return back()->with('status', 'Credito aggiunto: ora '.PayPerUse::euro(PayPerUse::creditCents($tenant->fresh())).'. Ricevuta inviata al cliente e a te.');
+        return back()->with('status', __('Credito aggiunto: ora :n. Ricevuta inviata al cliente e a te.', ['n' => PayPerUse::euro(PayPerUse::creditCents($tenant->fresh()))]));
     }
 
     /** Compra un pacchetto (Base, Premium, Business) per 1, 3, 6 o 12 mesi: si scala dal credito. */
@@ -164,7 +164,7 @@ class CreditController extends Controller
         $months = (int) $data['months'];
 
         if (! Packages::buy($tenant, $data['plan'], $months)) {
-            return back()->withErrors(['credit' => 'Per il pacchetto '.Packages::plan($data['plan'])['label'].' servono '.PayPerUse::euro(Packages::priceCents($data['plan'], $months)).' ricaricati (il credito in regalo e quello dei giochi non valgono per i pacchetti): ricarica qui sotto e riprova.']);
+            return back()->withErrors(['credit' => __('Per il pacchetto :nome servono :n ricaricati (il credito in regalo e quello dei giochi non valgono per i pacchetti): ricarica qui sotto e riprova.', ['nome' => __(Packages::plan($data['plan'])['label']), 'n' => PayPerUse::euro(Packages::priceCents($data['plan'], $months))])]);
         }
 
         if ($done = PendingPublication::resume($tenant->fresh())) {
@@ -173,7 +173,7 @@ class CreditController extends Controller
 
         $until = \Illuminate\Support\Carbon::parse(Packages::state($tenant->fresh())['until'])->timezone(config('app.timezone'))->format('d/m/Y');
 
-        return back()->with('status', '⭐ Pacchetto '.Packages::plan($data['plan'])['label'].' attivo fino al '.$until.'. Si rinnova da solo dal credito, lo fermi quando vuoi.');
+        return back()->with('status', __('⭐ Pacchetto :nome attivo fino al :data. Si rinnova da solo dal credito, lo fermi quando vuoi.', ['nome' => __(Packages::plan($data['plan'])['label']), 'data' => $until]));
     }
 
     /** Ferma o riprende il rinnovo del pacchetto. */
@@ -190,6 +190,6 @@ class CreditController extends Controller
     public function publishPending(Tenant $tenant): RedirectResponse
     {
         return PendingPublication::resume($tenant)
-            ?? redirect()->route('admin.credit.show', $tenant)->withErrors(['credit' => 'Prima ricarica il credito.']);
+            ?? redirect()->route('admin.credit.show', $tenant)->withErrors(['credit' => __('Prima ricarica il credito.')]);
     }
 }

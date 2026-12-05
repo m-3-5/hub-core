@@ -76,13 +76,13 @@ class RegistrationController extends Controller
             $pending->delete();
 
             return back()->withInput()->withErrors([
-                'email' => 'Non sono riuscito a inviare l\'email di conferma a questo indirizzo. Controlla che sia scritto correttamente e riprova.',
+                'email' => __('Non sono riuscito a inviare l\'email di conferma a questo indirizzo. Controlla che sia scritto correttamente e riprova.'),
             ]);
         }
 
         return redirect()
             ->route('welcome')
-            ->with('success', 'Controlla '.$validated['email'].' e clicca sul link per confermare la registrazione.');
+            ->with('success', __('Controlla :email e clicca sul link per confermare la registrazione.', ['email' => $validated['email']]));
     }
 
     public function confirm(string $token): View|RedirectResponse
@@ -92,7 +92,7 @@ class RegistrationController extends Controller
         if (! $pending || $pending->isExpired()) {
             return redirect()
                 ->route('welcome')
-                ->withErrors(['registration' => 'Link di conferma non valido o scaduto. Registrati di nuovo.']);
+                ->withErrors(['registration' => __('Link di conferma non valido o scaduto. Registrati di nuovo.')]);
         }
 
         [$tenant, $user] = self::createAccount(
@@ -118,7 +118,7 @@ class RegistrationController extends Controller
         return redirect()->route('admin.password.reset', [
             'token' => $passwordToken,
             'email' => $user->email,
-        ])->with('success', 'Email confermata! Imposta la tua password per iniziare.');
+        ])->with('success', __('Email confermata! Imposta la tua password per iniziare.'));
     }
 
     /**

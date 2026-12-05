@@ -71,6 +71,6 @@ class ProfileController extends Controller
 
         return redirect()
             ->route('admin.profile.edit', $tenant)
-            ->with('success', 'Profilo aggiornato.');
+            ->with('success', __('Profilo aggiornato.'));
     }
 }

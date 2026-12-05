@@ -34,7 +34,7 @@ class SiteReviewController extends Controller
             return $back;
         }
         if ($site->isWithMax()) {
-            return $back->withErrors(['tagline' => 'Max sta facendo le modifiche che hai chiesto: lo metti online appena ha finito.']);
+            return $back->withErrors(['tagline' => __('Max sta facendo le modifiche che hai chiesto: lo metti online appena ha finito.')]);
         }
         // Solo quello che ha già superato il controllo (l'anteprima si salva soltanto dopo).
         abort_unless(in_array($site->status, ['draft', 'awaiting_card'], true) && filled($site->answers['tagline'] ?? null), 404);
@@ -74,7 +74,7 @@ class SiteReviewController extends Controller
 
         // Senza un'email vera Max non saprebbe a chi rispondere.
         if (SiteOwners::for($tenant)->isEmpty()) {
-            return back()->withInput()->withErrors(['change_message' => 'Prima conferma la tua email: così Max può avvisarti quando ha finito.']);
+            return back()->withInput()->withErrors(['change_message' => __('Prima conferma la tua email: così Max può avvisarti quando ha finito.')]);
         }
 
         $topics = implode(', ', $validated['topics'] ?? []);
@@ -112,7 +112,7 @@ class SiteReviewController extends Controller
             $site->update(['status' => 'draft']);
         }
 
-        return redirect()->route('admin.sitebuilder.show', $tenant)->with('success', 'Va bene: puoi metterlo online così com\'è.');
+        return redirect()->route('admin.sitebuilder.show', $tenant)->with('success', __('Va bene: puoi metterlo online così com\'è.'));
     }
 
     /** Solo Max: modifiche finite, il titolare riceve l'email e può pubblicare. */

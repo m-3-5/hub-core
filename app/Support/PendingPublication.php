@@ -60,8 +60,8 @@ class PendingPublication
             $back = redirect()->route('admin.sitebuilder.show', $tenant);
 
             return $r['done']
-                ? $back->with('success', 'Fatto! Il tuo sito ora è anche in '.SiteTranslations::names($r['done']).'.')
-                : $back->withErrors(['tagline' => 'L\'IA non è riuscita a tradurre adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.']);
+                ? $back->with('success', __('Fatto! Il tuo sito ora è anche in :lingue.', ['lingue' => SiteTranslations::names($r['done'])]))
+                : $back->withErrors(['tagline' => __('L\'IA non è riuscita a tradurre adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.')]);
         }
 
         // Opzioni del sito (SEO, IA, indicizza): con la carta salvata si attivano da sole.
@@ -74,8 +74,8 @@ class PendingPublication
             $back = redirect()->route('admin.sitebuilder.show', $tenant);
 
             return app(SiteAddons::class)->activate($tenant, $item, $name)
-                ? $back->with('success', 'Fatto! «'.SiteAddons::ADDONS[$name][1].'» è attiva sul tuo sito.')
-                : $back->withErrors(['tagline' => 'L\'IA non è riuscita adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.']);
+                ? $back->with('success', __('Fatto! «:nome» è attiva sul tuo sito.', ['nome' => __(SiteAddons::ADDONS[$name][1])]))
+                : $back->withErrors(['tagline' => __('L\'IA non è riuscita adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.')]);
         }
 
         if (! PayPerUse::charge($tenant, $p['kind'], $p['id'], self::title($tenant, $item))) {

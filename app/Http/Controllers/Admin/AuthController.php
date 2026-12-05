@@ -43,7 +43,7 @@ class AuthController extends Controller
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
                 ->withInput($request->only('email', 'remember'))
-                ->withErrors(['email' => 'Email, cellulare o password non validi.']);
+                ->withErrors(['email' => __('Email, cellulare o password non validi.')]);
         }
 
         $request->session()->regenerate();
@@ -74,7 +74,7 @@ class AuthController extends Controller
 
         return back()
             ->withInput($request->only('email'))
-            ->withErrors(['email' => 'Non troviamo un account con questa email.']);
+            ->withErrors(['email' => __('Non troviamo un account con questa email.')]);
     }
 
     public function showResetPassword(Request $request, string $token): View
@@ -114,7 +114,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             return $this->redirectAfterLogin($resetUser)
-                ->with('success', 'Password impostata! Sei dentro.');
+                ->with('success', __('Password impostata! Sei dentro.'));
         }
 
         return back()
@@ -162,6 +162,6 @@ class AuthController extends Controller
         Auth::logout();
 
         return redirect()->route('admin.login')
-            ->withErrors(['email' => 'Il tuo account non è collegato ad alcuna attività.']);
+            ->withErrors(['email' => __('Il tuo account non è collegato ad alcuna attività.')]);
     }
 }

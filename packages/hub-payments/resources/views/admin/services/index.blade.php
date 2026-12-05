@@ -37,10 +37,10 @@
         </div>
         <div class="ph-act">
             <div class="chips">
-                <a class="btn btn-secondary" href="{{ route('admin.orders.index', $tenant) }}">Ordini</a>
-                <a class="btn btn-secondary" href="{{ route('admin.quotes.index', $tenant) }}">Preventivi</a>
+                <a class="btn btn-secondary" href="{{ route('admin.orders.index', $tenant) }}">{{ __('Ordini') }}</a>
+                <a class="btn btn-secondary" href="{{ route('admin.quotes.index', $tenant) }}">{{ __('Preventivi') }}</a>
                 @if ($stripeConfigured)
-                    <a class="btn btn-secondary" href="{{ route('admin.services.payment-links', $tenant) }}">Link di pagamento</a>
+                    <a class="btn btn-secondary" href="{{ route('admin.services.payment-links', $tenant) }}">{{ __('Link di pagamento') }}</a>
                 @endif
             </div>
             {{-- sempre in vista: senza un modo per farsi pagare il wizard porta prima a sceglierlo --}}
@@ -56,35 +56,35 @@
     @enderror
 
     @if ($kind['quota'] && $quota['remaining'] === 0)
-        <p class="ui-note">Hai usato tutti quelli inclusi. @include('layouts.partials.costs-link')</p>
+        <p class="ui-note">{{ __('Hai usato tutti quelli inclusi.') }} @include('layouts.partials.costs-link')</p>
     @endif
 
     @if (! $canSell)
-        <p class="ui-note">Senza pagamento online sono in vetrina: i clienti ti chiedono info. <a href="{{ route('admin.payout.setup', $tenant) }}">💳 Ricevi pagamenti →</a></p>
+        <p class="ui-note">{!! __('Senza pagamento online sono in vetrina: i clienti ti chiedono info. <a href=":primo">💳 Ricevi pagamenti →</a>', ['primo' => e(route('admin.payout.setup', $tenant))]) !!}</p>
     @endif
 
     @include('hub-payments::admin.services._connect-card', ['tenant' => $tenant])
 
     @if ($kind['route'] === 'services')
     <details class="card" id="stripe-keys" style="background:#fafafa;margin-bottom:24px;padding:20px" @if ($stripeConfigured || $errors->has('stripe_secret_key')) open @endif>
-        <summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">💳 Il tuo Stripe</summary>
+        <summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">{{ __('💳 Il tuo Stripe') }}</summary>
         @if ($stripeConfigured)
-            <p style="margin:0 0 12px;color:#2e7d32">✓ Collegato — chiave: <code>{{ $stripeMasked }}</code></p>
+            <p style="margin:0 0 12px;color:#2e7d32">{!! __('✓ Collegato — chiave: <code>:primo</code>', ['primo' => e($stripeMasked)]) !!}</p>
         @else
-            <p style="margin:0 0 12px;color:#c62828">Inserisci la <strong>Secret key</strong> del tuo conto Stripe (Dashboard → Sviluppatori → Chiavi API).</p>
+            <p style="margin:0 0 12px;color:#c62828">{!! __('Inserisci la <strong>Secret key</strong> del tuo conto Stripe (Dashboard → Sviluppatori → Chiavi API).') !!}</p>
         @endif
         <form method="POST" action="{{ route('admin.services.stripe-settings', $tenant) }}" style="display:grid;gap:12px;max-width:520px">
             @csrf
             <div>
-                <label for="stripe_secret_key">Secret key</label>
+                <label for="stripe_secret_key">{{ __('Secret key') }}</label>
                 <input type="password" name="stripe_secret_key" id="stripe_secret_key" placeholder="sk_live_…" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px" autocomplete="off">
                 @error('stripe_secret_key')<p class="error">{{ $message }}</p>@enderror
             </div>
             <div>
-                <label for="stripe_publishable_key">Publishable key (opzionale)</label>
+                <label for="stripe_publishable_key">{{ __('Publishable key (opzionale)') }}</label>
                 <input type="text" name="stripe_publishable_key" id="stripe_publishable_key" placeholder="pk_live_…" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px">
             </div>
-            <button type="submit" class="btn btn-secondary">Salva chiavi Stripe</button>
+            <button type="submit" class="btn btn-secondary">{{ __('Salva chiavi Stripe') }}</button>
         </form>
     </details>
 
@@ -94,7 +94,7 @@
     @endif
 
     @if ($services->isEmpty())
-        <p style="color:#666">Nessun {{ $kind['singular'] }} ancora.</p>
+        <p style="color:#666">{{ __('Nessun :primo ancora.', ['primo' => $kind['singular']]) }}</p>
     @else
         <div class="svc-grid">
             @foreach ($services as $service)

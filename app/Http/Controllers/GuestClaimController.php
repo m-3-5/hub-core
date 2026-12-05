@@ -57,10 +57,10 @@ class GuestClaimController extends Controller
 
         $contact = GuestAccount::parseContact((string) $request->input('contact'));
         if (! $contact) {
-            return back()->withInput($request->only('contact'))->withErrors(['contact' => 'Scrivi un\'email valida o un numero di cellulare.']);
+            return back()->withInput($request->only('contact'))->withErrors(['contact' => __('Scrivi un\'email valida o un numero di cellulare.')]);
         }
         if ($accounts->contactTaken($contact, $request->user())) {
-            return back()->withInput($request->only('contact'))->withErrors(['contact' => ($contact[0] === 'email' ? 'Questa email' : 'Questo numero').' ha già un account: entra da «Accedi».']);
+            return back()->withInput($request->only('contact'))->withErrors(['contact' => ($contact[0] === 'email' ? __('Questa email ha già un account: entra da «Accedi».') : __('Questo numero ha già un account: entra da «Accedi».'))]);
         }
 
         $accounts->claim($tenant, $request->user(), $contact, (string) $request->input('password'));
@@ -84,7 +84,7 @@ class GuestClaimController extends Controller
             return $result['published'] ? $redirect->with('success', $result['message']) : $redirect->withErrors(['moderation' => $result['message']]);
         }
 
-        return redirect()->to($claim['next'] ?? route('app.home', $tenant))->with('success', 'Fatto! Sei registrato: ora quello che crei può andare online.');
+        return redirect()->to($claim['next'] ?? route('app.home', $tenant))->with('success', __('Fatto! Sei registrato: ora quello che crei può andare online.'));
     }
 
     private function guestTenant(Request $request): ?Tenant

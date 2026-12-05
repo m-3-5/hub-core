@@ -37,7 +37,7 @@ class QuoteController extends Controller
     public function store(Request $request, Tenant $tenant): RedirectResponse
     {
         if (! TenantStripeConfig::isConfigured($tenant)) {
-            return back()->withErrors(['stripe' => 'Configura prima le chiavi Stripe nella sezione Servizi.']);
+            return back()->withErrors(['stripe' => __('Configura prima le chiavi Stripe nella sezione Servizi.')]);
         }
 
         $data = $request->validate([
@@ -65,7 +65,7 @@ class QuoteController extends Controller
 
         return redirect()
             ->route('admin.quotes.index', $tenant)
-            ->with('status', 'Preventivo creato: copia il link e mandalo al cliente. Si può pagare una volta sola.');
+            ->with('status', __('Preventivo creato: copia il link e mandalo al cliente. Si può pagare una volta sola.'));
     }
 
     public function destroy(Tenant $tenant, PayableService $service): RedirectResponse
@@ -73,13 +73,13 @@ class QuoteController extends Controller
         abort_unless($service->tenant_id === $tenant->id && $service->type === 'quote', 404);
 
         if ($service->isPaid()) {
-            return back()->withErrors(['stripe' => 'Un preventivo già pagato non si può annullare.']);
+            return back()->withErrors(['stripe' => __('Un preventivo già pagato non si può annullare.')]);
         }
 
         QuoteService::cancel($tenant, $service);
 
         return redirect()
             ->route('admin.quotes.index', $tenant)
-            ->with('status', 'Preventivo annullato e link di pagamento disattivato.');
+            ->with('status', __('Preventivo annullato e link di pagamento disattivato.'));
     }
 }

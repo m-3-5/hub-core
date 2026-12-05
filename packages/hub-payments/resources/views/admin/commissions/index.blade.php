@@ -1,20 +1,16 @@
 @extends('layouts.admin')
 
-@section('title', 'Commissioni vendite')
+@section('title', __('Commissioni vendite'))
 
 @section('content')
 @php $eur = fn (int $cents) => number_format($cents / 100, 2, ',', '.').' €'; @endphp
 <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px">
         <div>
-            <h1 style="margin:0 0 6px">Commissioni sulle vendite inm35.it</h1>
-            <p style="margin:0;color:#666">
-                Riguarda solo gli acquisti fatti dalle pagine pubbliche di inm35.it (canale «hub»). Non cambia i prezzi pagati dal cliente:
-                la commissione è a carico dell'azienda: si registra sull'ordine, si porta nel registro «Costi e pagamenti» a fine mese (<code>hub:charge-commissions</code>) e resta «da incassare» finché non la segni pagata. Non viene mai addebitata in automatico sulla carta.
-                Con 0% e 0 € non si applica nulla.
-            </p>
+            <h1 style="margin:0 0 6px">{{ __('Commissioni sulle vendite inm35.it') }}</h1>
+            <p style="margin:0;color:#666">{!! __('Riguarda solo gli acquisti fatti dalle pagine pubbliche di inm35.it (canale «hub»). Non cambia i prezzi pagati dal cliente: la commissione è a carico dell\'azienda: si registra sull\'ordine, si porta nel registro «Costi e pagamenti» a fine mese (<code>hub:charge-commissions</code>) e resta «da incassare» finché non la segni pagata. Non viene mai addebitata in automatico sulla carta. Con 0% e 0 € non si applica nulla.') !!}</p>
         </div>
-        <a class="btn btn-secondary" href="{{ route('admin.dashboard') }}">← Dashboard</a>
+        <a class="btn btn-secondary" href="{{ route('admin.dashboard') }}">{{ __('← Dashboard') }}</a>
     </div>
 
     @if (session('status'))
@@ -24,20 +20,20 @@
         <p class="error">{{ $errors->first() }}</p>
     @endif
 
-    <h2 style="margin:0 0 10px;font-size:1.05rem">Riepilogo per azienda</h2>
+    <h2 style="margin:0 0 10px;font-size:1.05rem">{{ __('Riepilogo per azienda') }}</h2>
     @if ($rows->isEmpty())
-        <p style="color:#666">Nessun ordine pagato ancora.</p>
+        <p style="color:#666">{{ __('Nessun ordine pagato ancora.') }}</p>
     @else
         <div style="overflow-x:auto;margin-bottom:28px">
             <table style="width:100%;border-collapse:collapse;font-size:.92rem">
                 <thead>
                     <tr style="text-align:left;border-bottom:2px solid #eee">
-                        <th style="padding:8px">Azienda</th>
-                        <th style="padding:8px;text-align:right">Vendite sito</th>
-                        <th style="padding:8px;text-align:right">Vendite inm35.it</th>
-                        <th style="padding:8px">Commissione</th>
-                        <th style="padding:8px;text-align:right">Maturata</th>
-                        <th style="padding:8px;text-align:right">Da incassare</th>
+                        <th style="padding:8px">{{ __('Azienda') }}</th>
+                        <th style="padding:8px;text-align:right">{{ __('Vendite sito') }}</th>
+                        <th style="padding:8px;text-align:right">{{ __('Vendite inm35.it') }}</th>
+                        <th style="padding:8px">{{ __('Commissione') }}</th>
+                        <th style="padding:8px;text-align:right">{{ __('Maturata') }}</th>
+                        <th style="padding:8px;text-align:right">{{ __('Da incassare') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -56,13 +52,13 @@
         </div>
     @endif
 
-    <h2 style="margin:0 0 10px;font-size:1.05rem">Imposta la commissione di un'azienda</h2>
+    <h2 style="margin:0 0 10px;font-size:1.05rem">{{ __('Imposta la commissione di un\'azienda') }}</h2>
     <form method="POST" id="commission-form" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end;max-width:720px"
           onsubmit="this.action='{{ url('admin/commissions') }}/'+this.tenant.value">
         @csrf
         @method('PUT')
         <div>
-            <label for="tenant">Azienda</label>
+            <label for="tenant">{{ __('Azienda') }}</label>
             <select name="tenant" id="tenant" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px">
                 @foreach ($tenants as $t)
                     <option value="{{ $t->slug }}">{{ $t->name }}</option>
@@ -70,14 +66,14 @@
             </select>
         </div>
         <div>
-            <label for="percent">Percentuale (%)</label>
+            <label for="percent">{{ __('Percentuale (%)') }}</label>
             <input type="number" name="percent" id="percent" value="0" min="0" max="100" step="0.01" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px">
         </div>
         <div>
-            <label for="fixed">Fisso per ordine (€)</label>
+            <label for="fixed">{{ __('Fisso per ordine (€)') }}</label>
             <input type="number" name="fixed" id="fixed" value="0" min="0" max="1000" step="0.01" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px">
         </div>
-        <button type="submit" class="btn">Salva</button>
+        <button type="submit" class="btn">{{ __('Salva') }}</button>
     </form>
 <script>
     const current = @json($tenants->mapWithKeys(fn ($t) => [$t->slug => ['percent' => \M35\HubPayments\Support\TenantCommission::percent($t), 'fixed' => \M35\HubPayments\Support\TenantCommission::fixedCents($t) / 100]]));

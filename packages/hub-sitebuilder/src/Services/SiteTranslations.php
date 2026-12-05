@@ -42,7 +42,7 @@ class SiteTranslations
 
     public static function names(array $langs): string
     {
-        return implode(', ', array_map(fn ($l) => self::LANGS[$l][2] ?? $l, $langs));
+        return implode(', ', array_map(fn ($l) => self::LANGS[$l][app()->getLocale() === 'it' ? 2 : 0] ?? $l, $langs));
     }
 
     /** I testi del cliente da tradurre (stessa forma che si rimette nel sito). */

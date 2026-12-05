@@ -28,7 +28,7 @@ class MaxController extends Controller
 
         if ($match && $match['active'] && $match['url']) {
             return redirect($match['url'])
-                ->with('success', 'Max: sembra che cerchi «'.$match['label'].'» — eccoti qui!');
+                ->with('success', __('Max: sembra che cerchi «:nome» — eccoti qui!', ['nome' => __($match['label'])]));
         }
 
         $contextLabel = $match ? 'Modulo: '.$match['label'] : 'Domanda a Max';

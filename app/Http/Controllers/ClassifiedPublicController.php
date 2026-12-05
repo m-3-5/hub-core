@@ -82,7 +82,7 @@ class ClassifiedPublicController extends Controller
         $data = $request->validate(['customer_email' => ['nullable', 'email', 'max:190']]);
 
         if (! $request->boolean('accept_buyer_terms')) {
-            return back()->withErrors(['buy' => 'Per acquistare devi accettare le condizioni di acquisto protetto.']);
+            return back()->withErrors(['buy' => __('Per acquistare devi accettare le condizioni di acquisto protetto.')]);
         }
 
         try {
@@ -90,7 +90,7 @@ class ClassifiedPublicController extends Controller
         } catch (RuntimeException $e) {
             Log::warning('Pagamento protetto annuncio: sessione non creata', ['ad' => $classifiedAd->id, 'message' => $e->getMessage()]);
 
-            return back()->withErrors(['buy' => 'Non riesco ad aprire il pagamento in questo momento. Riprova tra poco.']);
+            return back()->withErrors(['buy' => __('Non riesco ad aprire il pagamento in questo momento. Riprova tra poco.')]);
         }
 
         return redirect()->away($url);

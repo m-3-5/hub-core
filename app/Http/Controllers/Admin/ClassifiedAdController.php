@@ -42,7 +42,7 @@ class ClassifiedAdController extends Controller
         ]);
 
         return redirect()->route('admin.classifieds.edit', [$tenant, $ad])
-            ->with('success', 'Annuncio salvato come bozza. Controllalo e poi pubblicalo.');
+            ->with('success', __('Annuncio salvato come bozza. Controllalo e poi pubblicalo.'));
     }
 
     public function edit(Tenant $tenant, ClassifiedAd $classifiedAd): View
@@ -81,7 +81,7 @@ class ClassifiedAdController extends Controller
             'videos' => $this->storeVideos($request, $tenant, $keptVideos),
         ]);
 
-        return back()->with('success', 'Annuncio aggiornato.');
+        return back()->with('success', __('Annuncio aggiornato.'));
     }
 
     public function publish(Tenant $tenant, ClassifiedAd $classifiedAd): RedirectResponse
@@ -97,7 +97,7 @@ class ClassifiedAdController extends Controller
             'expiry_warned_at' => $stillValid ? $classifiedAd->expiry_warned_at : null,
         ]);
 
-        return back()->with('success', 'Annuncio pubblicato: '.$classifiedAd->publicUrl());
+        return back()->with('success', __('Annuncio pubblicato: :link', ['link' => $classifiedAd->publicUrl()]));
     }
 
     public function unpublish(Tenant $tenant, ClassifiedAd $classifiedAd): RedirectResponse
@@ -106,7 +106,7 @@ class ClassifiedAdController extends Controller
 
         $classifiedAd->update(['status' => 'draft']);
 
-        return back()->with('success', 'Annuncio rimosso dalla pubblicazione (tornato in bozza).');
+        return back()->with('success', __('Annuncio rimosso dalla pubblicazione (tornato in bozza).'));
     }
 
     public function destroy(Tenant $tenant, ClassifiedAd $classifiedAd): RedirectResponse
@@ -119,7 +119,7 @@ class ClassifiedAdController extends Controller
 
         $classifiedAd->delete();
 
-        return redirect()->route('admin.classifieds.index', $tenant)->with('success', 'Annuncio eliminato.');
+        return redirect()->route('admin.classifieds.index', $tenant)->with('success', __('Annuncio eliminato.'));
     }
 
     private function ensureOwned(Tenant $tenant, ClassifiedAd $ad): void

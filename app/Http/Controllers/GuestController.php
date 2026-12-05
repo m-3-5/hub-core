@@ -61,7 +61,7 @@ class GuestController extends Controller
         $tenant = Tenant::where('guest_email_token', $token)->first();
 
         if (! $tenant || ($tenant->guest_email_token_expires_at && $tenant->guest_email_token_expires_at->isPast())) {
-            return redirect()->route('welcome')->withErrors(['guest' => 'Link non valido o scaduto.']);
+            return redirect()->route('welcome')->withErrors(['guest' => __('Link non valido o scaduto.')]);
         }
 
         // L'IA ricontrolla ogni promo subito prima di pubblicarla (potrebbe essere stata modificata dopo il primo controllo).
@@ -71,7 +71,7 @@ class GuestController extends Controller
 
         // Controllo non disponibile: non si consuma il link, così può riprovare.
         if ($checks->contains(fn ($c) => $c[1]['unavailable'])) {
-            return redirect()->route('welcome')->withErrors(['guest' => 'Il controllo automatico dei contenuti non è disponibile in questo momento: riclicca il link di conferma tra qualche minuto.']);
+            return redirect()->route('welcome')->withErrors(['guest' => __('Il controllo automatico dei contenuti non è disponibile in questo momento: riclicca il link di conferma tra qualche minuto.')]);
         }
 
         $tenant->update([
@@ -108,7 +108,7 @@ class GuestController extends Controller
             : 'Email confermata! Imposta la password per accedere alla tua area.');
 
         if ($refused) {
-            $redirect->with('warning', 'Non ho pubblicato: '.implode(' ', $refused).' Puoi modificarla dalla tua area e riprovare.');
+            $redirect->with('warning', __('Non ho pubblicato: :motivi Puoi modificarla dalla tua area e riprovare.', ['motivi' => implode(' ', $refused)]));
         }
 
         return $redirect;

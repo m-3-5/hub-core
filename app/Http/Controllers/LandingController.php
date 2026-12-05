@@ -112,12 +112,12 @@ class LandingController extends Controller
         $secretKey = config('services.hub_billing.secret_key');
 
         if (! config('landing.start.enabled') || now()->gt($endsAt) || ! $secretKey) {
-            return $back->withErrors(['package' => 'L\'offerta non è al momento disponibile online: scrivici su WhatsApp o lascia una richiesta qui sotto.'], 'start');
+            return $back->withErrors(['package' => __('L\'offerta non è al momento disponibile online: scrivici su WhatsApp o lascia una richiesta qui sotto.')], 'start');
         }
 
         // Anti-spam senza fastidi: campo trappola nascosto e invio troppo rapido.
         if ($request->filled('company') || (time() - (int) $request->input('rendered_at', 0)) < 3) {
-            return $back->withErrors(['package' => 'Riprova tra qualche secondo.'], 'start');
+            return $back->withErrors(['package' => __('Riprova tra qualche secondo.')], 'start');
         }
 
         $data = $validator->validated();
@@ -152,7 +152,7 @@ class LandingController extends Controller
         } catch (Throwable $e) {
             report($e);
 
-            return $back->withErrors(['package' => 'Il pagamento non è partito: riprova tra poco o scrivici su WhatsApp, ti aiutiamo noi.'], 'start')->withInput();
+            return $back->withErrors(['package' => __('Il pagamento non è partito: riprova tra poco o scrivici su WhatsApp, ti aiutiamo noi.')], 'start')->withInput();
         }
 
         $order->update(['stripe_session_id' => $session['id']]);

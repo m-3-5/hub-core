@@ -56,7 +56,7 @@ class FacebookController extends Controller
         $back = redirect()->route('admin.facebook.show', $tenant);
 
         if (! $request->filled('code')) {
-            return $back->withErrors(['facebook' => 'Collegamento annullato: riprova quando vuoi.']);
+            return $back->withErrors(['facebook' => __('Collegamento annullato: riprova quando vuoi.')]);
         }
 
         try {
@@ -64,11 +64,11 @@ class FacebookController extends Controller
         } catch (Throwable $e) {
             report($e);
 
-            return $back->withErrors(['facebook' => 'Facebook non ha risposto: riprova tra un minuto.']);
+            return $back->withErrors(['facebook' => __('Facebook non ha risposto: riprova tra un minuto.')]);
         }
 
         if (! $pages) {
-            return $back->withErrors(['facebook' => 'Non abbiamo trovato pagine Facebook gestite da te. Serve una pagina (non un profilo personale).']);
+            return $back->withErrors(['facebook' => __('Non abbiamo trovato pagine Facebook gestite da te. Serve una pagina (non un profilo personale).')]);
         }
 
         if (count($pages) === 1) {
@@ -78,7 +78,7 @@ class FacebookController extends Controller
         // Più pagine: si sceglie quale collegare.
         session(['fb_pages_'.$tenant->id => Crypt::encrypt($pages)]);
 
-        return $back->with('success', 'Scegli quale pagina collegare.');
+        return $back->with('success', __('Scegli quale pagina collegare.'));
     }
 
     public function choose(Request $request, Tenant $tenant, FacebookPages $facebook): RedirectResponse
@@ -102,10 +102,10 @@ class FacebookController extends Controller
         } catch (Throwable $e) {
             report($e);
 
-            return $back->withErrors(['facebook' => 'Facebook non ha accettato il collegamento: riprova tra un minuto.']);
+            return $back->withErrors(['facebook' => __('Facebook non ha accettato il collegamento: riprova tra un minuto.')]);
         }
 
-        return $back->with('success', 'Fatto! La pagina «'.$page['name'].'» è collegata. Scrivi #promo in un post con una foto e diventa una promo.');
+        return $back->with('success', __('Fatto! La pagina «:nome» è collegata. Scrivi #promo in un post con una foto e diventa una promo.', ['nome' => $page['name']]));
     }
 
     public function hashtags(Request $request, Tenant $tenant): RedirectResponse
@@ -118,21 +118,21 @@ class FacebookController extends Controller
         $tags = array_slice(array_values(array_unique(array_map(fn ($t) => '#'.mb_strtolower($t), $m[1]))), 0, 5);
 
         if (! $tags) {
-            return back()->withErrors(['hashtags' => 'Scrivi almeno un hashtag, per esempio #promo.']);
+            return back()->withErrors(['hashtags' => __('Scrivi almeno un hashtag, per esempio #promo.')]);
         }
 
         $settings = $tenant->settings;
         $settings['facebook']['hashtags'] = $tags;
         $tenant->forceFill(['settings' => $settings])->save();
 
-        return back()->with('success', 'Hashtag salvati: '.implode(' ', $tags));
+        return back()->with('success', __('Hashtag salvati: :tag', ['tag' => implode(' ', $tags)]));
     }
 
     public function disconnect(Tenant $tenant, FacebookPages $facebook): RedirectResponse
     {
         $facebook->disconnect($tenant);
 
-        return redirect()->route('admin.facebook.show', $tenant)->with('success', 'Pagina scollegata: i nuovi post non diventano più promo.');
+        return redirect()->route('admin.facebook.show', $tenant)->with('success', __('Pagina scollegata: i nuovi post non diventano più promo.'));
     }
 
     /** Verifica dell'indirizzo da parte di Meta. */

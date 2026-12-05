@@ -55,7 +55,7 @@ class SiteBuilderController extends Controller
         ], ['phone.regex' => 'Controlla il numero di telefono: usa solo cifre.', ...SiteContent::messages()]);
         // Troppi contenuti rifiutati in un giorno: ci si ferma e decide Max (niente prove a ripetizione per passare il filtro).
         if (SiteGuard::locked($tenant) && ! auth()->user()?->isSuperAdmin()) {
-            return back()->withInput()->withErrors(['tagline' => 'Per oggi non posso controllare altri testi o foto: Max è stato avvisato e guarda il tuo sito di persona.']);
+            return back()->withInput()->withErrors(['tagline' => __('Per oggi non posso controllare altri testi o foto: Max è stato avvisato e guarda il tuo sito di persona.')]);
         }
 
         $answers = SiteContent::answers($validated);
@@ -158,7 +158,7 @@ class SiteBuilderController extends Controller
     public function suggest(Request $request, Tenant $tenant, SiteCopyWriter $writer): JsonResponse
     {
         if ($this->premiumOnly($tenant)) {
-            return response()->json(['ok' => false, 'message' => 'Il sito web è incluso nel livello Premium.'], 403);
+            return response()->json(['ok' => false, 'message' => __('Il sito web è incluso nel livello Premium.')], 403);
         }
 
         // Risposta JSON anche in errore (l'app rende JSON solo per /api/*).
@@ -183,7 +183,7 @@ class SiteBuilderController extends Controller
         $copy = $writer->write($tenant, strip_tags($data['description']), isset($data['city']) ? strip_tags($data['city']) : null);
 
         if (! $copy) {
-            return response()->json(['ok' => false, 'message' => 'L\'IA non risponde in questo momento: scrivi tu i testi, oppure riprova tra un minuto.']);
+            return response()->json(['ok' => false, 'message' => __('L\'IA non risponde in questo momento: scrivi tu i testi, oppure riprova tra un minuto.')]);
         }
 
         return response()->json(['ok' => true, ...$copy]);
@@ -204,7 +204,7 @@ class SiteBuilderController extends Controller
         $new = array_values(array_diff(array_unique($validated['langs']), SiteTranslations::active($site)));
 
         if (! $new) {
-            return back()->with('success', 'Queste lingue sono già online.');
+            return back()->with('success', __('Queste lingue sono già online.'));
         }
 
         if (function_exists('set_time_limit')) {
@@ -223,7 +223,7 @@ class SiteBuilderController extends Controller
         $r = $translations->activate($tenant, $site, $new);
 
         if (! $r['done']) {
-            return back()->withErrors(['tagline' => 'L\'IA non è riuscita a tradurre adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.']);
+            return back()->withErrors(['tagline' => __('L\'IA non è riuscita a tradurre adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.')]);
         }
 
         $msg = 'Fatto! Il tuo sito ora è anche in '.SiteTranslations::names($r['done']).'.';
@@ -243,7 +243,7 @@ class SiteBuilderController extends Controller
         $answers = $site->answers ?? [];
         $max = (bool) auth()->user()?->isSuperAdmin();
         if ($site->isBlocked() && ! $max) {
-            return back()->withErrors(['tagline' => 'Abbiamo messo offline questo sito: scrivi a Max per sapere perché e rimetterlo online.']);
+            return back()->withErrors(['tagline' => __('Abbiamo messo offline questo sito: scrivi a Max per sapere perché e rimetterlo online.')]);
         }
         if ($site->isOffline()) {
             unset($answers['offline_at'], $answers['blocked_at']);
@@ -266,12 +266,12 @@ class SiteBuilderController extends Controller
         $request->validate(['figura' => ['nullable', 'string', 'in:'.implode(',', array_keys(SiteArtLibrary::all()))]]);
         $path = SiteArtLibrary::make($tenant, $site->answers ?? [], SiteContent::heroDir($tenant), $request->input('figura'));
         if (! $path) {
-            return back()->withErrors(['tagline' => 'Non trovo una figura adatta: scegline una dalla galleria.']);
+            return back()->withErrors(['tagline' => __('Non trovo una figura adatta: scegline una dalla galleria.')]);
         }
 
         SiteContent::replaceArt($site, $path);
 
-        return back()->with('success', 'Fatto! Nuova figura in alto sul tuo sito.');
+        return back()->with('success', __('Fatto! Nuova figura in alto sul tuo sito.'));
     }
 
     /** Miniatura di una figura della galleria, coi colori del sito. */
@@ -293,7 +293,7 @@ class SiteBuilderController extends Controller
         abort_unless($site && $site->isPublished() && isset(SiteAddons::ADDONS[$name]), 404);
 
         if (SiteAddons::active($site, $name)) {
-            return back()->with('success', 'Questa opzione è già attiva.');
+            return back()->with('success', __('Questa opzione è già attiva.'));
         }
 
         if (! PayPerUse::canPay($tenant, PayPerUse::priceCents($tenant, 'addon_'.$name))) {
@@ -305,8 +305,8 @@ class SiteBuilderController extends Controller
         }
 
         return $addons->activate($tenant, $site, $name)
-            ? back()->with('success', 'Fatto! «'.SiteAddons::ADDONS[$name][1].'» è attiva sul tuo sito.')
-            : back()->withErrors(['tagline' => 'L\'IA non è riuscita adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.']);
+            ? back()->with('success', __('Fatto! «:nome» è attiva sul tuo sito.', ['nome' => __(SiteAddons::ADDONS[$name][1])]))
+            : back()->withErrors(['tagline' => __('L\'IA non è riuscita adesso: riprova tra un minuto. Non ti abbiamo addebitato niente.')]);
     }
 
     /** Nuovo link segreto per modificare il sito (il precedente smette di funzionare). */
@@ -317,10 +317,10 @@ class SiteBuilderController extends Controller
         abort_unless($site, 404);
 
         if (! $this->sendEditLink($tenant, $site)) {
-            return back()->withErrors(['tagline' => 'Serve una email vera del titolare: aggiungila dal Profilo e riprova. Il link arriva solo a quella.']);
+            return back()->withErrors(['tagline' => __('Serve una email vera del titolare: aggiungila dal Profilo e riprova. Il link arriva solo a quella.')]);
         }
 
-        return back()->with('success', 'Ti abbiamo scritto un nuovo link segreto per modificare il sito. Quello di prima non funziona più.');
+        return back()->with('success', __('Ti abbiamo scritto un nuovo link segreto per modificare il sito. Quello di prima non funziona più.'));
     }
 
     /** Il sito con Max è incluso nel livello Premium (e durante la prova). */
@@ -330,7 +330,7 @@ class SiteBuilderController extends Controller
             return null;
         }
 
-        return redirect()->route('admin.billing.show', $tenant)->withErrors(['billing' => 'Il sito web con Max è incluso nel livello Premium: passa a Premium per usarlo.']);
+        return redirect()->route('admin.billing.show', $tenant)->withErrors(['billing' => __('Il sito web con Max è incluso nel livello Premium: passa a Premium per usarlo.')]);
     }
 
     private function sendEditLink(Tenant $tenant, $site): bool

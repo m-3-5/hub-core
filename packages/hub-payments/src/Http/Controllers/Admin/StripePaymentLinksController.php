@@ -19,7 +19,7 @@ class StripePaymentLinksController extends Controller
         if (! TenantStripeConfig::isConfigured($tenant)) {
             return redirect()
                 ->route('admin.services.index', $tenant)
-                ->withErrors(['stripe' => 'Collega prima il tuo conto Stripe (chiavi in «Servizi»).']);
+                ->withErrors(['stripe' => __('Collega prima il tuo conto Stripe (chiavi in «Servizi»).')]);
         }
 
         $linkedServices = PayableService::query()
@@ -48,7 +48,7 @@ class StripePaymentLinksController extends Controller
     public function import(Tenant $tenant, string $link): RedirectResponse
     {
         if (! TenantStripeConfig::isConfigured($tenant)) {
-            return back()->withErrors(['stripe' => 'Collega prima il tuo conto Stripe (chiavi in «Servizi»).']);
+            return back()->withErrors(['stripe' => __('Collega prima il tuo conto Stripe (chiavi in «Servizi»).')]);
         }
 
         try {
@@ -61,7 +61,7 @@ class StripePaymentLinksController extends Controller
         $product = is_array($price) ? ($price['product'] ?? null) : null;
 
         if (! is_array($price) || ! is_array($product)) {
-            return back()->withErrors(['stripe' => 'Impossibile leggere prezzo e prodotto per questo link.']);
+            return back()->withErrors(['stripe' => __('Impossibile leggere prezzo e prodotto per questo link.')]);
         }
 
         $title = $product['name'] ?? 'Servizio Stripe';
@@ -87,13 +87,13 @@ class StripePaymentLinksController extends Controller
 
         return redirect()
             ->route('admin.services.edit', [$tenant, $service])
-            ->with('status', 'Servizio importato e pubblicato sul sito. Aggiungi una foto se vuoi.');
+            ->with('status', __('Servizio importato e pubblicato sul sito. Aggiungi una foto se vuoi.'));
     }
 
     public function deactivate(Tenant $tenant, string $link): RedirectResponse
     {
         if (! TenantStripeConfig::isConfigured($tenant)) {
-            return back()->withErrors(['stripe' => 'Collega prima il tuo conto Stripe (chiavi in «Servizi»).']);
+            return back()->withErrors(['stripe' => __('Collega prima il tuo conto Stripe (chiavi in «Servizi»).')]);
         }
 
         try {
@@ -112,6 +112,6 @@ class StripePaymentLinksController extends Controller
             app(WordPressWebhookDispatcher::class)->servicesSync($tenant);
         }
 
-        return back()->with('status', 'Link di pagamento disattivato.');
+        return back()->with('status', __('Link di pagamento disattivato.'));
     }
 }

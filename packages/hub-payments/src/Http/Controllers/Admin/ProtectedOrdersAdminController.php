@@ -55,7 +55,7 @@ class ProtectedOrdersAdminController extends Controller
 
         ActivityLog::record($order->tenant, 'protected_order_refunded', input: ['order' => $order->id]);
 
-        return back()->with('status', 'Compratore rimborsato.');
+        return back()->with('status', __('Compratore rimborsato.'));
     }
 
     /** Problema chiarito: l'ordine torna «trattenuto» e si rilascia dopo 2 giorni (il compratore può ancora segnalare). */
@@ -68,7 +68,7 @@ class ProtectedOrdersAdminController extends Controller
         $order->forceFill(['payout_status' => 'held', 'release_at' => now()->addDays(2)])->save();
         ActivityLog::record($order->tenant, 'protected_order_resumed', input: ['order' => $order->id]);
 
-        return back()->with('status', 'Ordine ripreso: verrà rilasciato tra 2 giorni.');
+        return back()->with('status', __('Ordine ripreso: verrà rilasciato tra 2 giorni.'));
     }
 
     private function authorizeSuperAdmin(): void

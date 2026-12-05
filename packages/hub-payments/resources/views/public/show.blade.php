@@ -113,7 +113,7 @@
         </div>
         <div>
             @if ($service->onPromo())
-                <p style="display:inline-block;background:#fef3c7;color:#92400e;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px">In promo fino al {{ $service->promoUntil()->format('d/m/Y') }}</p>
+                <p style="display:inline-block;background:#fef3c7;color:#92400e;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px">{{ __('In promo fino al :primo', ['primo' => $service->promoUntil()->format('d/m/Y')]) }}</p>
             @endif
             <h1>{{ $service->title }}</h1>
             <div class="price">{{ $service->amountEuros() }} €@if ($service->durationLabel()) <span style="font-size:1rem;font-weight:500;color:var(--muted)">· {{ $service->durationLabel() }}</span>@endif</div>
@@ -132,14 +132,14 @@
             @endphp
             @if ($bank)
                 <section class="bank" id="bonifico">
-                    <h2>🏦 Paga con bonifico</h2>
+                    <h2>{{ __('🏦 Paga con bonifico') }}</h2>
                     <dl>
-                        <dt>Intestato a</dt><dd>{{ $bank['holder'] }}</dd>
+                        <dt>{{ __('Intestato a') }}</dt><dd>{{ $bank['holder'] }}</dd>
                         <dt>IBAN</dt><dd>{{ \M35\HubPayments\Support\TenantBankTransfer::pretty($bank['iban']) }}</dd>
-                        <dt>Importo</dt><dd>{{ $service->amountEuros() }} €</dd>
-                        <dt>Causale</dt><dd>{{ $service->title }}</dd>
+                        <dt>{{ __('Importo') }}</dt><dd>{{ $service->amountEuros() }} €</dd>
+                        <dt>{{ __('Causale') }}</dt><dd>{{ $service->title }}</dd>
                     </dl>
-                    <button type="button" data-no-busy data-iban="{{ $bank['iban'] }}" onclick="navigator.clipboard && navigator.clipboard.writeText(this.dataset.iban); this.textContent = '✓ IBAN copiato'">Copia IBAN</button>
+                    <button type="button" data-no-busy data-iban="{{ $bank['iban'] }}" onclick="navigator.clipboard && navigator.clipboard.writeText(this.dataset.iban); this.textContent = '✓ IBAN copiato'">{{ __('Copia IBAN') }}</button>
                 </section>
             @endif
             @error('buy')<p style="color:#b91c1c;font-weight:600;margin-bottom:12px">{{ $message }}</p>@enderror
@@ -149,39 +149,39 @@
                     <form method="POST" action="{{ route('services.public.buy', [$tenant, $service]) }}" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
                         @csrf
                         @if ($isProduct)
-                            <label style="font-size:.9rem;color:var(--muted)">Quantità <input type="number" name="quantity" value="1" min="1" max="20" style="width:64px;padding:10px;border:1px solid #ddd;border-radius:10px;font:inherit"></label>
+                            <label style="font-size:.9rem;color:var(--muted)">{{ __('Quantità') }} <input type="number" name="quantity" value="1" min="1" max="20" style="width:64px;padding:10px;border:1px solid #ddd;border-radius:10px;font:inherit"></label>
                         @endif
                         <label style="flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted);line-height:1.4;cursor:pointer">
                             <input type="checkbox" name="accept_buyer_terms" value="1" required style="margin-top:3px;width:18px;height:18px;flex:none">
-                            <span>Ho letto e accetto le <a href="{{ route('terms.buyer') }}" target="_blank" rel="noopener">condizioni di acquisto protetto</a>: il pagamento resta custodito da Hub Core fino alla mia conferma di ricezione (o {{ \M35\HubPayments\Support\ProtectedCheckout::holdDays() }} giorni) e posso segnalare un problema.</span>
+                            <span>{!! __('Ho letto e accetto le <a href=":primo" target="_blank" rel="noopener">condizioni di acquisto protetto</a>: il pagamento resta custodito da Hub Core fino alla mia conferma di ricezione (o :secondo giorni) e posso segnalare un problema.', ['primo' => e(route('terms.buyer')), 'secondo' => e(\M35\HubPayments\Support\ProtectedCheckout::holdDays())]) !!}</span>
                         </label>
-                        <button type="submit" class="btn-primary" style="border:0;cursor:pointer;font:inherit;font-weight:700">{{ $isProduct ? 'Acquista ora' : 'Prenota e paga ora' }}</button>
+                        <button type="submit" class="btn-primary" style="border:0;cursor:pointer;font:inherit;font-weight:700">{{ $isProduct ? __('Acquista ora') : __('Prenota e paga ora') }}</button>
                     </form>
                 @elseif ($directUrl)
-                    <a class="btn-primary" href="{{ $directUrl }}" target="_top">{{ $isProduct ? 'Acquista ora' : 'Prenota e paga ora' }}</a>
+                    <a class="btn-primary" href="{{ $directUrl }}" target="_top">{{ $isProduct ? __('Acquista ora') : __('Prenota e paga ora') }}</a>
                 @elseif ($bank)
-                    <a class="btn-primary btn-info" style="background:linear-gradient(135deg, var(--primary), var(--primary-dark));color:#fff;border:0" href="#bonifico">🏦 Paga con bonifico</a>
+                    <a class="btn-primary btn-info" style="background:linear-gradient(135deg, var(--primary), var(--primary-dark));color:#fff;border:0" href="#bonifico">{{ __('🏦 Paga con bonifico') }}</a>
                 @endif
                 @if ($showcase && $infoUrl)
-                    <a class="btn-info" href="{{ $infoUrl }}" @if ($wa) target="_blank" rel="noopener" @endif>💬 Chiedi info</a>
+                    <a class="btn-info" href="{{ $infoUrl }}" @if ($wa) target="_blank" rel="noopener" @endif>{{ __('💬 Chiedi info') }}</a>
                 @elseif ($wa)
                     <a class="btn-whatsapp" target="_blank" rel="noopener" href="{{ $infoUrl }}">WhatsApp</a>
                 @endif
             </div>
             @endif
             @if ($protectedBuy)
-                <p class="trust-note"><a href="{{ route('terms.buyer') }}" target="_blank" rel="noopener">Leggi termini e condizioni</a></p>
+                <p class="trust-note">{!! __('<a href=":primo" target="_blank" rel="noopener">Leggi termini e condizioni</a>', ['primo' => e(route('terms.buyer'))]) !!}</p>
             @elseif ($directUrl)
-                <p class="trust-note">Pagamento sicuro tramite Stripe · {{ $tenant->name }}</p>
+                <p class="trust-note">{{ __('Pagamento sicuro tramite Stripe · :primo', ['primo' => $tenant->name]) }}</p>
             @elseif ($bank)
-                <p class="trust-note">Il bonifico va direttamente a {{ $tenant->name }}.</p>
+                <p class="trust-note">{{ __('Il bonifico va direttamente a :primo.', ['primo' => $tenant->name]) }}</p>
             @endif
 
         </div>
     </div>
 
     @unless (!empty($embedMode))
-        <a class="back-link" href="{{ route('services.public.archive', $tenant) }}#{{ $isProduct ? 'prodotti' : 'servizi' }}">← {{ $isProduct ? 'Tutti i prodotti' : 'Tutti i servizi' }} di {{ $tenant->name }}</a>
+        <a class="back-link" href="{{ route('services.public.archive', $tenant) }}#{{ $isProduct ? 'prodotti' : 'servizi' }}">{{ __('← :primo di :secondo', ['primo' => $isProduct ? __('Tutti i prodotti') : __('Tutti i servizi'), 'secondo' => $tenant->name]) }}</a>
     @endunless
 </div>
 @unless (!empty($embedMode))

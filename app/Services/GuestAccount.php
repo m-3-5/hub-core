@@ -90,7 +90,7 @@ class GuestAccount
     public function publishPromo(Tenant $tenant, Promo $promo): array
     {
         if (! $promo->isDraft()) {
-            return ['published' => true, 'message' => 'Fatto! Sei registrato.'];
+            return ['published' => true, 'message' => __('Fatto! Sei registrato.')];
         }
 
         $check = app(ContentModerator::class)->checkPromo($promo);
@@ -102,12 +102,12 @@ class GuestAccount
         }
 
         if (! \App\Support\PayPerUse::charge($tenant, 'promo', $promo->id, $promo->title)) {
-            return ['published' => false, 'payment' => true, 'message' => 'Registrazione fatta! Ultimo tocco: il credito per pubblicare.'];
+            return ['published' => false, 'payment' => true, 'message' => __('Registrazione fatta! Ultimo tocco: il credito per pubblicare.')];
         }
 
         $promo->markPublished();
         app(WordPressWebhookDispatcher::class)->promoPublished($tenant, $promo->fresh());
 
-        return ['published' => true, 'message' => 'Fatto! La tua promo è online.'];
+        return ['published' => true, 'message' => __('Fatto! La tua promo è online.')];
     }
 }

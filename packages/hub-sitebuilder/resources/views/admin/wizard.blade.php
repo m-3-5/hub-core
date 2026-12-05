@@ -12,7 +12,7 @@
         : ($hasOld ? 'review' : (request()->boolean('rifai') ? 'describe' : ($published ? 'done' : ($preview ? 'ready' : 'describe'))));
     $siteCents = \App\Support\PayPerUse::exempt($tenant) ? 0 : \App\Support\PayPerUse::priceCents($tenant, \App\Support\PayPerUse::SITE);
     $isMax = (bool) auth()->user()?->isSuperAdmin();
-    $ctaChoices = ['Chiamaci', 'Scrivici su WhatsApp', 'Prenota ora', 'Richiedi un preventivo', 'Vieni a trovarci'];
+    $ctaChoices = [__('Chiamaci'), __('Scrivici su WhatsApp'), __('Prenota ora'), __('Richiedi un preventivo'), __('Vieni a trovarci')];
     $media = $answers['media'] ?? [];
     $info = $answers['info'] ?? [];
 @endphp
@@ -23,7 +23,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="{{ $color }}">
     <meta name="robots" content="noindex">
-    <title>Il tuo sito con l'IA — {{ $tenant->name }}</title>
+    <title>{{ __('Il tuo sito con l\'IA — :primo', ['primo' => $tenant->name]) }}</title>
     @include('layouts.partials.favicon')
     @include('layouts.partials.wizard-css', ['color' => $color])
     <style>
@@ -117,7 +117,7 @@
 <body>
 <div class="wz">
     <div class="wz-top">
-        <a class="wz-x" href="{{ route('app.home', $tenant) }}" aria-label="Esci">✕</a>
+        <a class="wz-x" href="{{ route('app.home', $tenant) }}" aria-label="{{ __('Esci') }}">✕</a>
         <div class="wz-progress"><i id="wz-bar"></i></div>
         <div class="wz-count" id="wz-count"></div>
     </div>
@@ -125,7 +125,7 @@
     <form id="wz-form" class="wz-stage" method="POST" action="{{ route('admin.sitebuilder.generate', $tenant) }}" enctype="multipart/form-data" novalidate>
         @csrf
         @if ($errors->any())
-            <div class="banner bad">{{ $errors->first() }}@if (old('more'))<br><small>Se avevi scelto foto nuove, sceglile di nuovo al passo «Logo e foto».</small>@endif</div>
+            <div class="banner bad">{{ $errors->first() }}@if (old('more'))<br><small>{{ __('Se avevi scelto foto nuove, sceglile di nuovo al passo «Logo e foto».') }}</small>@endif</div>
         @endif
         @php
             // «Sito creato! Eccolo qui: URL — nota»: la pagina finale mostra già il link, qui resta solo la nota.
@@ -138,10 +138,10 @@
             <div class="ok">{{ $okMessage }}</div>
         @endif
         @if ($awaitingCard && ! $errors->any())
-            <div class="banner bad">Il tuo sito è pronto ma non è ancora online: il credito non basta. Ricarica da 5 € e va online da solo.<br><a href="{{ route('admin.credit.show', $tenant) }}" style="color:inherit;font-weight:700">Ricarica e metti online →</a></div>
+            <div class="banner bad">{!! __('Il tuo sito è pronto ma non è ancora online: il credito non basta. Ricarica da 5 € e va online da solo.<br><a href=":primo" style="color:inherit;font-weight:700">Ricarica e metti online →</a>', ['primo' => e(route('admin.credit.show', $tenant))]) !!}</div>
         @endif
         @if (session('upgrade_sent'))
-            <div class="ok">Richiesta inviata! Ti contattiamo per il sito Pro.</div>
+            <div class="ok">{{ __('Richiesta inviata! Ti contattiamo per il sito Pro.') }}</div>
         @endif
 
         @unless ($published)<input type="hidden" name="intent" value="anteprima">@endunless
@@ -157,31 +157,31 @@
         <section class="wz-step" data-step="done">
             @if ($site?->isOffline())
             <div class="done-ico">⏸️</div>
-            <h1>Il tuo sito è offline</h1>
-            <p class="sub">Nessuno lo vede tranne te. I testi e le foto restano salvati.</p>
+            <h1>{{ __('Il tuo sito è offline') }}</h1>
+            <p class="sub">{{ __('Nessuno lo vede tranne te. I testi e le foto restano salvati.') }}</p>
             @else
             <div class="done-ico">🎉</div>
-            <h1>Il tuo sito è online</h1>
+            <h1>{{ __('Il tuo sito è online') }}</h1>
             @endif
             @if ($site?->isOffline())
             @elseif ($tenant->isGuestPending())
-                <p class="sub">Lo vedi solo tu finché non confermi la tua email.</p>
+                <p class="sub">{{ __('Lo vedi solo tu finché non confermi la tua email.') }}</p>
             @else
-                <p class="sub">Mandalo ai clienti, mettilo su WhatsApp e sui social.</p>
+                <p class="sub">{{ __('Mandalo ai clienti, mettilo su WhatsApp e sui social.') }}</p>
             @endif
             <a class="url" href="{{ $siteUrl }}" target="_blank" rel="noopener">{{ $siteUrl }}</a>
             <div class="stack">
-                <a class="btn main" href="{{ $siteUrl }}" target="_blank" rel="noopener">Apri il sito</a>
-                <button type="button" class="btn alt" id="b-copy">Copia il link</button>
-                <a class="btn ghost" href="https://wa.me/?text={{ rawurlencode($tenant->name.' — '.$siteUrl) }}" target="_blank" rel="noopener">Invia su WhatsApp</a>
-                <button type="button" class="btn ghost" data-goto="describe">✨ Rifallo con l'IA</button>
+                <a class="btn main" href="{{ $siteUrl }}" target="_blank" rel="noopener">{{ __('Apri il sito') }}</a>
+                <button type="button" class="btn alt" id="b-copy">{{ __('Copia il link') }}</button>
+                <a class="btn ghost" href="https://wa.me/?text={{ rawurlencode($tenant->name.' — '.$siteUrl) }}" target="_blank" rel="noopener">{{ __('Invia su WhatsApp') }}</a>
+                <button type="button" class="btn ghost" data-goto="describe">{{ __('✨ Rifallo con l\'IA') }}</button>
             </div>
             @if ($site?->isPublished())
             @if ($site?->isPublished())
             @include('hub-sitebuilder::admin.partials.ask-max')
             <div class="box">
-                <p><b>{{ $site->isOffline() ? '⏸️ Sito offline' : '🟢 Sito online' }}</b> · {{ $site->isOffline() ? 'nessuno lo vede tranne te.' : 'lo vedono tutti.' }} Puoi cambiarlo quando vuoi, gratis.</p>
-                <button type="submit" form="f-visibility" class="btn {{ $site->isOffline() ? 'main' : 'ghost' }}" style="width:100%">{{ $site->isOffline() ? 'Rimetti online' : ($isMax ? 'Blocca il sito (solo Max lo riapre)' : 'Metti offline') }}</button>
+                <p>{!! __('<b>:primo</b> · :secondo Puoi cambiarlo quando vuoi, gratis.', ['primo' => e($site->isOffline() ? __('⏸️ Sito offline') : __('🟢 Sito online')), 'secondo' => e($site->isOffline() ? __('nessuno lo vede tranne te.') : __('lo vedono tutti.'))]) !!}</p>
+                <button type="submit" form="f-visibility" class="btn {{ $site->isOffline() ? 'main' : 'ghost' }}" style="width:100%">{{ $site->isOffline() ? __('Rimetti online') : ($isMax ? __('Blocca il sito (solo Max lo riapre)') : __('Metti offline')) }}</button>
             </div>
             @endif
             @include('hub-sitebuilder::admin.partials.figures')
@@ -193,56 +193,56 @@
                     $langCents = \App\Support\PayPerUse::priceCents($tenant, 'lang_x');
                     $langEur = \App\Support\PayPerUse::euro($langCents);
                 @endphp
-                <p><b>🌍 Il tuo sito in altre lingue</b> · {{ $langEur }} per lingua, una volta sola. Lo traduce l'IA e si aggiorna da solo quando cambi i testi.</p>
+                <p>{!! __('<b>🌍 Il tuo sito in altre lingue</b> · :primo per lingua, una volta sola. Lo traduce l\'IA e si aggiorna da solo quando cambi i testi.', ['primo' => e($langEur)]) !!}</p>
                 <div class="lang-grid">
                     @foreach ($Tr::LANGS as $code => [$native, $flag, $itName])
                         @if (in_array($code, $activeLangs, true))
-                            <a class="lang on" href="{{ route('site.public.lang', [$tenant, $code]) }}" target="_blank" rel="noopener"><span>{{ $flag }}</span><b>{{ ucfirst($itName) }}</b><small>✓ Online · Vedi</small></a>
+                            <a class="lang on" href="{{ route('site.public.lang', [$tenant, $code]) }}" target="_blank" rel="noopener"><span>{{ $flag }}</span><b>{{ app()->getLocale() === 'it' ? ucfirst($itName) : $native }}</b><small>{{ __('✓ Online · Vedi') }}</small></a>
                         @else
-                            <label class="lang"><input type="checkbox" name="langs[]" value="{{ $code }}" form="f-langs" data-lang><span>{{ $flag }}</span><b>{{ ucfirst($itName) }}</b><small>{{ $langEur }}</small></label>
+                            <label class="lang"><input type="checkbox" name="langs[]" value="{{ $code }}" form="f-langs" data-lang><span>{{ $flag }}</span><b>{{ app()->getLocale() === 'it' ? ucfirst($itName) : $native }}</b><small>{{ $langEur }}</small></label>
                         @endif
                     @endforeach
                 </div>
                 @if (count($activeLangs) < count($Tr::LANGS))
-                    <button type="submit" class="btn main" style="width:100%;margin-top:12px" form="f-langs" id="b-langs" disabled data-cents="{{ $langCents }}">Scegli una o più lingue</button>
-                    <p style="margin:8px 0 0;font-size:.85rem">Si scala dal tuo credito (la prima volta 15 € in regalo).</p>
+                    <button type="submit" class="btn main" style="width:100%;margin-top:12px" form="f-langs" id="b-langs" disabled data-cents="{{ $langCents }}">{{ __('Scegli una o più lingue') }}</button>
+                    <p style="margin:8px 0 0;font-size:.85rem">{{ __('Si scala dal tuo credito (la prima volta 15 € in regalo).') }}</p>
                 @endif
             </div>
             <div class="box">
-                <p><b>⚡ Fatti trovare</b> · {{ $langEur }} per opzione, una volta sola. Tutto automatico.</p>
+                <p>{!! __('<b>⚡ Fatti trovare</b> · :primo per opzione, una volta sola. Tutto automatico.', ['primo' => e($langEur)]) !!}</p>
                 <div class="addons">
                     @foreach (\M35\HubSitebuilder\Services\SiteAddons::ADDONS as $addonKey => [$addonIco, $addonTitle, $addonText])
                         @php $addonOn = \M35\HubSitebuilder\Services\SiteAddons::active($site, $addonKey); @endphp
                         <div class="addon {{ $addonOn ? 'on' : '' }}">
                             <span class="addon-ico" aria-hidden="true">{{ $addonIco }}</span>
-                            <div><b>{{ $addonTitle }}</b><small>{{ $addonText }}</small></div>
+                            <div><b>{{ __($addonTitle) }}</b><small>{{ __($addonText) }}</small></div>
                             @if ($addonOn)
-                                <em>✓ Attiva</em>
+                                <em>{{ __('✓ Attiva') }}</em>
                             @else
                                 <button type="submit" class="btn alt" form="f-addon" formaction="{{ route('admin.sitebuilder.addon', [$tenant, $addonKey]) }}" data-addon>{{ $langEur }}</button>
                             @endif
                         </div>
                     @endforeach
                 </div>
-                <p style="margin:10px 0 0;font-size:.85rem">Nessuno può garantire il primo posto su Google: noi prepariamo il sito bene e lo segnaliamo. Google di solito arriva in qualche giorno o settimana.</p>
+                <p style="margin:10px 0 0;font-size:.85rem">{{ __('Nessuno può garantire il primo posto su Google: noi prepariamo il sito bene e lo segnaliamo. Google di solito arriva in qualche giorno o settimana.') }}</p>
             </div>
             @if (\App\Services\FacebookPages::enabled())
             <div class="box">
-                <p><b>📘 Pubblica da Facebook</b> · scrivi #promo in un post con foto: diventa una promo e compare qui nel sito.</p>
-                <a class="btn ghost" style="width:100%" href="{{ route('admin.facebook.show', $tenant) }}">{{ \App\Services\FacebookPages::connection($tenant) ? 'Facebook collegato ✓' : 'Collega Facebook' }}</a>
+                <p>{!! __('<b>📘 Pubblica da Facebook</b> · scrivi #promo in un post con foto: diventa una promo e compare qui nel sito.') !!}</p>
+                <a class="btn ghost" style="width:100%" href="{{ route('admin.facebook.show', $tenant) }}">{{ \App\Services\FacebookPages::connection($tenant) ? __('Facebook collegato ✓') : __('Collega Facebook') }}</a>
             </div>
             @endif
             <div class="box">
-                <p><b>Cambiare i testi dal telefono, senza password:</b> ti mandiamo un link segreto per email.</p>
+                <p>{!! __('<b>Cambiare i testi dal telefono, senza password:</b> ti mandiamo un link segreto per email.') !!}</p>
                 @if ($hasRealEmail)
-                    <button type="submit" class="btn ghost" style="width:100%" form="f-link">Mandami il link</button>
+                    <button type="submit" class="btn ghost" style="width:100%" form="f-link">{{ __('Mandami il link') }}</button>
                 @else
-                    <p style="color:#b45309">Serve una email vera del titolare: aggiungila dal Profilo.</p>
+                    <p style="color:#b45309">{{ __('Serve una email vera del titolare: aggiungila dal Profilo.') }}</p>
                 @endif
             </div>
             <div class="box">
-                <p><b>Vuoi di più?</b> Più pagine, dominio tuo, fatto su misura da noi.</p>
-                <button type="submit" class="btn ghost" style="width:100%" form="f-pro">Chiedi un sito Pro</button>
+                <p>{!! __('<b>Vuoi di più?</b> Più pagine, dominio tuo, fatto su misura da noi.') !!}</p>
+                <button type="submit" class="btn ghost" style="width:100%" form="f-pro">{{ __('Chiedi un sito Pro') }}</button>
             </div>
         </section>
 
@@ -250,25 +250,25 @@
         {{-- Anteprima vera: si guarda, si chiede a Max o si mette online --}}
         <section class="wz-step" data-step="ready">
             @if ($site->isWithMax())
-                <span class="ai">✋ Ci lavora Max</span>
-                <h1>Max sta sistemando il tuo sito</h1>
-                <p class="sub">Appena ha finito ti arriva un'email: lo guardi e lo metti online. Intanto puoi aggiungere foto o testi.</p>
+                <span class="ai">{{ __('✋ Ci lavora Max') }}</span>
+                <h1>{{ __('Max sta sistemando il tuo sito') }}</h1>
+                <p class="sub">{{ __('Appena ha finito ti arriva un\'email: lo guardi e lo metti online. Intanto puoi aggiungere foto o testi.') }}</p>
             @else
-                <span class="ai">👀 Anteprima: la vedi solo tu</span>
-                <h1>Ecco il tuo sito!</h1>
-                <p class="sub">Scorrilo qui sotto. Ti piace? Mettilo online. Vuoi qualcosa di speciale? Lo fa Max.</p>
+                <span class="ai">{{ __('👀 Anteprima: la vedi solo tu') }}</span>
+                <h1>{{ __('Ecco il tuo sito!') }}</h1>
+                <p class="sub">{{ __('Scorrilo qui sotto. Ti piace? Mettilo online. Vuoi qualcosa di speciale? Lo fa Max.') }}</p>
             @endif
-            <div class="pv-phone"><iframe src="{{ $siteUrl }}" title="Anteprima del sito" loading="lazy"></iframe></div>
+            <div class="pv-phone"><iframe src="{{ $siteUrl }}" title="{{ __('Anteprima del sito') }}" loading="lazy"></iframe></div>
             <div class="stack">
                 @if (! $site->isWithMax())
-                    <button type="submit" form="f-publish" class="btn main" data-once="Un attimo…">🚀 Metti online{{ $siteCents > 0 ? ' · '.\App\Support\PayPerUse::euro($siteCents).' dal credito' : '' }}</button>
+                    <button type="submit" form="f-publish" class="btn main" data-once="{{ __('Un attimo…') }}">{{ __('🚀 Metti online:primo', ['primo' => $siteCents > 0 ? ' · '.__(':n dal credito', ['n' => \App\Support\PayPerUse::euro($siteCents)]) : '']) }}</button>
                 @elseif ($isMax)
-                    <button type="submit" form="f-max-done" class="btn main" data-once="Un attimo…">✅ Ho finito: avvisa il cliente</button>
+                    <button type="submit" form="f-max-done" class="btn main" data-once="{{ __('Un attimo…') }}">{{ __('✅ Ho finito: avvisa il cliente') }}</button>
                 @endif
-                <button type="button" class="btn ghost" data-goto="review">✏️ Modifico io</button>
-                <a class="btn ghost" href="{{ $siteUrl }}" target="_blank" rel="noopener">Guardalo a schermo intero</a>
+                <button type="button" class="btn ghost" data-goto="review">{{ __('✏️ Modifico io') }}</button>
+                <a class="btn ghost" href="{{ $siteUrl }}" target="_blank" rel="noopener">{{ __('Guardalo a schermo intero') }}</a>
                 @if ($site->isWithMax() && ! $isMax)
-                    <button type="submit" form="f-cancel" class="linkish">Ci ho ripensato: lo pubblico così</button>
+                    <button type="submit" form="f-cancel" class="linkish">{{ __('Ci ho ripensato: lo pubblico così') }}</button>
                 @endif
             </div>
             @unless ($site->isWithMax())@include('hub-sitebuilder::admin.partials.ask-max')@endunless
@@ -277,56 +277,56 @@
         @endif
 
         <section class="wz-step" data-step="describe">
-            <span class="ai">✨ Scrive l'IA</span>
-            <h1>Cosa fa {{ $tenant->name }}?</h1>
-            <p class="sub">Poche parole, come le diresti a un amico. Al resto pensa l'IA.</p>
-            <textarea class="field" id="in-describe" maxlength="600" style="min-height:140px" placeholder="Es. Parrucchiera per donna a Rossano: tagli, colore, sposa. Prezzi onesti, su appuntamento."></textarea>
-            <input class="field city" id="in-city" type="text" maxlength="80" placeholder="Città (facoltativo)" autocomplete="address-level2">
+            <span class="ai">{{ __('✨ Scrive l\'IA') }}</span>
+            <h1>{{ __('Cosa fa :primo?', ['primo' => $tenant->name]) }}</h1>
+            <p class="sub">{{ __('Poche parole, come le diresti a un amico. Al resto pensa l\'IA.') }}</p>
+            <textarea class="field" id="in-describe" maxlength="600" style="min-height:140px" placeholder="{{ __('Es. Parrucchiera per donna a Rossano: tagli, colore, sposa. Prezzi onesti, su appuntamento.') }}"></textarea>
+            <input class="field city" id="in-city" type="text" maxlength="80" placeholder="{{ __('Città (facoltativo)') }}" autocomplete="address-level2">
             <div class="err" id="err-describe"></div>
-            <button type="button" class="btn main ai-btn" id="b-ai">✨ Scrivi il sito con l'IA</button>
-            <div style="text-align:center"><button type="button" class="linkish" data-goto="tagline">Preferisco scrivere io</button></div>
+            <button type="button" class="btn main ai-btn" id="b-ai">{{ __('✨ Scrivi il sito con l\'IA') }}</button>
+            <div style="text-align:center"><button type="button" class="linkish" data-goto="tagline">{{ __('Preferisco scrivere io') }}</button></div>
         </section>
 
         <section class="wz-step" data-step="tagline">
-            <span class="ai" id="ai-tag" hidden>✨ Proposta dell'IA: cambiala come vuoi</span>
-            <h1>La frase in prima pagina</h1>
-            <p class="sub">La prima cosa che legge chi arriva sul sito.</p>
-            <textarea class="field" id="in-tagline" maxlength="200" style="min-height:110px" placeholder="Es. Il tuo prossimo taglio, come lo hai sempre immaginato"></textarea>
+            <span class="ai" id="ai-tag" hidden>{{ __('✨ Proposta dell\'IA: cambiala come vuoi') }}</span>
+            <h1>{{ __('La frase in prima pagina') }}</h1>
+            <p class="sub">{{ __('La prima cosa che legge chi arriva sul sito.') }}</p>
+            <textarea class="field" id="in-tagline" maxlength="200" style="min-height:110px" placeholder="{{ __('Es. Il tuo prossimo taglio, come lo hai sempre immaginato') }}"></textarea>
             <div class="err" id="err-tagline"></div>
         </section>
 
         <section class="wz-step" data-step="services">
-            <h1>Cosa offri?</h1>
-            <p class="sub">Servizi o prodotti principali: uno per riga.</p>
-            <textarea class="field" id="in-services" maxlength="1000" placeholder="Taglio&#10;Colore&#10;Acconciatura sposa"></textarea>
+            <h1>{{ __('Cosa offri?') }}</h1>
+            <p class="sub">{{ __('Servizi o prodotti principali: uno per riga.') }}</p>
+            <textarea class="field" id="in-services" maxlength="1000" placeholder="{{ __('Taglio&#10;Colore&#10;Acconciatura sposa') }}"></textarea>
             <div class="err" id="err-services"></div>
-            <p class="sub" style="margin-top:18px"><b>Marchi trattati</b> (facoltativo): uno per riga.</p>
-            <textarea class="field" id="in-brands" maxlength="600" style="min-height:90px" placeholder="Es. Bticino&#10;Urmet&#10;Comelit"></textarea>
+            <p class="sub" style="margin-top:18px">{!! __('<b>Marchi trattati</b> (facoltativo): uno per riga.') !!}</p>
+            <textarea class="field" id="in-brands" maxlength="600" style="min-height:90px" placeholder="{{ __('Es. Bticino&#10;Urmet&#10;Comelit') }}"></textarea>
         </section>
 
         <section class="wz-step" data-step="about">
-            <h1>Chi siete</h1>
-            <p class="sub">Due righe per presentarvi. Facoltativo.</p>
-            <textarea class="field" id="in-about" maxlength="1000" style="min-height:150px" placeholder="Facoltativo"></textarea>
+            <h1>{{ __('Chi siete') }}</h1>
+            <p class="sub">{{ __('Due righe per presentarvi. Facoltativo.') }}</p>
+            <textarea class="field" id="in-about" maxlength="1000" style="min-height:150px" placeholder="{{ __('Facoltativo') }}"></textarea>
             <div class="err" id="err-about"></div>
         </section>
 
         <section class="wz-step" data-step="cta">
-            <h1>Cosa deve fare chi visita il sito?</h1>
-            <p class="sub">È il pulsante grande in prima pagina.</p>
+            <h1>{{ __('Cosa deve fare chi visita il sito?') }}</h1>
+            <p class="sub">{{ __('È il pulsante grande in prima pagina.') }}</p>
             <div class="chips" id="cta-chips">
                 @foreach ($ctaChoices as $choice)
                     <button type="button" class="chip" data-cta="{{ $choice }}">{{ $choice }}</button>
                 @endforeach
             </div>
-            <input class="field city" id="in-cta" type="text" maxlength="60" placeholder="Oppure scrivi tu">
+            <input class="field city" id="in-cta" type="text" maxlength="60" placeholder="{{ __('Oppure scrivi tu') }}">
             <div class="err" id="err-cta"></div>
         </section>
 
         <section class="wz-step" data-step="phone">
-            <h1>Il numero per i clienti</h1>
-            <p class="sub">Serve al pulsante «Chiamaci» e a WhatsApp. Facoltativo.</p>
-            <input class="field" id="in-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="es. 333 1234567">
+            <h1>{{ __('Il numero per i clienti') }}</h1>
+            <p class="sub">{{ __('Serve al pulsante «Chiamaci» e a WhatsApp. Facoltativo.') }}</p>
+            <input class="field" id="in-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="{{ __('es. 333 1234567') }}">
             <div class="err" id="err-phone"></div>
         </section>
 
@@ -334,90 +334,90 @@
         <input type="hidden" name="more" value="1">
 
         <section class="wz-step" data-step="photos">
-            <span class="ai">📷 Facoltativo, ma fa la differenza</span>
-            <h1>Logo e foto</h1>
-            <p class="sub">Dal telefono: il tuo logo e fino a 6 foto vere (locale, lavori, prodotti).</p>
+            <span class="ai">{{ __('📷 Facoltativo, ma fa la differenza') }}</span>
+            <h1>{{ __('Logo e foto') }}</h1>
+            <p class="sub">{{ __('Dal telefono: il tuo logo e fino a 6 foto vere (locale, lavori, prodotti).') }}</p>
             <label class="pick">
                 <input type="file" name="logo" id="in-logo" accept="image/*">
                 <span class="pick-ico" id="logo-prev">@if (! empty($media['logo']))<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media['logo']) }}" alt="">@else 🏷️ @endif</span>
-                <span><b>Logo</b><small>Quadrato va benissimo</small></span>
+                <span>{!! __('<b>Logo</b><small>Quadrato va benissimo</small>') !!}</span>
             </label>
             <label class="pick">
                 <input type="file" name="photos[]" id="in-photos" accept="image/*" multiple>
                 <span class="pick-ico">🖼️</span>
-                <span><b>Foto</b><small id="photos-note">{{ count($media['photos'] ?? []) ? count($media['photos']).' foto già nel sito: sceglierne di nuove le sostituisce' : 'Fino a 6' }}</small></span>
+                <span>{!! __('<b>Foto</b><small id="photos-note">:primo</small>', ['primo' => e(count($media['photos'] ?? []) ? __(':n foto già nel sito: sceglierne di nuove le sostituisce', ['n' => count($media['photos'])]) : __('Fino a 6'))]) !!}</span>
             </label>
             <div class="thumbs" id="thumbs">
                 @foreach ($media['photos'] ?? [] as $p)<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($p) }}" alt="">@endforeach
             </div>
             @if (! empty($media['photos']) || ! empty($media['logo']))
-                <label class="toggle"><input type="checkbox" name="remove_photos" value="1"> Togli le foto dal sito</label>
-                @if (! empty($media['logo']))<label class="toggle"><input type="checkbox" name="remove_logo" value="1"> Togli il logo</label>@endif
+                <label class="toggle"><input type="checkbox" name="remove_photos" value="1"> {{ __('Togli le foto dal sito') }}</label>
+                @if (! empty($media['logo']))<label class="toggle"><input type="checkbox" name="remove_logo" value="1"> {{ __('Togli il logo') }}</label>@endif
             @endif
             <div class="err" id="err-photos"></div>
         </section>
 
         <section class="wz-step" data-step="where">
-            <span class="ai">📍 Facoltativo</span>
-            <h1>Dove e quando</h1>
-            <p class="sub">Indirizzo per la mappa e i tuoi orari.</p>
-            <input class="field city" name="address" id="in-address" type="text" maxlength="200" autocomplete="street-address" placeholder="Via, numero, città" value="{{ old('address', $tenant->address) }}">
+            <span class="ai">{{ __('📍 Facoltativo') }}</span>
+            <h1>{{ __('Dove e quando') }}</h1>
+            <p class="sub">{{ __('Indirizzo per la mappa e i tuoi orari.') }}</p>
+            <input class="field city" name="address" id="in-address" type="text" maxlength="200" autocomplete="street-address" placeholder="{{ __('Via, numero, città') }}" value="{{ old('address', $tenant->address) }}">
             @php
                 $sch = $info['schedule'] ?? null;
                 $selDays = old('days', $sch['days'] ?? []);
                 $r = $sch['ranges'] ?? [];
             @endphp
-            <p class="hint" style="margin-top:18px"><b>Giorni di apertura</b> (così il sito mostra «Aperto ora»)</p>
+            <p class="hint" style="margin-top:18px">{!! __('<b>Giorni di apertura</b> (così il sito mostra «Aperto ora»)') !!}</p>
             <div class="chips days" id="days">
                 @foreach ([1 => 'Lun', 2 => 'Mar', 3 => 'Mer', 4 => 'Gio', 5 => 'Ven', 6 => 'Sab', 7 => 'Dom'] as $n => $label)
                     <label class="chip"><input type="checkbox" name="days[]" value="{{ $n }}" @checked(in_array($n, array_map('intval', (array) $selDays), true))>{{ $label }}</label>
                 @endforeach
             </div>
             <div class="times">
-                <span>Mattina</span><input class="field" type="time" name="open1" id="in-open1" value="{{ old('open1', $r[0][0] ?? '') }}"><input class="field" type="time" name="close1" id="in-close1" value="{{ old('close1', $r[0][1] ?? '') }}">
-                <span>Pomeriggio</span><input class="field" type="time" name="open2" id="in-open2" value="{{ old('open2', $r[1][0] ?? '') }}"><input class="field" type="time" name="close2" id="in-close2" value="{{ old('close2', $r[1][1] ?? '') }}">
+                <span>{{ __('Mattina') }}</span><input class="field" type="time" name="open1" id="in-open1" value="{{ old('open1', $r[0][0] ?? '') }}"><input class="field" type="time" name="close1" id="in-close1" value="{{ old('close1', $r[0][1] ?? '') }}">
+                <span>{{ __('Pomeriggio') }}</span><input class="field" type="time" name="open2" id="in-open2" value="{{ old('open2', $r[1][0] ?? '') }}"><input class="field" type="time" name="close2" id="in-close2" value="{{ old('close2', $r[1][1] ?? '') }}">
             </div>
-            <p class="hint">Orario continuato? Compila solo «Mattina» (es. 9:00 – 19:00).</p>
-            <textarea class="field city" name="hours" id="in-hours" maxlength="300" style="min-height:80px" placeholder="Note sugli orari (facoltativo): es. domenica su prenotazione">{{ old('hours', $info['hours'] ?? '') }}</textarea>
+            <p class="hint">{{ __('Orario continuato? Compila solo «Mattina» (es. 9:00 – 19:00).') }}</p>
+            <textarea class="field city" name="hours" id="in-hours" maxlength="300" style="min-height:80px" placeholder="{{ __('Note sugli orari (facoltativo): es. domenica su prenotazione') }}">{{ old('hours', $info['hours'] ?? '') }}</textarea>
             <div class="err" id="err-where"></div>
         </section>
 
         <section class="wz-step" data-step="social">
-            <span class="ai">✨ Facoltativo</span>
-            <h1>Ancora qualcosa?</h1>
-            <p class="sub">Social, partita IVA e cosa dicono di te i clienti.</p>
-            <input class="field city" name="facebook" id="in-facebook" type="text" maxlength="200" placeholder="Pagina Facebook (es. facebook.com/latuaattivita)" value="{{ old('facebook', $info['facebook'] ?? '') }}">
-            <input class="field city" name="instagram" id="in-instagram" type="text" maxlength="200" placeholder="Instagram (es. @latuaattivita)" value="{{ old('instagram', $info['instagram'] ?? '') }}">
-            <input class="field city" name="vat" id="in-vat" type="text" inputmode="numeric" maxlength="16" placeholder="Partita IVA (11 cifre)" value="{{ old('vat', $info['vat'] ?? '') }}">
-            <p class="hint" style="margin-top:18px"><b>Frasi vere dei tuoi clienti</b> (max 3, solo se te le hanno dette davvero)</p>
+            <span class="ai">{{ __('✨ Facoltativo') }}</span>
+            <h1>{{ __('Ancora qualcosa?') }}</h1>
+            <p class="sub">{{ __('Social, partita IVA e cosa dicono di te i clienti.') }}</p>
+            <input class="field city" name="facebook" id="in-facebook" type="text" maxlength="200" placeholder="{{ __('Pagina Facebook (es. facebook.com/latuaattivita)') }}" value="{{ old('facebook', $info['facebook'] ?? '') }}">
+            <input class="field city" name="instagram" id="in-instagram" type="text" maxlength="200" placeholder="{{ __('Instagram (es. @latuaattivita)') }}" value="{{ old('instagram', $info['instagram'] ?? '') }}">
+            <input class="field city" name="vat" id="in-vat" type="text" inputmode="numeric" maxlength="16" placeholder="{{ __('Partita IVA (11 cifre)') }}" value="{{ old('vat', $info['vat'] ?? '') }}">
+            <p class="hint" style="margin-top:18px">{!! __('<b>Frasi vere dei tuoi clienti</b> (max 3, solo se te le hanno dette davvero)') !!}</p>
             @for ($i = 0; $i < 3; $i++)
                 <div class="review-in">
-                    <textarea class="field" name="reviews[{{ $i }}][text]" maxlength="300" style="min-height:70px;font-size:1rem" placeholder="«Gentilissimi e veloci, consigliati!»">{{ old("reviews.$i.text", $info['reviews'][$i]['text'] ?? '') }}</textarea>
-                    <input class="field" name="reviews[{{ $i }}][name]" maxlength="60" style="font-size:1rem" placeholder="Nome (es. Maria R.)" value="{{ old("reviews.$i.name", $info['reviews'][$i]['name'] ?? '') }}">
+                    <textarea class="field" name="reviews[{{ $i }}][text]" maxlength="300" style="min-height:70px;font-size:1rem" placeholder="{{ __('«Gentilissimi e veloci, consigliati!»') }}">{{ old("reviews.$i.text", $info['reviews'][$i]['text'] ?? '') }}</textarea>
+                    <input class="field" name="reviews[{{ $i }}][name]" maxlength="60" style="font-size:1rem" placeholder="{{ __('Nome (es. Maria R.)') }}" value="{{ old("reviews.$i.name", $info['reviews'][$i]['name'] ?? '') }}">
                 </div>
             @endfor
             <div class="err" id="err-social"></div>
         </section>
 
         <section class="wz-step" data-step="review">
-            <h1>{{ $published ? 'Controlla le modifiche' : 'Ci siamo quasi' }}</h1>
-            <p class="sub">{{ $published ? 'Poi premi «Salva».' : 'Tocca «Modifica» per cambiare qualcosa, poi guardi l\'anteprima vera.' }}</p>
+            <h1>{{ $published ? __('Controlla le modifiche') : __('Ci siamo quasi') }}</h1>
+            <p class="sub">{{ $published ? __('Poi premi «Salva».') : __('Tocca «Modifica» per cambiare qualcosa, poi guardi l\'anteprima vera.') }}</p>
             <div class="pv">
                 <div class="pv-hero"><small>{{ $tenant->name }}</small><h2 id="pv-tagline"></h2><span id="pv-cta"></span></div>
                 <div class="pv-body"><div class="chips" id="pv-services"></div><p id="pv-about"></p><div class="pv-more" id="pv-more"></div></div>
             </div>
             <div class="rows" id="sum-rows"></div>
-            <p class="hint" style="margin-top:18px"><b>Stile della pagina</b> (caratteri e forme): l'IA ne ha scelto uno, puoi cambiarlo.</p>
+            <p class="hint" style="margin-top:18px">{!! __('<b>Stile della pagina</b> (caratteri e forme): l\'IA ne ha scelto uno, puoi cambiarlo.') !!}</p>
             <div class="chips styles" id="styles">
                 @foreach (\App\Support\BrandFonts::PRESETS as $key => $preset)
                     <button type="button" class="chip" data-style="{{ $key }}" style="font-family: {{ $preset['display'] }}">{{ $preset['label'] }}</button>
                 @endforeach
             </div>
             @foreach (array_keys(\App\Support\BrandFonts::PRESETS) as $presetKey)<link rel="stylesheet" href="{{ \App\Support\BrandFonts::cssUrl($presetKey) }}" media="print" onload="this.media='all'">@endforeach
-            <p class="hint">Prima di andare online l'IA controlla che i testi siano seri (niente spam o cose vietate).</p>
+            <p class="hint">{{ __('Prima di andare online l\'IA controlla che i testi siano seri (niente spam o cose vietate).') }}</p>
         </section>
     </form>
-    <form id="f-visibility" method="POST" action="{{ route('admin.sitebuilder.visibility', $tenant) }}" hidden @unless ($site?->isOffline()) onsubmit="return confirm('Mettere il sito offline? Nessuno lo vedrà finché non lo rimetti online.')" @endunless>@csrf</form>
+    <form id="f-visibility" method="POST" action="{{ route('admin.sitebuilder.visibility', $tenant) }}" hidden @unless ($site?->isOffline()) onsubmit="return confirm({{ \Illuminate\Support\Js::from(__('Mettere il sito offline? Nessuno lo vedrà finché non lo rimetti online.')) }})" @endunless>@csrf</form>
     <form id="f-art" method="POST" action="{{ route('admin.sitebuilder.art', $tenant) }}" data-art hidden>@csrf</form>
     <form id="f-publish" method="POST" action="{{ route('admin.sitebuilder.publish', $tenant) }}" hidden>@csrf</form>
     <form id="f-cancel" method="POST" action="{{ route('admin.sitebuilder.cancel-max', $tenant) }}" hidden>@csrf</form>
@@ -435,13 +435,13 @@
 
     <div class="wz-bar" id="wz-bar-actions">
         <div class="wz-bar-in">
-            <button type="button" class="btn ghost" id="b-back" hidden>Indietro</button>
-            <button type="button" class="btn main" id="b-next">Avanti</button>
+            <button type="button" class="btn ghost" id="b-back" hidden>{{ __('Indietro') }}</button>
+            <button type="button" class="btn main" id="b-next">{{ __('Avanti') }}</button>
         </div>
     </div>
 </div>
 
-<div class="veil" id="veil"><div><div class="spin"></div><b style="font-size:1.2rem" id="veil-title">Un attimo…</b><p style="color:var(--muted);margin:8px 0 0" id="veil-text"></p></div></div>
+<div class="veil" id="veil"><div><div class="spin"></div><b style="font-size:1.2rem" id="veil-title">{{ __('Un attimo…') }}</b><p style="color:var(--muted);margin:8px 0 0" id="veil-text"></p></div></div>
 
 <script>
 (function () {
@@ -455,6 +455,8 @@
     const LONG = ['describe', 'tagline', 'services', 'phone', 'photos', 'review'], SHORT = ['describe', 'phone', 'photos', 'review'];
     const PUBLISHED = @json((bool) $published), END = ['done', 'ready'];
     let ORDER = LONG, editing = false;
+    const TXT = {{ \Illuminate\Support\Js::from(['tagline' => __('Scrivi una frase (almeno 3 lettere).'), 'services' => __('Scrivi almeno un servizio o prodotto.'), 'phone' => __('Controlla il numero: usa solo cifre.'), 'photos6' => __('Al massimo 6 foto: togline qualcuna.'), 'daysNoTime' => __('Hai scelto i giorni: scrivi anche a che ora apri e chiudi.'), 'timeNoDays' => __('Hai scritto gli orari: scegli anche i giorni.'), 'vat' => __('La partita IVA ha 11 cifre.'), 'fb' => __('Scrivi l\'indirizzo della pagina Facebook (es. facebook.com/latuaattivita).'), 'keep6' => __('Ne tengo solo 6.'), 'chosen' => __(':n foto scelte'), 'why' => __('Perché sceglierci'), 'faq' => __(':n domande frequenti'), 'edit' => __('Modifica'), 'rTagline' => __('Frase'), 'rServices' => __('Offri'), 'rBrands' => __('Marchi'), 'rAbout' => __('Chi siete'), 'rCta' => __('Pulsante'), 'rPhone' => __('Telefono'), 'rPhotos' => __('Foto'), 'newPhotos' => __(':n nuove'), 'inSite' => __(':n già nel sito'), 'newLogo' => __('nuovo'), 'logoInSite' => __('già nel sito'), 'rAddress' => __('Indirizzo'), 'rHours' => __('Orari'), 'and' => __('e'), 'rVat' => __('P.IVA'), 'rReviews' => __('Frasi clienti'), 'days' => __('Lun,Mar,Mer,Gio,Ven,Sab,Dom'), 'moment' => __('Un attimo…'), 'describe' => __('Scrivi qualche parola in più (almeno 10 lettere).'), 'aiWriting' => __('L\'IA sta scrivendo…'), 'fewSecs' => __('Ci vogliono pochi secondi.'), 'aiDown' => __('L\'IA non risponde: scrivi tu i testi, oppure riprova.'), 'offline' => __('Connessione assente: riprova tra poco, oppure scrivi tu i testi.'), 'saving' => __('Salvo le modifiche…'), 'creating' => __('Sto creando la tua anteprima…'), 'checking' => __('Controllo testi e foto: fino a un minuto.'), 'copied' => __('Link copiato ✓'), 'copyLink' => __('Copia il link:'), 'chooseLangs' => __('Scegli una o più lingue'), 'add1' => __('Aggiungi 1 lingua'), 'addN' => __('Aggiungi :n lingue'), 'translating' => __('L\'IA sta traducendo…')]) }};
+    const LOC = {{ \Illuminate\Support\Js::from(str_replace('_', '-', app()->getLocale())) }};
     const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     const state = {
@@ -508,12 +510,12 @@
     function validate(id) {
         if (id === 'tagline') {
             state.tagline = $('in-tagline').value.replace(/\s+/g, ' ').trim();
-            return err('tagline', state.tagline.length < 3 ? 'Scrivi una frase (almeno 3 lettere).' : '');
+            return err('tagline', state.tagline.length < 3 ? TXT.tagline : '');
         }
         if (id === 'services') {
             state.services = $('in-services').value.split(/\n|,/).map(s => s.trim()).filter(Boolean).slice(0, 20);
             state.brands = $('in-brands').value.split(/\n|,/).map(s => s.trim()).filter(Boolean).slice(0, 30);
-            return err('services', state.services.length ? '' : 'Scrivi almeno un servizio o prodotto.');
+            return err('services', state.services.length ? '' : TXT.services);
         }
         if (id === 'about') { state.about = $('in-about').value.trim(); return true; }
         if (id === 'cta') {
@@ -522,23 +524,23 @@
         }
         if (id === 'phone') {
             state.phone = $('in-phone').value.trim();
-            return err('phone', state.phone && !/^[0-9+()\s.\-]{6,30}$/.test(state.phone) ? 'Controlla il numero: usa solo cifre.' : '');
+            return err('phone', state.phone && !/^[0-9+()\s.\-]{6,30}$/.test(state.phone) ? TXT.phone : '');
         }
         if (id === 'photos') {
-            return err('photos', $('in-photos').files.length > 6 ? 'Al massimo 6 foto: togline qualcuna.' : '');
+            return err('photos', $('in-photos').files.length > 6 ? TXT.photos6 : '');
         }
         if (id === 'where') {
             const anyDay = document.querySelector('[name="days[]"]:checked');
             const okTimes = ($('in-open1').value && $('in-close1').value) || ($('in-open2').value && $('in-close2').value);
-            if (anyDay && !okTimes) return err('where', 'Hai scelto i giorni: scrivi anche a che ora apri e chiudi.');
-            if (!anyDay && okTimes) return err('where', 'Hai scritto gli orari: scegli anche i giorni.');
+            if (anyDay && !okTimes) return err('where', TXT.daysNoTime);
+            if (!anyDay && okTimes) return err('where', TXT.timeNoDays);
             return err('where', '');
         }
         if (id === 'social') {
             const vat = $('in-vat').value.replace(/\s|IT/gi, '');
             const fb = $('in-facebook').value.trim();
-            if (vat && !/^\d{11}$/.test(vat)) return err('social', 'La partita IVA ha 11 cifre.');
-            if (fb && !/(facebook|fb)\.com\//i.test(fb)) return err('social', 'Scrivi l\'indirizzo della pagina Facebook (es. facebook.com/latuaattivita).');
+            if (vat && !/^\d{11}$/.test(vat)) return err('social', TXT.vat);
+            if (fb && !/(facebook|fb)\.com\//i.test(fb)) return err('social', TXT.fb);
             return err('social', '');
         }
         return true;
@@ -565,11 +567,11 @@
     }
 
     $('in-photos').addEventListener('change', async () => {
-        if ($('in-photos').files.length > 6) err('photos', 'Ne tengo solo 6.');
+        if ($('in-photos').files.length > 6) err('photos', TXT.keep6);
         const files = await shrinkFiles($('in-photos'), 6);
         $('thumbs').innerHTML = '';
         files.forEach(f => { const i = new Image(); i.src = URL.createObjectURL(f); $('thumbs').appendChild(i); });
-        $('photos-note').textContent = files.length + ' foto scelte';
+        $('photos-note').textContent = TXT.chosen.replace(':n', files.length);
     });
     $('in-logo').addEventListener('change', async () => {
         const [f] = await shrinkFiles($('in-logo'), 1);
@@ -584,46 +586,46 @@
         // Quello che l'IA ha aggiunto in più: punti di forza e domande frequenti.
         const ex = state.extras || {};
         const more = [];
-        if ((ex.strengths || []).length) more.push('<b>Perché sceglierci</b>' + ex.strengths.map(s => `<span>${esc(s.icon)} ${esc(s.title)}</span>`).join(''));
-        if ((ex.faq || []).length) more.push(`<b>${ex.faq.length} domande frequenti</b>`);
+        if ((ex.strengths || []).length) more.push('<b>' + esc(TXT.why) + '</b>' + ex.strengths.map(s => `<span>${esc(s.icon)} ${esc(s.title)}</span>`).join(''));
+        if ((ex.faq || []).length) more.push(`<b>${esc(TXT.faq.replace(':n', ex.faq.length))}</b>`);
         if (ex.closing) more.push(`<i>${esc(ex.closing)}</i>`);
         $('pv-more').innerHTML = more.join('');
         markStyle();
         const rows = [];
-        const row = (label, value, step) => rows.push(`<div class="row"><span>${label}</span><b>${esc(value || '—')}</b><a data-go="${step}">Modifica</a></div>`);
-        row('Frase', state.tagline, 'tagline');
-        row('Offri', state.services.join(', '), 'services');
-        if (state.brands.length) row('Marchi', state.brands.join(', '), 'services');
-        row('Chi siete', state.about ? state.about.slice(0, 60) + (state.about.length > 60 ? '…' : '') : '', 'about');
-        row('Pulsante', state.cta, 'cta');
-        row('Telefono', state.phone, 'phone');
+        const row = (label, value, step) => rows.push(`<div class="row"><span>${label}</span><b>${esc(value || '—')}</b><a data-go="${step}">${esc(TXT.edit)}</a></div>`);
+        row(TXT.rTagline, state.tagline, 'tagline');
+        row(TXT.rServices, state.services.join(', '), 'services');
+        if (state.brands.length) row(TXT.rBrands, state.brands.join(', '), 'services');
+        row(TXT.rAbout, state.about ? state.about.slice(0, 60) + (state.about.length > 60 ? '…' : '') : '', 'about');
+        row(TXT.rCta, state.cta, 'cta');
+        row(TXT.rPhone, state.phone, 'phone');
         const nPhotos = $('in-photos').files.length;
-        row('Foto', nPhotos ? nPhotos + ' nuove' : ($('thumbs').children.length ? $('thumbs').children.length + ' già nel sito' : ''), 'photos');
-        row('Logo', $('in-logo').files.length ? 'nuovo' : (@json(! empty($media['logo'])) ? 'già nel sito' : ''), 'photos');
-        row('Indirizzo', $('in-address').value.trim(), 'where');
-        const dayNames = ['', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+        row(TXT.rPhotos, nPhotos ? TXT.newPhotos.replace(':n', nPhotos) : ($('thumbs').children.length ? TXT.inSite.replace(':n', $('thumbs').children.length) : ''), 'photos');
+        row('Logo', $('in-logo').files.length ? TXT.newLogo : (@json(! empty($media['logo'])) ? TXT.logoInSite : ''), 'photos');
+        row(TXT.rAddress, $('in-address').value.trim(), 'where');
+        const dayNames = [''].concat(TXT.days.split(','));
         const days = [...document.querySelectorAll('[name="days[]"]:checked')].map(c => dayNames[c.value]).join(' ');
-        const times = [[$('in-open1').value, $('in-close1').value], [$('in-open2').value, $('in-close2').value]].filter(t => t[0] && t[1]).map(t => t.join('-')).join(' e ');
-        row('Orari', [days && times ? days + ' ' + times : '', $('in-hours').value.trim()].filter(Boolean).join(' · '), 'where');
+        const times = [[$('in-open1').value, $('in-close1').value], [$('in-open2').value, $('in-close2').value]].filter(t => t[0] && t[1]).map(t => t.join('-')).join(' ' + TXT.and + ' ');
+        row(TXT.rHours, [days && times ? days + ' ' + times : '', $('in-hours').value.trim()].filter(Boolean).join(' · '), 'where');
         row('Social', [$('in-facebook').value.trim() && 'Facebook', $('in-instagram').value.trim() && 'Instagram'].filter(Boolean).join(', '), 'social');
-        row('P.IVA', $('in-vat').value.trim(), 'social');
-        row('Frasi clienti', String([...document.querySelectorAll('[name$="[text]"]')].filter(t => t.value.trim()).length || ''), 'social');
+        row(TXT.rVat, $('in-vat').value.trim(), 'social');
+        row(TXT.rReviews, String([...document.querySelectorAll('[name$="[text]"]')].filter(t => t.value.trim()).length || ''), 'social');
         $('sum-rows').innerHTML = rows.join('');
         $('sum-rows').querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { editing = true; show(a.dataset.go); }));
     }
 
     function veil(on, title, text) {
-        $('veil-title').textContent = title || 'Un attimo…';
+        $('veil-title').textContent = title || TXT.moment;
         $('veil-text').textContent = text || '';
         $('veil').classList.toggle('on', on);
     }
 
     async function askAi() {
         const description = $('in-describe').value.trim();
-        if (description.length < 10) return err('describe', 'Scrivi qualche parola in più (almeno 10 lettere).');
+        if (description.length < 10) return err('describe', TXT.describe);
         err('describe', '');
         busy = true;
-        veil(true, 'L\'IA sta scrivendo…', 'Ci vogliono pochi secondi.');
+        veil(true, TXT.aiWriting, TXT.fewSecs);
         try {
             const res = await fetch(SUGGEST, {
                 method: 'POST',
@@ -631,7 +633,7 @@
                 body: JSON.stringify({ description, city: $('in-city').value.trim() }),
             });
             const data = await res.json().catch(() => ({}));
-            if (!data.ok) { err('describe', data.message || 'L\'IA non risponde: scrivi tu i testi, oppure riprova.'); return; }
+            if (!data.ok) { err('describe', data.message || TXT.aiDown); return; }
             state.tagline = data.tagline;
             state.services = data.services;
             state.about = data.about || '';
@@ -642,7 +644,7 @@
             ORDER = SHORT;
             show('phone');
         } catch (e) {
-            err('describe', 'Connessione assente: riprova tra poco, oppure scrivi tu i testi.');
+            err('describe', TXT.offline);
         } finally {
             busy = false;
             veil(false);
@@ -658,7 +660,7 @@
         $('f-cta').value = state.cta;
         $('f-phone').value = state.phone;
         $('f-extras').value = JSON.stringify(state.extras || {});
-        veil(true, PUBLISHED ? 'Salvo le modifiche…' : 'Sto creando la tua anteprima…', 'Controllo testi e foto: fino a un minuto.');
+        veil(true, PUBLISHED ? TXT.saving : TXT.creating, TXT.checking);
         form.submit();
     }
 
@@ -689,24 +691,24 @@
     $('b-next').addEventListener('click', next);
     $('b-back').addEventListener('click', () => { if (!busy) go(-1); });
     $('b-copy').addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(SITE_URL); $('b-copy').textContent = 'Link copiato ✓'; }
-        catch (e) { window.prompt('Copia il link:', SITE_URL); }
+        try { await navigator.clipboard.writeText(SITE_URL); $('b-copy').textContent = TXT.copied; }
+        catch (e) { window.prompt(TXT.copyLink, SITE_URL); }
     });
     // Lingue: il tasto mostra quante e quanto (1 € l'una), e la rotellina mentre l'IA traduce.
     const bLangs = $('b-langs');
     if (bLangs) {
-        const eur = (c) => (c / 100).toLocaleString('it-IT', { minimumFractionDigits: c % 100 ? 2 : 0 }) + ' €';
+        const eur = (c) => (c / 100).toLocaleString(LOC, { minimumFractionDigits: c % 100 ? 2 : 0 }) + ' €';
         const sync = () => {
             const n = document.querySelectorAll('[data-lang]:checked').length;
             bLangs.disabled = n === 0;
-            bLangs.textContent = n === 0 ? 'Scegli una o più lingue' : 'Aggiungi ' + (n === 1 ? '1 lingua' : n + ' lingue') + ' · ' + eur(n * (+bLangs.dataset.cents));
+            bLangs.textContent = n === 0 ? TXT.chooseLangs : (n === 1 ? TXT.add1 : TXT.addN.replace(':n', n)) + ' · ' + eur(n * (+bLangs.dataset.cents));
         };
         document.querySelectorAll('[data-lang]').forEach((c) => c.addEventListener('change', sync));
     }
-    document.querySelectorAll('[data-addon]').forEach((b) => b.addEventListener('click', () => { setTimeout(() => { b.disabled = true; b.textContent = 'Un attimo…'; }, 0); }));
+    document.querySelectorAll('[data-addon]').forEach((b) => b.addEventListener('click', () => { setTimeout(() => { b.disabled = true; b.textContent = TXT.moment; }, 0); }));
     if (bLangs) {
         
-        $('f-langs').addEventListener('submit', () => { bLangs.disabled = true; bLangs.textContent = 'L\'IA sta traducendo…'; });
+        $('f-langs').addEventListener('submit', () => { bLangs.disabled = true; bLangs.textContent = TXT.translating; });
     }
     form.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); current === 'describe' ? askAi() : next(); }

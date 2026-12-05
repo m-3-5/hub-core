@@ -73,7 +73,7 @@ class SchedaAziendaController extends Controller
             'riceve_domande' => $request->boolean('riceve_domande'),
         ]);
 
-        return back()->with('ok', 'Scheda salvata: da adesso chi cerca nei vostri comuni vi trova.');
+        return back()->with('ok', __('Scheda salvata: da adesso chi cerca nei vostri comuni vi trova.'));
     }
 
     /** Mestiere non in elenco: l'IA prepara la lista dei servizi (resta da approvare per Max) e la scheda la usa subito. */
@@ -83,11 +83,11 @@ class SchedaAziendaController extends Controller
         $nome = (string) $request->validate(['nome' => ['required', 'string', 'min:3', 'max:60']])['nome'];
         $chiave = Mestieri::proponi($nome, $tenant);
         if (! $chiave) {
-            return back()->withErrors(['nome' => 'Ora non riesco a preparare la lista: scegli il mestiere più vicino e scrivi il resto in «Altro».']);
+            return back()->withErrors(['nome' => __('Ora non riesco a preparare la lista: scegli il mestiere più vicino e scrivi il resto in «Altro».')]);
         }
         $tenant->update(['mestiere' => $chiave, 'servizi' => []]);
 
-        return back()->with('ok', 'Ecco i servizi tipici di «'.$nome.'»: spunta quelli che fate e salva.');
+        return back()->with('ok', __('Ecco i servizi tipici di «:nome»: spunta quelli che fate e salva.', ['nome' => $nome]));
     }
 
     /** Primo passo del file prodotti: legge, riconosce le colonne e mostra l'anteprima. */
@@ -102,7 +102,7 @@ class SchedaAziendaController extends Controller
             return back()->withErrors(['file' => $e->getMessage()]);
         }
         if (count($righe) < 2) {
-            return back()->withErrors(['file' => 'Il file sembra vuoto.']);
+            return back()->withErrors(['file' => __('Il file sembra vuoto.')]);
         }
 
         $token = Str::random(32);
@@ -124,7 +124,7 @@ class SchedaAziendaController extends Controller
         $d = $request->validate(['token' => ['required', 'alpha_num', 'size:32'], 'mappa' => ['array'], 'intestazione' => ['nullable', 'boolean']]);
         $righe = Cache::pull('listino:'.$tenant->id.':'.$d['token']);
         if (! $righe) {
-            return redirect()->to(self::link($tenant))->withErrors(['file' => 'Il caricamento è scaduto: carica di nuovo il file.']);
+            return redirect()->to(self::link($tenant))->withErrors(['file' => __('Il caricamento è scaduto: carica di nuovo il file.')]);
         }
         $mappa = [];
         foreach (array_keys(ListinoFile::CAMPI) as $c) {
@@ -132,7 +132,7 @@ class SchedaAziendaController extends Controller
             $mappa[$c] = $v === '' || $v === null ? null : (int) $v;
         }
         if ($mappa['nome'] === null) {
-            return redirect()->to(self::link($tenant))->withErrors(['file' => 'Scegli quale colonna è il nome del prodotto.']);
+            return redirect()->to(self::link($tenant))->withErrors(['file' => __('Scegli quale colonna è il nome del prodotto.')]);
         }
         $e = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa, 'File dalla scheda');
 
@@ -144,6 +144,6 @@ class SchedaAziendaController extends Controller
         abort_if($tenant->type === 'privato', 404);
         DB::table('prodotti_ricerca')->where('tenant_id', $tenant->id)->delete();
 
-        return back()->with('ok', 'Prodotti tolti.');
+        return back()->with('ok', __('Prodotti tolti.'));
     }
 }
