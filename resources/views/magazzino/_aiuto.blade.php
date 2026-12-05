@@ -1,7 +1,7 @@
 {{-- Tasto ❓ con l'aiuto di questa pagina (it/en/fr) e il link alla guida completa. Uso: @include('magazzino._aiuto', ['pagina' => 'elenco']) --}}
 @php
     $aiutoLingua = \App\Support\AiutoMagazzino::lingua(request());
-    $aiutoTesti = \App\Support\AiutoMagazzino::TESTI[$pagina] ?? [];
+    $aiutoTesti = $pagina === 'admin' ? \App\Support\AiutoMagazzino::ADMIN : (\App\Support\AiutoMagazzino::TESTI[$pagina] ?? []);
 @endphp
 <button type="button" class="mg-aiuto-tasto" data-aiuto-apri aria-label="Aiuto · Help · Aide">?</button>
 <dialog class="mg-aiuto" data-aiuto>
@@ -15,7 +15,7 @@
         <section data-aiuto-testo="{{ $k }}" lang="{{ $k }}" @if ($k !== $aiutoLingua) hidden @endif>
             <h2>❓ {{ $titolo }}</h2>
             <ul>@foreach ($punti as $p)<li>{{ $p }}</li>@endforeach</ul>
-            <a class="mg-b" href="{{ route('magazzino.guida', ['lingua' => $k]) }}" target="_blank" rel="noopener">📘 {{ ['it' => 'Guida completa', 'en' => 'Full guide', 'fr' => 'Guide complet'][$k] }}</a>
+            <a class="mg-b" href="{{ route('magazzino.guida', ['lingua' => $k]).($pagina === 'prenotazioni' || $pagina === 'prenotazione' || $pagina === 'admin' ? '#scambio' : '') }}" target="_blank" rel="noopener">📘 {{ ['it' => 'Guida completa', 'en' => 'Full guide', 'fr' => 'Guide complet'][$k] }}</a>
         </section>
     @endforeach
 </dialog>

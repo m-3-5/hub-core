@@ -28,6 +28,7 @@
         </ul>
         <div style="margin-top:12px">{{ $prenotazioni->links() }}</div>
     @endif
+    @include('magazzino._aiuto', ['pagina' => 'admin'])
 </main>
 </body>
 </html>

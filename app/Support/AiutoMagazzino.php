@@ -124,6 +124,38 @@ class AiutoMagazzino
                 'Les prix comme « 1 234,50 € » ou « 12.5 » vont bien. Au-delà de la limite de votre forfait (500 Silver, 5 000 Premium), les produits ne sont pas ajoutés : nous vous le disons.',
             ]],
         ],
+        'scambio' => [
+            'it' => ['Come funziona lo scambio con piramide35', [
+                '1. Il cliente scrive cosa cerca in «Cerca nel tuo paese» su piramide35.com (es. «Mi serve un secchio») e il suo paese.',
+                '2. Se il prodotto è nel vostro magazzino (e «Si trova» è acceso) vede il vostro nome, Chiama, WhatsApp e i tasti 🛒 Prenota e ❤️ Desideri.',
+                '3. ❤️ Desideri: se lo mette da parte per dopo. 🛒 Prenota: sceglie quanti pezzi e vi scrive un messaggio. Non paga niente online.',
+                '4. A voi arriva l\'email «Proposta d\'acquisto» con il tasto per aprirla (senza password) e la trovate anche in Magazzino → 🛒 Prenotazioni.',
+                '5. Rispondete con ✅ Confermo, ❌ Non disponibile o 💬 Propongo altro. Con Confermo i pezzi si scalano dal magazzino.',
+                '6. Il cliente riceve email e avviso sul telefono e vi può scrivere nella chat. Pagamento e ritiro li decidete voi con lui, in negozio.',
+                'Il cliente può annullare finché non avete confermato. Ogni cliente può avere al massimo 10 prenotazioni in attesa.',
+                'Max (M 3.5) riceve una copia di tutto e può aiutarvi a rispondere.',
+            ]],
+            'en' => ['How the exchange with piramide35 works', [
+                '1. The customer types what they need in "Search your town" on piramide35.com (e.g. "I need a bucket") and their town.',
+                '2. If the product is in your stock (and "Findable" is on) they see your name, Call, WhatsApp and the 🛒 Book and ❤️ Wishlist buttons.',
+                '3. ❤️ Wishlist: they keep it for later. 🛒 Book: they choose how many and write you a message. Nothing is paid online.',
+                '4. You get the "Purchase request" email with a button to open it (no password); you also find it in Stock → 🛒 Bookings.',
+                '5. Answer ✅ Confirm, ❌ Not available or 💬 Suggest something else. With Confirm the pieces are deducted from your stock.',
+                '6. The customer gets an email and a phone notification and can write to you in the chat. Payment and pickup are agreed with them, in your shop.',
+                'The customer can cancel until you confirm. Each customer can have at most 10 pending bookings.',
+                'Max (M 3.5) gets a copy of everything and can help you answer.',
+            ]],
+            'fr' => ['Comment fonctionne l\'échange avec piramide35', [
+                '1. Le client écrit ce qu\'il cherche dans « Cherchez dans votre ville » sur piramide35.com (ex. « Il me faut un seau ») et sa ville.',
+                '2. Si le produit est dans votre stock (et « Trouvable » est activé), il voit votre nom, Appeler, WhatsApp et les boutons 🛒 Réserver et ❤️ Envies.',
+                '3. ❤️ Envies : il le garde pour plus tard. 🛒 Réserver : il choisit la quantité et vous écrit un message. Rien ne se paie en ligne.',
+                '4. Vous recevez l\'e-mail « Demande d\'achat » avec un bouton pour l\'ouvrir (sans mot de passe) ; elle est aussi dans Stock → 🛒 Réservations.',
+                '5. Répondez ✅ Je confirme, ❌ Pas disponible ou 💬 Je propose autre chose. Avec Je confirme, les pièces sont déduites du stock.',
+                '6. Le client reçoit un e-mail et une notification et peut vous écrire dans la discussion. Paiement et retrait se décident avec lui, en magasin.',
+                'Le client peut annuler tant que vous n\'avez pas confirmé. Chaque client peut avoir au maximum 10 réservations en attente.',
+                'Max (M 3.5) reçoit une copie de tout et peut vous aider à répondre.',
+            ]],
+        ],
         'prenotazioni' => [
             'it' => ['Le prenotazioni', [
                 'Quando un cliente trova un vostro prodotto con «Cerca nel tuo paese» (piramide35.com) può prenotarlo: qui arrivano tutte le proposte d\'acquisto.',
@@ -167,6 +199,31 @@ class AiutoMagazzino
                 'Le client paie et retire chez vous, comme vous préférez : rien ne se paie en ligne ici.',
             ]],
         ],
+    ];
+
+    /** Aiuto della pagina di Max /admin/prenotazioni (non va nella guida pubblica). */
+    public const ADMIN = [
+        'it' => ['Prenotazioni e chat (Max)', [
+            'Qui vedi tutte le prenotazioni di tutti i negozi, le più recenti in alto. ⏳ = il negozio non ha ancora risposto.',
+            'Interruttore «Email ai negozi»: ACCESE = la proposta arriva al negozio e a te la copia; spente = arriva solo a te e avvisi tu il negozio.',
+            'Tocca una prenotazione: puoi rispondere al posto del negozio (✅ ❌ 💬) e scrivere al cliente. Nell\'app del cliente i tuoi messaggi sono firmati «Piramide 3.5».',
+            'Ricevi sempre un\'email per ogni proposta, risposta e messaggio. Il riquadro «🛒 Prenotazioni e chat» nella dashboard mostra quante sono in attesa.',
+            'Il cliente vede tutto in piramide35.com → Paese → Cerca nel tuo paese → 🛒 Prenotazioni.',
+        ]],
+        'en' => ['Bookings and chat (Max)', [
+            'All bookings of all shops, newest first. ⏳ = the shop has not answered yet.',
+            '"Emails to shops" switch: ON = the request goes to the shop and you get a copy; OFF = only you get it and you tell the shop.',
+            'Tap a booking: you can answer for the shop (✅ ❌ 💬) and write to the customer. In the customer app your messages are signed "Piramide 3.5".',
+            'You always get an email for every request, answer and message. The "🛒 Bookings and chat" tile on the dashboard shows how many are waiting.',
+            'The customer sees everything on piramide35.com → Town → Search your town → 🛒 Bookings.',
+        ]],
+        'fr' => ['Réservations et discussion (Max)', [
+            'Toutes les réservations de tous les commerces, les plus récentes en haut. ⏳ = le commerce n\'a pas encore répondu.',
+            'Interrupteur « E-mails aux commerces » : ACTIVÉS = la demande va au commerce et vous recevez une copie ; désactivés = vous seul la recevez.',
+            'Touchez une réservation : vous pouvez répondre à la place du commerce (✅ ❌ 💬) et écrire au client. Dans l\'app du client vos messages sont signés « Piramide 3.5 ».',
+            'Vous recevez toujours un e-mail pour chaque demande, réponse et message. La tuile « 🛒 Réservations » du tableau de bord montre combien attendent.',
+            'Le client voit tout sur piramide35.com → Ville → Cherchez dans votre ville → 🛒 Réservations.',
+        ]],
     ];
 
     /** Lingua dell'aiuto: ?lingua=, poi quella del telefono, poi italiano. */

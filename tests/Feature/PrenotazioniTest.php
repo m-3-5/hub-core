@@ -111,7 +111,7 @@ class PrenotazioniTest extends TestCase
         $this->get('/admin/prenotazioni')->assertForbidden();
 
         $max = User::factory()->create(['is_super_admin' => true]);
-        $this->actingAs($max)->get('/admin/prenotazioni')->assertOk()->assertSee('Ferramenta Rossi')->assertSee('Email ai negozi: ACCESE');
+        $this->actingAs($max)->get('/admin/prenotazioni')->assertOk()->assertSee('Ferramenta Rossi')->assertSee('Email ai negozi: ACCESE')->assertSee('Prenotazioni e chat (Max)')->assertSee('data-aiuto-apri', false);
         $this->post(route('prenotazione.rispondi', $id), ['stato' => 'proposta'])->assertSessionHasErrors('testo');
         $this->post(route('prenotazione.rispondi', $id), ['stato' => 'proposta', 'testo' => 'Arriva giovedì'])->assertSessionHas('ok');
         $this->assertSame('max', Prenotazione::find($id)->messaggi()->latest('id')->value('da'));
@@ -143,7 +143,7 @@ class PrenotazioniTest extends TestCase
         foreach (['/magazzino/'.$t->slug, '/magazzino/'.$t->slug.'/'.$p->id, '/magazzino/'.$t->slug.'/scansiona', '/magazzino/'.$t->slug.'/prenotazioni'] as $url) {
             $this->get($url)->assertOk()->assertSee('data-aiuto-apri', false)->assertSee('lang="en"', false)->assertSee('lang="fr"', false);
         }
-        $this->withHeader('Accept-Language', 'it-IT,it;q=0.9')->get('/magazzino-guida')->assertOk()->assertSee('Guida al Magazzino 35')->assertSee('La proposta d\'acquisto');
+        $this->withHeader('Accept-Language', 'it-IT,it;q=0.9')->get('/magazzino-guida')->assertOk()->assertSee('Guida al Magazzino 35')->assertSee('La proposta d\'acquisto')->assertSee('Come funziona lo scambio con piramide35')->assertDontSee('Prenotazioni e chat (Max)');
         $this->get('/magazzino-guida?lingua=fr')->assertOk()->assertSee('Guide du Magazzino 35');
         $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')->get('/magazzino-guida')->assertSee('Magazzino 35 guide');
     }
