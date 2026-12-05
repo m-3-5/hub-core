@@ -33,9 +33,9 @@
             [
                 '@type' => 'ProfessionalService',
                 '@id' => $url.'#azienda',
-                'name' => 'M 3.5 — Siti web e app',
+                'name' => 'M 3.5 — '.__('Siti web e app'),
                 'url' => $url,
-                'description' => 'Realizzazione di siti web vetrina, siti aziendali e app su misura per attività di '.$city.' e della Sibaritide.',
+                'description' => __('Realizzazione di siti web vetrina, siti aziendali e app su misura per attività di :primo e della Sibaritide.', ['primo' => $city]),
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => config('company.seat.street'), 'postalCode' => config('company.seat.zip'), 'addressLocality' => config('company.seat.city'), 'addressRegion' => config('company.seat.province'), 'addressCountry' => 'IT'],
                 'areaServed' => collect($zones)->map(fn ($z) => ['@type' => 'Place', 'name' => $z])->values()->all(),
                 'priceRange' => '€'.$minPrice.' - €'.$plans->max('price'),
@@ -43,10 +43,10 @@
                 'sameAs' => config('landing.facebook_group.url') ? [config('landing.facebook_group.url')] : null,
                 'hasOfferCatalog' => [
                     '@type' => 'OfferCatalog',
-                    'name' => 'Siti web',
+                    'name' => __('Siti web'),
                     'itemListElement' => $plans->map(fn ($p) => array_filter([
                         '@type' => 'Offer',
-                        'name' => 'Sito '.$p['name'],
+                        'name' => __('Sito :primo', ['primo' => $p['name']]),
                         'description' => $p['tagline'],
                         'price' => (string) $p['price'],
                         'priceCurrency' => 'EUR',
@@ -58,10 +58,10 @@
             [
                 '@type' => 'FAQPage',
                 'mainEntity' => [
-                    ['@type' => 'Question', 'name' => 'Quanto costa un sito web a '.$city.'?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Si parte da '.$minPrice.' euro per un sito vetrina. Il sito aziendale e quello professionale su misura hanno prezzi diversi in base a pagine e funzioni: il preventivo è gratuito e senza impegno.']],
-                    ['@type' => 'Question', 'name' => 'Il sito si vede bene da smartphone?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Sì, ogni sito nasce prima per lo smartphone e poi si adatta a tablet e computer.']],
-                    ['@type' => 'Question', 'name' => 'Lavorate anche fuori da '.$city.'?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Sì, lavoriamo in tutta la Sibaritide e anche a distanza. Se sei di zona puoi passare a trovarci in uno dei nostri punti.']],
-                    ['@type' => 'Question', 'name' => 'Posso modificare io testi e foto?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Possiamo pensarci noi oppure darti un pannello semplice per farlo da solo, a seconda del pacchetto: lo decidiamo insieme nel preventivo.']],
+                    ['@type' => 'Question', 'name' => __('Quanto costa un sito web a :primo?', ['primo' => $city]), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('Si parte da :primo € per il sito vetrina. Aziendale e professionale su misura dipendono da pagine e funzioni: il preventivo è gratuito e senza impegno.', ['primo' => $minPrice])]],
+                    ['@type' => 'Question', 'name' => __('Il sito si vede bene da smartphone?'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('Sì: ogni sito nasce prima per lo smartphone, poi si adatta a tablet e computer.')]],
+                    ['@type' => 'Question', 'name' => __('Lavorate anche fuori da :primo?', ['primo' => $city]), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('Sì, in tutta la Sibaritide e anche a distanza. Se sei di zona puoi passare a trovarci in uno dei nostri punti.')]],
+                    ['@type' => 'Question', 'name' => __('Posso modificare io testi e foto?'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('Possiamo pensarci noi oppure darti un pannello semplice per farlo da solo, a seconda del pacchetto. Lo decidiamo insieme nel preventivo.')]],
                 ],
             ],
         ],
@@ -239,8 +239,8 @@
     <div class="wrap">
         <a class="logo" href="{{ route('welcome') }}"><img src="{{ asset('images/logo-m35.png') }}" alt="" width="40" height="35">M<b> 3.5</b></a>
         <div class="top-cta">
-            @if ($phone)<a class="btn btn-ghost btn-sm" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">Chiama</a>@endif
-            <a class="btn btn-brand btn-sm" href="#contatti">Preventivo gratis</a>
+            @if ($phone)<a class="btn btn-ghost btn-sm" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ __('Chiama') }}</a>@endif
+            <a class="btn btn-brand btn-sm" href="#contatti">{{ __('Preventivo gratis') }}</a>
         </div>
     </div>
 </header>
@@ -248,22 +248,22 @@
 <main>
     <div class="hero">
         <div class="wrap">
-            <span class="pin">📍 Presenti a {{ $points->pluck('name')->take(3)->implode(' · ') }}</span>
-            <h1>Il tuo <em>sito web</em> o la tua <em>app</em>, qui vicino a te.</h1>
-            <p>Realizziamo siti e app per negozi, professionisti e aziende di {{ $city }} e dintorni. Vieni a trovarci in uno dei nostri punti o scrivici: ti diciamo subito cosa serve e quanto costa.</p>
+            <span class="pin">{{ __('📍 Presenti a :primo', ['primo' => $points->pluck('name')->take(3)->implode(' · ')]) }}</span>
+            <h1>{!! __('Il tuo <em>sito web</em> o la tua <em>app</em>, qui vicino a te.') !!}</h1>
+            <p>{{ __('Realizziamo siti e app per negozi, professionisti e aziende di :primo e dintorni. Vieni a trovarci in uno dei nostri punti o scrivici: ti diciamo subito cosa serve e quanto costa.', ['primo' => $city]) }}</p>
             <div class="hero-cta">
                 @if ($startActive)
-                    <a class="btn btn-brand" href="#parti">Parti con {{ $start['start_eur'] }} €</a>
-                    <a class="btn btn-ghost" href="#contatti">Preventivo gratuito</a>
+                    <a class="btn btn-brand" href="#parti">{{ __('Parti con :primo €', ['primo' => $start['start_eur']]) }}</a>
+                    <a class="btn btn-ghost" href="#contatti">{{ __('Preventivo gratuito') }}</a>
                 @else
-                    <a class="btn btn-brand" href="#contatti">Chiedi un preventivo gratuito</a>
-                    <a class="btn btn-ghost" href="#prezzi">Guarda i prezzi</a>
+                    <a class="btn btn-brand" href="#contatti">{{ __('Chiedi un preventivo gratuito') }}</a>
+                    <a class="btn btn-ghost" href="#prezzi">{{ __('Guarda i prezzi') }}</a>
                 @endif
             </div>
             <ul class="ticks">
-                <li>Perfetto da smartphone</li>
-                <li>Ti troviamo su Google</li>
-                <li>Preventivo senza impegno</li>
+                <li>{{ __('Perfetto da smartphone') }}</li>
+                <li>{{ __('Ti troviamo su Google') }}</li>
+                <li>{{ __('Preventivo senza impegno') }}</li>
             </ul>
         </div>
     </div>
@@ -272,13 +272,13 @@
         @if ($offerActive)
             <div class="offer" id="offerBox" data-end="{{ $endsAt->toIso8601String() }}">
                 <div>
-                    <b>🔥 Offerta di lancio fino al {{ $endsAt->format('d/m/Y') }}</b>
-                    <small>Prezzi scontati per le prime attività della zona</small>
+                    <b>{{ __('🔥 Offerta di lancio fino al :primo', ['primo' => $endsAt->format('d/m/Y')]) }}</b>
+                    <small>{{ __('Prezzi scontati per le prime attività della zona') }}</small>
                 </div>
                 <div class="count" aria-live="off">
-                    <div><strong id="cd-d">--</strong><span>giorni</span></div>
-                    <div><strong id="cd-h">--</strong><span>ore</span></div>
-                    <div><strong id="cd-m">--</strong><span>min</span></div>
+                    <div><strong id="cd-d">--</strong><span>{{ __('giorni') }}</span></div>
+                    <div><strong id="cd-h">--</strong><span>{{ __('ore') }}</span></div>
+                    <div><strong id="cd-m">--</strong><span>{{ __('min') }}</span></div>
                 </div>
             </div>
         @endif
@@ -288,29 +288,29 @@
         @if (request('avvio') === 'ok')
             <div class="okbanner" id="avvio-ok">
                 <div style="font-size:2.4rem">🎉</div>
-                <h3 style="font-size:1.4rem;margin:6px 0">Pagamento ricevuto, si parte!</h3>
-                <p style="margin:0">Ti abbiamo scritto una conferma via email. Ti contattiamo a breve per iniziare a creare insieme il tuo sito con la nostra intelligenza artificiale.</p>
+                <h3 style="font-size:1.4rem;margin:6px 0">{{ __('Pagamento ricevuto, si parte!') }}</h3>
+                <p style="margin:0">{{ __('Ti abbiamo scritto una conferma via email. Ti contattiamo a breve per iniziare a creare insieme il tuo sito con la nostra intelligenza artificiale.') }}</p>
             </div>
         @endif
 
         @if ($startActive)
             <div class="startbar">
-                <b>🚀 Parti con soli {{ $start['start_eur'] }} €</b>
-                <span>Paghi davvero {{ $start['start_eur'] }} € oggi e hai {{ $start['trial_days'] }} giorni per provare. Poi il sito si paga a rate comode, e finite le rate è tuo.</span>
+                <b>{{ __('🚀 Parti con soli :primo €', ['primo' => $start['start_eur']]) }}</b>
+                <span>{{ __('Paghi davvero :primo € oggi e hai :secondo giorni per provare. Poi il sito si paga a rate comode, e finite le rate è tuo.', ['primo' => $start['start_eur'], 'secondo' => $start['trial_days']]) }}</span>
             </div>
         @endif
     </div>
 
     <section id="prezzi">
         <div class="wrap">
-            <span class="eyebrow">Tre modi per partire</span>
-            <h2>Scegli il sito giusto per la tua attività</h2>
-            <p class="lead">Tre pacchetti chiari. Se non sai quale scegliere, raccontaci cosa fai: ti consigliamo noi.</p>
+            <span class="eyebrow">{{ __('Tre modi per partire') }}</span>
+            <h2>{{ __('Scegli il sito giusto per la tua attività') }}</h2>
+            <p class="lead">{{ __('Tre pacchetti chiari. Se non sai quale scegliere, raccontaci cosa fai: ti consigliamo noi.') }}</p>
 
             <div class="plans">
                 @foreach ($plans as $plan)
                     <article class="plan {{ $plan['featured'] ? 'featured' : '' }}">
-                        @if ($plan['featured'])<span class="badge">Il più scelto</span>@endif
+                        @if ($plan['featured'])<span class="badge">{{ __('Il più scelto') }}</span>@endif
                         <h3>{{ $plan['name'] }}</h3>
                         <p class="tag">{{ $plan['tagline'] }}</p>
                         <div class="price">
@@ -321,15 +321,15 @@
                             @endif
                         </div>
                         @if ($startActive)
-                            <p class="pay"><b>{{ $start['start_eur'] }} € oggi</b>, {{ $start['trial_days'] }} giorni di prova, poi <b>{{ $start['months'] }} rate da {{ App\Models\SiteOrder::euro($plan['installment_cents']) }} €</b> + IVA</p>
+                            <p class="pay">{!! __('<b>:euro € oggi</b>, :giorni giorni di prova, poi <b>:rate rate da :rata €</b> + IVA', ['euro' => e($start['start_eur']), 'giorni' => e($start['trial_days']), 'rate' => e($start['months']), 'rata' => e(App\Models\SiteOrder::euro($plan['installment_cents']))]) !!}</p>
                         @endif
                         <ul>
                             @foreach ($plan['features'] as $feature)<li>{{ $feature }}</li>@endforeach
                         </ul>
                         @if ($startActive)
-                            <a class="btn {{ $plan['featured'] ? 'btn-brand' : 'btn-ghost' }}" href="#parti" data-pick-start="{{ $plan['key'] }}">Parti con {{ $start['start_eur'] }} €</a>
+                            <a class="btn {{ $plan['featured'] ? 'btn-brand' : 'btn-ghost' }}" href="#parti" data-pick-start="{{ $plan['key'] }}">{{ __('Parti con :primo €', ['primo' => $start['start_eur']]) }}</a>
                         @else
-                            <a class="btn {{ $plan['featured'] ? 'btn-brand' : 'btn-ghost' }}" href="#contatti" data-pick="{{ $plan['key'] }}">Voglio il sito {{ $plan['name'] }}</a>
+                            <a class="btn {{ $plan['featured'] ? 'btn-brand' : 'btn-ghost' }}" href="#contatti" data-pick="{{ $plan['key'] }}">{{ __('Voglio il sito :primo', ['primo' => $plan['name']]) }}</a>
                         @endif
                     </article>
                 @endforeach
@@ -337,29 +337,29 @@
             <p class="note">{{ config('landing.price_note') }}</p>
 
             <div class="custom">
-                <div><b>Ti serve anche un'app o un gestionale?</b><br><span style="color:var(--muted)">App per prenotazioni, cataloghi, pagamenti: preventivo su misura.</span></div>
-                <a class="btn btn-ghost btn-sm" href="#contatti" data-pick="app">Parlaci della tua idea</a>
+                <div><b>{{ __('Ti serve anche un\'app o un gestionale?') }}</b><br><span style="color:var(--muted)">{{ __('App per prenotazioni, cataloghi, pagamenti: preventivo su misura.') }}</span></div>
+                <a class="btn btn-ghost btn-sm" href="#contatti" data-pick="app">{{ __('Parlaci della tua idea') }}</a>
             </div>
         </div>
     </section>
 
     <section style="background:var(--soft)">
         <div class="wrap">
-            <span class="eyebrow">Come funziona</span>
-            <h2>Semplice, senza giri di parole</h2>
+            <span class="eyebrow">{{ __('Come funziona') }}</span>
+            <h2>{{ __('Semplice, senza giri di parole') }}</h2>
             <div class="steps">
-                <div class="step"><b>Ci racconti la tua attività</b><p>Una telefonata, un messaggio o una visita in uno dei nostri punti: bastano pochi minuti.</p></div>
-                <div class="step"><b>Disegniamo il tuo sito</b><p>Ti mostriamo la grafica e la sistemiamo insieme finché ti convince.</p></div>
-                <div class="step"><b>Si va online</b><p>Ti aiutiamo con tutto e il sito è visibile da telefono e computer.</p></div>
+                <div class="step"><b>{{ __('Ci racconti la tua attività') }}</b><p>{{ __('Una telefonata, un messaggio o una visita in uno dei nostri punti: bastano pochi minuti.') }}</p></div>
+                <div class="step"><b>{{ __('Disegniamo il tuo sito') }}</b><p>{{ __('Ti mostriamo la grafica e la sistemiamo insieme finché ti convince.') }}</p></div>
+                <div class="step"><b>{{ __('Si va online') }}</b><p>{{ __('Ti aiutiamo con tutto e il sito è visibile da telefono e computer.') }}</p></div>
             </div>
         </div>
     </section>
 
     <section>
         <div class="wrap">
-            <span class="eyebrow">Dove lavoriamo</span>
-            <h2>A {{ $city }} e in tutta la zona</h2>
-            <p class="lead">Se sei di zona ci vediamo di persona, altrimenti ci sentiamo a distanza senza problemi.</p>
+            <span class="eyebrow">{{ __('Dove lavoriamo') }}</span>
+            <h2>{{ __('A :primo e in tutta la zona', ['primo' => $city]) }}</h2>
+            <p class="lead">{{ __('Se sei di zona ci vediamo di persona, altrimenti ci sentiamo a distanza senza problemi.') }}</p>
             <div class="zones">
                 @foreach ($zones as $zone)<span class="{{ $zone === $place ? 'here' : '' }}">{{ $zone === $place ? '📍 ' : '' }}{{ $zone }}</span>@endforeach
             </div>
@@ -368,21 +368,21 @@
 
     <section id="dove-siamo">
         <div class="wrap">
-            <span class="eyebrow">Dove siamo</span>
-            <h2>Presenti in più punti d'Italia</h2>
-            <p class="lead">Scegli il punto più vicino: ti apriamo la mappa di Google.</p>
+            <span class="eyebrow">{{ __('Dove siamo') }}</span>
+            <h2>{{ __('Presenti in più punti d\'Italia') }}</h2>
+            <p class="lead">{{ __('Scegli il punto più vicino: ti apriamo la mappa di Google.') }}</p>
             <div class="pts">
                 @foreach ($points as $pt)
                     <a class="pt {{ $pt['here'] ? 'here' : '' }}" href="{{ $pt['maps'] }}" target="_blank" rel="noopener">
                         <span class="pt-role">{{ $pt['role'] }}</span>
                         <b>{{ $pt['name'] }}@if ($pt['detail']) <small>· {{ $pt['detail'] }}</small>@endif</b>
-                        <span class="pt-prov">{{ $pt['province'] }} · Apri su Google Maps ↗</span>
+                        <span class="pt-prov">{{ __(':primo · Apri su Google Maps ↗', ['primo' => $pt['province']]) }}</span>
                     </a>
                 @endforeach
             </div>
 
             @if ($clients->isNotEmpty())
-                <h3 class="cl-h">I siti dei nostri clienti</h3>
+                <h3 class="cl-h">{{ __('I siti dei nostri clienti') }}</h3>
                 <div class="cls">
                     @foreach ($clients as $cl)
                         <a class="cl" href="{{ $cl['url'] }}" target="_blank" rel="noopener">
@@ -397,13 +397,13 @@
 
     <section style="background:var(--soft)">
         <div class="wrap">
-            <span class="eyebrow">Domande frequenti</span>
-            <h2>Hai un dubbio?</h2>
+            <span class="eyebrow">{{ __('Domande frequenti') }}</span>
+            <h2>{{ __('Hai un dubbio?') }}</h2>
             <div style="margin-top:18px">
-                <details><summary>Quanto costa un sito web a {{ $city }}?</summary><p>Si parte da {{ $minPrice }} € per il sito vetrina. Aziendale e professionale su misura dipendono da pagine e funzioni: il preventivo è gratuito e senza impegno.</p></details>
-                <details><summary>Il sito si vede bene da smartphone?</summary><p>Sì: ogni sito nasce prima per lo smartphone, poi si adatta a tablet e computer.</p></details>
-                <details><summary>Lavorate anche fuori da {{ $city }}?</summary><p>Sì, in tutta la Sibaritide e anche a distanza. Se sei di zona puoi passare a trovarci in uno dei nostri punti.</p></details>
-                <details><summary>Posso modificare io testi e foto?</summary><p>Possiamo pensarci noi oppure darti un pannello semplice per farlo da solo, a seconda del pacchetto. Lo decidiamo insieme nel preventivo.</p></details>
+                <details><summary>{{ __('Quanto costa un sito web a :primo?', ['primo' => $city]) }}</summary><p>{{ __('Si parte da :primo € per il sito vetrina. Aziendale e professionale su misura dipendono da pagine e funzioni: il preventivo è gratuito e senza impegno.', ['primo' => $minPrice]) }}</p></details>
+                <details><summary>{{ __('Il sito si vede bene da smartphone?') }}</summary><p>{{ __('Sì: ogni sito nasce prima per lo smartphone, poi si adatta a tablet e computer.') }}</p></details>
+                <details><summary>{{ __('Lavorate anche fuori da :primo?', ['primo' => $city]) }}</summary><p>{{ __('Sì, in tutta la Sibaritide e anche a distanza. Se sei di zona puoi passare a trovarci in uno dei nostri punti.') }}</p></details>
+                <details><summary>{{ __('Posso modificare io testi e foto?') }}</summary><p>{{ __('Possiamo pensarci noi oppure darti un pannello semplice per farlo da solo, a seconda del pacchetto. Lo decidiamo insieme nel preventivo.') }}</p></details>
             </div>
         </div>
     </section>
@@ -414,9 +414,9 @@
             <div class="custom" style="background:#eef3ff;margin-top:0">
                 <div>
                     <b>👥 {{ config('landing.facebook_group.name') }}</b><br>
-                    <span style="color:var(--muted)">Entra nella community: novità, consigli per far crescere la tua attività online e opportunità per chi è di zona.</span>
+                    <span style="color:var(--muted)">{{ __('Entra nella community: novità, consigli per far crescere la tua attività online e opportunità per chi è di zona.') }}</span>
                 </div>
-                <a class="btn btn-ghost btn-sm" href="{{ config('landing.facebook_group.url') }}" target="_blank" rel="noopener">Entra nel gruppo</a>
+                <a class="btn btn-ghost btn-sm" href="{{ config('landing.facebook_group.url') }}" target="_blank" rel="noopener">{{ __('Entra nel gruppo') }}</a>
             </div>
         </div>
     </section>
@@ -425,22 +425,22 @@
     @if ($startActive)
     <section class="startsec" id="parti">
         <div class="wrap">
-            <span class="eyebrow">Offerta di lancio</span>
-            <h2>Parti con {{ $start['start_eur'] }} € e crea il tuo sito con l'IA</h2>
+            <span class="eyebrow">{{ __('Offerta di lancio') }}</span>
+            <h2>{{ __('Parti con :primo € e crea il tuo sito con l\'IA', ['primo' => $start['start_eur']]) }}</h2>
             <ol class="stepsmini">
-                <li><b>Paghi {{ $start['start_eur'] }} € oggi</b>: è un pagamento vero, in sicurezza con carta.</li>
-                <li><b>{{ $start['trial_days'] }} giorni di prova</b>: ti aiutiamo a creare il sito con la nostra intelligenza artificiale, partendo dalle foto e dai testi della tua attività.</li>
-                <li><b>Poi le rate</b>: il pacchetto scelto si paga in {{ $start['months'] }} rate mensili. Finite le rate, il sito è tuo e l'addebito si ferma da solo.</li>
+                <li>{!! __('<b>Paghi :euro € oggi</b>: è un pagamento vero, in sicurezza con carta.', ['euro' => e($start['start_eur'])]) !!}</li>
+                <li>{!! __('<b>:giorni giorni di prova</b>: ti aiutiamo a creare il sito con la nostra intelligenza artificiale, partendo dalle foto e dai testi della tua attività.', ['giorni' => e($start['trial_days'])]) !!}</li>
+                <li>{!! __('<b>Poi le rate</b>: il pacchetto scelto si paga in :rate rate mensili. Finite le rate, il sito è tuo e l\'addebito si ferma da solo.', ['rate' => e($start['months'])]) !!}</li>
             </ol>
 
             <div class="form-card" id="startCard">
                 <form method="POST" action="{{ route('landing.web.start') }}" id="startForm" novalidate>
                     @csrf
                     <input type="hidden" name="rendered_at" value="{{ $renderedAt }}">
-                    <div class="hp" aria-hidden="true"><label>Non compilare<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+                    <div class="hp" aria-hidden="true"><label>{{ __('Non compilare') }}<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
 
                     @if (request('avvio') === 'annullato')
-                        <div class="errbox" style="background:#fff7e6;color:#8a5a00">Pagamento annullato: non ti è stato addebitato nulla. Puoi riprovare quando vuoi.</div>
+                        <div class="errbox" style="background:#fff7e6;color:#8a5a00">{{ __('Pagamento annullato: non ti è stato addebitato nulla. Puoi riprovare quando vuoi.') }}</div>
                     @endif
                     @if ($errors->start->any())
                         <div class="errbox">{{ $errors->start->first() }}</div>
@@ -448,7 +448,7 @@
 
                     <div class="grid2">
                         <div class="full">
-                            <span class="l">Quale sito vuoi? *</span>
+                            <span class="l">{{ __('Quale sito vuoi? *') }}</span>
                             <div class="chips" id="startChips">
                                 @foreach ($plans as $plan)
                                     <span><input type="radio" name="package" id="st-{{ $plan['key'] }}" value="{{ $plan['key'] }}" @checked(old('package') === $plan['key'])><label for="st-{{ $plan['key'] }}">{{ $plan['name'] }} · {{ $start['months'] }}×{{ App\Models\SiteOrder::euro($plan['installment_cents']) }} €</label></span>
@@ -456,26 +456,26 @@
                             </div>
                         </div>
                         <div>
-                            <label class="l" for="st-name">Il tuo nome *</label>
+                            <label class="l" for="st-name">{{ __('Il tuo nome *') }}</label>
                             <input class="in" id="st-name" name="name" type="text" autocomplete="name" value="{{ old('name') }}" required maxlength="80">
                         </div>
                         <div>
-                            <label class="l" for="st-phone">Telefono *</label>
-                            <input class="in" id="st-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="es. 333 1234567" value="{{ old('phone') }}" required maxlength="25">
+                            <label class="l" for="st-phone">{{ __('Telefono *') }}</label>
+                            <input class="in" id="st-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{{ __('es. 333 1234567') }}" value="{{ old('phone') }}" required maxlength="25">
                         </div>
                         <div class="full">
-                            <label class="l" for="st-email">Email * <span style="font-weight:400;color:var(--muted)">(ti mandiamo conferma e ricevuta)</span></label>
+                            <label class="l" for="st-email">{{ __('Email *') }} <span style="font-weight:400;color:var(--muted)">{{ __('(ti mandiamo conferma e ricevuta)') }}</span></label>
                             <input class="in" id="st-email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" required maxlength="190">
                         </div>
                         <div class="full">
                             <label class="check"><input type="checkbox" name="consent" value="1" @checked(old('consent')) required>
-                                <span>Ho capito che pago {{ $start['start_eur'] }} € oggi e che dopo {{ $start['trial_days'] }} giorni parte l'abbonamento a rate del pacchetto scelto. Acconsento a essere ricontattato. *</span></label>
-                            <p style="margin:8px 0 0;font-size:.88rem;color:var(--muted)">{{ $start['terms'] }} Prezzi IVA esclusa.</p>
-                            <details class="priv"><summary>Come usiamo i tuoi dati</summary>
-                                <p style="margin:8px 0 0">I dati inseriti (nome, telefono, email) sono usati da M 3.5 S.R.L. solo per gestire il tuo ordine e ricontattarti. Il pagamento avviene sul sistema sicuro di Stripe: i dati della carta non passano da noi. Puoi chiedere in qualsiasi momento di consultare o cancellare i tuoi dati scrivendoci.</p></details>
+                                <span>{{ __('Ho capito che pago :primo € oggi e che dopo :secondo giorni parte l\'abbonamento a rate del pacchetto scelto. Acconsento a essere ricontattato. *', ['primo' => $start['start_eur'], 'secondo' => $start['trial_days']]) }}</span></label>
+                            <p style="margin:8px 0 0;font-size:.88rem;color:var(--muted)">{{ __(':primo Prezzi IVA esclusa.', ['primo' => __($start['terms'])]) }}</p>
+                            <details class="priv"><summary>{{ __('Come usiamo i tuoi dati') }}</summary>
+                                <p style="margin:8px 0 0">{{ __('I dati inseriti (nome, telefono, email) sono usati da M 3.5 S.R.L. solo per gestire il tuo ordine e ricontattarti. Il pagamento avviene sul sistema sicuro di Stripe: i dati della carta non passano da noi. Puoi chiedere in qualsiasi momento di consultare o cancellare i tuoi dati scrivendoci.') }}</p></details>
                         </div>
                         <div class="full">
-                            <button class="btn btn-brand" style="width:100%;font-size:1.1rem;padding:17px" type="submit" id="startBtn">Paga {{ $start['start_eur'] }} € e parti</button>
+                            <button class="btn btn-brand" style="width:100%;font-size:1.1rem;padding:17px" type="submit" id="startBtn">{{ __('Paga :primo € e parti', ['primo' => $start['start_eur']]) }}</button>
                         </div>
                     </div>
                 </form>
@@ -486,23 +486,23 @@
 
     <section class="contact" id="contatti">
         <div class="wrap">
-            <span class="eyebrow" style="color:#ff8ecb">Preventivo gratuito</span>
-            <h2>Raccontaci cosa ti serve</h2>
-            <p class="lead">Lascia nome e telefono: ti richiamiamo noi, di solito entro la giornata lavorativa.</p>
+            <span class="eyebrow" style="color:#ff8ecb">{{ __('Preventivo gratuito') }}</span>
+            <h2>{{ __('Raccontaci cosa ti serve') }}</h2>
+            <p class="lead">{{ __('Lascia nome e telefono: ti richiamiamo noi, di solito entro la giornata lavorativa.') }}</p>
 
             <div class="form-card" id="formCard">
                 @if (session('lead_sent'))
                     <div class="ok-card">
                         <div class="big">✅</div>
-                        <h3 style="font-size:1.5rem;margin:8px 0">Richiesta ricevuta!</h3>
-                        <p style="color:var(--muted);margin:0 0 16px">Grazie, ti ricontattiamo al più presto. Se hai fretta scrivici direttamente.</p>
-                        @if ($whatsapp)<a class="btn btn-wa" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Ciao! Ho appena inviato una richiesta dal sito per un sito web.') }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>@endif
+                        <h3 style="font-size:1.5rem;margin:8px 0">{{ __('Richiesta ricevuta!') }}</h3>
+                        <p style="color:var(--muted);margin:0 0 16px">{{ __('Grazie, ti ricontattiamo al più presto. Se hai fretta scrivici direttamente.') }}</p>
+                        @if ($whatsapp)<a class="btn btn-wa" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Ciao! Ho appena inviato una richiesta dal sito per un sito web.') }}" target="_blank" rel="noopener">{{ __('Scrivici su WhatsApp') }}</a>@endif
                     </div>
                 @else
                     <form method="POST" action="{{ route('landing.web.lead') }}" id="leadForm" novalidate>
                         @csrf
                         <input type="hidden" name="rendered_at" value="{{ $renderedAt }}">
-                        <div class="hp" aria-hidden="true"><label>Non compilare<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+                        <div class="hp" aria-hidden="true"><label>{{ __('Non compilare') }}<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
 
                         @if ($errors->any())
                             <div class="errbox">{{ $errors->first() }}</div>
@@ -510,39 +510,39 @@
 
                         <div class="grid2">
                             <div>
-                                <label class="l" for="name">Il tuo nome *</label>
+                                <label class="l" for="name">{{ __('Il tuo nome *') }}</label>
                                 <input class="in" id="name" name="name" type="text" autocomplete="name" value="{{ old('name') }}" required maxlength="80">
                             </div>
                             <div>
-                                <label class="l" for="phone">Telefono *</label>
-                                <input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="es. 333 1234567" value="{{ old('phone') }}" required maxlength="25">
+                                <label class="l" for="phone">{{ __('Telefono *') }}</label>
+                                <input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{{ __('es. 333 1234567') }}" value="{{ old('phone') }}" required maxlength="25">
                             </div>
                             <div class="full">
-                                <label class="l" for="email">Email (facoltativa)</label>
+                                <label class="l" for="email">{{ __('Email (facoltativa)') }}</label>
                                 <input class="in" id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" maxlength="190">
                             </div>
                             <div class="full">
-                                <span class="l">Cosa ti interessa?</span>
+                                <span class="l">{{ __('Cosa ti interessa?') }}</span>
                                 <div class="chips" id="pkgChips">
                                     @foreach ($plans as $plan)
                                         <span><input type="radio" name="package" id="pk-{{ $plan['key'] }}" value="{{ $plan['key'] }}" @checked(old('package') === $plan['key'])><label for="pk-{{ $plan['key'] }}">{{ $plan['name'] }}</label></span>
                                     @endforeach
-                                    <span><input type="radio" name="package" id="pk-app" value="app" @checked(old('package') === 'app')><label for="pk-app">App su misura</label></span>
-                                    <span><input type="radio" name="package" id="pk-altro" value="altro" @checked(old('package') === 'altro')><label for="pk-altro">Non so ancora</label></span>
+                                    <span><input type="radio" name="package" id="pk-app" value="app" @checked(old('package') === 'app')><label for="pk-app">{{ __('App su misura') }}</label></span>
+                                    <span><input type="radio" name="package" id="pk-altro" value="altro" @checked(old('package') === 'altro')><label for="pk-altro">{{ __('Non so ancora') }}</label></span>
                                 </div>
                             </div>
                             <div class="full">
-                                <label class="l" for="message">Vuoi dirci qualcosa? (facoltativo)</label>
-                                <textarea class="in" id="message" name="message" maxlength="800" placeholder="Che attività hai? Hai già un sito?">{{ old('message') }}</textarea>
+                                <label class="l" for="message">{{ __('Vuoi dirci qualcosa? (facoltativo)') }}</label>
+                                <textarea class="in" id="message" name="message" maxlength="800" placeholder="{{ __('Che attività hai? Hai già un sito?') }}">{{ old('message') }}</textarea>
                             </div>
                             <div class="full">
                                 <label class="check"><input type="checkbox" name="consent" value="1" @checked(old('consent')) required>
-                                    <span>Acconsento a essere ricontattato per questa richiesta. *</span></label>
-                                <details class="priv"><summary>Come usiamo i tuoi dati</summary>
-                                    <p style="margin:8px 0 0">I dati inseriti (nome, telefono, email, messaggio) sono usati da M 3.5 S.R.L. solo per rispondere alla tua richiesta di preventivo e non vengono ceduti a terzi. Puoi chiedere in qualsiasi momento di consultarli o cancellarli scrivendoci.</p></details>
+                                    <span>{{ __('Acconsento a essere ricontattato per questa richiesta. *') }}</span></label>
+                                <details class="priv"><summary>{{ __('Come usiamo i tuoi dati') }}</summary>
+                                    <p style="margin:8px 0 0">{{ __('I dati inseriti (nome, telefono, email, messaggio) sono usati da M 3.5 S.R.L. solo per rispondere alla tua richiesta di preventivo e non vengono ceduti a terzi. Puoi chiedere in qualsiasi momento di consultarli o cancellarli scrivendoci.') }}</p></details>
                             </div>
                             <div class="full">
-                                <button class="btn btn-brand" style="width:100%;font-size:1.1rem;padding:17px" type="submit" id="sendBtn">Invia la richiesta</button>
+                                <button class="btn btn-brand" style="width:100%;font-size:1.1rem;padding:17px" type="submit" id="sendBtn">{{ __('Invia la richiesta') }}</button>
                             </div>
                         </div>
                     </form>
@@ -552,7 +552,7 @@
             @if ($whatsapp || $phone)
                 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
                     @if ($whatsapp)<a class="btn btn-wa" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Ciao! Vorrei un preventivo per un sito web.') }}" target="_blank" rel="noopener">WhatsApp</a>@endif
-                    @if ($phone)<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35);background:transparent" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">Chiama {{ $phone }}</a>@endif
+                    @if ($phone)<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35);background:transparent" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ __('Chiama :primo', ['primo' => $phone]) }}</a>@endif
                 </div>
             @endif
         </div>
@@ -565,8 +565,8 @@
 
 <div class="sticky" id="stickyBar">
     @if ($whatsapp)<a class="btn btn-wa" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Ciao! Vorrei un preventivo per un sito web.') }}" target="_blank" rel="noopener">WhatsApp</a>
-    @elseif ($phone)<a class="btn btn-ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">Chiama</a>@endif
-    @if ($startActive)<a class="btn btn-brand" href="#parti">Parti con {{ $start['start_eur'] }} €</a>@else<a class="btn btn-brand" href="#contatti">Preventivo gratis</a>@endif
+    @elseif ($phone)<a class="btn btn-ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ __('Chiama') }}</a>@endif
+    @if ($startActive)<a class="btn btn-brand" href="#parti">{{ __('Parti con :primo €', ['primo' => $start['start_eur']]) }}</a>@else<a class="btn btn-brand" href="#contatti">{{ __('Preventivo gratis') }}</a>@endif
 </div>
 
 <script>
@@ -611,11 +611,11 @@
     }
 
     var sForm = document.getElementById('startForm'), sBtn = document.getElementById('startBtn');
-    if (sForm) sForm.addEventListener('submit', function () { sBtn.disabled = true; sBtn.textContent = 'Ti porto al pagamento…'; });
+    if (sForm) sForm.addEventListener('submit', function () { sBtn.disabled = true; sBtn.textContent = @json(__('Ti porto al pagamento…')); });
 
     // evita doppi invii
     var form = document.getElementById('leadForm'), btn = document.getElementById('sendBtn');
-    if (form) form.addEventListener('submit', function () { btn.disabled = true; btn.textContent = 'Invio in corso…'; });
+    if (form) form.addEventListener('submit', function () { btn.disabled = true; btn.textContent = @json(__('Invio in corso…')); });
 })();
 </script>
 </body>

@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Pubblica un annuncio · inm35.it</title>
+    <title>{{ __('Pubblica un annuncio · inm35.it') }}</title>
     @include('layouts.partials.favicon')
-    <meta name="description" content="Vendo, cerco, lavoro: pubblica gratis il tuo annuncio nel tuo paese.">
+    <meta name="description" content="{{ __('Vendo, cerco, lavoro: pubblica gratis il tuo annuncio nel tuo paese.') }}">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#4f46e5">
     @include('classifieds.partials.mobile-css')
@@ -17,10 +17,10 @@
 @if ($sent)
     <main class="m-wrap m-center">
         <div class="m-big">📩</div>
-        <h1>Controlla la tua email</h1>
-        <p class="m-muted">Abbiamo scritto a <b>{{ $sent === 'ok' ? 'te' : $sent }}</b>.<br>Tocca il link per confermare l'annuncio.</p>
-        <p class="m-muted" style="margin-top:18px">Non arriva? Guarda nella posta indesiderata.</p>
-        <a class="m-btn m-btn--ghost" href="{{ route('classifieds.board') }}" style="margin-top:24px">Vedi gli annunci</a>
+        <h1>{{ __('Controlla la tua email') }}</h1>
+        <p class="m-muted">{!! $sent === 'ok' ? __('Ti abbiamo scritto.') : __('Abbiamo scritto a <b>:email</b>.', ['email' => e($sent)]) !!}<br>{{ __('Tocca il link per confermare l\'annuncio.') }}</p>
+        <p class="m-muted" style="margin-top:18px">{{ __('Non arriva? Guarda nella posta indesiderata.') }}</p>
+        <a class="m-btn m-btn--ghost" href="{{ route('classifieds.board') }}" style="margin-top:24px">{{ __('Vedi gli annunci') }}</a>
     </main>
 @else
 <form class="m-wrap" method="POST" action="{{ route('classifieds.private.store') }}" enctype="multipart/form-data" id="ad-form">
@@ -28,62 +28,62 @@
     <input type="hidden" name="ref" value="{{ old('ref', $prefill['ref']) }}">
     <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="m-trap" aria-hidden="true">
 
-    <h1>Nuovo annuncio</h1>
+    <h1>{{ __('Nuovo annuncio') }}</h1>
 
     @if ($errors->any())
         <div class="m-error">{{ $errors->first() }}</div>
     @endif
 
-    <div class="m-types" role="radiogroup" aria-label="Tipo di annuncio">
+    <div class="m-types" role="radiogroup" aria-label="{{ __('Tipo di annuncio') }}">
         @foreach (\App\Models\ClassifiedAd::PRIVATE_TYPES as $key => $type)
             <label class="m-type">
                 <input type="radio" name="tipo" value="{{ $key }}" @checked(old('tipo', $prefill['tipo']) === $key)>
-                <span><i>{{ $type['icon'] }}</i>{{ $type['label'] }}</span>
+                <span><i>{{ $type['icon'] }}</i>{{ __($type['label']) }}</span>
             </label>
         @endforeach
     </div>
 
     <div class="m-photos" id="photos">
-        <label class="m-add" for="images-pick"><i>📷</i><span>Foto</span></label>
+        <label class="m-add" for="images-pick"><i>📷</i><span>{{ __('Foto') }}</span></label>
     </div>
     <input type="file" id="images-pick" accept="image/*" multiple hidden>
     <input type="file" name="images[]" id="images" multiple hidden>
 
-    <label class="m-field"><span>Titolo</span>
-        <input type="text" name="title" maxlength="100" required value="{{ old('title', $prefill['titolo']) }}" placeholder="Es. Bici da bambino">
+    <label class="m-field"><span>{{ __('Titolo') }}</span>
+        <input type="text" name="title" maxlength="100" required value="{{ old('title', $prefill['titolo']) }}" placeholder="{{ __('Es. Bici da bambino') }}">
     </label>
-    <label class="m-field"><span>Descrizione</span>
-        <textarea name="description" rows="4" maxlength="3000" required placeholder="Due righe: com'è, dove si ritira…">{{ old('description', $prefill['testo']) }}</textarea>
+    <label class="m-field"><span>{{ __('Descrizione') }}</span>
+        <textarea name="description" rows="4" maxlength="3000" required placeholder="{{ __('Due righe: com\'è, dove si ritira…') }}">{{ old('description', $prefill['testo']) }}</textarea>
     </label>
     <div class="m-row">
-        <label class="m-field"><span>Prezzo €</span>
-            <input type="number" name="price" min="0" step="1" inputmode="decimal" value="{{ old('price', $prefill['prezzo']) }}" placeholder="Facoltativo">
+        <label class="m-field"><span>{{ __('Prezzo €') }}</span>
+            <input type="number" name="price" min="0" step="1" inputmode="decimal" value="{{ old('price', $prefill['prezzo']) }}" placeholder="{{ __('Facoltativo') }}">
         </label>
-        <label class="m-field"><span>Paese</span>
-            <input type="text" name="zone" maxlength="80" required value="{{ old('zone', $prefill['zona']) }}" placeholder="Es. Senise">
+        <label class="m-field"><span>{{ __('Paese') }}</span>
+            <input type="text" name="zone" maxlength="80" required value="{{ old('zone', $prefill['zona']) }}" placeholder="{{ __('Es. Senise') }}">
         </label>
     </div>
-    <label class="m-field"><span>Telefono <small>(facoltativo, si vede nell'annuncio)</small></span>
+    <label class="m-field"><span>{{ __('Telefono') }} <small>{{ __('(facoltativo, si vede nell\'annuncio)') }}</small></span>
         <input type="tel" name="phone" maxlength="30" inputmode="tel" value="{{ old('phone') }}" placeholder="333 123 4567">
     </label>
 
     @guest
         <div class="m-row">
-            <label class="m-field"><span>Il tuo nome</span>
+            <label class="m-field"><span>{{ __('Il tuo nome') }}</span>
                 <input type="text" name="name" maxlength="80" required value="{{ old('name') }}" autocomplete="given-name">
             </label>
             <label class="m-field"><span>Email</span>
                 <input type="email" name="email" maxlength="190" required value="{{ old('email') }}" autocomplete="email" inputmode="email">
             </label>
         </div>
-        <p class="m-muted m-small">🔒 Niente password: ti mandiamo un link per confermare. L'email non si vede nell'annuncio.</p>
+        <p class="m-muted m-small">{{ __('🔒 Niente password: ti mandiamo un link per confermare. L\'email non si vede nell\'annuncio.') }}</p>
     @else
-        <p class="m-muted m-small">Pubblichi come <b>{{ $user->name }}</b> · <a href="{{ route('classifieds.private.mine') }}">I miei annunci</a></p>
+        <p class="m-muted m-small">{!! __('Pubblichi come <b>:nome</b>', ['nome' => e($user->name)]) !!} · <a href="{{ route('classifieds.private.mine') }}">{{ __('I miei annunci') }}</a></p>
     @endguest
-    <p class="m-muted m-small">✅ Gratis · lo controlliamo prima di pubblicarlo · resta online 3 mesi</p>
+    <p class="m-muted m-small">{{ __('✅ Gratis · lo controlliamo prima di pubblicarlo · resta online 3 mesi') }}</p>
 
     <div class="m-bar">
-        <button type="submit" class="m-btn" id="ad-submit">Pubblica annuncio</button>
+        <button type="submit" class="m-btn" id="ad-submit">{{ __('Pubblica annuncio') }}</button>
     </div>
 </form>
 

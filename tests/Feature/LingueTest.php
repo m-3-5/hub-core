@@ -41,6 +41,34 @@ class LingueTest extends TestCase
                 $frasi[$modulo['description']][] = 'config/hub.php';
             }
         }
+        // etichette fisse degli annunci (categorie, stati, campi), tradotte dove si mostrano
+        $annunci = \App\Models\ClassifiedAd::class;
+        $etichette = array_merge(
+            array_values($annunci::CATEGORIES),
+            array_column($annunci::PRIVATE_TYPES, 'label'),
+            array_values($annunci::STATUS_LABELS),
+            array_column($annunci::CATEGORY_META, 'hint'),
+            array_column($annunci::INPUT_FEATURES, 'label'),
+            array_column($annunci::INPUT_FEATURES, 'placeholder'),
+            array_column($annunci::TEXT_FEATURES, 'label'),
+            ...array_map('array_values', array_column($annunci::TEXT_FEATURES, 'options')),
+            ...[array_values($annunci::PRICE_UNITS)],
+            ...[array_values($annunci::FEATURE_LABELS)],
+        );
+        foreach ($etichette as $frase) {
+            if (! str_starts_with($frase, 'https://')) {
+                $frasi[$frase][] = 'app/Models/ClassifiedAd.php';
+            }
+        }
+        // pacchetti della pagina «siti web» (config/landing.php), tradotti nel LandingController
+        foreach (config('landing.plans') as $piano) {
+            foreach (array_merge([$piano['name'], $piano['tagline'], $piano['prefix']], $piano['features']) as $frase) {
+                if (trim($frase) !== '') {
+                    $frasi[$frase][] = 'config/landing.php';
+                }
+            }
+        }
+        $frasi[config('landing.start.terms')][] = 'config/landing.php';
         // testi delle schede della home (config/welcome.php), tradotti nel WelcomeController
         foreach (config('welcome.slides') as $slide) {
             foreach (['title', 'text', 'cta'] as $campo) {

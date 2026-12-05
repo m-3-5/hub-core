@@ -30,6 +30,11 @@ class LandingController extends Controller
                 ? (int) round((1 - $plan['price_offer'] / $plan['price_regular']) * 100)
                 : 0;
             $plan['installment_cents'] = SiteOrderBilling::installmentCents($plan['price'], $months);
+            // testi scritti in italiano in config/landing.php, mostrati nella lingua della pagina
+            $plan['name'] = __($plan['name']);
+            $plan['tagline'] = __($plan['tagline']);
+            $plan['prefix'] = $plan['prefix'] !== '' ? __($plan['prefix']) : '';
+            $plan['features'] = array_map(fn ($f) => __($f), $plan['features']);
 
             return $plan;
         });

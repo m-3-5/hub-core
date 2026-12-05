@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, follow">
-    <title>{{ $q !== '' ? 'Cerca «'.$q.'»' : 'Cerca' }} — Hub Core</title>
+    <title>{{ __(':primo — Hub Core', ['primo' => $q !== '' ? 'Cerca «'.$q.'»' : 'Cerca']) }}</title>
     <meta name="theme-color" content="#4f46e5">
     <link rel="search" type="application/opensearchdescription+xml" title="Hub Core" href="{{ route('opensearch') }}">
     @include('layouts.partials.favicon')
@@ -35,24 +35,24 @@
 @include('layouts.partials.public-nav')
 <header>
     <div class="wrap">
-        <a href="{{ route('welcome') }}">← Hub Core</a>
+        <a href="{{ route('welcome') }}">{{ __('← Hub Core') }}</a>
         <form method="GET" action="{{ route('search') }}" role="search">
-            <input type="search" name="q" value="{{ $q }}" placeholder="Cerca promo, servizi, prodotti, annunci…" autofocus maxlength="80">
-            <button type="submit">Cerca</button>
+            <input type="search" name="q" value="{{ $q }}" placeholder="{{ __('Cerca promo, servizi, prodotti, annunci…') }}" autofocus maxlength="80">
+            <button type="submit">{{ __('Cerca') }}</button>
         </form>
     </div>
 </header>
 
 <main class="wrap">
     @if ($q === '')
-        <p class="empty">Scrivi cosa cerchi: una promozione, un servizio, un prodotto, un annuncio o una zona.</p>
+        <p class="empty">{{ __('Scrivi cosa cerchi: una promozione, un servizio, un prodotto, un annuncio o una zona.') }}</p>
     @elseif (mb_strlen($q) < 2)
-        <p class="empty">Scrivi almeno due lettere.</p>
+        <p class="empty">{{ __('Scrivi almeno due lettere.') }}</p>
     @elseif ($total === 0)
-        <p class="empty">Nessun risultato per «{{ $q }}». Prova con una parola più semplice o guarda tutti gli <a href="{{ route('classifieds.board') }}">annunci</a> e le <a href="{{ route('promo.hub-archive') }}">promozioni</a>.</p>
+        <p class="empty">{!! __('Nessun risultato per «:q». Prova con una parola più semplice o guarda tutti gli <a href=":annunci">annunci</a> e le <a href=":promo">promozioni</a>.', ['q' => e($q), 'annunci' => route('classifieds.board'), 'promo' => route('promo.hub-archive')]) !!}</p>
     @else
         @if ($results['promos']->isNotEmpty())
-            <h2>✨ Promozioni</h2>
+            <h2>{{ __('✨ Promozioni') }}</h2>
             <div class="grid">
                 @foreach ($results['promos'] as $promo)
                     <a class="r" href="{{ $promo->publicUrl() }}">
@@ -64,7 +64,7 @@
         @endif
 
         @if ($results['offers']->isNotEmpty())
-            <h2>🛍️ Servizi e prodotti</h2>
+            <h2>{{ __('🛍️ Servizi e prodotti') }}</h2>
             <div class="grid">
                 @foreach ($results['offers'] as $item)
                     <a class="r" href="{{ route('services.public.show', [$item->tenant, $item]) }}">
@@ -76,7 +76,7 @@
         @endif
 
         @if ($results['ads']->isNotEmpty())
-            <h2>🏷️ Annunci</h2>
+            <h2>{{ __('🏷️ Annunci') }}</h2>
             <div class="grid">
                 @foreach ($results['ads'] as $ad)
                     <a class="r" href="{{ $ad->publicUrl() }}">

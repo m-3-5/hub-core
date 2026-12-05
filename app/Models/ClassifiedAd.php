@@ -155,10 +155,10 @@ class ClassifiedAd extends Model
     public function statusLabel(): string
     {
         if ($this->status === 'published' && $this->isExpired()) {
-            return 'Scaduto';
+            return __('Scaduto');
         }
 
-        return self::STATUS_LABELS[$this->status] ?? ucfirst((string) $this->status);
+        return isset(self::STATUS_LABELS[$this->status]) ? __(self::STATUS_LABELS[$this->status]) : ucfirst((string) $this->status);
     }
 
     /** Foto piccola (per elenchi e piramide35.com); senza, la prima foto. */
@@ -201,7 +201,7 @@ class ClassifiedAd extends Model
 
     public function categoryLabel(): string
     {
-        return self::CATEGORIES[$this->category] ?? ucfirst($this->category);
+        return isset(self::CATEGORIES[$this->category]) ? __(self::CATEGORIES[$this->category]) : ucfirst($this->category);
     }
 
     /** @return array<int, string> */
@@ -232,7 +232,7 @@ class ClassifiedAd extends Model
         }
 
         $amount = rtrim(rtrim(number_format((float) $this->price, 2, ',', '.'), '0'), ',');
-        $unit = $this->price_unit ? ' '.(self::PRICE_UNITS[$this->price_unit] ?? '') : '';
+        $unit = $this->price_unit && isset(self::PRICE_UNITS[$this->price_unit]) ? ' '.__(self::PRICE_UNITS[$this->price_unit]) : '';
 
         return '€ '.$amount.$unit;
     }
@@ -254,7 +254,7 @@ class ClassifiedAd extends Model
 
         foreach (self::FEATURE_LABELS as $key => $label) {
             if (! empty($this->features[$key])) {
-                $chips[] = $this->features[$key].' '.$label;
+                $chips[] = $this->features[$key].' '.__($label);
             }
         }
 
@@ -262,12 +262,12 @@ class ClassifiedAd extends Model
             $value = $this->features[$key] ?? null;
 
             if ($value && isset($meta['options'][$value])) {
-                $chips[] = $meta['label'].': '.$meta['options'][$value];
+                $chips[] = __($meta['label']).': '.__($meta['options'][$value]);
             }
         }
 
         if (! empty($this->features['author'])) {
-            $chips[] = 'Autore: '.$this->features['author'];
+            $chips[] = __('Autore').': '.$this->features['author'];
         }
 
         return $chips;
@@ -285,7 +285,7 @@ class ClassifiedAd extends Model
     {
         $host = strtolower((string) parse_url((string) $this->buyUrl(), PHP_URL_HOST));
 
-        return str_contains($host, 'amazon.') || str_contains($host, 'amzn.') ? 'Acquista su Amazon' : 'Vai al sito per acquistare';
+        return str_contains($host, 'amazon.') || str_contains($host, 'amzn.') ? __('Acquista su Amazon') : __('Vai al sito per acquistare');
     }
 
     /** Altri 3 mesi da oggi (o dalla scadenza, se è ancora futura) e un nuovo avviso alla prossima scadenza. */

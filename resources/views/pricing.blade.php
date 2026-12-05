@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Prezzi — Hub Core</title>
+    <title>{{ __('Prezzi — Hub Core') }}</title>
     @include('layouts.partials.favicon')
-    <meta name="description" content="Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.">
+    <meta name="description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.') }}">
     <link rel="canonical" href="{{ \App\Support\Lingua::canonica(route('pricing.show')) }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Prezzi — Hub Core">
-    <meta property="og:description" content="Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.">
+    <meta property="og:title" content="{{ __('Prezzi — Hub Core') }}">
+    <meta property="og:description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.') }}">
     <meta property="og:url" content="{{ route('pricing.show') }}">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
     <meta name="theme-color" content="#6366f1">
@@ -114,104 +114,104 @@
 @include('layouts.partials.public-nav')
 
 <header class="top">
-    <a class="nav-btn" href="{{ route('welcome') }}" id="back-top" aria-label="Torna indietro">← Indietro</a>
-    <h1>Prezzi</h1>
-    <a class="nav-btn" href="{{ route('welcome') }}">🏠 Home</a>
-    <p class="sub">Paghi solo quello che pubblichi. Adesso non paghi niente.</p>
+    <a class="nav-btn" href="{{ route('welcome') }}" id="back-top" aria-label="{{ __('Torna indietro') }}">{{ __('← Indietro') }}</a>
+    <h1>{{ __('Prezzi') }}</h1>
+    <a class="nav-btn" href="{{ route('welcome') }}">{{ __('🏠 Home') }}</a>
+    <p class="sub">{{ __('Paghi solo quello che pubblichi. Adesso non paghi niente.') }}</p>
 </header>
 
 <div class="wrap">
-    <div class="group-title" style="margin-top:6px">Come si paga, in 3 tappe</div>
+    <div class="group-title" style="margin-top:6px">{{ __('Come si paga, in 3 tappe') }}</div>
     <div class="journey">
         <div class="tap">
             <span class="ico">🚀</span>
-            <div><b>1 · Pubblichi subito</b><span>Promo, prodotto o servizio vanno online <span class="big">appena premi «Pubblica»</span>.</span></div>
+            <div><b>{{ __('1 · Pubblichi subito') }}</b><span>{{ __('Promo, prodotto o servizio vanno online') }} <span class="big">{{ __('appena premi «Pubblica»') }}</span>.</span></div>
         </div>
         <div class="tap">
             <span class="ico">🎁</span>
-            <div><b>2 · Usi il credito</b><span><span class="big">15 € in regalo</span> la prima volta, senza carta. Poi ricarichi da 5 €.</span></div>
+            <div><b>{{ __('2 · Usi il credito') }}</b><span><span class="big">{{ __('15 € in regalo') }}</span> {{ __('la prima volta, senza carta. Poi ricarichi da 5 €.') }}</span></div>
         </div>
         <div class="tap">
             <span class="ico">🎮</span>
-            <div><b>3 · Ricarichi o giochi</b><span>Ricarichi da 5 € (carta, bonifico o contanti) oppure <span class="big">vinci credito</span> ai giochi di piramide35.com. Niente abbonamento.</span></div>
+            <div><b>{{ __('3 · Ricarichi o giochi') }}</b><span>{{ __('Ricarichi da 5 € (carta, bonifico o contanti) oppure') }} <span class="big">{{ __('vinci credito') }}</span> {{ __('ai giochi di piramide35.com. Niente abbonamento.') }}</span></div>
         </div>
     </div>
 
-    <div class="group-title">Quanto costa</div>
+    <div class="group-title">{{ __('Quanto costa') }}</div>
     <div class="stack plans">
         <div class="plan">
-            <h3>📌 Annunci</h3>
-            <div class="price">Gratis <small>per tutti, sempre</small></div>
-            <ul><li>Affitti, vendite, servizi</li><li>Nessuna carta</li></ul>
+            <h3>{{ __('📌 Annunci') }}</h3>
+            <div class="price">{{ __('Gratis') }} <small>{{ __('per tutti, sempre') }}</small></div>
+            <ul><li>{{ __('Affitti, vendite, servizi') }}</li><li>{{ __('Nessuna carta') }}</li></ul>
         </div>
         <div class="plan best">
-            <span class="tag">Più pubblichi, meno paghi</span>
-            <h3>🎯 Promo, prodotti e servizi</h3>
-            <div class="price">{{ $eur($steps[1] ?? 100) }} <small>l'uno</small></div>
+            <span class="tag">{{ __('Più pubblichi, meno paghi') }}</span>
+            <h3>{{ __('🎯 Promo, prodotti e servizi') }}</h3>
+            <div class="price">{{ $eur($steps[1] ?? 100) }} <small>{{ __('l\'uno') }}</small></div>
             <ul>
                 @foreach ($steps as $from => $cents)
                     @continue($from === 1)
-                    <li>Dal {{ $from }}° nel mese: <b>{{ $eur($cents) }}</b></li>
+                    <li>{!! __('Dal :n° nel mese: <b>:prezzo</b>', ['n' => e($from), 'prezzo' => e($eur($cents))]) !!}</li>
                 @endforeach
-                <li>Paghi una volta: modificare non costa</li>
+                <li>{{ __('Paghi una volta: modificare non costa') }}</li>
             </ul>
         </div>
         <div class="plan">
-            <h3>🌐 Sito web</h3>
-            <div class="price">1 € <small>per partire</small></div>
-            <ul><li>Fatto con l'IA in pochi minuti</li><li><b>{{ $included }} promo, {{ $included }} prodotti e {{ $included }} servizi inclusi</b></li><li>Ogni lingua in più: 1 €</li><li>SEO per Google: 1 €</li><li>Fatti trovare da ChatGPT e Gemini: 1 €</li><li>Segnalazione a Google e Bing: 1 €</li></ul>
-            <a class="cta ghost" href="{{ route('site.start') }}">Sito web a 1 €</a>
+            <h3>{{ __('🌐 Sito web') }}</h3>
+            <div class="price">1 € <small>{{ __('per partire') }}</small></div>
+            <ul><li>{{ __('Fatto con l\'IA in pochi minuti') }}</li><li><b>{{ __(':primo promo, :secondo prodotti e :terzo servizi inclusi', ['primo' => $included, 'secondo' => $included, 'terzo' => $included]) }}</b></li><li>{{ __('Ogni lingua in più: 1 €') }}</li><li>{{ __('SEO per Google: 1 €') }}</li><li>{{ __('Fatti trovare da ChatGPT e Gemini: 1 €') }}</li><li>{{ __('Segnalazione a Google e Bing: 1 €') }}</li></ul>
+            <a class="cta ghost" href="{{ route('site.start') }}">{{ __('Sito web a 1 €') }}</a>
         </div>
         @if (\App\Support\Packages::enabled())
             @foreach (\App\Support\Packages::plans() as $pk => $plan)
             <div class="plan">
-                <h3>{{ $plan['stars'] }} {{ $plan['label'] }} <small>(facoltativo)</small></h3>
-                <div class="price">{{ $eur($plan['cents']) }} <small>al mese, dal credito ricaricato</small></div>
+                <h3>{{ $plan['stars'] }} {{ $plan['label'] }} <small>{{ __('(facoltativo)') }}</small></h3>
+                <div class="price">{{ $eur($plan['cents']) }} <small>{{ __('al mese, dal credito ricaricato') }}</small></div>
                 <ul>
-                    <li><b>{{ $plan['items'] }}</b> promo, prodotti e servizi al mese, poi {{ $eur(\App\Support\Packages::overCents()) }} l'una</li>
-                    <li>Sito web incluso</li>
-                    @if ($plan['addons'])<li>SEO, IA e segnalazione a Google e Bing incluse</li>@endif
-                    @if ($plan['langs'] >= 99)<li>Tutte le lingue del sito</li>@elseif ($plan['langs'] > 0)<li>{{ $plan['langs'] }} lingue del sito</li>@endif
-                    @if ($plan['done_for_you'])<li>«Lo facciamo noi»: sito e prime promo</li>@endif
-                    @if ($plan['priority'])<li>Assistenza prioritaria</li>@endif
+                    <li>{!! __('<b>:n</b> promo, prodotti e servizi al mese, poi :prezzo l\'una', ['n' => e($plan['items']), 'prezzo' => e($eur(\App\Support\Packages::overCents()))]) !!}</li>
+                    <li>{{ __('Sito web incluso') }}</li>
+                    @if ($plan['addons'])<li>{{ __('SEO, IA e segnalazione a Google e Bing incluse') }}</li>@endif
+                    @if ($plan['langs'] >= 99)<li>{{ __('Tutte le lingue del sito') }}</li>@elseif ($plan['langs'] > 0)<li>{{ __(':primo lingue del sito', ['primo' => $plan['langs']]) }}</li>@endif
+                    @if ($plan['done_for_you'])<li>{{ __('«Lo facciamo noi»: sito e prime promo') }}</li>@endif
+                    @if ($plan['priority'])<li>{{ __('Assistenza prioritaria') }}</li>@endif
                 </ul>
             </div>
             @endforeach
-            <p class="small" style="margin:4px 0 0;color:#64748b">Pacchetti per 3, 6 o 12 mesi: −10%, −15%, −20%. Si rinnovano da soli e li fermi quando vuoi; uscendo paghi {{ $eur(\App\Support\Packages::exitCents()) }} a pubblicazione per un mese, poi 1 €.</p>
+            <p class="small" style="margin:4px 0 0;color:#64748b">{{ __('Pacchetti per 3, 6 o 12 mesi: −10%, −15%, −20%. Si rinnovano da soli e li fermi quando vuoi; uscendo paghi :primo a pubblicazione per un mese, poi 1 €.', ['primo' => $eur(\App\Support\Packages::exitCents())]) }}</p>
         @endif
     </div>
 
-    <p class="iva">Dal credito si scala esattamente il prezzo indicato: 1 € è 1 €, senza aggiunte.</p>
+    <p class="iva">{{ __('Dal credito si scala esattamente il prezzo indicato: 1 € è 1 €, senza aggiunte.') }}</p>
 
     @php $feeEx = \M35\HubPayments\Support\StripeFees::example(); @endphp
-    <div class="group-title">Se vendi: pagamenti protetti e trattenute</div>
+    <div class="group-title">{{ __('Se vendi: pagamenti protetti e trattenute') }}</div>
     <div class="journey">
-        <div class="tap"><span class="ico">🛍️</span><div><b>Il cliente paga tramite Hub Core</b><span>I soldi sono al sicuro: chi compra è tutelato e chi vende sa di essere pagato.</span></div></div>
-        <div class="tap"><span class="ico">📦</span><div><b>Dopo la consegna ti arrivano</b><span>Quando il cliente conferma, o dopo <span class="big">7 giorni</span> senza problemi, i soldi vanno sul tuo conto.</span></div></div>
-        <div class="tap"><span class="ico">💶</span><div><b>Trattenute di Stripe</b><span>Stripe trattiene circa <span class="big">{{ \M35\HubPayments\Support\StripeFees::rateLabel() }}</span> su ogni pagamento con carta: è un suo costo, sottratto dall'incasso.</span></div></div>
+        <div class="tap"><span class="ico">🛍️</span><div><b>{{ __('Il cliente paga tramite Hub Core') }}</b><span>{{ __('I soldi sono al sicuro: chi compra è tutelato e chi vende sa di essere pagato.') }}</span></div></div>
+        <div class="tap"><span class="ico">📦</span><div><b>{{ __('Dopo la consegna ti arrivano') }}</b><span>{{ __('Quando il cliente conferma, o dopo') }} <span class="big">{{ __('7 giorni') }}</span> {{ __('senza problemi, i soldi vanno sul tuo conto.') }}</span></div></div>
+        <div class="tap"><span class="ico">💶</span><div><b>{{ __('Trattenute di Stripe') }}</b><span>{{ __('Stripe trattiene circa') }} <span class="big">{{ \M35\HubPayments\Support\StripeFees::rateLabel() }}</span> {{ __('su ogni pagamento con carta: è un suo costo, sottratto dall\'incasso.') }}</span></div></div>
     </div>
-    <p class="iva" style="margin-top:10px">Esempio: vendita da {{ $feeEx['amount'] }} € → trattenuta circa {{ $feeEx['fee'] }} € → ricevi circa {{ $feeEx['net'] }} €. Le tariffe le decide Stripe e possono variare (carte extra-UE, bonifici): ti mostriamo sempre l'importo netto. Puoi sempre vendere anche direttamente sul tuo sito con il tuo conto Stripe, con PayPal o con bonifico.</p>
+    <p class="iva" style="margin-top:10px">{{ __('Esempio: vendita da :primo € → trattenuta circa :secondo € → ricevi circa :terzo €. Le tariffe le decide Stripe e possono variare (carte extra-UE, bonifici): ti mostriamo sempre l\'importo netto. Puoi sempre vendere anche direttamente sul tuo sito con il tuo conto Stripe, con PayPal o con bonifico.', ['primo' => $feeEx['amount'], 'secondo' => $feeEx['fee'], 'terzo' => $feeEx['net']]) }}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-        <a class="cta ghost" style="flex:1;min-width:220px" href="{{ route('guides.index') }}">📖 Guide: come ricevere i soldi</a>
-        <a class="cta ghost" style="flex:1;min-width:220px" href="{{ route('terms.economic') }}">📄 Condizioni economiche</a>
+        <a class="cta ghost" style="flex:1;min-width:220px" href="{{ route('guides.index') }}">{{ __('📖 Guide: come ricevere i soldi') }}</a>
+        <a class="cta ghost" style="flex:1;min-width:220px" href="{{ route('terms.economic') }}">{{ __('📄 Condizioni economiche') }}</a>
     </div>
 
     @if ($comingSoon->isNotEmpty())
-        <div class="group-title">In arrivo</div>
+        <div class="group-title">{{ __('In arrivo') }}</div>
         <div class="soon">
             @foreach ($comingSoon as $module)
-                <div><span class="e">{{ $module['emoji'] }}</span><strong>{{ $module['label'] }}</strong>da definire</div>
+                <div><span class="e">{{ $module['emoji'] }}</span><strong>{{ $module['label'] }}</strong>{{ __('da definire') }}</div>
             @endforeach
         </div>
     @endif
 
-    <div class="group-title">Domande frequenti</div>
-    <details><summary>Devo pagare per registrarmi?</summary><p>No. Ti registri gratis e prepari tutto quello che vuoi. Paghi solo quando pubblichi una promo, un prodotto o un servizio.</p></details>
-    <details><summary>Come pago?</summary><p>Solo con il credito: la prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 € con la carta, con bonifico o in contanti. Puoi anche vincere credito ai giochi di piramide35.com: i primi {{ \App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents()) }} si usano subito, il resto dopo la prima ricarica da 5 €. Se il credito finisce mentre lavori non ti blocchiamo: puoi andare avanti fino a 5 € e saldi con la ricarica. A ogni acquisto ricevi la ricevuta per email; nella pagina «Pagamenti» dell'app vedi sempre credito e movimenti.</p></details>
-    <details><summary>C'è un abbonamento?</summary><p>No. Niente canone e niente da disdire: se un mese non pubblichi niente, non paghi niente. Solo se pubblichi tantissimo puoi scegliere un <b>pacchetto</b> (Base 9 €, Premium 19 €, Business 39 € al mese, con credito ricaricato) con tante pubblicazioni incluse; lo fermi quando vuoi.</p></details>
-    <details><summary>Quanto mi trattiene Stripe quando vendo?</summary><p>Su ogni pagamento con carta Stripe applica una commissione, indicativamente {{ \M35\HubPayments\Support\StripeFees::rateLabel() }} (di più per carte extra-UE). È un costo di Stripe e viene sottratto dall'incasso: nel pannello vedi sempre quanto ricevi netto.</p></details>
-    <details><summary>Posso vendere anche direttamente, senza Hub Core?</summary><p>Sì. Sul tuo sito puoi continuare a incassare con il tuo conto Stripe. I pagamenti protetti valgono per le vendite fatte tramite inm35.it, dove chi compra e chi vende sono tutelati.</p></details>
-    <details><summary>Sono un privato: pago qualcosa?</summary><p>Gli annunci sono sempre gratis. Puoi farti anche il sito (1 €) e pubblicare promo ({{ $eur($steps[1] ?? 100) }}): paghi col credito, come tutti.</p></details>
+    <div class="group-title">{{ __('Domande frequenti') }}</div>
+    <details><summary>{{ __('Devo pagare per registrarmi?') }}</summary><p>{{ __('No. Ti registri gratis e prepari tutto quello che vuoi. Paghi solo quando pubblichi una promo, un prodotto o un servizio.') }}</p></details>
+    <details><summary>{{ __('Come pago?') }}</summary><p>{{ __('Solo con il credito: la prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 € con la carta, con bonifico o in contanti. Puoi anche vincere credito ai giochi di piramide35.com: i primi :primo si usano subito, il resto dopo la prima ricarica da 5 €. Se il credito finisce mentre lavori non ti blocchiamo: puoi andare avanti fino a 5 € e saldi con la ricarica. A ogni acquisto ricevi la ricevuta per email; nella pagina «Pagamenti» dell\'app vedi sempre credito e movimenti.', ['primo' => \App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents())]) }}</p></details>
+    <details><summary>{{ __('C\'è un abbonamento?') }}</summary><p>{!! __('No. Niente canone e niente da disdire: se un mese non pubblichi niente, non paghi niente. Solo se pubblichi tantissimo puoi scegliere un <b>pacchetto</b> (Base 9 €, Premium 19 €, Business 39 € al mese, con credito ricaricato) con tante pubblicazioni incluse; lo fermi quando vuoi.') !!}</p></details>
+    <details><summary>{{ __('Quanto mi trattiene Stripe quando vendo?') }}</summary><p>{{ __('Su ogni pagamento con carta Stripe applica una commissione, indicativamente :primo (di più per carte extra-UE). È un costo di Stripe e viene sottratto dall\'incasso: nel pannello vedi sempre quanto ricevi netto.', ['primo' => \M35\HubPayments\Support\StripeFees::rateLabel()]) }}</p></details>
+    <details><summary>{{ __('Posso vendere anche direttamente, senza Hub Core?') }}</summary><p>{{ __('Sì. Sul tuo sito puoi continuare a incassare con il tuo conto Stripe. I pagamenti protetti valgono per le vendite fatte tramite inm35.it, dove chi compra e chi vende sono tutelati.') }}</p></details>
+    <details><summary>{{ __('Sono un privato: pago qualcosa?') }}</summary><p>{{ __('Gli annunci sono sempre gratis. Puoi farti anche il sito (1 €) e pubblicare promo (:primo): paghi col credito, come tutti.', ['primo' => $eur($steps[1] ?? 100)]) }}</p></details>
 </div>
 
 @include('layouts.partials.share-bar', ['shareTitle' => 'Prezzi — Hub Core', 'shareUrl' => route('pricing.show'), 'shareSection' => true, 'shareLabel' => 'Condividi questa pagina'])
@@ -219,8 +219,8 @@
 @include('layouts.partials.app-footer')
 
 <div class="dock">
-    <a class="back" href="{{ route('welcome') }}" id="back-dock">← Indietro</a>
-    <a class="cta" href="{{ route('app.index') }}">Apri l'app</a>
+    <a class="back" href="{{ route('welcome') }}" id="back-dock">{{ __('← Indietro') }}</a>
+    <a class="cta" href="{{ route('app.index') }}">{{ __('Apri l\'app') }}</a>
 </div>
 
 @include('partials.max-public-chat', ['autoOpen' => false, 'lift' => 72])

@@ -252,10 +252,10 @@
 @include('layouts.partials.public-nav')
 @if (!empty($previewMode))
 <div style="background:#e65100;color:#fff;text-align:center;padding:14px 16px;font-weight:600;font-family:system-ui,sans-serif;position:sticky;top:0;z-index:100">
-    ANTEPRIMA — Questa promo non è ancora visibile al pubblico
+    {{ __('ANTEPRIMA — Questa promo non è ancora visibile al pubblico') }}
 </div>
 @elseif ($isExpiredPromo)
-<div class="expired-banner">Questa promozione è scaduta — consulta le <a href="{{ route('promo.archive', $tenant) }}" style="color:#92400e">offerte attive</a></div>
+<div class="expired-banner">{!! __('Questa promozione è scaduta — consulta le <a href=":link" style="color:#92400e">offerte attive</a>', ['link' => route('promo.archive', $tenant)]) !!}</div>
 @endif
 <div class="promo-page">
     <header class="promo-hero">
@@ -287,18 +287,17 @@
             @if ($flyerUrl)
                 <div class="flyer-card">
                     <img src="{{ $flyerUrl }}" alt="{{ $promo->title }}">
-                    <p>Consulta tutti i dettagli</p>
+                    <p>{{ __('Consulta tutti i dettagli') }}</p>
                 </div>
             @endif
         </div>
     </header>
 
     <section class="section section--alt">
-        <h2>Le nostre offerte</h2>
+        <h2>{{ __('Le nostre offerte') }}</h2>
         <p class="intro">
-            {{ $tenant->name }} ti propone {{ ($promo->offers && count($promo->offers) > 1) ? 'queste offerte' : 'questa offerta' }}.
-            Contattaci per i dettagli: la promozione è
-            {{ $promo->always_active ? 'sempre valida' : 'valida per tempo limitato' }}.
+            {{ ($promo->offers && count($promo->offers) > 1) ? __(':nome ti propone queste offerte.', ['nome' => $tenant->name]) : __(':nome ti propone questa offerta.', ['nome' => $tenant->name]) }}
+            {{ $promo->always_active ? __('Contattaci per i dettagli: la promozione è sempre valida.') : __('Contattaci per i dettagli: la promozione è valida per tempo limitato.') }}
         </p>
 
         @if ($promo->offers)
@@ -318,7 +317,7 @@
                         @if (!empty($offer['detail']))
                             <p>{{ $offer['detail'] }}</p>
                         @else
-                            <p>Trattamento professionale con prodotti selezionati e consulenza personalizzata.</p>
+                            <p>{{ __('Trattamento professionale con prodotti selezionati e consulenza personalizzata.') }}</p>
                         @endif
                     </article>
                 @endforeach
@@ -343,27 +342,27 @@
             <img class="deco-img deco-img--2" src="{{ $decorImages[1]['url'] }}" alt="" aria-hidden="true">
         @endif
 
-        <h2>Come prenotare</h2>
+        <h2>{{ __('Come prenotare') }}</h2>
         <p class="intro">
-            @if ($tenant->address)Siamo a {{ $tenant->address }}. @endif
-            Contattaci per fissare un appuntamento o per avere maggiori informazioni.
-            {{ $tenant->name }} è a disposizione per aiutarti a scegliere la soluzione più adatta a te.
+            @if ($tenant->address){{ __('Siamo a :indirizzo.', ['indirizzo' => $tenant->address]) }} @endif
+            {{ __('Contattaci per fissare un appuntamento o per avere maggiori informazioni.') }}
+            {{ __(':nome è a disposizione per aiutarti a scegliere la soluzione più adatta a te.', ['nome' => $tenant->name]) }}
         </p>
         @php
             $offerNames = collect($promo->offers ?? [])->pluck('name')->filter()->implode(', ');
         @endphp
         <div class="steps">
             <div class="step">
-                <strong>1. Scegli l'offerta</strong>
-                <span>{{ $offerNames ?: 'Indica cosa desideri' }}: fatti sentire al telefono o via sito.</span>
+                <strong>{{ __('1. Scegli l\'offerta') }}</strong>
+                <span>{{ __(':primo: fatti sentire al telefono o via sito.', ['primo' => $offerNames ?: 'Indica cosa desideri']) }}</span>
             </div>
             <div class="step">
-                <strong>2. Prenota</strong>
+                <strong>{{ __('2. Prenota') }}</strong>
                 <span>{{ $tenant->phone ? 'Chiama '.$tenant->phone.' o scrivici con il form contatti.' : 'Scrivici con il form contatti qui sotto.' }}</span>
             </div>
             <div class="step">
-                <strong>3. Ci mettiamo d'accordo</strong>
-                <span>Concordiamo insieme giorno, orario e modalità.</span>
+                <strong>{{ __('3. Ci mettiamo d\'accordo') }}</strong>
+                <span>{{ __('Concordiamo insieme giorno, orario e modalità.') }}</span>
             </div>
         </div>
     </section>
@@ -377,11 +376,11 @@
             <h2>{{ $tenant->name }}</h2>
             @if ($tenant->settings['tagline'] ?? null)<p class="contact-tagline">{{ $tenant->settings['tagline'] }}</p>@endif
             @if ($tenant->address)<p>{{ $tenant->address }}</p>@endif
-            @if ($tenant->phone)<p>Tel. {{ $tenant->phone }}</p>@endif
+            @if ($tenant->phone)<p>{{ __('Tel. :primo', ['primo' => $tenant->phone]) }}</p>@endif
             <div class="contact-actions">
                 @foreach ($landingLinks as $link)
                     @if (!empty($link['disabled']))
-                        <span class="btn-soon" title="Agenda prenotazioni in arrivo">{{ $link['label'] }} — prossimamente</span>
+                        <span class="btn-soon" title="{{ __('Agenda prenotazioni in arrivo') }}">{{ __(':primo — prossimamente', ['primo' => $link['label']]) }}</span>
                     @elseif ($link['key'] === 'whatsapp')
                         <a class="btn-whatsapp" href="{{ $link['url'] }}" target="_blank" rel="noopener">{{ $link['label'] }}</a>
                     @elseif ($link['key'] === 'website')

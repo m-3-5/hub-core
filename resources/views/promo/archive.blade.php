@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Promozioni — {{ $tenant->name }}</title>
+    <title>{{ __('Promozioni — :primo', ['primo' => $tenant->name]) }}</title>
     <meta name="description" content="Promozioni attive e archivio offerte di {{ $tenant->name }}.">
     <meta name="theme-color" content="{{ $tenant->primary_color }}">
     <link rel="canonical" href="{{ route('promo.archive', $tenant) }}">
@@ -51,12 +51,12 @@
 <body>
 @include('layouts.partials.public-nav')
 <div class="wrap">
-    <h1>Promozioni — {{ $tenant->name }}</h1>
-    <p class="lead">Offerte attive e archivio promozioni passate.</p>
+    <h1>{{ __('Promozioni — :primo', ['primo' => $tenant->name]) }}</h1>
+    <p class="lead">{{ __('Offerte attive e archivio promozioni passate.') }}</p>
 
-    <h2>Promo attive ({{ $active->count() }})</h2>
+    <h2>{{ __('Promo attive (:primo)', ['primo' => $active->count()]) }}</h2>
     @if ($active->isEmpty())
-        <p class="empty">Nessuna promozione attiva al momento.</p>
+        <p class="empty">{{ __('Nessuna promozione attiva al momento.') }}</p>
     @else
         <div class="grid">
             @foreach ($active as $promo)
@@ -65,9 +65,9 @@
         </div>
     @endif
 
-    <h2>Archivio — promo scadute ({{ $expired->count() }})</h2>
+    <h2>{{ __('Archivio — promo scadute (:primo)', ['primo' => $expired->count()]) }}</h2>
     @if ($expired->isEmpty())
-        <p class="empty">Nessuna promo scaduta in archivio.</p>
+        <p class="empty">{{ __('Nessuna promo scaduta in archivio.') }}</p>
     @else
         <div class="grid">
             @foreach ($expired as $promo)

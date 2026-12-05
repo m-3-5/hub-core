@@ -90,7 +90,7 @@
 </head>
 <body>
 @include('layouts.partials.public-nav')
-<div class="nav"><a href="{{ route('classifieds.tenant-board', $tenant) }}">← Tutti gli annunci di {{ $tenant->name }}</a></div>
+<div class="nav"><a href="{{ route('classifieds.tenant-board', $tenant) }}">{{ __('← Tutti gli annunci di :primo', ['primo' => $tenant->name]) }}</a></div>
 
 <div class="layout">
     <div>
@@ -127,28 +127,28 @@
                 <p style="margin:14px 0 6px">
                     <a class="cta" href="{{ $ad->buyUrl() }}" target="_blank" rel="sponsored nofollow noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:14px;background:var(--primary);color:#fff;font-weight:800;text-decoration:none">{{ $ad->buyLabel() }} ↗</a>
                 </p>
-                <p class="zone" style="font-size:.82rem;margin:0 0 6px">L'acquisto avviene sul sito del venditore: non passa da questo sito. Il link può essere un link di affiliazione.</p>
+                <p class="zone" style="font-size:.82rem;margin:0 0 6px">{{ __('L\'acquisto avviene sul sito del venditore: non passa da questo sito. Il link può essere un link di affiliazione.') }}</p>
             @endif
             <div class="desc">{!! \App\Support\Linkify::html($ad->description) !!}</div>
-            <p class="zone" style="margin-top:14px;font-size:.85rem">Pubblicato {{ optional($ad->published_at)->format('d/m/Y') }} · {{ $tenant->name }}</p>
+            <p class="zone" style="margin-top:14px;font-size:.85rem">{{ __('Pubblicato :primo · :secondo', ['primo' => optional($ad->published_at)->format('d/m/Y'), 'secondo' => $tenant->name]) }}</p>
         </div>
     </div>
 
     <div class="sticky">
         @if (! empty($protectedBuy))
             <div class="panel" id="acquista" style="margin-bottom:16px;border-color:#c7d2fe;background:#f5f7ff">
-                <h2 style="font-size:1.1rem;margin-bottom:6px">🛡️ Compra con pagamento protetto</h2>
-                <p style="font-size:.9rem;color:var(--muted);margin-bottom:10px">Paghi online {{ $ad->priceLabel() }}: i soldi restano custoditi da Hub Core e l'inserzionista li riceve solo dopo la consegna (tua conferma, o dopo {{ \M35\HubPayments\Support\ProtectedCheckout::holdDays() }} giorni se non segnali problemi).
-                @if ($tenant->type === 'privato')Il venditore è un <strong>privato</strong>: non valgono garanzia legale e recesso da consumatore, ma il pagamento è protetto e, se non ricevi l'oggetto, ti rimborsiamo.@endif</p>
+                <h2 style="font-size:1.1rem;margin-bottom:6px">{{ __('🛡️ Compra con pagamento protetto') }}</h2>
+                <p style="font-size:.9rem;color:var(--muted);margin-bottom:10px">{{ __('Paghi online :prezzo: i soldi restano custoditi da Hub Core e l\'inserzionista li riceve solo dopo la consegna (tua conferma, o dopo :giorni giorni se non segnali problemi).', ['prezzo' => $ad->priceLabel(), 'giorni' => \M35\HubPayments\Support\ProtectedCheckout::holdDays()]) }}
+                @if ($tenant->type === 'privato'){!! __('Il venditore è un <strong>privato</strong>: non valgono garanzia legale e recesso da consumatore, ma il pagamento è protetto e, se non ricevi l\'oggetto, ti rimborsiamo.') !!}@endif</p>
                 @error('buy')<p class="err" style="margin:0 0 8px">{{ $message }}</p>@enderror
                 <form class="form" method="POST" action="{{ route('classifieds.buy', [$tenant, $ad]) }}">
                     @csrf
-                    <input type="email" name="customer_email" maxlength="190" placeholder="La tua email (per la ricevuta)" value="{{ old('customer_email') }}">
+                    <input type="email" name="customer_email" maxlength="190" placeholder="{{ __('La tua email (per la ricevuta)') }}" value="{{ old('customer_email') }}">
                     <label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;color:var(--muted);line-height:1.4;margin-bottom:10px;cursor:pointer">
                         <input type="checkbox" name="accept_buyer_terms" value="1" required style="width:18px;height:18px;margin:2px 0 0;flex:none">
-                        <span>Ho letto e accetto le <a href="{{ route('terms.buyer') }}" target="_blank" rel="noopener">condizioni di acquisto protetto</a>.</span>
+                        <span>{!! __('Ho letto e accetto le <a href=":link" target="_blank" rel="noopener">condizioni di acquisto protetto</a>.', ['link' => route('terms.buyer')]) !!}</span>
                     </label>
-                    <button type="submit">Compra ora · {{ $ad->priceLabel() }}</button>
+                    <button type="submit">{{ __('Compra ora · :primo', ['primo' => $ad->priceLabel()]) }}</button>
                 </form>
             </div>
         @elseif ($errors->has('buy'))
@@ -156,29 +156,29 @@
         @endif
 
         <div class="panel">
-            <h2 style="font-size:1.1rem;margin-bottom:12px">Contatta l'inserzionista{{ $ad->contact_name ? ': '.$ad->contact_name : '' }}</h2>
+            <h2 style="font-size:1.1rem;margin-bottom:12px">{{ $ad->contact_name ? __('Contatta l\'inserzionista: :nome', ['nome' => $ad->contact_name]) : __('Contatta l\'inserzionista') }}</h2>
             @if ($ad->contact_phone)
-                <a class="cta" href="tel:{{ $ad->contact_phone }}">📞 Chiama {{ $ad->contact_phone }}</a>
+                <a class="cta" href="tel:{{ $ad->contact_phone }}">{{ __('📞 Chiama :primo', ['primo' => $ad->contact_phone]) }}</a>
                 @if ($phoneDigits)
                     <a class="cta wa" href="https://wa.me/{{ $phoneDigits }}?text={{ rawurlencode('Buongiorno, sono interessato all\'annuncio «'.$ad->title.'» '.$ad->publicUrl()) }}" target="_blank" rel="noopener">WhatsApp</a>
                 @endif
             @endif
 
             @if ($contactSuccess)
-                <p class="ok">Messaggio inviato! Ti risponderemo il prima possibile.</p>
+                <p class="ok">{{ __('Messaggio inviato! Ti risponderemo il prima possibile.') }}</p>
             @else
                 <form class="form" method="POST" action="{{ route('classifieds.contact', [$tenant, $ad]) }}">
                     @csrf
                     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-                    <input type="text" name="name" required maxlength="120" value="{{ old('name') }}" placeholder="Il tuo nome">
+                    <input type="text" name="name" required maxlength="120" value="{{ old('name') }}" placeholder="{{ __('Il tuo nome') }}">
                     @error('name')<div class="err">{{ $message }}</div>@enderror
                     <input type="email" name="email" maxlength="190" value="{{ old('email') }}" placeholder="Email">
-                    <input type="tel" name="phone" maxlength="30" value="{{ old('phone') }}" placeholder="Telefono">
+                    <input type="tel" name="phone" maxlength="30" value="{{ old('phone') }}" placeholder="{{ __('Telefono') }}">
                     @error('email')<div class="err">{{ $message }}</div>@enderror
                     @error('phone')<div class="err">{{ $message }}</div>@enderror
-                    <textarea name="message" rows="4" required maxlength="2000" placeholder="Scrivi il tuo messaggio (date, numero di persone...)">{{ old('message') }}</textarea>
+                    <textarea name="message" rows="4" required maxlength="2000" placeholder="{{ __('Scrivi il tuo messaggio (date, numero di persone...)') }}">{{ old('message') }}</textarea>
                     @error('message')<div class="err">{{ $message }}</div>@enderror
-                    <button type="submit">Invia messaggio</button>
+                    <button type="submit">{{ __('Invia messaggio') }}</button>
                 </form>
             @endif
         </div>
@@ -189,7 +189,7 @@
 
 @include('layouts.partials.app-footer')
 @if (! empty($protectedBuy))
-    <div class="buybar"><b>{{ $ad->priceLabel() }}</b><a href="#acquista">🛡️ Compra ora</a></div>
+    <div class="buybar"><b>{{ $ad->priceLabel() }}</b><a href="#acquista">{{ __('🛡️ Compra ora') }}</a></div>
 @endif
 
 <script>

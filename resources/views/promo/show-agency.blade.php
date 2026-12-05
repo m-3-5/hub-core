@@ -176,10 +176,10 @@
 @include('layouts.partials.public-nav')
 @if (!empty($previewMode))
 <div style="background:#e65100;color:#fff;text-align:center;padding:14px 16px;font-weight:600;font-family:system-ui,sans-serif;position:sticky;top:0;z-index:100">
-    ANTEPRIMA — Questa promo non è ancora visibile al pubblico
+    {{ __('ANTEPRIMA — Questa promo non è ancora visibile al pubblico') }}
 </div>
 @elseif ($promo->isExpired())
-<div class="expired-banner">Questa promozione è scaduta.</div>
+<div class="expired-banner">{{ __('Questa promozione è scaduta.') }}</div>
 @endif
 
 <section class="hero">
@@ -213,7 +213,7 @@
         <h1>{!! preg_replace('/(con\s+M\s*3\.5\s*S\.R\.L\.)/i', '<em>$1</em>', e($promo->title)) !!}</h1>
         <p>{{ $tagline ?? 'Progettiamo e sviluppiamo soluzioni digitali su misura: siti web, applicazioni e piattaforme, con un approccio da ingegneri, non solo da agenzia.' }}</p>
         <div class="cta-row">
-            <a class="btn btn-primary" href="{{ $tenant->phone ? 'tel:'.preg_replace('/\s+/', '', $tenant->phone) : '#contatti' }}">📞 Chiamaci ora</a>
+            <a class="btn btn-primary" href="{{ $tenant->phone ? 'tel:'.preg_replace('/\s+/', '', $tenant->phone) : '#contatti' }}">{{ __('📞 Chiamaci ora') }}</a>
             <a class="btn btn-ghost" href="#contatti">{{ $promo->cta_label ?? 'Richiedi un preventivo' }}</a>
         </div>
     </div>
@@ -222,30 +222,30 @@
 <section class="section">
     <div class="wrap">
         <div class="section-head">
-            <span class="eyebrow">Cosa facciamo</span>
-            <h2>Un partner tecnico, non solo un fornitore</h2>
-            <p>Dal primo schizzo al codice in produzione — restiamo con te oltre il lancio.</p>
+            <span class="eyebrow">{{ __('Cosa facciamo') }}</span>
+            <h2>{{ __('Un partner tecnico, non solo un fornitore') }}</h2>
+            <p>{{ __('Dal primo schizzo al codice in produzione — restiamo con te oltre il lancio.') }}</p>
         </div>
         <div class="services-grid">
             <div class="service-card">
                 <span class="tri-icon"></span>
-                <h3>Siti web</h3>
-                <p>Design moderno, veloce, pensato per convertire — non solo per esistere online.</p>
+                <h3>{{ __('Siti web') }}</h3>
+                <p>{{ __('Design moderno, veloce, pensato per convertire — non solo per esistere online.') }}</p>
             </div>
             <div class="service-card">
                 <span class="tri-icon"></span>
-                <h3>Applicazioni su misura</h3>
-                <p>Piattaforme e strumenti costruiti attorno al tuo modo di lavorare, non al contrario.</p>
+                <h3>{{ __('Applicazioni su misura') }}</h3>
+                <p>{{ __('Piattaforme e strumenti costruiti attorno al tuo modo di lavorare, non al contrario.') }}</p>
             </div>
             <div class="service-card">
                 <span class="tri-icon"></span>
-                <h3>Consulenza tecnologica</h3>
-                <p>Scegliamo insieme la soluzione giusta, senza venderti complessità che non ti serve.</p>
+                <h3>{{ __('Consulenza tecnologica') }}</h3>
+                <p>{{ __('Scegliamo insieme la soluzione giusta, senza venderti complessità che non ti serve.') }}</p>
             </div>
             <div class="service-card">
                 <span class="tri-icon"></span>
-                <h3>Manutenzione &amp; crescita</h3>
-                <p>Il progetto non finisce al lancio: monitoriamo, aggiorniamo, miglioriamo nel tempo.</p>
+                <h3>{{ __('Manutenzione e crescita') }}</h3>
+                <p>{{ __('Il progetto non finisce al lancio: monitoriamo, aggiorniamo, miglioriamo nel tempo.') }}</p>
             </div>
         </div>
     </div>
@@ -262,15 +262,15 @@
 <section class="section process">
     <div class="wrap">
         <div class="section-head">
-            <span class="eyebrow">Come lavoriamo</span>
-            <h2>Un percorso chiaro, dall'inizio alla fine</h2>
-            <p>Niente sorprese: sai sempre a che punto siamo.</p>
+            <span class="eyebrow">{{ __('Come lavoriamo') }}</span>
+            <h2>{{ __('Un percorso chiaro, dall\'inizio alla fine') }}</h2>
+            <p>{{ __('Niente sorprese: sai sempre a che punto siamo.') }}</p>
         </div>
         <div class="process-grid">
-            <div class="process-step"><span class="num">1</span><h3>Ascolto</h3><p>Capiamo il tuo business prima ancora di parlare di tecnologia.</p></div>
-            <div class="process-step"><span class="num">2</span><h3>Design</h3><p>Prototipi concreti, non solo idee — vedi il progetto prendere forma.</p></div>
-            <div class="process-step"><span class="num">3</span><h3>Sviluppo</h3><p>Codice solido, testato, costruito per durare e crescere con te.</p></div>
-            <div class="process-step"><span class="num">4</span><h3>Lancio &amp; oltre</h3><p>Andiamo online insieme, e restiamo al tuo fianco dopo.</p></div>
+            <div class="process-step"><span class="num">1</span><h3>{{ __('Ascolto') }}</h3><p>{{ __('Capiamo il tuo business prima ancora di parlare di tecnologia.') }}</p></div>
+            <div class="process-step"><span class="num">2</span><h3>{{ __('Design') }}</h3><p>{{ __('Prototipi concreti, non solo idee — vedi il progetto prendere forma.') }}</p></div>
+            <div class="process-step"><span class="num">3</span><h3>{{ __('Sviluppo') }}</h3><p>{{ __('Codice solido, testato, costruito per durare e crescere con te.') }}</p></div>
+            <div class="process-step"><span class="num">4</span><h3>{{ __('Lancio e oltre') }}</h3><p>{{ __('Andiamo online insieme, e restiamo al tuo fianco dopo.') }}</p></div>
         </div>
     </div>
 </section>
@@ -278,19 +278,19 @@
 <section class="section">
     <div class="wrap">
         <div class="section-head">
-            <span class="eyebrow">Dove siamo</span>
-            <h2>Due sedi, un solo team</h2>
+            <span class="eyebrow">{{ __('Dove siamo') }}</span>
+            <h2>{{ __('Due sedi, un solo team') }}</h2>
         </div>
         <div class="locations">
             <div class="location-card">
-                <span class="tag">Sede legale</span>
-                <h3>Senise</h3>
+                <span class="tag">{{ __('Sede legale') }}</span>
+                <h3>{{ __('Senise') }}</h3>
                 <p>{{ $tenant->address ?? 'Via Soldato Belfi Giuseppe 11, Senise (PZ)' }}</p>
             </div>
             <div class="location-card">
-                <span class="tag">Sede operativa</span>
-                <h3>Roma</h3>
-                <p>Press-Oil — Tecnopolo Tiburtino</p>
+                <span class="tag">{{ __('Sede operativa') }}</span>
+                <h3>{{ __('Roma') }}</h3>
+                <p>{{ __('Press-Oil — Tecnopolo Tiburtino') }}</p>
             </div>
         </div>
     </div>
@@ -299,7 +299,7 @@
 <section class="section" id="contatti">
     <div class="wrap">
         <div class="closing">
-            <h2>Parliamo del tuo progetto</h2>
+            <h2>{{ __('Parliamo del tuo progetto') }}</h2>
             <p>{{ \Illuminate\Support\Str::limit(strip_tags($promo->description ?? ''), 180) }}</p>
             <a class="btn btn-primary" href="{{ $tenant->phone ? 'tel:'.preg_replace('/\s+/', '', $tenant->phone) : ($tenant->website ?? '#') }}">
                 {{ $promo->cta_label ?? 'Richiedi un preventivo gratuito' }}

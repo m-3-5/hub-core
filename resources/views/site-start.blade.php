@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
-    <meta property="og:title" content="Crea il tuo sito con l'IA">
+    <meta property="og:title" content="{{ __('Crea il tuo sito con l\'IA') }}">
     <meta property="og:description" content="{{ $desc }}">
     <meta property="og:url" content="{{ route('site.start') }}">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
@@ -87,45 +87,45 @@
 
 <main class="ss">
     <section class="ss-hero">
-        <span class="ss-pill">✨ Con l'intelligenza artificiale</span>
-        <h1>Il tuo sito, scritto dall'IA in 5 minuti</h1>
-        <p>Racconti in due righe cosa fai. L'IA scrive i testi, tu controlli e lo metti online.</p>
+        <span class="ss-pill">{{ __('✨ Con l\'intelligenza artificiale') }}</span>
+        <h1>{{ __('Il tuo sito, scritto dall\'IA in 5 minuti') }}</h1>
+        <p>{{ __('Racconti in due righe cosa fai. L\'IA scrive i testi, tu controlli e lo metti online.') }}</p>
         <a class="ss-btn" href="{{ $startUrl }}">{{ $loggedIn ? 'Crea il mio sito' : 'Crea il mio sito a 1 €' }} →</a>
-        <span class="ss-note">1 € dal credito in regalo · niente carta · niente abbonamento</span>
+        <span class="ss-note">{{ __('1 € dal credito in regalo · niente carta · niente abbonamento') }}</span>
 
         <div class="ss-phone" aria-hidden="true">
-            <div class="ss-phone__hero"><small>Salone Anna</small><b>Il tuo prossimo taglio, come lo hai sempre immaginato</b><span>Prenota ora</span></div>
-            <div class="ss-phone__body"><i>Taglio</i><i>Colore</i><i>Sposa</i><i>Trattamenti</i></div>
+            <div class="ss-phone__hero"><small>{{ __('Salone Anna') }}</small><b>{{ __('Il tuo prossimo taglio, come lo hai sempre immaginato') }}</b><span>{{ __('Prenota ora') }}</span></div>
+            <div class="ss-phone__body"><i>{{ __('Taglio') }}</i><i>{{ __('Colore') }}</i><i>{{ __('Sposa') }}</i><i>{{ __('Trattamenti') }}</i></div>
         </div>
     </section>
 
-    <h2>Come funziona</h2>
+    <h2>{{ __('Come funziona') }}</h2>
     <div class="ss-steps">
-        <div class="ss-step"><span class="n">👤</span><div><b>1. Registrati</b><small>Nome ed email, o Google: un minuto.</small></div></div>
-        <div class="ss-step"><span class="n">✍️</span><div><b>2. Racconta cosa fai</b><small>L'IA scrive frase, servizi e «chi siamo».</small></div></div>
-        <div class="ss-step"><span class="n">🚀</span><div><b>3. Guardalo e pubblica</b><small>Vedi l'anteprima vera. Vuoi di più? Chiedi a Max.</small></div></div>
+        <div class="ss-step"><span class="n">👤</span><div><b>{{ __('1. Registrati') }}</b><small>{{ __('Nome ed email, o Google: un minuto.') }}</small></div></div>
+        <div class="ss-step"><span class="n">✍️</span><div><b>{{ __('2. Racconta cosa fai') }}</b><small>{{ __('L\'IA scrive frase, servizi e «chi siamo».') }}</small></div></div>
+        <div class="ss-step"><span class="n">🚀</span><div><b>{{ __('3. Guardalo e pubblica') }}</b><small>{{ __('Vedi l\'anteprima vera. Vuoi di più? Chiedi a Max.') }}</small></div></div>
     </div>
 
-    <h2>Cosa c'è dentro</h2>
+    <h2>{{ __('Cosa c\'è dentro') }}</h2>
     <div class="ss-grid">
-        <div class="ss-tile"><span class="i">📱</span><b>Perfetto sul telefono</b></div>
-        <div class="ss-tile"><span class="i">📞</span><b>Tasto Chiama e WhatsApp</b></div>
-        <div class="ss-tile"><span class="i">✏️</span><b>Lo cambi quando vuoi</b></div>
-        <div class="ss-tile"><span class="i">🛡️</span><b>Solo siti seri</b></div>
+        <div class="ss-tile"><span class="i">📱</span><b>{{ __('Perfetto sul telefono') }}</b></div>
+        <div class="ss-tile"><span class="i">📞</span><b>{{ __('Tasto Chiama e WhatsApp') }}</b></div>
+        <div class="ss-tile"><span class="i">✏️</span><b>{{ __('Lo cambi quando vuoi') }}</b></div>
+        <div class="ss-tile"><span class="i">🛡️</span><b>{{ __('Solo siti seri') }}</b></div>
     </div>
 
-    <h2>Quanto costa</h2>
+    <h2>{{ __('Quanto costa') }}</h2>
     <div class="ss-price">
-        <div class="big">1 € <small>per partire</small></div>
+        <div class="big">1 € <small>{{ __('per partire') }}</small></div>
         <ul>
-            <li>🎁 15 € di credito in regalo: senza carta, il sito lo paghi con quelli</li>
-            <li>Dentro {{ $ppuIncl }} promo, {{ $ppuIncl }} prodotti e {{ $ppuIncl }} servizi</li>
-            <li>Niente abbonamento</li>
+            <li>{{ __('🎁 15 € di credito in regalo: senza carta, il sito lo paghi con quelli') }}</li>
+            <li>{{ __('Dentro :primo promo, :secondo prodotti e :terzo servizi', ['primo' => $ppuIncl, 'secondo' => $ppuIncl, 'terzo' => $ppuIncl]) }}</li>
+            <li>{{ __('Niente abbonamento') }}</li>
         </ul>
         <details class="ss-more">
-            <summary>Scopri di più</summary>
-            <p>Alla prima volta ti regaliamo 15 € di credito: sito, lingue, opzioni, promo, prodotti e servizi a 1 € si scalano da lì. Finito il credito ricarichi da 5 € (carta, bonifico o contanti) o usi il credito vinto ai giochi di piramide35.com. A ogni acquisto ti arriva la ricevuta per email.</p>
-            <p>Il sito ha un indirizzo su inm35.it. Vuoi un dominio tuo e più pagine? Te lo facciamo noi su misura.</p>
+            <summary>{{ __('Scopri di più') }}</summary>
+            <p>{{ __('Alla prima volta ti regaliamo 15 € di credito: sito, lingue, opzioni, promo, prodotti e servizi a 1 € si scalano da lì. Finito il credito ricarichi da 5 € (carta, bonifico o contanti) o usi il credito vinto ai giochi di piramide35.com. A ogni acquisto ti arriva la ricevuta per email.') }}</p>
+            <p>{{ __('Il sito ha un indirizzo su inm35.it. Vuoi un dominio tuo e più pagine? Te lo facciamo noi su misura.') }}</p>
         </details>
     </div>
 
