@@ -9,7 +9,8 @@
 <h1>Come si usa inm35.it</h1>
 <div class="cards" style="margin-bottom:28px">
     <a class="card" href="{{ route('guides.features') }}"><span class="ico">✨</span><div><b>Cosa puoi fare con inm35.it</b><span>Tutte le cose attive, in breve.</span></div></a>
-    <a class="card" href="{{ route('guides.app') }}"><span class="ico">📖</span><div><b>Guida passo passo</b><span>Promo, prodotti, servizi, sito, annunci, credito.</span></div></a>
+    <a class="card" href="{{ route('guides.app') }}"><span class="ico">📖</span><div><b>Guida passo passo</b><span>Promo, prodotti, servizi, magazzino, sito, annunci, credito.</span></div></a>
+    <a class="card" href="{{ route('magazzino.guida') }}"><span class="ico">🏷️</span><div><b>Magazzino digitale</b><span>Prodotti dal telefono, ricerca nel paese su piramide35.com e prenotazioni.</span></div></a>
     <a class="card" href="{{ route('guides.facebook') }}"><span class="ico">📘</span><div><b>Pubblica da Facebook</b><span>Collega la pagina e usa gli hashtag.</span></div></a>
 </div>
 

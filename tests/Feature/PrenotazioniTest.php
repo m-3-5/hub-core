@@ -147,4 +147,12 @@ class PrenotazioniTest extends TestCase
         $this->get('/magazzino-guida?lingua=fr')->assertOk()->assertSee('Guide du Magazzino 35');
         $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')->get('/magazzino-guida')->assertSee('Magazzino 35 guide');
     }
+
+    public function test_magazzino_digitale_in_home_menu_e_guide(): void
+    {
+        $this->get('/')->assertOk()->assertSee('Magazzino digitale')->assertSee('Crea il tuo magazzino digitale')
+            ->assertSee('https://piramide35.com/app/cerca', false)->assertSee(route('magazzino.guida'), false);
+        $this->get('/cosa-puoi-fare')->assertOk()->assertSee('Magazzino digitale');
+        $this->get('/guida/app')->assertOk()->assertSee('id="magazzino"', false);
+    }
 }

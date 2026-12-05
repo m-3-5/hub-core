@@ -30,6 +30,7 @@ Sono richieste di Max, salvate in memoria.
 | Promo | «Crea promo» | `PromoController`, `Admin/WizardController` (route `admin.wizard.show`, kind `promo`) | Foto (l'IA propone i testi) o grafica disegnata dall'IA. Pagina pubblica `/p/{tenant}/{slug}`. Video e pacchetto immagini |
 | Prodotti | «Prodotti» | `packages/hub-payments`, wizard kind `product` | Prezzo obbligatorio, etichetta «In promo» fino a una data, «Mostralo sul tuo sito» |
 | Servizi | «Servizi» | `packages/hub-payments`, wizard kind `service` | Come i prodotti, più la durata |
+| Magazzino digitale | «Magazzino» (`/magazzino/{tenant}`), guida `/magazzino-guida` | `MagazzinoController`, `PrenotazioneController`, `AiutoMagazzino` | Scorte, codice a barre, import da file. «Si trova nella ricerca» (campo `trovabile`): lo trova la ricerca nel paese su piramide35.com, che prenota. Nella home, nel menu («Magazzino») e nel piede |
 | Preventivi | «Preventivi» | `hub-payments` QuoteController | Importo libero con link di pagamento |
 | Sito con l'IA | «Sito web», `/crea-sito` | `packages/hub-sitebuilder` (SiteBuilderController, SiteContent, show.blade.php) | Vedi la sezione sotto |
 | Annunci | «Annunci» (attività); `/annunci/nuovo` (privati) | `ClassifiedAdController`, `PrivateAdController`, `ClassifiedReviewController` | Gratis. I privati confermano con un link via email; li controlla Max; durano 3 mesi, avviso 7 giorni prima con «Rinnova» |

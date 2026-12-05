@@ -19,6 +19,7 @@
         ['🎯', 'Promo', 'Volantino digitale con la sua pagina, da mandare su WhatsApp. L\'IA scrive il testo o disegna la grafica.', 'promo'],
         ['🛍️', 'Prodotti', 'La tua vetrina con prezzo e foto, anche nel tuo sito.', 'prodotti-servizi'],
         ['✂️', 'Servizi', 'Trattamenti, lavori, lezioni: prezzo, durata e link di pagamento.', 'prodotti-servizi'],
+        ['🏷️', 'Magazzino digitale', 'I tuoi prodotti dal telefono: scorte, carico e scarico, codice a barre. Chi cerca nel paese su piramide35.com ti trova e prenota.', 'magazzino'],
         ['🧾', 'Preventivi', 'Scrivi l\'importo e mandi al cliente il link per pagare.', 'preventivi'],
         ['🌐', 'Sito web con l\'IA', 'Pronto in pochi minuti: servizi, marchi trattati, mappa, orari, WhatsApp.', 'sito'],
         ['🌍', 'Lingue, SEO e Google', 'Traduzioni, parole chiave, scheda per ChatGPT e Gemini, segnalazione a Google e Bing: 1 € l\'uno.', 'sito'],

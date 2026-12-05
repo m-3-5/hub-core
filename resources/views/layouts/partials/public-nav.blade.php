@@ -3,6 +3,7 @@
     $pubItems = [
         ['Promo', 'promo', route('promo.hub-archive'), request()->routeIs('promo.hub-archive')],
         ['Annunci', 'classifieds', route('classifieds.board'), request()->routeIs('classifieds.board')],
+        ['Magazzino', 'archive', route('magazzino.guida'), request()->routeIs('magazzino.guida')],
         ['Sito a 1 €', 'globe', route('site.start'), request()->routeIs('site.start')],
         ['Prezzi', 'tag', route('pricing.show'), request()->routeIs('pricing.show')],
         ['Guide', 'book', route('guides.index'), request()->routeIs('guides.*') || request()->routeIs('terms.*')],

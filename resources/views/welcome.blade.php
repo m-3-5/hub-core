@@ -62,6 +62,14 @@
         .wl-kpi span { font-size: .62rem; color: var(--muted); font-weight: 700; }
         .wl-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 4px 16px; }
         .wl-tile { background: #fff; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 8px rgba(18,18,43,.05); font-weight: 800; font-size: .82rem; }
+        .wl-tile--wide { grid-column: span 2; flex-direction: row; align-items: center; }
+        .wl-tile--wide > span:last-child { text-align: left; }
+        .wl-tile--wide small { display: block; font-weight: 600; font-size: .7rem; color: #0f766e; }
+        .wl-mag { display: flex; gap: 16px; align-items: flex-start; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 22px; padding: 20px; }
+        .wl-mag h2 { margin: 0 0 6px; }
+        .wl-mag p { margin: 0 0 14px; }
+        .wl-mag a:not(.wl-btn) { color: #0f766e; font-weight: 800; }
+        @media (max-width: 520px) { .wl-mag { flex-direction: column; } }
         .wl-ic { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: var(--c, var(--accent)); box-shadow: 0 6px 14px color-mix(in srgb, var(--c, var(--accent)) 40%, transparent); }
         .wl-tabs { margin-top: auto; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid var(--line); padding: 8px 6px 12px; color: #98a2b3; }
         .wl-tabs span { display: grid; justify-items: center; gap: 2px; font-size: .56rem; font-weight: 700; }
@@ -152,7 +160,7 @@
         <div>
             <span class="wl-chip"><i>@include('layouts.partials.icon', ['name' => 'check', 'size' => 13])</i> Provala gratis, senza carta</span>
             <h1>Tutto per la tua attività, <em>in un'unica app</em></h1>
-            <p class="lead">Promo, servizi, negozio, annunci e sito web. Per <strong>aziende</strong>, <strong>privati</strong> ed <strong>enti</strong> — semplice come le app del telefono.</p>
+            <p class="lead">Promo, servizi, negozio, magazzino digitale, annunci e sito web. Per <strong>aziende</strong>, <strong>privati</strong> ed <strong>enti</strong> — semplice come le app del telefono.</p>
             @error('registration')<p class="wl-err">{{ $message }}</p>@enderror
             @error('guest')<p class="wl-err">{{ $message }}</p>@enderror
             <div class="wl-btns">
@@ -182,6 +190,7 @@
                         <div class="wl-tile"><span class="wl-ic" style="--c:#ec4899">@include('layouts.partials.icon', ['name' => 'services', 'size' => 20])</span>Servizi</div>
                         <div class="wl-tile"><span class="wl-ic" style="--c:#6366f1">@include('layouts.partials.icon', ['name' => 'products', 'size' => 20])</span>Prodotti</div>
                         <div class="wl-tile"><span class="wl-ic" style="--c:#f59e0b">@include('layouts.partials.icon', ['name' => 'classifieds', 'size' => 20])</span>Annunci</div>
+                        <div class="wl-tile wl-tile--wide"><span class="wl-ic" style="--c:#0f766e">@include('layouts.partials.icon', ['name' => 'archive', 'size' => 20])</span><span>Magazzino<small>Ti trovano su piramide35.com</small></span></div>
                     </div>
                     <div class="wl-tabs">
                         <span class="on">@include('layouts.partials.icon', ['name' => 'home', 'size' => 20])Home</span>
@@ -195,20 +204,32 @@
     </div>
 </section>
 
-@php
-    $modIcons = ['promo', 'services', 'products', 'calendar', 'home', 'globe', 'classifieds'];
-@endphp
 <section class="wl-sec" id="funzioni">
     <h2>Tutto sotto mano</h2>
     <p>Tocca una voce per iniziare: ogni attività vede solo ciò che le serve.</p>
     <div class="wl-mods">
         @foreach ($slides as $i => $slide)
             <a class="wl-mod" href="{{ $slide['cta_url'] }}">
-                <span class="wl-ic" style="--c: {{ $slide['accent'] }}">@include('layouts.partials.icon', ['name' => $modIcons[$i] ?? 'promo', 'size' => 23])</span>
+                <span class="wl-ic" style="--c: {{ $slide['accent'] }}">@include('layouts.partials.icon', ['name' => $slide['icon'] ?? 'promo', 'size' => 23])</span>
                 <b>{{ $slide['title'] }}</b>
                 <span class="t">{{ $slide['text'] }}</span>
             </a>
         @endforeach
+    </div>
+</section>
+
+{{-- Magazzino digitale + piramide35.com: chi cerca nel paese trova i prodotti del negozio e li prenota --}}
+<section class="wl-sec">
+    <div class="wl-mag">
+        <span class="wl-ic" style="--c:#0f766e">@include('layouts.partials.icon', ['name' => 'archive', 'size' => 26])</span>
+        <div>
+            <h2>Crea il tuo magazzino digitale</h2>
+            <p>Carichi i prodotti dal telefono, anche col codice a barre. Chi cerca qualcosa nel tuo paese su <a href="https://piramide35.com/app/cerca" target="_blank" rel="noopener">piramide35.com</a> ti trova, lo mette nei desideri e lo prenota. Tu rispondi dall'app.</p>
+            <div class="wl-btns">
+                <a class="wl-btn wl-btn--main" href="{{ route('registration.create') }}">Crea il magazzino @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 18])</a>
+                <a class="wl-btn" href="{{ route('magazzino.guida') }}">Come funziona</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -257,7 +278,7 @@
     <h2>Come funziona</h2>
     <p>Tre passi, dal telefono.</p>
     <div class="wl-steps">
-        <div class="wl-step"><i>1</i><div><h3>Scegli cosa ti serve</h3><p>Promo, servizi, negozio o annunci: attivi solo ciò che usi.</p></div></div>
+        <div class="wl-step"><i>1</i><div><h3>Scegli cosa ti serve</h3><p>Promo, servizi, negozio, magazzino o annunci: attivi solo ciò che usi.</p></div></div>
         <div class="wl-step"><i>2</i><div><h3>Provalo gratis</h3><p>Demo completa da subito, nessuna carta per cominciare.</p></div></div>
         <div class="wl-step"><i>3</i><div><h3>Vai online</h3><p>Promo e servizi compaiono subito sul tuo sito, senza toccare codice.</p></div></div>
     </div>

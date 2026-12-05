@@ -51,6 +51,15 @@
 </ol>
 <p class="small">Con il sito fatto su inm35.it hai 3 promo, 3 prodotti e 3 servizi inclusi.</p>
 
+<h2 id="magazzino">🏷️ Magazzino digitale</h2>
+<ol>
+    <li>Tocca <strong>«Magazzino»</strong>, poi aggiungi i prodotti: a mano, col <strong>codice a barre</strong> o da un file del tuo gestionale.</li>
+    <li>Segna i pezzi che entrano ed escono: le scorte si aggiornano da sole.</li>
+    <li>Lascia acceso <strong>«Si trova nella ricerca»</strong>: chi cerca nel tuo paese su <a href="https://piramide35.com/app/cerca" target="_blank" rel="noopener">piramide35.com</a> ti trova e può prenotare.</li>
+    <li>Le prenotazioni arrivano nell'app: confermi, proponi un'altra cosa o scrivi al cliente.</li>
+</ol>
+<p class="small"><a href="{{ route('magazzino.guida') }}">Guida completa al Magazzino</a></p>
+
 <h2 id="preventivi">🧾 Preventivi</h2>
 <ol>
     <li>Tocca <strong>«Preventivi»</strong>.</li>

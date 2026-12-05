@@ -5,6 +5,7 @@ return [
         [
             'image' => 'images/welcome/welcome-promo.png',
             'title' => 'Crea promo',
+            'icon' => 'promo',
             'text' => 'Volantini digitali e landing che si pubblicano sul sito del cliente in un click.',
             'cta' => 'Crea la tua prima promo',
             'href' => 'login',
@@ -14,6 +15,7 @@ return [
         [
             'image' => 'images/welcome/welcome-services.png',
             'title' => 'Inserisci servizi',
+            'icon' => 'services',
             'text' => 'Per parrucchieri, centri estetici e professionisti che offrono servizi, non prodotti.',
             'cta' => 'Registra la tua attività',
             'href' => 'register',
@@ -23,6 +25,7 @@ return [
         [
             'image' => 'images/welcome/welcome-shop.png',
             'title' => 'Vendi online',
+            'icon' => 'products',
             'text' => 'Store integrato sul tuo sito o sul nostro hub. Pagamenti tuoi o nostri, quando vorrai.',
             'cta' => 'Apri il tuo store',
             'href' => 'register',
@@ -30,8 +33,20 @@ return [
             'emoji' => '🛍️',
         ],
         [
+            // Magazzino 35 (modulo «magazzino»): nome breve «Magazzino» nel telefono disegnato e nel menu
+            'image' => 'images/welcome/welcome-shop.png',
+            'title' => 'Magazzino digitale',
+            'icon' => 'archive',
+            'text' => 'I tuoi prodotti dal telefono: scorte, carico e scarico. Chi cerca nel paese su piramide35.com ti trova e prenota.',
+            'cta' => 'Crea il tuo magazzino',
+            'href' => 'register',
+            'accent' => '#0f766e',
+            'emoji' => '🏷️',
+        ],
+        [
             'image' => 'images/welcome/welcome-agenda.png',
             'title' => 'Agenda',
+            'icon' => 'calendar',
             'text' => 'Prenotazioni e appuntamenti sempre sotto controllo, dal telefono o dal desktop.',
             'cta' => 'Provalo gratis',
             'href' => 'login',
@@ -41,6 +56,7 @@ return [
         [
             'image' => 'images/welcome/welcome-rentals.png',
             'title' => 'Affitti',
+            'icon' => 'home',
             'text' => 'B&B, case vacanza e affittacamere con calendario e prenotazioni in un unico posto.',
             'cta' => 'Gestisci i tuoi affitti',
             'href' => 'register',
@@ -50,6 +66,7 @@ return [
         [
             'image' => 'images/welcome/welcome-website.png',
             'title' => 'Crea sito web',
+            'icon' => 'globe',
             'text' => 'Il sito della tua attività, generato e aggiornato da qui. Semplice e professionale.',
             'cta' => 'Crea il tuo sito',
             'href' => 'register',
@@ -59,6 +76,7 @@ return [
         [
             'image' => 'images/welcome/welcome-classifieds.png',
             'title' => 'Annunci & privati',
+            'icon' => 'classifieds',
             'text' => 'Vendi prodotti o pubblica annunci come privato. Tutto moderato e sicuro.',
             'cta' => 'Registrati come privato',
             'href' => 'register',
