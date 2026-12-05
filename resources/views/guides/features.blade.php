@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Cosa puoi fare con inm35.it')
+@section('title', __('Cosa puoi fare con inm35.it'))
 @section('description', 'Promo, prodotti, servizi, preventivi, sito web con l\'IA, annunci e pubblicazione da Facebook: tutto dal telefono, paghi solo quello che pubblichi col credito.')
 @section('back_url', route('welcome'))
 @section('top', 'Cosa puoi fare')

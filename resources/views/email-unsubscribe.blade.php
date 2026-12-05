@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Email di Hub Core')
+@section('title', __('Email di Hub Core'))
 @section('description', 'Scegli se ricevere le idee del mese da Hub Core.')
 @section('back_url', route('welcome'))
 @section('top', 'Email')

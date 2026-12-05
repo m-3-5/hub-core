@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Tenant;
 use App\Models\User;
 use App\Support\Lingua;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -31,13 +32,6 @@ class LingueTest extends TestCase
                     continue;
                 }
                 $frasi[$frase][] = $file->getRelativePathname();
-            }
-        }
-        // titoli delle pagine dell'app: @section('title', '...'), tradotti in layouts/app.blade.php
-        foreach ((new Finder)->files()->in(base_path('resources/views'))->name('*.blade.php') as $file) {
-            preg_match_all("/@section\('title',\s*'((?:[^'\\]|\\.)*)'\)/u", $file->getContents(), $m);
-            foreach ($m[1] as $frase) {
-                $frasi[str_replace("\'", "'", $frase)][] = $file->getRelativePathname();
             }
         }
         // nomi e descrizioni dei moduli (config/hub.php), tradotti in HubModules::tutti()
@@ -156,5 +150,27 @@ class LingueTest extends TestCase
             ->assertSee('<link rel="canonical" href="'.url('/').'?lingua=en">', false)
             ->assertSee('hreflang="x-default" href="'.url('/').'"', false);
         $this->get('/')->assertSee('<link rel="canonical" href="'.url('/').'">', false);
+    }
+    public function test_la_home_dell_app_e_la_griglia_dei_servizi_in_tre_lingue(): void
+    {
+        $tenant = Tenant::create(['name' => 'Ferramenta Rossi', 'slug' => 'ferramenta-rossi', 'type' => 'azienda', 'plan' => 'demo', 'guest_verified_at' => now(), 'subscription_status' => 'trialing', 'trial_ends_at' => now()->addDays(20)]);
+        $user = User::factory()->create();
+        $user->tenants()->attach($tenant, ['role' => 'admin']);
+
+        $attese = [
+            'it' => ['Cosa vuoi fare?', 'Preventivi', 'Il tuo lavoro in breve', 'Esci'],
+            'en' => ['What would you like to do?', 'Quotes', 'Your work at a glance', 'Log out'],
+            'fr' => ['Que voulez-vous faire ?', 'Devis', 'Votre travail en un coup', 'Se déconnecter'],
+        ];
+        foreach ($attese as $codice => $testi) {
+            $r = $this->actingAs($user)->get(route('app.home', $tenant).'?lingua='.$codice)->assertOk()->assertSee('<html lang="'.$codice.'">', false)->assertSee('ui-lang', false);
+            foreach ($testi as $t) {
+                $r->assertSee($t);
+            }
+        }
+
+        // senza account: la griglia per provare l'app
+        $this->app['auth']->guard()->logout();
+        $this->get(route('app.index').'?lingua=en')->assertOk()->assertSee('All services')->assertSee('Start now');
     }
 }

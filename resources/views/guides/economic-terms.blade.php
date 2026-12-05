@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Condizioni economiche')
+@section('title', __('Condizioni economiche'))
 @section('description', 'Costi e trattenute di Hub Core, di Stripe e dei servizi di pagamento: cosa paghi, quando ricevi i soldi e cosa può cambiare.')
 @section('back_url', route('guides.index'))
 @section('top', 'Condizioni')

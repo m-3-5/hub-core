@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Pubblica da Facebook')
+@section('title', __('Pubblica da Facebook'))
 @section('description', 'Scrivi il post sulla tua pagina Facebook una volta sola: con un hashtag diventa promo, prodotto, servizio, novità, evento, articolo o foto del tuo sito su inm35.it.')
 @section('back_url', url('/'))
 @section('top', 'Facebook')

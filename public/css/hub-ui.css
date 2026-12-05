@@ -468,6 +468,6 @@ span.ah-gi.is-off { cursor: default; }
 .ui-lang__menu a b { width: 28px; color: var(--ui-brand-dark); }
 .ui-lang__menu a:hover, .ui-lang__menu a.is-on { background: var(--ui-soft); }
 .ui-lang-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 0; }
-.ui-lang-row a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 96px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--ui-line); background: #fff; color: var(--ui-ink); text-decoration: none; font-weight: 700; }
+.ui-lang-row a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 84px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--ui-line); background: #fff; color: var(--ui-ink); text-decoration: none; font-weight: 700; }
 .ui-lang-row a.is-on { background: var(--ui-brand); border-color: var(--ui-brand); color: #fff; }
 @media (max-width: 700px) { .ui-lang > summary { padding: 0 4px; font-size: .8rem; } }

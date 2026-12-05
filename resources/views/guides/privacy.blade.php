@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Privacy')
+@section('title', __('Privacy'))
 @section('description', 'Come Hub Core (inm35.it) tratta i dati personali: account, accesso con Google, testi scritti con l\'IA, pagamenti, siti e promo pubblicati.')
 @section('back_url', route('guides.index'))
 @section('top', 'Privacy')

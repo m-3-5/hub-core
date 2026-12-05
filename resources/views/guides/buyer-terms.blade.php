@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Condizioni di acquisto protetto')
+@section('title', __('Condizioni di acquisto protetto'))
 @section('description', 'Come funziona l\'acquisto con pagamento protetto di Hub Core: chi custodisce i soldi, quando li riceve il venditore, come segnalare un problema e come ottenere il rimborso.')
 @section('back_url', route('guides.index'))
 @section('top', 'Condizioni')

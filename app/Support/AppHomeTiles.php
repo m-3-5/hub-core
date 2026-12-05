@@ -30,7 +30,7 @@ class AppHomeTiles
             ->filter(fn (array $m) => $m['fits_type'] && ! in_array($m['key'], self::NOT_IN_GRID, true))
             ->map(fn (array $m) => $this->tile($m, [
                 'url' => $m['active'] ? $m['url'] : (! empty($m['badge']) ? route('admin.billing.show', $tenant) : null),
-                'tag' => $m['active'] ? null : ($m['badge'] ?? 'Presto'),
+                'tag' => $m['active'] ? null : ($m['badge'] ?? __('Presto')),
             ]))
             ->sortBy(fn (array $t) => $t['tag'] ? 1 : 0)
             ->values()
@@ -44,7 +44,7 @@ class AppHomeTiles
             ->reject(fn (array $m) => in_array($m['key'], self::NOT_IN_GRID, true))
             ->map(fn (array $m) => $this->tile($m, [
                 'guest' => (bool) $m['active'],
-                'tag' => $m['active'] ? null : 'Presto',
+                'tag' => $m['active'] ? null : __('Presto'),
             ]))
             ->sortBy(fn (array $t) => $t['tag'] ? 1 : 0)
             ->values()

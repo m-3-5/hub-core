@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Le tue attività — Hub Core</title>
+    <title>{{ __('Le tue attività') }} — Hub Core</title>
     <style>
         body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6fb; color: #0f172a; min-height: 100dvh; }
         .wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px; }
@@ -29,16 +29,17 @@
 <div class="wrap">
     <div class="top">
         <div>
-            <h1>Ciao, {{ $user->name }}</h1>
-            <p>Scegli l'attività da gestire</p>
+            <h1>{{ __('Ciao, :nome', ['nome' => $user->name]) }}</h1>
+            <p>{{ __('Scegli l\'attività da gestire') }}</p>
         </div>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            @include('layouts.partials.lingue', ['tipo' => 'menu'])
             @if ($user->isSuperAdmin())
-                <a class="btn btn-ghost" href="{{ route('admin.dashboard') }}">Pannello admin</a>
+                <a class="btn btn-ghost" href="{{ route('admin.dashboard') }}">{{ __('Pannello admin') }}</a>
             @endif
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
-                <button type="submit" class="btn btn-ghost">Esci</button>
+                <button type="submit" class="btn btn-ghost">{{ __('Esci') }}</button>
             </form>
         </div>
     </div>

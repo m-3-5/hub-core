@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Schede per la ricerca')
+@section('title', __('Schede per la ricerca'))
 
 @section('content')
 @php

@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Come si usa inm35.it')
+@section('title', __('Come si usa inm35.it'))
 @section('description', 'Guida passo passo: installare l\'app, creare promo, prodotti, servizi e preventivi, fare il sito con l\'IA, pubblicare annunci, collegare Facebook, ricaricare il credito.')
 @section('back_url', route('guides.features'))
 @section('top', 'Guida all\'app')

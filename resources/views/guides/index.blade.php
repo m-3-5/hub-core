@@ -1,6 +1,6 @@
 @extends('guides.layout')
 
-@section('title', 'Guide: come si usa inm35.it e come ricevere i soldi')
+@section('title', __('Guide: come si usa inm35.it e come ricevere i soldi'))
 @section('description', 'Guide semplici per scegliere come farti pagare: pagamenti protetti Hub Core, Stripe, PayPal, bonifico, carte e conti online.')
 @section('back_url', route('welcome'))
 @section('top', 'Guide')

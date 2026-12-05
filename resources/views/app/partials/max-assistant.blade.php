@@ -118,7 +118,7 @@
     }
 </style>
 
-<button type="button" class="max-fab" id="max-fab" aria-label="Apri Max, il tuo assistente">
+<button type="button" class="max-fab" id="max-fab" aria-label="{{ __('Apri Max, il tuo assistente') }}">
     @include('app.partials.max-avatar', ['size' => 56, 'animated' => true])
 </button>
 
@@ -126,23 +126,23 @@
     <div class="max-header">
         <span class="max-avatar">@include('app.partials.max-avatar', ['size' => 30, 'animated' => false])</span>
         <strong>Max</strong>
-        <button type="button" id="max-close" aria-label="Chiudi">✕</button>
+        <button type="button" id="max-close" aria-label="{{ __('Chiudi') }}">✕</button>
     </div>
     <div class="max-body" id="max-body">
         <div class="max-step" data-step="greeting">
-            <div class="max-bubble">Ciao! Cosa vuoi fare oggi?</div>
+            <div class="max-bubble">{{ __('Ciao! Cosa vuoi fare oggi?') }}</div>
             <div class="max-choices">
-                <button type="button" class="max-chip" data-next-target="what">✨ Pubblica una promo</button>
+                <button type="button" class="max-chip" data-next-target="what">✨ {{ __('Pubblica una promo') }}</button>
                 @php $servicesModule = $ownModules->firstWhere('key', 'services'); @endphp
                 @if ($servicesModule && $servicesModule['active'] && $servicesModule['url'])
-                    <a href="{{ $servicesModule['url'] }}" class="max-chip" style="display:block;text-decoration:none">💆 Servizi</a>
+                    <a href="{{ $servicesModule['url'] }}" class="max-chip" style="display:block;text-decoration:none">💆 {{ __('Servizi') }}</a>
                 @endif
             </div>
-            <div class="max-bubble" style="margin-top:14px">Altro? Scrivimi cosa ti serve, un problema o un'idea — ci penso io.</div>
+            <div class="max-bubble" style="margin-top:14px">{{ __('Altro? Scrivimi cosa ti serve, un problema o un\'idea — ci penso io.') }}</div>
             <form method="POST" action="{{ route('admin.max.query', $tenant) }}">
                 @csrf
-                <textarea name="message" rows="2" maxlength="1000" required placeholder="Es. vorrei vendere prodotti online, oppure: il volantino non mi convince..." style="width:100%;padding:8px 10px;margin-top:8px;border:1px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:.88rem"></textarea>
-                <button type="submit" class="max-submit">Invia a Max</button>
+                <textarea name="message" rows="2" maxlength="1000" required placeholder="{{ __('Es. vorrei vendere prodotti online, oppure: il volantino non mi convince...') }}" style="width:100%;padding:8px 10px;margin-top:8px;border:1px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:.88rem"></textarea>
+                <button type="submit" class="max-submit">{{ __('Invia a Max') }}</button>
             </form>
         </div>
 
@@ -152,56 +152,56 @@
             <input type="hidden" name="visual_tier" value="base">
 
             <div class="max-step" data-step="what" hidden>
-                <div class="max-bubble">Cosa vuoi promuovere?</div>
+                <div class="max-bubble">{{ __('Cosa vuoi promuovere?') }}</div>
                 <label class="max-field">
-                    <input type="text" name="promo_hint" maxlength="500" placeholder="Es. sconto 20% su taglio e piega">
+                    <input type="text" name="promo_hint" maxlength="500" placeholder="{{ __('Es. sconto 20% su taglio e piega') }}">
                 </label>
-                <button type="button" class="max-next" data-next>Avanti</button>
+                <button type="button" class="max-next" data-next>{{ __('Avanti') }}</button>
             </div>
 
             <div class="max-step" data-step="description" hidden>
-                <div class="max-bubble">Vuoi aggiungere una descrizione più ampia? Se la lasci vuota ci pensa l'IA leggendo il volantino.</div>
+                <div class="max-bubble">{{ __('Vuoi aggiungere una descrizione più ampia? Se la lasci vuota ci pensa l\'IA leggendo il volantino.') }}</div>
                 <label class="max-field">
-                    <textarea name="manual_description" maxlength="2000" rows="2" placeholder="Facoltativo"></textarea>
+                    <textarea name="manual_description" maxlength="2000" rows="2" placeholder="{{ __('Facoltativo') }}"></textarea>
                 </label>
-                <button type="button" class="max-next" data-next>Avanti</button>
+                <button type="button" class="max-next" data-next>{{ __('Avanti') }}</button>
             </div>
 
             <div class="max-step" data-step="image" hidden>
-                <div class="max-bubble">Carica la foto o il volantino della promo — oppure, se non ne hai una, te lo creo io.</div>
+                <div class="max-bubble">{{ __('Carica la foto o il volantino della promo — oppure, se non ne hai una, te lo creo io.') }}</div>
                 <input type="file" name="image" accept="image/*" required class="max-file" id="max-image-input">
-                <button type="button" class="max-next" data-next id="max-next-image" disabled>Avanti</button>
-                <button type="button" class="max-skip" id="max-generate-flyer">✨ Non ho una foto, generamela tu</button>
+                <button type="button" class="max-next" data-next id="max-next-image" disabled>{{ __('Avanti') }}</button>
+                <button type="button" class="max-skip" id="max-generate-flyer">✨ {{ __('Non ho una foto, generamela tu') }}</button>
             </div>
 
             @unless ($brandHasColor)
                 <div class="max-step" data-step="color" hidden>
-                    <div class="max-bubble">Vuoi salvare i colori del tuo brand? Li riuseremo sempre da qui in poi.</div>
+                    <div class="max-bubble">{{ __('Vuoi salvare i colori del tuo brand? Li riuseremo sempre da qui in poi.') }}</div>
                     <div class="max-color-row">
                         <input type="color" name="brand_color" id="max-color-input" value="{{ $tenant->primary_color ?? '#6366f1' }}">
-                        <span style="font-size:.82rem;color:var(--muted,#64748b)">Scegli il colore principale</span>
+                        <span style="font-size:.82rem;color:var(--muted,#64748b)">{{ __('Scegli il colore principale') }}</span>
                     </div>
-                    <button type="button" class="max-next" data-next>Salva e continua</button>
-                    <button type="button" class="max-skip" data-next data-disable-field="max-color-input">Salta per ora</button>
+                    <button type="button" class="max-next" data-next>{{ __('Salva e continua') }}</button>
+                    <button type="button" class="max-skip" data-next data-disable-field="max-color-input">{{ __('Salta per ora') }}</button>
                 </div>
             @endunless
 
             @unless ($brandHasLogo)
                 <div class="max-step" data-step="logo" hidden>
-                    <div class="max-bubble">Vuoi aggiungere il logo della tua attività? Lo riuseremo per le prossime promo.</div>
+                    <div class="max-bubble">{{ __('Vuoi aggiungere il logo della tua attività? Lo riuseremo per le prossime promo.') }}</div>
                     <input type="file" name="logo" accept="image/*" class="max-file">
-                    <button type="button" class="max-next" data-next>Salva e continua</button>
-                    <button type="button" class="max-skip" data-next>Salta per ora</button>
+                    <button type="button" class="max-next" data-next>{{ __('Salva e continua') }}</button>
+                    <button type="button" class="max-skip" data-next>{{ __('Salta per ora') }}</button>
                 </div>
             @endunless
 
             <div class="max-step" data-step="active" hidden>
-                <div class="max-bubble">La promo resta sempre attiva, senza scadenza?</div>
+                <div class="max-bubble">{{ __('La promo resta sempre attiva, senza scadenza?') }}</div>
                 <div class="max-radio-row">
-                    <label><input type="radio" name="always_active" value="1" checked> Sì, sempre attiva</label>
-                    <label><input type="radio" name="always_active" value="0"> No, la imposto dopo</label>
+                    <label><input type="radio" name="always_active" value="1" checked> {{ __('Sì, sempre attiva') }}</label>
+                    <label><input type="radio" name="always_active" value="0"> {{ __('No, la imposto dopo') }}</label>
                 </div>
-                <button type="submit" class="max-submit">Crea la bozza →</button>
+                <button type="submit" class="max-submit">{{ __('Crea la bozza') }} →</button>
             </div>
         </form>
     </div>
@@ -291,7 +291,7 @@
         if (!btn || btn.disabled) return;
         btn.disabled = true;
         btn.style.opacity = '0.6';
-        btn.textContent = 'Creazione in corso…';
+        btn.textContent = @json(__('Creazione in corso…'));
     });
 })();
 </script>
