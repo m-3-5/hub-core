@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
     <title>{{ $tenant ? 'Annunci — '.$tenant->name : 'Annunci: immobili, oggetti, servizi e lezioni' }}</title>
     @include('layouts.partials.favicon')
     <meta name="description" content="Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni{{ $tenant ? ' di '.$tenant->name : '' }}.">
-    <link rel="canonical" href="{{ $tenant ? route('classifieds.tenant-board', $tenant) : route('classifieds.board') }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica($tenant ? route('classifieds.tenant-board', $tenant) : route('classifieds.board')) }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $tenant ? 'Annunci — '.$tenant->name : 'Annunci: immobili, oggetti, servizi e lezioni' }}">
     <meta property="og:description" content="Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni{{ $tenant ? ' di '.$tenant->name : '' }}.">

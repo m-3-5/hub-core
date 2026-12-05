@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
     <meta name="twitter:description" content="{{ $promo->seo_description }}">
     <meta name="twitter:image" content="{{ $promo->shareImageUrl() }}">
     <meta property="og:url" content="{{ $promo->publicUrl() }}">
-    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <link rel="canonical" href="{{ $promo->publicUrl() }}">
     <meta name="theme-color" content="{{ $tenant->primary_color }}">
     @php

@@ -3,7 +3,7 @@
     $prezzo = old('prezzo', $p->prezzo_centesimi === null ? '' : number_format($p->prezzo_centesimi / 100, 2, ',', ''));
 @endphp
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <title>{{ $nuovo ? 'Nuovo prodotto' : $p->nome }} · Magazzino</title>
     <meta name="robots" content="noindex">

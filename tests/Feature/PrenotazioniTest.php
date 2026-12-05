@@ -145,7 +145,9 @@ class PrenotazioniTest extends TestCase
         }
         $this->withHeader('Accept-Language', 'it-IT,it;q=0.9')->get('/magazzino-guida')->assertOk()->assertSee('Guida al Magazzino 35')->assertSee('La proposta d\'acquisto')->assertSee('Come funziona lo scambio con piramide35')->assertDontSee('Prenotazioni e chat (Max)');
         $this->get('/magazzino-guida?lingua=fr')->assertOk()->assertSee('Guide du Magazzino 35');
-        $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')->get('/magazzino-guida')->assertSee('Magazzino 35 guide');
+        // chi è entrato ha scelto il francese: resta sull'account; l'inglese si sceglie col selettore (?lingua=en)
+        $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')->get('/magazzino-guida')->assertSee('Guide du Magazzino 35');
+        $this->get('/magazzino-guida?lingua=en')->assertSee('Magazzino 35 guide');
     }
 
     public function test_magazzino_digitale_in_home_menu_e_guide(): void

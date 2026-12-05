@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,11 +11,11 @@
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $desc }}">
-    <link rel="canonical" href="{{ route('site.start') }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica(route('site.start')) }}">
     <meta name="theme-color" content="#6366f1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta property="og:title" content="Crea il tuo sito con l'IA">
     <meta property="og:description" content="{{ $desc }}">
     <meta property="og:url" content="{{ route('site.start') }}">

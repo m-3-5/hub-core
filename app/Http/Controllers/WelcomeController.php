@@ -12,6 +12,10 @@ class WelcomeController extends Controller
     {
         $slides = collect(config('welcome.slides'))->map(function (array $slide) {
             $slide['image_url'] = asset($slide['image']);
+            // Testi scritti in italiano in config/welcome.php, tradotti con lang/{lingua}.json
+            foreach (['title', 'text', 'cta'] as $campo) {
+                $slide[$campo] = __($slide[$campo]);
+            }
             $slide['cta_url'] = match ($slide['href']) {
                 'login' => route('admin.login'),
                 'register' => route('registration.create'),

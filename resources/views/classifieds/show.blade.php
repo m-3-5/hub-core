@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ $ad->publicUrl() }}">
     <meta property="og:site_name" content="{{ $tenant->name }}">
-    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta property="og:image" content="{{ $ogImage }}">
     <meta property="og:image:secure_url" content="{{ $ogImage }}">
     @if ($ogSize)<meta property="og:image:width" content="{{ $ogSize[0] }}"><meta property="og:image:height" content="{{ $ogSize[1] }}">@endif

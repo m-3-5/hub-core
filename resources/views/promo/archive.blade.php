@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
     <meta property="og:description" content="Promozioni attive e archivio offerte di {{ $tenant->name }}.">
     <meta property="og:image" content="{{ $ogImage }}">
     <meta property="og:url" content="{{ route('promo.archive', $tenant) }}">
-    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Promozioni — {{ $tenant->name }}">
     <meta name="twitter:image" content="{{ $ogImage }}">

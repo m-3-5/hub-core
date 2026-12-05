@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>@yield('title') — Hub Core</title>
     <meta name="description" content="@yield('description')">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica(url()->current()) }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="@yield('title') — Hub Core">
     <meta property="og:description" content="@yield('description')">

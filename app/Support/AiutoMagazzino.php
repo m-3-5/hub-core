@@ -229,12 +229,9 @@ class AiutoMagazzino
     /** Lingua dell'aiuto: ?lingua=, poi quella del telefono, poi italiano. */
     public static function lingua(Request $request): string
     {
-        $l = (string) $request->query('lingua', '');
-        if (isset(self::LINGUE[$l])) {
-            return $l;
-        }
-        $p = $request->getPreferredLanguage(array_keys(self::LINGUE));
+        // La lingua la sceglie il middleware ImpostaLingua (?lingua=, account, cookie, browser) per tutto il sito.
+        $l = app()->getLocale();
 
-        return isset(self::LINGUE[$p]) ? $p : 'it';
+        return isset(self::LINGUE[$l]) ? $l : 'it';
     }
 }

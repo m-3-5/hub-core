@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,14 +7,14 @@
     @include('layouts.partials.favicon')
     <meta name="description" content="Le promozioni attive di tutte le attività su Hub Core.">
     <meta name="theme-color" content="#6366f1">
-    <link rel="canonical" href="{{ route('promo.hub-archive') }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica(route('promo.hub-archive')) }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hub Core">
     <meta property="og:title" content="Tutte le promozioni — Hub Core">
     <meta property="og:description" content="Le promozioni attive di tutte le attività su Hub Core, in un unico posto.">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
     <meta property="og:url" content="{{ route('promo.hub-archive') }}">
-    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tutte le promozioni — Hub Core">
     <meta name="twitter:image" content="{{ asset('images/og-hub-core.png') }}">

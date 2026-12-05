@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Prezzi — Hub Core</title>
     @include('layouts.partials.favicon')
     <meta name="description" content="Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.">
-    <link rel="canonical" href="{{ route('pricing.show') }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica(route('pricing.show')) }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Prezzi — Hub Core">
     <meta property="og:description" content="Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.">

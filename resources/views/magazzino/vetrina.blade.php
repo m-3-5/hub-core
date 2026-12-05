@@ -9,7 +9,7 @@
     ]))->all()];
 @endphp
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <title>Vetrina · {{ $t->name }}{{ $t->comune ? ' · '.$t->comune : '' }}</title>
     <meta name="description" content="I prodotti di {{ $t->name }}{{ $t->comune ? ' a '.$t->comune : '' }}: prezzi, foto e disponibilità.">

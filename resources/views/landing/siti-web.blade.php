@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,10 +13,10 @@
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $desc }}">
-    <link rel="canonical" href="{{ $url }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica($url) }}">
     <meta name="theme-color" content="#14142b">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta property="og:title" content="Siti web e app a {{ $city }} — preventivo gratuito">
     <meta property="og:description" content="{{ $desc }}">
     <meta property="og:url" content="{{ $url }}">

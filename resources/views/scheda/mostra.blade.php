@@ -6,7 +6,7 @@
     $campo = 'width:100%;min-height:52px;padding:12px 14px;border:1px solid #d9d9e3;border-radius:14px;font:inherit;font-size:16px;box-sizing:border-box;background:#fff';
 @endphp
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

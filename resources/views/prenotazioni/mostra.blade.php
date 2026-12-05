@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <title>Prenotazione n. {{ $p->id }} · {{ $t->name }}</title>
     <meta name="robots" content="noindex">

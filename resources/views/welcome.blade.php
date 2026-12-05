@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6366f1">
-    <title>Hub Core — La tua attività online, semplice</title>
-    <meta name="description" content="Promo, servizi, negozio, agenda, affitti e sito web in un'unica app. Per aziende, privati ed enti — provalo gratis, nessuna carta richiesta.">
-    <link rel="canonical" href="{{ url('/') }}">
+    <title>Hub Core — {{ __('La tua attività online, semplice') }}</title>
+    <meta name="description" content="{{ __('Promo, servizi, negozio, agenda, affitti e sito web in un\'unica app. Per aziende, privati ed enti — provalo gratis, nessuna carta richiesta.') }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica(url('/')) }}">
     <link rel="search" type="application/opensearchdescription+xml" title="Hub Core" href="{{ route('opensearch') }}">
     @include('layouts.partials.favicon')
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hub Core">
-    <meta property="og:title" content="Hub Core — Tutto per la tua attività, in un'unica app">
-    <meta property="og:description" content="Promo, servizi, negozio, agenda, affitti e sito web in un'unica app. Provalo gratis, nessuna carta richiesta.">
+    <meta property="og:title" content="Hub Core — {{ __('Tutto per la tua attività, in un\'unica app') }}">
+    <meta property="og:description" content="{{ __('Promo, servizi, negozio, agenda, affitti e sito web in un\'unica app. Provalo gratis, nessuna carta richiesta.') }}">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="{{ url('/') }}">
-    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Hub Core — Tutto per la tua attività, in un'unica app">
-    <meta name="twitter:description" content="Promo, servizi, negozio, agenda, affitti e sito web in un'unica app.">
+    <meta name="twitter:title" content="Hub Core — {{ __('Tutto per la tua attività, in un\'unica app') }}">
+    <meta name="twitter:description" content="{{ __('Promo, servizi, negozio, agenda, affitti e sito web in un\'unica app.') }}">
     <meta name="twitter:image" content="{{ asset('images/og-hub-core.png') }}">
     <style>
         :root { --accent: #6366f1; --accent2: #8b5cf6; --text: #12122b; --muted: #667085; --line: rgba(18,18,43,.09); }
@@ -150,28 +150,28 @@
     <p class="wl-flash wl-flash--ok">{{ session('success') }}</p>
 @endif
 @if (request('checkout') === 'success')
-    <p class="wl-flash wl-flash--ok">Pagamento ricevuto! Controlla la tua email per impostare la password e iniziare.</p>
+    <p class="wl-flash wl-flash--ok">{{ __('Pagamento ricevuto! Controlla la tua email per impostare la password e iniziare.') }}</p>
 @elseif (request('checkout') === 'cancelled')
-    <p class="wl-flash wl-flash--warn">Pagamento non completato — puoi registrarti di nuovo quando vuoi.</p>
+    <p class="wl-flash wl-flash--warn">{{ __('Pagamento non completato — puoi registrarti di nuovo quando vuoi.') }}</p>
 @endif
 
 <section class="wl-hero">
     <div class="wl-hero__in">
         <div>
-            <span class="wl-chip"><i>@include('layouts.partials.icon', ['name' => 'check', 'size' => 13])</i> Provala gratis, senza carta</span>
-            <h1>Tutto per la tua attività, <em>in un'unica app</em></h1>
-            <p class="lead">Promo, servizi, negozio, magazzino digitale, annunci e sito web. Per <strong>aziende</strong>, <strong>privati</strong> ed <strong>enti</strong> — semplice come le app del telefono.</p>
+            <span class="wl-chip"><i>@include('layouts.partials.icon', ['name' => 'check', 'size' => 13])</i> {{ __('Provala gratis, senza carta') }}</span>
+            <h1>{!! __('Tutto per la tua attività, <em>in un\'unica app</em>') !!}</h1>
+            <p class="lead">{!! __('Promo, servizi, negozio, magazzino digitale, annunci e sito web. Per <strong>aziende</strong>, <strong>privati</strong> ed <strong>enti</strong> — semplice come le app del telefono.') !!}</p>
             @error('registration')<p class="wl-err">{{ $message }}</p>@enderror
             @error('guest')<p class="wl-err">{{ $message }}</p>@enderror
             <div class="wl-btns">
-                <a class="wl-btn wl-btn--main" href="{{ route('site.start') }}">Sito web a 1 € @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 18])</a>
-                <a class="wl-btn" href="{{ route('app.index') }}">Apri l'app</a>
+                <a class="wl-btn wl-btn--main" href="{{ route('site.start') }}">{{ __('Sito web a 1 €') }} @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 18])</a>
+                <a class="wl-btn" href="{{ route('app.index') }}">{{ __('Apri l\'app') }}</a>
             </div>
             @include('layouts.partials.install-app')
             <ul class="wl-trust">
-                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) Annunci gratis</li>
-                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) Funziona da telefono</li>
-                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) Niente abbonamento</li>
+                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) {{ __('Annunci gratis') }}</li>
+                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) {{ __('Funziona da telefono') }}</li>
+                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) {{ __('Niente abbonamento') }}</li>
             </ul>
         </div>
 
@@ -179,24 +179,24 @@
             <div class="wl-phone">
                 <div class="wl-screen">
                     <div class="wl-screen__bar"><span>9:41</span><span>●●●</span></div>
-                    <div class="wl-app-top"><span class="wl-av">D</span><div><b>Demo Attività</b><small>Cosa vuoi fare oggi?</small></div></div>
+                    <div class="wl-app-top"><span class="wl-av">D</span><div><b>{{ __('Demo Attività') }}</b><small>{{ __('Cosa vuoi fare oggi?') }}</small></div></div>
                     <div class="wl-kpis">
-                        <div class="wl-kpi"><b>5</b><span>Promo</span></div>
-                        <div class="wl-kpi"><b>12</b><span>Offerte</span></div>
-                        <div class="wl-kpi"><b>3</b><span>Messaggi</span></div>
+                        <div class="wl-kpi"><b>5</b><span>{{ __('Promo') }}</span></div>
+                        <div class="wl-kpi"><b>12</b><span>{{ __('Offerte') }}</span></div>
+                        <div class="wl-kpi"><b>3</b><span>{{ __('Messaggi') }}</span></div>
                     </div>
                     <div class="wl-tiles">
-                        <div class="wl-tile"><span class="wl-ic" style="--c:#8b5cf6">@include('layouts.partials.icon', ['name' => 'promo', 'size' => 20])</span>Crea promo</div>
-                        <div class="wl-tile"><span class="wl-ic" style="--c:#ec4899">@include('layouts.partials.icon', ['name' => 'services', 'size' => 20])</span>Servizi</div>
-                        <div class="wl-tile"><span class="wl-ic" style="--c:#6366f1">@include('layouts.partials.icon', ['name' => 'products', 'size' => 20])</span>Prodotti</div>
-                        <div class="wl-tile"><span class="wl-ic" style="--c:#f59e0b">@include('layouts.partials.icon', ['name' => 'classifieds', 'size' => 20])</span>Annunci</div>
-                        <div class="wl-tile wl-tile--wide"><span class="wl-ic" style="--c:#0f766e">@include('layouts.partials.icon', ['name' => 'archive', 'size' => 20])</span><span>Magazzino<small>Ti trovano su piramide35.com</small></span></div>
+                        <div class="wl-tile"><span class="wl-ic" style="--c:#8b5cf6">@include('layouts.partials.icon', ['name' => 'promo', 'size' => 20])</span>{{ __('Crea promo') }}</div>
+                        <div class="wl-tile"><span class="wl-ic" style="--c:#ec4899">@include('layouts.partials.icon', ['name' => 'services', 'size' => 20])</span>{{ __('Servizi') }}</div>
+                        <div class="wl-tile"><span class="wl-ic" style="--c:#6366f1">@include('layouts.partials.icon', ['name' => 'products', 'size' => 20])</span>{{ __('Prodotti') }}</div>
+                        <div class="wl-tile"><span class="wl-ic" style="--c:#f59e0b">@include('layouts.partials.icon', ['name' => 'classifieds', 'size' => 20])</span>{{ __('Annunci') }}</div>
+                        <div class="wl-tile wl-tile--wide"><span class="wl-ic" style="--c:#0f766e">@include('layouts.partials.icon', ['name' => 'archive', 'size' => 20])</span><span>{{ __('Magazzino') }}<small>{{ __('Ti trovano su piramide35.com') }}</small></span></div>
                     </div>
                     <div class="wl-tabs">
-                        <span class="on">@include('layouts.partials.icon', ['name' => 'home', 'size' => 20])Home</span>
-                        <span>@include('layouts.partials.icon', ['name' => 'promo', 'size' => 20])Promo</span>
-                        <span>@include('layouts.partials.icon', ['name' => 'services', 'size' => 20])Servizi</span>
-                        <span>@include('layouts.partials.icon', ['name' => 'messages', 'size' => 20])Messaggi</span>
+                        <span class="on">@include('layouts.partials.icon', ['name' => 'home', 'size' => 20]){{ __('Home') }}</span>
+                        <span>@include('layouts.partials.icon', ['name' => 'promo', 'size' => 20]){{ __('Promo') }}</span>
+                        <span>@include('layouts.partials.icon', ['name' => 'services', 'size' => 20]){{ __('Servizi') }}</span>
+                        <span>@include('layouts.partials.icon', ['name' => 'messages', 'size' => 20]){{ __('Messaggi') }}</span>
                     </div>
                 </div>
             </div>
@@ -205,8 +205,8 @@
 </section>
 
 <section class="wl-sec" id="funzioni">
-    <h2>Tutto sotto mano</h2>
-    <p>Tocca una voce per iniziare: ogni attività vede solo ciò che le serve.</p>
+    <h2>{{ __('Tutto sotto mano') }}</h2>
+    <p>{{ __('Tocca una voce per iniziare: ogni attività vede solo ciò che le serve.') }}</p>
     <div class="wl-mods">
         @foreach ($slides as $i => $slide)
             <a class="wl-mod" href="{{ $slide['cta_url'] }}">
@@ -223,11 +223,11 @@
     <div class="wl-mag">
         <span class="wl-ic" style="--c:#0f766e">@include('layouts.partials.icon', ['name' => 'archive', 'size' => 26])</span>
         <div>
-            <h2>Crea il tuo magazzino digitale</h2>
-            <p>Carichi i prodotti dal telefono, anche col codice a barre. Chi cerca qualcosa nel tuo paese su <a href="https://piramide35.com/app/cerca" target="_blank" rel="noopener">piramide35.com</a> ti trova, lo mette nei desideri e lo prenota. Tu rispondi dall'app.</p>
+            <h2>{{ __('Crea il tuo magazzino digitale') }}</h2>
+            <p>{!! __('Carichi i prodotti dal telefono, anche col codice a barre. Chi cerca qualcosa nel tuo paese su :link ti trova, lo mette nei desideri e lo prenota. Tu rispondi dall\'app.', ['link' => '<a href="https://piramide35.com/app/cerca" target="_blank" rel="noopener">piramide35.com</a>']) !!}</p>
             <div class="wl-btns">
-                <a class="wl-btn wl-btn--main" href="{{ route('registration.create') }}">Crea il magazzino @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 18])</a>
-                <a class="wl-btn" href="{{ route('magazzino.guida') }}">Come funziona</a>
+                <a class="wl-btn wl-btn--main" href="{{ route('registration.create') }}">{{ __('Crea il magazzino') }} @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 18])</a>
+                <a class="wl-btn" href="{{ route('magazzino.guida') }}">{{ __('Come funziona') }}</a>
             </div>
         </div>
     </div>
@@ -236,8 +236,8 @@
 @if ($livePromos->isNotEmpty())
 <section class="wl-sec">
     <div class="wl-head">
-        <h2>Promozioni attive adesso</h2>
-        <a class="wl-more" href="{{ route('promo.hub-archive') }}">Vedi tutte @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 16])</a>
+        <h2>{{ __('Promozioni attive adesso') }}</h2>
+        <a class="wl-more" href="{{ route('promo.hub-archive') }}">{{ __('Vedi tutte') }} @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 16])</a>
     </div>
     <div class="wl-cards">
         @foreach ($livePromos as $promo)
@@ -253,8 +253,8 @@
 @if ($liveAds->isNotEmpty())
 <section class="wl-sec">
     <div class="wl-head">
-        <h2>Ultimi annunci</h2>
-        <a class="wl-more" href="{{ route('classifieds.board') }}">Vedi tutti @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 16])</a>
+        <h2>{{ __('Ultimi annunci') }}</h2>
+        <a class="wl-more" href="{{ route('classifieds.board') }}">{{ __('Vedi tutti') }} @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 16])</a>
     </div>
     <div class="wl-cards">
         @foreach ($liveAds as $ad)
@@ -275,27 +275,27 @@
 @endif
 
 <section class="wl-sec">
-    <h2>Come funziona</h2>
-    <p>Tre passi, dal telefono.</p>
+    <h2>{{ __('Come funziona') }}</h2>
+    <p>{{ __('Tre passi, dal telefono.') }}</p>
     <div class="wl-steps">
-        <div class="wl-step"><i>1</i><div><h3>Scegli cosa ti serve</h3><p>Promo, servizi, negozio, magazzino o annunci: attivi solo ciò che usi.</p></div></div>
-        <div class="wl-step"><i>2</i><div><h3>Provalo gratis</h3><p>Demo completa da subito, nessuna carta per cominciare.</p></div></div>
-        <div class="wl-step"><i>3</i><div><h3>Vai online</h3><p>Promo e servizi compaiono subito sul tuo sito, senza toccare codice.</p></div></div>
+        <div class="wl-step"><i>1</i><div><h3>{{ __('Scegli cosa ti serve') }}</h3><p>{{ __('Promo, servizi, negozio, magazzino o annunci: attivi solo ciò che usi.') }}</p></div></div>
+        <div class="wl-step"><i>2</i><div><h3>{{ __('Provalo gratis') }}</h3><p>{{ __('Demo completa da subito, nessuna carta per cominciare.') }}</p></div></div>
+        <div class="wl-step"><i>3</i><div><h3>{{ __('Vai online') }}</h3><p>{{ __('Promo e servizi compaiono subito sul tuo sito, senza toccare codice.') }}</p></div></div>
     </div>
 </section>
 
 <section class="wl-sec">
-    <h2>Prezzi semplici</h2>
-    <p>Paghi solo quello che pubblichi, col credito: 15 € in regalo per iniziare.</p>
+    <h2>{{ __('Prezzi semplici') }}</h2>
+    <p>{{ __('Paghi solo quello che pubblichi, col credito: 15 € in regalo per iniziare.') }}</p>
     <div class="wl-price">
-        <div class="wl-plan"><b>Annunci</b><strong>Gratis</strong> <small>per tutti</small></div>
-        <div class="wl-plan wl-plan--hot"><b>Promo, prodotti, servizi</b><strong>1 €</strong> <small>l'uno · meno se pubblichi di più</small></div>
-        <div class="wl-plan"><b>Sito web</b><strong>1 €</strong> <small>con {{ (int) config('services.hub_billing.pay_per_use.included_with_site', 3) }} promo, prodotti e servizi inclusi</small></div>
+        <div class="wl-plan"><b>{{ __('Annunci') }}</b><strong>{{ __('Gratis') }}</strong> <small>{{ __('per tutti') }}</small></div>
+        <div class="wl-plan wl-plan--hot"><b>{{ __('Promo, prodotti, servizi') }}</b><strong>1 €</strong> <small>{{ __('l\'uno · meno se pubblichi di più') }}</small></div>
+        <div class="wl-plan"><b>{{ __('Sito web') }}</b><strong>1 €</strong> <small>{{ __('con :n promo, prodotti e servizi inclusi', ['n' => (int) config('services.hub_billing.pay_per_use.included_with_site', 3)]) }}</small></div>
     </div>
 </section>
 
 
-@include('layouts.partials.share-bar', ['shareTitle' => 'Hub Core — piattaforma multiservizi per aziende e privati', 'shareUrl' => route('welcome'), 'shareSection' => true, 'shareLabel' => 'Condividi Hub Core'])
+@include('layouts.partials.share-bar', ['shareTitle' => 'Hub Core — '.__('piattaforma multiservizi per aziende e privati'), 'shareUrl' => \App\Support\Lingua::canonica(route('welcome')), 'shareSection' => true, 'shareLabel' => __('Condividi Hub Core')])
 
 @include('layouts.partials.app-footer')
 
