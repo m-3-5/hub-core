@@ -12,6 +12,9 @@
     .qs { max-width: 560px; margin: 0 auto; padding: 18px 18px 140px; }
     .qs-brand { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--c-dark); font-size: 1rem; min-height: 40px; }
     .qs-brand a { color: inherit; text-decoration: none; }
+    .qs-lang { display: flex; gap: 4px; }
+    .qs-lang a { min-width: 40px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--muted); font-size: .85rem; font-weight: 800; text-decoration: none; }
+    .qs-lang a[aria-current] { background: var(--c-soft); color: var(--c-dark); }
     .qs-gift { display: inline-flex; gap: 6px; align-items: center; background: #fff4d6; color: #8a5a00; font-weight: 800; font-size: .95rem; padding: 8px 14px; border-radius: 99px; margin-top: 14px; }
     .qs h1 { font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.12; letter-spacing: -.02em; margin: 12px 0 8px; text-wrap: balance; }
     .qs-sub { color: var(--muted); margin: 0 0 18px; }

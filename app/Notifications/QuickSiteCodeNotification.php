@@ -20,12 +20,12 @@ class QuickSiteCodeNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Il tuo codice: '.$this->code)
-            ->greeting('Ecco il tuo codice')
-            ->line('Per mettere online il sito di **'.$this->siteName.'** scrivi questo codice nella pagina che hai aperto:')
+            ->subject(__('Il tuo codice: :codice', ['codice' => $this->code]))
+            ->greeting(__('Ecco il tuo codice'))
+            ->line(__('Per mettere online il sito di **:nome** scrivi questo codice nella pagina che hai aperto:', ['nome' => $this->siteName]))
             ->line('# '.$this->code)
-            ->line('Vale 30 minuti. Se non sei stato tu, ignora questa email.')
-            ->line('Serve aiuto? Scrivici su WhatsApp al 348 756 4418.')
-            ->salutation('A presto, inm35.it');
+            ->line(__('Vale 30 minuti. Se non sei stato tu, ignora questa email.'))
+            ->line(__('Serve aiuto? Scrivici su WhatsApp al :numero.', ['numero' => '348 756 4418']))
+            ->salutation(__('A presto, inm35.it'));
     }
 }

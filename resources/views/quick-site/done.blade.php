@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <title>Il tuo sito è online! | inm35.it</title>
+    <title>{{ __('Il tuo sito è online!') }} | inm35.it</title>
     @include('quick-site._head')
     <style>
         .dn { text-align: center; }
@@ -17,34 +17,34 @@
     <div class="qs-brand"><a href="{{ route('welcome') }}">inm35.it</a></div>
 
     <div class="dn-party" aria-hidden="true">🎉</div>
-    <h1>Il tuo sito è online!</h1>
-    <p class="qs-sub">Mandalo ai tuoi clienti.</p>
+    <h1>{{ __('Il tuo sito è online!') }}</h1>
+    <p class="qs-sub">{{ __('Mandalo ai tuoi clienti.') }}</p>
 
     <a class="dn-link" href="{{ $url }}" target="_blank" rel="noopener" id="dn-url">{{ $url }}</a>
 
     <div class="dn-btns">
-        <a class="qs-btn" href="{{ $url }}" target="_blank" rel="noopener">👀 Apri il mio sito</a>
-        <a class="qs-btn qs-btn--wa" href="https://wa.me/?text={{ rawurlencode('Guarda il sito di '.$tenant->name.': '.$url) }}" target="_blank" rel="noopener">📲 Condividi su WhatsApp</a>
-        <button class="qs-btn qs-btn--light" type="button" id="dn-copy">📋 Copia il link</button>
+        <a class="qs-btn" href="{{ $url }}" target="_blank" rel="noopener">👀 {{ __('Apri il mio sito') }}</a>
+        <a class="qs-btn qs-btn--wa" href="https://wa.me/?text={{ rawurlencode(__('Guarda il sito di :nome: :url', ['nome' => $tenant->name, 'url' => $url])) }}" target="_blank" rel="noopener">📲 {{ __('Condividi su WhatsApp') }}</a>
+        <button class="qs-btn qs-btn--light" type="button" id="dn-copy" data-done="✅ {{ __('Link copiato') }}" data-ask="{{ __('Copia il link:') }}">📋 {{ __('Copia il link') }}</button>
     </div>
 
     <div class="dn-info">
         @if ($credit !== null)
-            <div>🎁 Ti restano <b>{{ number_format($credit / 100, 2, ',', '.') }} €</b> di credito in regalo.</div>
+            <div>🎁 {!! __('Ti restano :euro di credito in regalo.', ['euro' => '<b>'.number_format($credit / 100, 2, ',', '.').' €</b>']) !!}</div>
         @endif
-        <div>✉️ Ti abbiamo mandato per email il link per cambiare il sito quando vuoi.</div>
+        <div>✉️ {{ __('Ti abbiamo mandato per email il link per cambiare il sito quando vuoi.') }}</div>
     </div>
 
-    <a class="qs-help" href="https://wa.me/{{ \App\Http\Controllers\QuickSiteController::WHATSAPP }}?text={{ rawurlencode('Ciao, ho appena creato il sito di '.$tenant->name.' e vorrei una mano') }}" target="_blank" rel="noopener">💬 Ti aiutiamo noi: {{ \App\Http\Controllers\QuickSiteController::WHATSAPP_LABEL }}</a>
+    <a class="qs-help" href="https://wa.me/{{ \App\Http\Controllers\QuickSiteController::WHATSAPP }}?text={{ rawurlencode(__('Ciao, ho appena creato il sito di :nome e vorrei una mano', ['nome' => $tenant->name])) }}" target="_blank" rel="noopener">💬 {{ __('Ti aiutiamo noi: :numero', ['numero' => \App\Http\Controllers\QuickSiteController::WHATSAPP_LABEL]) }}</a>
 
-    <a class="dn-app" href="{{ route('app.home', $tenant) }}">Vai alla tua app →</a>
+    <a class="dn-app" href="{{ route('app.home', $tenant) }}">{{ __('Vai alla tua app') }} →</a>
 </main>
 
 <script>
     document.getElementById('dn-copy').addEventListener('click', async function () {
         const url = document.getElementById('dn-url').textContent.trim();
-        try { await navigator.clipboard.writeText(url); this.textContent = '✅ Link copiato'; }
-        catch (e) { window.prompt('Copia il link:', url); }
+        try { await navigator.clipboard.writeText(url); this.textContent = this.dataset.done; }
+        catch (e) { window.prompt(this.dataset.ask, url); }
     });
 </script>
 </body>

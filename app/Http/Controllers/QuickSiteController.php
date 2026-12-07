@@ -42,10 +42,13 @@ class QuickSiteController extends Controller
 
     private const CODE_TRIES = 5;
 
-    /** Manifesti e volantini: locandina-senise, volantino-rossano… */
+    /**
+     * Manifesti, volantini e campagne a pagamento: locandina-senise, volantino-rossano, facebook-gennaio,
+     * google-siti, instagram-…, campagna-…. Il ref dice da dove arriva ognuno (settings.source).
+     */
     public static function isPosterRef(?string $ref): bool
     {
-        return $ref !== null && (bool) preg_match('/^(locandina|volantino)-[a-z0-9_-]+$/', $ref);
+        return $ref !== null && (bool) preg_match('/^(locandina|volantino|facebook|instagram|google|campagna)-[a-z0-9_-]+$/', $ref);
     }
 
     /** Schermata 1 (o 2 se l'ospite ha già un'anteprima). Chiamata da SiteStartController per i ref dei manifesti. */
@@ -73,10 +76,10 @@ class QuickSiteController extends Controller
             'comune' => ['nullable', 'string', 'max:80'],
             'phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+()\s.\-]{6,30}$/'],
         ], [
-            'name.required' => 'Scrivi il nome della tua attività.',
-            'description.required' => 'Scrivi in due righe cosa fai.',
-            'description.min' => 'Scrivi qualche parola in più (almeno 10 lettere).',
-            'phone.regex' => 'Controlla il numero di telefono: usa solo cifre.',
+            'name.required' => __('Scrivi il nome della tua attività.'),
+            'description.required' => __('Scrivi in due righe cosa fai.'),
+            'description.min' => __('Scrivi qualche parola in più (almeno 10 lettere).'),
+            'phone.regex' => __('Controlla il numero di telefono: usa solo cifre.'),
         ]);
 
         if (function_exists('set_time_limit')) {
@@ -92,13 +95,13 @@ class QuickSiteController extends Controller
 
         $tenant = $this->guestTenant($request);
         if ($tenant && SiteGuard::locked($tenant)) {
-            return back()->withInput()->withErrors(['description' => 'Per oggi non posso scrivere altri siti: scrivici su WhatsApp e ti aiutiamo noi.']);
+            return back()->withInput()->withErrors(['description' => __('Per oggi non posso scrivere altri siti: scrivici su WhatsApp e ti aiutiamo noi.')]);
         }
 
         // Prima i testi (con un'attività non ancora salvata): se l'IA non risponde non resta niente nel database.
         $copy = $writer->write($tenant ? $tenant->fill(['name' => $name]) : new Tenant(['name' => $name, 'type' => 'azienda']), $description, $comune);
         if (! $copy) {
-            return back()->withInput()->withErrors(['description' => 'L\'IA non risponde in questo momento: riprova tra un minuto.']);
+            return back()->withInput()->withErrors(['description' => __('L\'IA non risponde in questo momento: riprova tra un minuto.')]);
         }
 
         $tenant = $tenant
@@ -120,7 +123,7 @@ class QuickSiteController extends Controller
                 SiteGuard::refused($tenant, $check['reason']);
             }
 
-            return back()->withInput()->withErrors(['description' => $check['unavailable'] ? $check['reason'] : 'Non posso creare questo sito: '.$check['reason']]);
+            return back()->withInput()->withErrors(['description' => $check['unavailable'] ? $check['reason'] : __('Non posso creare questo sito: :motivo', ['motivo' => $check['reason']])]);
         }
 
         $hero = null;
@@ -161,12 +164,12 @@ class QuickSiteController extends Controller
         abort_unless($tenant?->generatedSite, 404);
 
         $request->validate(['email' => ['required', 'email', 'max:190']], [
-            'email.required' => 'Scrivi la tua email.',
-            'email.email' => 'Controlla l\'email: sembra scritta male.',
+            'email.required' => __('Scrivi la tua email.'),
+            'email.email' => __('Controlla l\'email: sembra scritta male.'),
         ]);
         $contact = GuestAccount::parseContact((string) $request->input('email'));
         if (! $contact || $contact[0] !== 'email') {
-            return back()->withInput()->withErrors(['email' => 'Controlla l\'email: sembra scritta male.']);
+            return back()->withInput()->withErrors(['email' => __('Controlla l\'email: sembra scritta male.')]);
         }
 
         $code = (string) random_int(100000, 999999);
@@ -176,12 +179,12 @@ class QuickSiteController extends Controller
         } catch (\Throwable $e) {
             report($e);
 
-            return back()->withInput()->withErrors(['email' => 'Non riesco a mandare l\'email a questo indirizzo: controlla che sia scritto bene.']);
+            return back()->withInput()->withErrors(['email' => __('Non riesco a mandare l\'email a questo indirizzo: controlla che sia scritto bene.')]);
         }
 
         Cache::put($this->codeKey($request->user()), ['email' => $contact[1], 'hash' => Hash::make($code), 'tries' => 0], now()->addMinutes(self::CODE_MINUTES));
 
-        return redirect()->route('quick-site.preview', ['passo' => 'codice'])->with('success', 'Ti abbiamo scritto il codice: guarda nella posta.');
+        return redirect()->route('quick-site.preview', ['passo' => 'codice'])->with('success', __('Ti abbiamo scritto il codice: guarda nella posta.'));
     }
 
     /** Codice giusto: l'email è sua. Diventa titolare e il sito va online da solo. */
@@ -196,7 +199,7 @@ class QuickSiteController extends Controller
         $back = redirect()->route('quick-site.preview', ['passo' => 'codice']);
 
         if (! $pending) {
-            return redirect()->route('quick-site.preview')->withErrors(['email' => 'Il codice è scaduto: scrivi di nuovo la tua email.']);
+            return redirect()->route('quick-site.preview')->withErrors(['email' => __('Il codice è scaduto: scrivi di nuovo la tua email.')]);
         }
 
         $code = preg_replace('/\D/', '', (string) $request->input('code'));
@@ -205,11 +208,11 @@ class QuickSiteController extends Controller
             if ($pending['tries'] >= self::CODE_TRIES) {
                 Cache::forget($key);
 
-                return redirect()->route('quick-site.preview')->withErrors(['email' => 'Troppi codici sbagliati: scrivi di nuovo la tua email e ne mandiamo uno nuovo.']);
+                return redirect()->route('quick-site.preview')->withErrors(['email' => __('Troppi codici sbagliati: scrivi di nuovo la tua email e ne mandiamo uno nuovo.')]);
             }
             Cache::put($key, $pending, now()->addMinutes(self::CODE_MINUTES));
 
-            return $back->withErrors(['code' => 'Codice sbagliato: controlla le 6 cifre nella email.']);
+            return $back->withErrors(['code' => __('Codice sbagliato: controlla le 6 cifre nella email.')]);
         }
 
         Cache::forget($key);
@@ -263,7 +266,7 @@ class QuickSiteController extends Controller
                 $site->update(['status' => 'awaiting_card', 'published_at' => null]);
 
                 return PendingPublication::redirect($tenant, PayPerUse::SITE, $site->id)
-                    ->with('success', 'Fatto, sei registrato! Il regalo di benvenuto l\'hai già avuto: ricarica il credito e il sito va online da solo.');
+                    ->with('success', __('Fatto, sei registrato! Il regalo di benvenuto l\'hai già avuto: ricarica il credito e il sito va online da solo.'));
             }
 
             $site->update(['status' => 'published', 'published_at' => now()]);

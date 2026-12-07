@@ -177,7 +177,7 @@ Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 - og:image e favicon vengono dal sito, mai da Hub Core.
 
 **Percorso veloce dal QR dei manifesti (Max 07/12/2026)** — `QuickSiteController`, viste `resources/views/quick-site/`, test `QuickSiteTest`:
-- Si attiva solo con `/crea-sito?ref=locandina-…` o `?ref=volantino-…` (`QuickSiteController::isPosterRef`). Gli altri `ref` (es. `piramide35`) vanno alla registrazione a passi come prima. Chi è già registrato con un'attività va dritto al suo sito.
+- Si attiva solo con `/crea-sito?ref=` che comincia con `locandina-`, `volantino-`, `facebook-`, `instagram-`, `google-` o `campagna-` (`QuickSiteController::isPosterRef`), es. `?ref=facebook-gennaio`. In 3 lingue (it/en/fr, tasti IT · EN · FR in alto, oppure `&lingua=en` nel link della campagna); l'email del codice parte nella lingua della pagina. Gli altri `ref` (es. `piramide35`) vanno alla registrazione a passi come prima. Chi è già registrato con un'attività va dritto al suo sito.
 - **1 · Cosa fai** (nome, due righe, paese e telefono facoltativi) → `POST /sito-veloce`: l'IA scrive i testi (`SiteCopyWriter`), `SiteGuard` li controlla (se non risponde non si va avanti), figura pronta (`SiteArtLibrary`), salvato come anteprima `draft`. Prima scrive l'IA, poi nasce l'ospite: se l'IA non risponde non resta niente nel database.
 - L'ospite è un'attività `azienda` con utente `@guest.hub-core.local` e `settings.quick_site` (descrizione e paese). **Comune e `cosa_facciamo` si scrivono nell'attività solo dopo la registrazione**, così gli ospiti non finiscono nella ricerca del comune.
 - **2 · Anteprima** `/sito-veloce/anteprima`: il sito vero in un iframe, tasto fisso «Pubblicalo gratis: registrati» con sotto «costa 1 €, lo paghi con i 15 € in regalo».

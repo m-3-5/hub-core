@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <title>Ecco il tuo sito | inm35.it</title>
+    <title>{{ __('Ecco il tuo sito') }} | inm35.it</title>
     @include('quick-site._head')
     @php
         $codeStep = request('passo') === 'codice' && $codeEmail;
@@ -30,19 +30,19 @@
 <body class="{{ $open ? 'open' : '' }}">
 
 <div class="pv-top">
-    <span>👀 Ecco il tuo sito!</span>
-    <a href="{{ route('site.start', ['ref' => $ref, 'riscrivi' => 1]) }}">✏️ Riscrivi</a>
+    <span>👀 {{ __('Ecco il tuo sito!') }}</span>
+    <a href="{{ route('site.start', ['ref' => $ref, 'riscrivi' => 1]) }}">✏️ {{ __('Riscrivi') }}</a>
 </div>
 
-<iframe class="pv-frame" src="{{ route('site.public.show', $tenant) }}" title="Anteprima del sito di {{ $tenant->name }}"></iframe>
+<iframe class="pv-frame" src="{{ route('site.public.show', $tenant) }}" title="{{ __('Anteprima del sito di :nome', ['nome' => $tenant->name]) }}"></iframe>
 
 <div class="qs-bar pv-bar">
-    <button class="qs-btn" type="button" id="pv-open">🚀 Pubblicalo gratis: registrati</button>
-    <small>Il sito costa 1 €: lo paghi con i 15 € che ti regaliamo. Niente carta, niente abbonamento.</small>
+    <button class="qs-btn" type="button" id="pv-open">🚀 {{ __('Pubblicalo gratis: registrati') }}</button>
+    <small>{{ __('Il sito costa 1 €: lo paghi con i 15 € che ti regaliamo. Niente carta, niente abbonamento.') }}</small>
 </div>
 
 <div class="sheet-bg" id="pv-bg"></div>
-<section class="sheet" aria-label="Registrati per pubblicare">
+<section class="sheet" aria-label="{{ __('Registrati per pubblicare') }}">
     <div>
         <div class="sheet-grip"></div>
 
@@ -54,38 +54,38 @@
         @endif
 
         @if ($codeStep)
-            <h2>Scrivi il codice</h2>
-            <p class="lead">L'abbiamo mandato a <b>{{ $codeEmail }}</b></p>
+            <h2>{{ __('Scrivi il codice') }}</h2>
+            <p class="lead">{!! __('L\'abbiamo mandato a :email', ['email' => '<b>'.e($codeEmail).'</b>']) !!}</p>
             <form method="POST" action="{{ route('quick-site.confirm') }}">
                 @csrf
                 <label class="qs-field">
-                    <input class="code" name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" placeholder="······" autofocus aria-label="Codice di 6 cifre">
+                    <input class="code" name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" placeholder="······" autofocus aria-label="{{ __('Codice di 6 cifre') }}">
                 </label>
-                <button class="qs-btn" type="submit">🚀 Pubblica il mio sito</button>
+                <button class="qs-btn" type="submit">🚀 {{ __('Pubblica il mio sito') }}</button>
             </form>
-            <p class="qs-note">Non è arrivato? Guarda anche nella posta indesiderata.</p>
-            <a class="sheet-close" href="{{ route('quick-site.preview') }}" style="text-align:center;text-decoration:none">Cambia email</a>
+            <p class="qs-note">{{ __('Non è arrivato? Guarda anche nella posta indesiderata.') }}</p>
+            <a class="sheet-close" href="{{ route('quick-site.preview') }}" style="text-align:center;text-decoration:none">{{ __('Cambia email') }}</a>
         @else
-            <h2>Ultimo passo</h2>
-            <p class="lead">Registrati e il tuo sito va online subito.</p>
+            <h2>{{ __('Ultimo passo') }}</h2>
+            <p class="lead">{{ __('Registrati e il tuo sito va online subito.') }}</p>
 
             @if ($googleEnabled)
-                @include('layouts.partials.google-button', ['googleParams' => ['ref' => $ref], 'googleLabel' => 'Continua con Google'])
+                @include('layouts.partials.google-button', ['googleParams' => ['ref' => $ref], 'googleLabel' => __('Continua con Google')])
             @endif
 
             <form method="POST" action="{{ route('quick-site.code') }}">
                 @csrf
                 <label class="qs-field">
-                    <b>La tua email</b>
+                    <b>{{ __('La tua email') }}</b>
                     <input name="email" type="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" value="{{ old('email', $codeEmail) }}">
                 </label>
-                <button class="qs-btn" type="submit">Mandami il codice</button>
+                <button class="qs-btn" type="submit">{{ __('Mandami il codice') }}</button>
             </form>
-            <p class="qs-note">Ti arriva un codice di 6 cifre: niente password da ricordare.</p>
-            <button class="sheet-close" type="button" id="pv-close">Torna al sito</button>
+            <p class="qs-note">{{ __('Ti arriva un codice di 6 cifre: niente password da ricordare.') }}</p>
+            <button class="sheet-close" type="button" id="pv-close">{{ __('Torna al sito') }}</button>
         @endif
 
-        <a class="qs-help" href="https://wa.me/{{ \App\Http\Controllers\QuickSiteController::WHATSAPP }}?text={{ rawurlencode('Ciao, vorrei aiuto per pubblicare il mio sito') }}" target="_blank" rel="noopener">💬 Ti aiutiamo noi: {{ \App\Http\Controllers\QuickSiteController::WHATSAPP_LABEL }}</a>
+        <a class="qs-help" href="https://wa.me/{{ \App\Http\Controllers\QuickSiteController::WHATSAPP }}?text={{ rawurlencode(__('Ciao, vorrei aiuto per pubblicare il mio sito')) }}" target="_blank" rel="noopener">💬 {{ __('Ti aiutiamo noi: :numero', ['numero' => \App\Http\Controllers\QuickSiteController::WHATSAPP_LABEL]) }}</a>
     </div>
 </section>
 

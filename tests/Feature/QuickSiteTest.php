@@ -63,6 +63,20 @@ class QuickSiteTest extends TestCase
         $this->get('/crea-sito?ref=piramide35')->assertOk()->assertSee('Il tuo sito, scritto dall', false);
     }
 
+    public function test_facebook_and_google_campaigns_use_the_quick_path_in_three_languages(): void
+    {
+        $this->get('/crea-sito?ref=facebook-gennaio&lingua=en')->assertOk()
+            ->assertSee('Your website in a few minutes')->assertSee('We give you €15')->assertSee('value="facebook-gennaio"', false);
+        $this->get('/crea-sito?ref=google-siti&lingua=fr')->assertOk()
+            ->assertSee('Votre site web en quelques minutes')->assertSee('Créer mon site');
+        $this->get('/crea-sito?ref=campagna-prova&lingua=it')->assertOk()->assertSee('Il tuo sito web in pochi minuti');
+
+        $this->fakeGemini();
+        $this->post(route('quick-site.create'), ['ref' => 'facebook-gennaio', 'name' => 'Bar Prova', 'description' => 'Colazioni, aperitivi e panini tutto il giorno.']);
+        $this->assertSame('facebook-gennaio', Tenant::where('name', 'Bar Prova')->sole()->settings['source']);
+        $this->get(route('quick-site.preview').'?lingua=en')->assertOk()->assertSee('Publish it for free: sign up');
+    }
+
     public function test_the_site_is_created_as_a_guest_and_shown_before_registering(): void
     {
         $tenant = $this->createSite();
