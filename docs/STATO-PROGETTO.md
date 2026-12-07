@@ -242,3 +242,11 @@ Il cittadino chiede «c'è questo a Senise?» (da piramide35.com «Il tuo paese�
 - Ricerca nel comune: solo prodotti `trovabile`; ogni ricerca vera che trova un prodotto va in `prodotti_cercati` → «Vi hanno cercato X volte» (30 giorni) e «I più cercati».
 - Vetrina pubblica `/vetrina/{slug}` (JSON-LD Product): solo se Premium o accesa da Max (tasto «Max: accendi la vetrina» nel magazzino, `settings.vetrina`). Prezzi approvati: memoria `magazzini-digitali-prezzi`.
 - Pubblicare: deploy + `migrate --force` (migrazione `2026_12_04_000002_magazzino`) + `optimize:clear` + `route:cache`.
+
+## Percorso veloce dal QR dei manifesti di Senise (07/12/2026), su `master`, NON ancora online
+
+- Per i manifesti di gennaio (70x100 e 140x200, «Ti regaliamo 15 €»): il QR `https://inm35.it/crea-sito?ref=locandina-senise` apre 4 schermate: **Cosa fai → anteprima del sito (senza registrarsi) → Google o email + codice di 6 cifre → «Il tuo sito è online!»** con link, Condividi su WhatsApp e assistenza WhatsApp 348 756 4418. Prima erano circa 18 schermate, con email, password e sito visto solo alla fine.
+- Vale per ogni `ref=locandina-*` e `volantino-*`; il `ref` resta nell'attività (`settings.source`).
+- Provato in locale su hub-core.test dall'inizio alla pubblicazione (07/12): sito online, credito 15 → 14 €, `source = locandina-senise`. Foto da telefono in `storage/app/campagna/percorso-qr/`. In locale «Continua con Google» non compare (chiavi Google solo in produzione); il percorso Google è coperto dai test.
+- Dettagli tecnici: `docs/FUNZIONI-INM35.md`, sezione «Percorso veloce dal QR dei manifesti».
+- **Deploy:** nessuna migrazione; servono `git pull` e `php artisan route:cache` e `view:cache`. Prima di stampare: provarlo dal telefono su inm35.it, con Google e con l'email.

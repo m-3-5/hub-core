@@ -176,6 +176,15 @@ Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 - le novità di Facebook hanno la loro sezione;
 - og:image e favicon vengono dal sito, mai da Hub Core.
 
+**Percorso veloce dal QR dei manifesti (Max 07/12/2026)** — `QuickSiteController`, viste `resources/views/quick-site/`, test `QuickSiteTest`:
+- Si attiva solo con `/crea-sito?ref=locandina-…` o `?ref=volantino-…` (`QuickSiteController::isPosterRef`). Gli altri `ref` (es. `piramide35`) vanno alla registrazione a passi come prima. Chi è già registrato con un'attività va dritto al suo sito.
+- **1 · Cosa fai** (nome, due righe, paese e telefono facoltativi) → `POST /sito-veloce`: l'IA scrive i testi (`SiteCopyWriter`), `SiteGuard` li controlla (se non risponde non si va avanti), figura pronta (`SiteArtLibrary`), salvato come anteprima `draft`. Prima scrive l'IA, poi nasce l'ospite: se l'IA non risponde non resta niente nel database.
+- L'ospite è un'attività `azienda` con utente `@guest.hub-core.local` e `settings.quick_site` (descrizione e paese). **Comune e `cosa_facciamo` si scrivono nell'attività solo dopo la registrazione**, così gli ospiti non finiscono nella ricerca del comune.
+- **2 · Anteprima** `/sito-veloce/anteprima`: il sito vero in un iframe, tasto fisso «Pubblicalo gratis: registrati» con sotto «costa 1 €, lo paghi con i 15 € in regalo».
+- **3 · Registrazione**: «Continua con Google» (passa da `GoogleLoginController::claimGuest` → `GuestClaimController::afterClaim`, che vede `guest_claim.site`) oppure email + **codice di 6 cifre** (`QuickSiteCodeNotification`, 30 minuti, 5 tentativi, nessuna password). Se l'email ha già un account, l'attività passa a quell'account.
+- **4 · Online**: `QuickSiteController::publish` scala 1 € (`PayPerUse::charge`, il regalo di 15 € arriva qui). Se il titolare ha già avuto il regalo con un'altra attività: pagina del credito e il sito va online da solo dopo la ricarica. Parte l'email con il link segreto per modificarlo. Pagina `/sito-veloce/fatto`: link, Apri, Condividi su WhatsApp, Copia, credito rimasto, WhatsApp assistenza 348 756 4418.
+- Il `ref` resta in `tenants.settings.source`: si contano gli arrivi per manifesto.
+
 ## Aiuto ai clienti
 
 - Max risponde con l'aiuto dell'IA. Nelle guide si scrive: «ti rispondiamo noi, con l'aiuto della nostra intelligenza artificiale».

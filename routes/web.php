@@ -56,6 +56,14 @@ Route::middleware('throttle:20,1')->group(function () {
 
 // «Crea il tuo sito con l'IA»: ingresso pubblico (anche da piramide35.com con ?ref=piramide35).
 Route::get('/crea-sito', [\App\Http\Controllers\SiteStartController::class, 'show'])->name('site.start');
+// Percorso veloce dal QR dei manifesti (?ref=locandina-… / volantino-…): cosa fai → anteprima → Google o codice → online.
+Route::post('/sito-veloce', [\App\Http\Controllers\QuickSiteController::class, 'create'])->middleware('throttle:6,10')->name('quick-site.create');
+Route::middleware('auth')->group(function () {
+    Route::get('/sito-veloce/anteprima', [\App\Http\Controllers\QuickSiteController::class, 'preview'])->name('quick-site.preview');
+    Route::post('/sito-veloce/codice', [\App\Http\Controllers\QuickSiteController::class, 'sendCode'])->middleware('throttle:5,10')->name('quick-site.code');
+    Route::post('/sito-veloce/conferma', [\App\Http\Controllers\QuickSiteController::class, 'confirm'])->middleware('throttle:10,10')->name('quick-site.confirm');
+    Route::get('/sito-veloce/fatto', [\App\Http\Controllers\QuickSiteController::class, 'done'])->name('quick-site.done');
+});
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/cerca', [\App\Http\Controllers\SearchController::class, 'index'])->name('search');
 Route::get('/opensearch.xml', [\App\Http\Controllers\SearchController::class, 'openSearch'])->name('opensearch');

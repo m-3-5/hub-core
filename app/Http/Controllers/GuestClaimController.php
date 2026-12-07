@@ -72,6 +72,11 @@ class GuestClaimController extends Controller
     public static function afterClaim(Request $request, Tenant $tenant, GuestAccount $accounts): RedirectResponse
     {
         $claim = $request->session()->pull('guest_claim', []);
+
+        // Sito creato dal QR del manifesto: va online da solo (QuickSiteController).
+        if (! empty($claim['site'])) {
+            return QuickSiteController::publish($request, $tenant);
+        }
         $promo = ! empty($claim['promo']) ? $tenant->promos()->whereKey($claim['promo'])->first() : null;
 
         if ($promo) {
