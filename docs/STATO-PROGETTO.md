@@ -243,7 +243,7 @@ Il cittadino chiede «c'è questo a Senise?» (da piramide35.com «Il tuo paese�
 - Vetrina pubblica `/vetrina/{slug}` (JSON-LD Product): solo se Premium o accesa da Max (tasto «Max: accendi la vetrina» nel magazzino, `settings.vetrina`). Prezzi approvati: memoria `magazzini-digitali-prezzi`.
 - Pubblicare: deploy + `migrate --force` (migrazione `2026_12_04_000002_magazzino`) + `optimize:clear` + `route:cache`.
 
-## Percorso veloce dal QR dei manifesti di Senise (07/12/2026), su `master`, NON ancora online
+## Percorso veloce dal QR dei manifesti di Senise (07/12/2026), ONLINE su inm35.it dal 07/12 (b72b920)
 
 - Per i manifesti di gennaio (70x100 e 140x200, «Ti regaliamo 15 €»): il QR `https://inm35.it/crea-sito?ref=locandina-senise` apre 4 schermate: **Cosa fai → anteprima del sito (senza registrarsi) → Google o email + codice di 6 cifre → «Il tuo sito è online!»** con link, Condividi su WhatsApp e assistenza WhatsApp 348 756 4418. Prima erano circa 18 schermate, con email, password e sito visto solo alla fine.
 - Vale per ogni `ref=locandina-*`, `volantino-*` e per le campagne `facebook-*`, `instagram-*`, `google-*`, `campagna-*`; il `ref` resta nell'attività (`settings.source`). Pagine ed email in italiano, inglese e francese (`&lingua=en` / `&lingua=fr` nel link).
