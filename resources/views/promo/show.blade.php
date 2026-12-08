@@ -401,6 +401,7 @@
         </div>
     </section>
 
+    @include('layouts.partials.report-content', ['tipo' => 'promo', 'id' => $promo->id, 'label' => __('🚩 Segnala questa promo')])
     @include('layouts.partials.share-bar', ['shareTitle' => $promo->seo_title ?? $promo->title, 'shareUrl' => $shareLinks['copy'], 'shareSection' => true, 'shareLabel' => 'Condividi questa promozione'])
 
     @include('layouts.partials.app-footer')

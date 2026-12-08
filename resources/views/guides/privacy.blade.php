@@ -22,6 +22,7 @@
     <li>{!! __('<strong>Testi scritti o controllati con l\'IA:</strong> quando chiedi all\'IA di scrivere i testi del sito o di leggere una foto, e quando controlliamo che un contenuto sia serio prima di pubblicarlo, quei testi o foto vengono inviati a Google (Gemini) per essere elaborati.') !!}</li>
     <li>{!! __('<strong>Messaggi e richieste:</strong> quello che scrivi a noi o alle attività tramite i moduli e la chat.') !!}</li>
     <li id="chat">{!! __('<strong>Chat tra chi compra e chi vende:</strong> i messaggi che vi scrivete nella chat dell\'app, con data e ora. Un controllo automatico cerca le frasi tipiche delle truffe (pagare fuori, ricariche, codici, link strani). Le chat le leggiamo <strong>solo</strong> se una delle due parti le segnala o se scatta un avviso di truffa; ogni nostra lettura resta registrata.') !!}</li>
+    <li id="segnalazioni">{!! __('<strong>Segnalazioni:</strong> se segnali un annuncio, una promo o un sito ci arrivano il motivo, quello che scrivi e, solo se la lasci, la tua email per risponderti. Nella chat puoi anche <strong>bloccare</strong> l\'altra persona: nessuno dei due può più scrivere.') !!}</li>
     <li>{!! __('<strong>Pagamenti:</strong> carta, IBAN e dati di pagamento li inserisci tu sulle pagine sicure di Stripe. Noi non vediamo il numero completo della carta: teniamo solo identificativi tecnici e l\'esito dei pagamenti.') !!}</li>
     <li>{!! __('<strong>Dati tecnici:</strong> indirizzo IP, data e ora delle richieste e cookie tecnici indispensabili (per restare collegato), nei registri del server per sicurezza e antispam.') !!}</li>
 </ul>
@@ -41,6 +42,7 @@
     <li>{{ __('Account e contenuti: finché usi Hub Core; i siti di chi non paga o non usa vengono tolti dopo un avviso. Se elimini l\'account, 30 giorni dopo cancelliamo tutto.') }}</li>
     <li>{{ __('Richieste e messaggi: al massimo 24 mesi dall\'ultimo contatto, salvo contratto.') }}</li>
     <li>{{ __('Chat tra chi compra e chi vende: 12 mesi dall\'ultimo messaggio; quelle segnalate, finché la segnalazione non è chiusa e, se serve, per difendere i diritti.') }}</li>
+    <li>{{ __('Segnalazioni di annunci, promo e siti: 12 mesi dalla chiusura della segnalazione.') }}</li>
     <li>{{ __('Fatture e documenti contabili: 10 anni, come vuole la legge.') }}</li>
     <li>{{ __('Registri tecnici: di norma non oltre 12 mesi.') }}</li>
 </ul>

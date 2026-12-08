@@ -187,6 +187,8 @@
     </div>
 </div>
 
+@include('layouts.partials.report-content', ['tipo' => 'annuncio', 'id' => $ad->id, 'label' => __('🚩 Segnala questo annuncio')])
+
 @include('layouts.partials.share-bar', ['shareTitle' => $ad->title, 'shareUrl' => $ad->publicUrl(), 'shareSection' => true, 'shareLabel' => 'Condividi questo annuncio'])
 
 @include('layouts.partials.app-footer')

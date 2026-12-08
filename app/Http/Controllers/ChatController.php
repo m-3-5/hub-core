@@ -77,6 +77,18 @@ class ChatController extends Controller
         return back()->with('ok', __('Grazie. La segnalazione è arrivata a noi: controlliamo questa chat.'));
     }
 
+    public function block(string $token): RedirectResponse
+    {
+        $ticket = $this->ticket($token);
+        $wasBlocked = $ticket->isBlocked();
+
+        if (! BuyerChat::toggleBlock($ticket, 'cliente')) {
+            return back()->withErrors(['body' => __('Questa chat l\'ha bloccata chi vende.')]);
+        }
+
+        return back()->with('ok', $wasBlocked ? __('Chat sbloccata: potete scrivervi di nuovo.') : __('Chat bloccata: non riceverai più messaggi da qui.'));
+    }
+
     private function ticket(string $token): CustomerTicket
     {
         abort_unless(strlen($token) >= 32, 404);

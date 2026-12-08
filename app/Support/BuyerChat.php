@@ -13,6 +13,7 @@ use App\Notifications\ChatStartedNotification;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 /**
@@ -53,6 +54,10 @@ class BuyerChat
     /** Scrive un messaggio nella chat, controlla le parole delle truffe e avvisa l'altra parte. */
     public static function write(CustomerTicket $ticket, string $sender, string $body, ?User $user = null, bool $notifyOtherSide = true): CustomerTicketMessage
     {
+        if ($sender !== 'max' && $ticket->isBlocked()) {
+            throw ValidationException::withMessages(['body' => __('Questa chat è bloccata: non si possono più mandare messaggi.')]);
+        }
+
         $warnings = $sender === 'max' ? [] : ScamCheck::scan($body);
 
         $message = $ticket->messages()->create([
@@ -100,6 +105,26 @@ class BuyerChat
         ])->save();
 
         self::alertMax($ticket, 'segnalata');
+    }
+
+    /**
+     * «🚫 Blocca» (dal cliente o dal venditore): la chat si ferma per tutti e due. Solo chi ha bloccato può sbloccare.
+     * Restituisce false se l'altra parte aveva già bloccato.
+     */
+    public static function toggleBlock(CustomerTicket $ticket, string $by): bool
+    {
+        if ($ticket->isBlocked()) {
+            if ($ticket->blocked_by !== $by) {
+                return false;
+            }
+            $ticket->forceFill(['blocked_at' => null, 'blocked_by' => null])->save();
+
+            return true;
+        }
+
+        $ticket->forceFill(['blocked_at' => now(), 'blocked_by' => $by])->save();
+
+        return true;
     }
 
     public static function logAccess(CustomerTicket $ticket, ?User $user, string $reason): void

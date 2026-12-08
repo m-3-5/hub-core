@@ -17,6 +17,7 @@ class CustomerTicket extends Model
     protected $fillable = [
         'tenant_id', 'promo_id', 'classified_ad_id', 'payable_service_id', 'name', 'email', 'phone', 'message', 'status',
         'chat_token', 'last_message_at', 'suspicious_at', 'suspicious_reasons', 'reported_at', 'reported_by', 'report_reason', 'review_closed_at',
+        'blocked_at', 'blocked_by',
     ];
 
     protected function casts(): array
@@ -27,6 +28,7 @@ class CustomerTicket extends Model
             'suspicious_reasons' => 'array',
             'reported_at' => 'datetime',
             'review_closed_at' => 'datetime',
+            'blocked_at' => 'datetime',
         ];
     }
 
@@ -69,6 +71,12 @@ class CustomerTicket extends Model
     public function hasChat(): bool
     {
         return filled($this->email);
+    }
+
+    /** Una delle due parti ha bloccato la chat: nessuno dei due può più scrivere (solo Max). */
+    public function isBlocked(): bool
+    {
+        return $this->blocked_at !== null;
     }
 
     /** Da guardare per Max: segnalata o sospetta, e non ancora chiusa. */

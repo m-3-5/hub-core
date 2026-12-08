@@ -151,6 +151,11 @@ Route::post('/chat/nuova/{tenant}', [\App\Http\Controllers\ChatController::class
 Route::get('/chat/{token}', [\App\Http\Controllers\ChatController::class, 'show'])->middleware('throttle:60,1')->name('chat.show');
 Route::post('/chat/{token}', [\App\Http\Controllers\ChatController::class, 'write'])->middleware('throttle:20,1')->name('chat.write');
 Route::post('/chat/{token}/segnala', [\App\Http\Controllers\ChatController::class, 'report'])->middleware('throttle:5,10')->name('chat.report');
+Route::post('/chat/{token}/blocca', [\App\Http\Controllers\ChatController::class, 'block'])->middleware('throttle:10,10')->name('chat.block');
+
+// «🚩 Segnala» su annunci, promo e siti (contenuti degli utenti): arriva a Max.
+Route::get('/segnala', [\App\Http\Controllers\ContentReportController::class, 'create'])->name('content-report.create');
+Route::post('/segnala', [\App\Http\Controllers\ContentReportController::class, 'store'])->middleware('throttle:5,10')->name('content-report.store');
 
 // Entra con un link via email, senza password (privati: annunci, buoni dei giochi).
 Route::get('/entra', [\App\Http\Controllers\EmailLoginController::class, 'show'])->name('email-login.show');
@@ -325,12 +330,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/tenants/{tenant}/customer-tickets/{customerTicket}', [CustomerTicketController::class, 'show'])->name('customer-tickets.show');
         Route::post('/tenants/{tenant}/customer-tickets/{customerTicket}/scrivi', [CustomerTicketController::class, 'write'])->middleware('throttle:30,1')->name('customer-tickets.write');
         Route::post('/tenants/{tenant}/customer-tickets/{customerTicket}/segnala', [CustomerTicketController::class, 'report'])->middleware('throttle:5,10')->name('customer-tickets.report');
+        Route::post('/tenants/{tenant}/customer-tickets/{customerTicket}/blocca', [CustomerTicketController::class, 'block'])->middleware('throttle:10,10')->name('customer-tickets.block');
 
         // Chat segnalate o sospette (solo Max)
         Route::get('/segnalazioni', [\App\Http\Controllers\Admin\ChatReportController::class, 'index'])->name('segnalazioni.index');
         Route::get('/segnalazioni/{customerTicket}', [\App\Http\Controllers\Admin\ChatReportController::class, 'show'])->name('segnalazioni.show');
         Route::post('/segnalazioni/{customerTicket}/scrivi', [\App\Http\Controllers\Admin\ChatReportController::class, 'write'])->middleware('throttle:30,1')->name('segnalazioni.write');
         Route::post('/segnalazioni/{customerTicket}/chiudi', [\App\Http\Controllers\Admin\ChatReportController::class, 'close'])->name('segnalazioni.close');
+        Route::post('/segnalazioni/contenuti/{contentReport}/chiudi', [\App\Http\Controllers\Admin\ChatReportController::class, 'closeContent'])->name('segnalazioni.content-close');
 
         Route::get('/leads', [SiteLeadController::class, 'index'])->name('leads.index');
         Route::post('/leads/{lead}/toggle', [SiteLeadController::class, 'toggle'])->name('leads.toggle');

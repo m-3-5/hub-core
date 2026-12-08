@@ -755,7 +755,7 @@
             </div>
         </div>
         <div class="legal">
-            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('site.public.privacy', $tenant) }}">Privacy</a> · <a href="{{ route('site.public.privacy', $tenant) }}#cookie">Cookie</a> · <a href="mailto:{{ config('company.email') }}?subject={{ rawurlencode('Segnalazione sito '.$tenant->slug) }}" rel="nofollow">{{ $t('Segnala') }}</a></span>
+            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('site.public.privacy', $tenant) }}">Privacy</a> · <a href="{{ route('site.public.privacy', $tenant) }}#cookie">Cookie</a> · <a href="{{ route('content-report.create', ['tipo' => 'sito', 'id' => $tenant->slug]) }}" rel="nofollow">{{ $t('Segnala') }}</a> · <a href="mailto:{{ config('company.email') }}?subject={{ rawurlencode('Segnalazione sito '.$tenant->slug) }}" rel="nofollow">{{ $t('Segnala') }}</a></span>
             <a class="made" href="{{ route('site.start', ['ref' => 'sito-'.$tenant->slug]) }}">{{ $t("Sito creato con l'IA di") }} <b>Hub Core</b> · {{ $t('crea il tuo') }}</a>
         </div>
     </div>

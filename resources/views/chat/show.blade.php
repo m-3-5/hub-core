@@ -29,8 +29,11 @@
     </details>
 
     @include('chat._bubbles', ['me' => 'cliente', 'names' => ['venditore' => $tenant->name, 'max' => 'M 3.5 (Max)', 'cliente' => $ticket->name]])
-    @include('chat._write', ['action' => route('chat.write', $ticket->chat_token)])
+    @unless ($ticket->isBlocked())
+        @include('chat._write', ['action' => route('chat.write', $ticket->chat_token)])
+    @endunless
     @include('chat._report', ['action' => route('chat.report', $ticket->chat_token), 'done' => (bool) $ticket->reported_at && ! $ticket->review_closed_at])
+    @include('chat._block', ['action' => route('chat.block', $ticket->chat_token), 'me' => 'cliente'])
 
     <p class="m-small m-muted">{{ __('Il link di questa chat è solo tuo. La chat la leggiamo solo se qualcuno segnala un problema o se vediamo un pericolo di truffa.') }} <a href="{{ route('privacy') }}">{{ __('Privacy') }}</a></p>
 </main>

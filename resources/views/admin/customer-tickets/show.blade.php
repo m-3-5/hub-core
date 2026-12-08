@@ -13,15 +13,20 @@
         @if ($ticket->email)<a class="btn btn-secondary" href="mailto:{{ $ticket->email }}" style="min-height:44px;display:inline-flex;align-items:center">✉️ {{ __('Email') }}</a>@endif
     </p>
 
+    @if ($errors->any())<p class="alert alert-warning">{{ $errors->first() }}</p>@endif
+
     @include('chat._bubbles', ['me' => 'venditore', 'names' => ['cliente' => $ticket->name, 'max' => 'M 3.5 (Max)', 'venditore' => $tenant->name]])
 
-    @if ($ticket->hasChat())
+    @if ($ticket->hasChat() && ! $ticket->isBlocked())
         @include('chat._write', ['action' => route('admin.customer-tickets.write', [$tenant, $ticket])])
-    @else
+    @elseif (! $ticket->hasChat())
         <p class="alert alert-warning" style="margin-top:14px">{{ __('Questa persona non ha lasciato l\'email: chiamala.') }}</p>
     @endif
 
     @include('chat._report', ['action' => route('admin.customer-tickets.report', [$tenant, $ticket]), 'done' => (bool) $ticket->reported_at && ! $ticket->review_closed_at])
+    @if ($ticket->hasChat())
+        @include('chat._block', ['action' => route('admin.customer-tickets.block', [$tenant, $ticket]), 'me' => 'venditore'])
+    @endif
     <p style="font-size:13px;color:#777">{{ __('Consigliato: scrivete qui. Se c\'è un problema possiamo leggere la chat e aiutarvi.') }}</p>
 </div>
 @endsection

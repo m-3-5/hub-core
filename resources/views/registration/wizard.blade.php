@@ -106,7 +106,7 @@
             <p class="sub" id="sub-review"></p>
             <div class="sum"><div class="sum-body"><div class="rows" id="sum-rows" style="margin-top:0;border-top:0"></div></div></div>
             <p class="hint" id="note-offer"></p>
-            <p class="hint">{{ __('Registrandoti accetti che usiamo i tuoi dati solo per gestire il tuo account. Puoi cancellarli quando vuoi.') }}</p>
+            <p class="hint">{{ __('Registrandoti accetti che usiamo i tuoi dati solo per gestire il tuo account. Puoi cancellarli quando vuoi.') }} <a href="{{ route('privacy') }}" target="_blank" rel="noopener">{{ __('Leggi la privacy') }}</a></p>
         </section>
     </form>
 

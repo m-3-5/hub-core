@@ -318,6 +318,7 @@
 
 @include('layouts.partials.share-bar', ['shareTitle' => $promo->title, 'shareUrl' => $promo->publicUrl(), 'shareSection' => true, 'shareLabel' => 'Condividi questa promozione'])
 @include('layouts.partials.app-footer')
+@include('layouts.partials.report-content', ['tipo' => 'promo', 'id' => $promo->id])
 <footer>{{ $tenant->name }}{{ $tenant->address ? ' — '.$tenant->address : '' }}</footer>
 </body>
 </html>

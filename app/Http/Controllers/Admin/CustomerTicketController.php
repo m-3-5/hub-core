@@ -57,6 +57,18 @@ class CustomerTicketController extends Controller
         return back()->with('success', __('Grazie. La segnalazione è arrivata a noi: controlliamo questa chat.'));
     }
 
+    public function block(Tenant $tenant, CustomerTicket $customerTicket): RedirectResponse
+    {
+        abort_unless($customerTicket->tenant_id === $tenant->id, 404);
+        $wasBlocked = $customerTicket->isBlocked();
+
+        if (! BuyerChat::toggleBlock($customerTicket, 'venditore')) {
+            return back()->withErrors(['body' => __('Questa chat l\'ha bloccata il cliente.')]);
+        }
+
+        return back()->with('success', $wasBlocked ? __('Chat sbloccata: potete scrivervi di nuovo.') : __('Chat bloccata: non riceverai più messaggi da qui.'));
+    }
+
     public function toggleStatus(Tenant $tenant, CustomerTicket $customerTicket): RedirectResponse
     {
         abort_unless($customerTicket->tenant_id === $tenant->id, 404);

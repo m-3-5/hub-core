@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ContentReport;
 use App\Models\CustomerTicket;
 use App\Support\BuyerChat;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +24,20 @@ class ChatReportController extends Controller
             ->orderByRaw('COALESCE(reported_at, suspicious_at) DESC')
             ->paginate(30)->withQueryString();
 
-        return view('admin.segnalazioni.index', compact('tickets', 'closed'));
+        $contentReports = ContentReport::with('tenant')
+            ->when($closed, fn ($q) => $q->whereNotNull('closed_at'), fn ($q) => $q->whereNull('closed_at'))
+            ->latest()->limit(50)->get();
+
+        return view('admin.segnalazioni.index', compact('tickets', 'closed', 'contentReports'));
+    }
+
+    /** Segnalazione di un annuncio, una promo o un sito: Max la chiude (o la riapre) dopo aver controllato. */
+    public function closeContent(Request $request, ContentReport $contentReport): RedirectResponse
+    {
+        abort_unless($request->user()?->isSuperAdmin(), 403);
+        $contentReport->forceFill(['closed_at' => $contentReport->closed_at ? null : now()])->save();
+
+        return redirect()->route('admin.segnalazioni.index')->with('success', $contentReport->closed_at ? __('Segnalazione chiusa.') : __('Segnalazione riaperta.'));
     }
 
     public function show(Request $request, CustomerTicket $customerTicket): View
