@@ -299,8 +299,10 @@
         .service p { color: var(--muted); font-size: .95rem; }
         .brands { margin-top: 26px; text-align: center; }
         .brands h3 { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-        .brands ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .brands ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
         .brands li { background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; }
+        .brands li.has-logo { background: #fff; border-radius: 16px; padding: 8px 14px; display: flex; align-items: center; }
+        .brands li.has-logo img { display: block; height: 44px; width: auto; max-width: 130px; object-fit: contain; }
 
         .about { display: grid; gap: 28px; align-items: center; }
         .about-art { position: relative; aspect-ratio: 1; max-width: min(340px, 60vw); width: 100%; margin: 0 auto; border-radius: 32px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: grid; place-items: center; color: #fff; overflow: hidden; }
@@ -533,8 +535,14 @@
             <div class="brands rv">
                 <h3>{{ $t('Marchi trattati') }}</h3>
                 <ul>
+                    @php($brandLogos = (array) ($site->answers['brand_logos'] ?? []))
                     @foreach ($brandNames as $brandName)
-                        <li>{{ $brandName }}</li>
+                        @php($brandLogo = $brandLogos[\Illuminate\Support\Str::lower($brandName)] ?? null)
+                        @if ($brandLogo)
+                            <li class="has-logo"><img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($brandLogo) }}" alt="{{ $brandName }}" title="{{ $brandName }}" loading="lazy"></li>
+                        @else
+                            <li>{{ $brandName }}</li>
+                        @endif
                     @endforeach
                 </ul>
             </div>
@@ -779,7 +787,9 @@
     // Intervalli della settimana in minuti dal lunedì 00:00.
     var spans = [];
     sch.days.forEach(function (d) {
-        sch.ranges.forEach(function (r) {
+        // Orari giorno per giorno (week) o gli stessi per tutti i giorni scelti (ranges).
+        var rs = (sch.week && sch.week[d]) ? sch.week[d] : sch.ranges;
+        rs.forEach(function (r) {
             var o = toMin(r[0]), c = toMin(r[1]);
             if (c <= o) c += 1440;
             spans.push([(d - 1) * 1440 + o, (d - 1) * 1440 + c]);

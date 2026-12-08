@@ -19,6 +19,7 @@ use Illuminate\Support\Str;
 use Illuminate\View\View;
 use M35\HubSitebuilder\Notifications\SiteEditLinkNotification;
 use M35\HubSitebuilder\Services\SiteArtLibrary;
+use M35\HubSitebuilder\Services\SiteCompletion;
 use M35\HubSitebuilder\Services\SiteContent;
 use M35\HubSitebuilder\Services\SiteCopyWriter;
 use M35\HubSitebuilder\Services\SiteGuard;
@@ -294,6 +295,8 @@ class QuickSiteController extends Controller
             'tenant' => $tenant,
             'url' => route('site.public.show', $tenant),
             'credit' => PayPerUse::enabled() ? PayPerUse::spendableCents($tenant) : null,
+            // «Completa il tuo sito»: foto, orari, marchi, vendite, promo e «Chiedi a Max», con ✓ quando fatti.
+            'items' => SiteCompletion::items($tenant, $tenant->generatedSite),
         ]);
     }
 

@@ -77,14 +77,29 @@ class SiteReviewController extends Controller
             return back()->withInput()->withErrors(['change_message' => __('Prima conferma la tua email: così Max può avvisarti quando ha finito.')]);
         }
 
-        $topics = implode(', ', $validated['topics'] ?? []);
+        self::sendToMax($site, $validated['change_message'], $validated['topics'] ?? []);
+
+        return redirect()->route('admin.sitebuilder.show', $tenant)->with('success', $site->isPublished()
+            ? 'Richiesta inviata a Max: ti scrive per email appena ha fatto.'
+            : 'Richiesta inviata a Max! Quando ha finito ti arriva un\'email, guardi il sito e lo metti online.');
+    }
+
+    /**
+     * Arriva un ticket a Max (anche dal link segreto o da «Completa il tuo sito»). Un sito non ancora online
+     * aspetta che Max abbia finito (with_max); uno già online resta online mentre Max ci lavora.
+     *
+     * @param  array<int, string>  $topics
+     */
+    public static function sendToMax(GeneratedSite $site, string $message, array $topics = []): Ticket
+    {
+        $topics = implode(', ', $topics);
         $ticket = Ticket::create([
-            'tenant_id' => $tenant->id,
+            'tenant_id' => $site->tenant_id,
             'user_id' => auth()->id(),
             'context_type' => 'site-changes',
             'context_id' => $site->id,
             'context_label' => 'Modifiche al sito'.($topics ? ': '.$topics : ''),
-            'message' => trim($validated['change_message']),
+            'message' => trim($message),
             'status' => 'open',
         ]);
 
@@ -99,9 +114,7 @@ class SiteReviewController extends Controller
             report($e); // il ticket c'è comunque: Max lo vede nell'app
         }
 
-        return redirect()->route('admin.sitebuilder.show', $tenant)->with('success', $site->isPublished()
-            ? 'Richiesta inviata a Max: ti scrive per email appena ha fatto.'
-            : 'Richiesta inviata a Max! Quando ha finito ti arriva un\'email, guardi il sito e lo metti online.');
+        return $ticket;
     }
 
     /** Il titolare ci ripensa: torna all'anteprima e può pubblicare così com'è. */

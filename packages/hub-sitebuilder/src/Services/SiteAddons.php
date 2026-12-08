@@ -207,8 +207,16 @@ PROMPT;
         $days = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'];
         $hours = [];
 
-        foreach ($schedule['ranges'] ?? [] as $r) {
-            $hours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_map(fn ($d) => $days[$d], $schedule['days'] ?? []), 'opens' => $r[0], 'closes' => $r[1]];
+        // Giorni con le stesse fasce insieme (anche con gli orari giorno per giorno).
+        $byRange = [];
+        foreach (SiteContent::weekly($schedule) as $d => $ranges) {
+            foreach ($ranges as $r) {
+                $byRange[$r[0].'|'.$r[1]][] = $days[$d];
+            }
+        }
+        foreach ($byRange as $key => $dayNames) {
+            [$opens, $closes] = explode('|', $key);
+            $hours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $dayNames, 'opens' => $opens, 'closes' => $closes];
         }
 
         $faq = array_map(fn ($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], $answers['extras']['faq'] ?? []);

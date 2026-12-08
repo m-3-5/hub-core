@@ -67,10 +67,6 @@
         .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
         .thumbs img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
         .review-in { display: grid; gap: 8px; margin-top: 10px; }
-        .chips.days { gap: 8px; }
-        .chips.days .chip { position: relative; padding: 10px 14px; min-width: 56px; text-align: center; }
-        .chips.days .chip input { position: absolute; opacity: 0; pointer-events: none; }
-        .chips.days .chip:has(input:checked) { border-color: var(--c); background: var(--c-soft); color: var(--c-dark); }
         .times { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; margin-top: 12px; }
         .times span { color: var(--muted); font-weight: 600; font-size: .95rem; }
         .times .field { font-size: 1.05rem; padding: 12px; min-width: 0; }
@@ -178,6 +174,10 @@
             </div>
             @if ($site?->isPublished())
             @if ($site?->isPublished())
+            <div class="box" id="completa">
+                <p>{!! __('<b>✅ Completa il tuo sito</b> · foto, orari, marchi e vendite: un tasto per cosa.') !!}</p>
+                @include('hub-sitebuilder::complete._list', ['items' => \M35\HubSitebuilder\Services\SiteCompletion::items($tenant, $site)])
+            </div>
             @include('hub-sitebuilder::admin.partials.ask-max')
             <div class="box">
                 <p>{!! __('<b>:primo</b> · :secondo Puoi cambiarlo quando vuoi, gratis.', ['primo' => e($site->isOffline() ? __('⏸️ Sito offline') : __('🟢 Sito online')), 'secondo' => e($site->isOffline() ? __('nessuno lo vede tranne te.') : __('lo vedono tutti.'))]) !!}</p>
@@ -362,21 +362,8 @@
             <h1>{{ __('Dove e quando') }}</h1>
             <p class="sub">{{ __('Indirizzo per la mappa e i tuoi orari.') }}</p>
             <input class="field city" name="address" id="in-address" type="text" maxlength="200" autocomplete="street-address" placeholder="{{ __('Via, numero, città') }}" value="{{ old('address', $tenant->address) }}">
-            @php
-                $sch = $info['schedule'] ?? null;
-                $selDays = old('days', $sch['days'] ?? []);
-                $r = $sch['ranges'] ?? [];
-            @endphp
             <p class="hint" style="margin-top:18px">{!! __('<b>Giorni di apertura</b> (così il sito mostra «Aperto ora»)') !!}</p>
-            <div class="chips days" id="days">
-                @foreach ([1 => 'Lun', 2 => 'Mar', 3 => 'Mer', 4 => 'Gio', 5 => 'Ven', 6 => 'Sab', 7 => 'Dom'] as $n => $label)
-                    <label class="chip"><input type="checkbox" name="days[]" value="{{ $n }}" @checked(in_array($n, array_map('intval', (array) $selDays), true))>{{ $label }}</label>
-                @endforeach
-            </div>
-            <div class="times">
-                <span>{{ __('Mattina') }}</span><input class="field" type="time" name="open1" id="in-open1" value="{{ old('open1', $r[0][0] ?? '') }}"><input class="field" type="time" name="close1" id="in-close1" value="{{ old('close1', $r[0][1] ?? '') }}">
-                <span>{{ __('Pomeriggio') }}</span><input class="field" type="time" name="open2" id="in-open2" value="{{ old('open2', $r[1][0] ?? '') }}"><input class="field" type="time" name="close2" id="in-close2" value="{{ old('close2', $r[1][1] ?? '') }}">
-            </div>
+            @include('hub-sitebuilder::partials.hours', ['schedule' => $info['schedule'] ?? null, 'ids' => true])
             <p class="hint">{{ __('Orario continuato? Compila solo «Mattina» (es. 9:00 – 19:00).') }}</p>
             <textarea class="field city" name="hours" id="in-hours" maxlength="300" style="min-height:80px" placeholder="{{ __('Note sugli orari (facoltativo): es. domenica su prenotazione') }}">{{ old('hours', $info['hours'] ?? '') }}</textarea>
             <div class="err" id="err-where"></div>
@@ -530,7 +517,7 @@
             return err('photos', $('in-photos').files.length > 6 ? TXT.photos6 : '');
         }
         if (id === 'where') {
-            const anyDay = document.querySelector('[name="days[]"]:checked');
+            const anyDay = document.querySelector('[name="days[]"]:checked:not(:disabled)');
             const okTimes = ($('in-open1').value && $('in-close1').value) || ($('in-open2').value && $('in-close2').value);
             if (anyDay && !okTimes) return err('where', TXT.daysNoTime);
             if (!anyDay && okTimes) return err('where', TXT.timeNoDays);
@@ -604,9 +591,15 @@
         row('Logo', $('in-logo').files.length ? TXT.newLogo : (@json(! empty($media['logo'])) ? TXT.logoInSite : ''), 'photos');
         row(TXT.rAddress, $('in-address').value.trim(), 'where');
         const dayNames = [''].concat(TXT.days.split(','));
-        const days = [...document.querySelectorAll('[name="days[]"]:checked')].map(c => dayNames[c.value]).join(' ');
+        const days = [...document.querySelectorAll('[name="days[]"]:checked:not(:disabled)')].map(c => dayNames[c.value]).join(' ');
         const times = [[$('in-open1').value, $('in-close1').value], [$('in-open2').value, $('in-close2').value]].filter(t => t[0] && t[1]).map(t => t.join('-')).join(' ' + TXT.and + ' ');
-        row(TXT.rHours, [days && times ? days + ' ' + times : '', $('in-hours').value.trim()].filter(Boolean).join(' · '), 'where');
+        // Orari giorno per giorno: «Lun 9:00-13:00 · Mar …».
+        const perDay = [...document.querySelectorAll('.hrs-day')].filter(d => d.querySelector('.hrs-open:checked:not(:disabled)')).map(d => {
+            const v = k => d.querySelector('[name$="[' + k + ']"]').value;
+            const t = [[v('open1'), v('close1')], [v('open2'), v('close2')]].filter(x => x[0] && x[1]).map(x => x.join('-')).join(' ' + TXT.and + ' ');
+            return t ? dayNames[d.dataset.day] + ' ' + t : '';
+        }).filter(Boolean).join(', ');
+        row(TXT.rHours, [perDay || (days && times ? days + ' ' + times : ''), $('in-hours').value.trim()].filter(Boolean).join(' · '), 'where');
         row('Social', [$('in-facebook').value.trim() && 'Facebook', $('in-instagram').value.trim() && 'Instagram'].filter(Boolean).join(', '), 'social');
         row(TXT.rVat, $('in-vat').value.trim(), 'social');
         row(TXT.rReviews, String([...document.querySelectorAll('[name$="[text]"]')].filter(t => t.value.trim()).length || ''), 'social');

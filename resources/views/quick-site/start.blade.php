@@ -32,15 +32,6 @@
         .qs-pick small { color: var(--muted); }
         .qs-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: -4px 0 14px; }
         .qs-thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
-        .qs-days { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-        .qs-days label { flex: 1 0 calc(25% - 8px); }
-        .qs-days input { position: absolute; opacity: 0; }
-        .qs-days span { display: flex; align-items: center; justify-content: center; min-height: 52px; border: 2px solid var(--line); border-radius: 14px; font-weight: 800; cursor: pointer; }
-        .qs-days input:checked + span { background: var(--c); border-color: var(--c); color: #fff; }
-        .qs-days input:focus-visible + span { box-shadow: 0 0 0 4px var(--c-soft); }
-        .qs-times { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 10px; align-items: center; margin: 0 0 8px; }
-        .qs-times span { font-weight: 700; }
-        .qs-times input { width: 100%; font: inherit; font-size: 1.05rem; padding: 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); }
         .qs-legal { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border-radius: 16px; padding: 14px; color: var(--muted); font-size: .92rem; margin: 0 0 16px; }
         .qs-nav { display: flex; gap: 10px; }
         .qs-nav .qs-back { flex: none; width: 60px; padding: 0; font-size: 1.4rem; }
@@ -49,9 +40,6 @@
 </head>
 <body>
 @php
-    $sch = $more['schedule'] ?? null;
-    $selDays = array_map('intval', (array) old('days', $sch['days'] ?? []));
-    $ranges = $sch['ranges'] ?? [];
     $disk = \Illuminate\Support\Facades\Storage::disk('public');
     // Errore dal server: si riapre il passo della domanda sbagliata.
     $errStep = 1;
@@ -61,7 +49,7 @@
             $key === 'name' => 1,
             $key === 'description' && mb_strlen((string) old('description')) < 10, $key === 'comune' => 2,
             in_array($key, ['phone', 'address'], true) => 3,
-            in_array($key, ['days', 'open1', 'close1', 'open2', 'close2', 'hours'], true) => 4,
+            in_array($key, ['days', 'open1', 'close1', 'open2', 'close2', 'hours', 'week', 'same_hours'], true) => 4,
             in_array($key, ['logo', 'photos'], true) => 5,
             in_array($key, ['vat', 'facebook', 'instagram'], true) => 6,
             // IA che non risponde o testo rifiutato: il logo scelto non torna indietro, si riparte da lì.
@@ -126,15 +114,7 @@
             <span class="qs-tag">{{ __('Facoltativo') }}</span>
             <h1>{{ __('Quando sei aperto?') }}</h1>
             <p class="qs-sub">{{ __('Così il sito mostra «Aperto ora».') }}</p>
-            <div class="qs-days">
-                @foreach ([1 => __('Lun'), 2 => __('Mar'), 3 => __('Mer'), 4 => __('Gio'), 5 => __('Ven'), 6 => __('Sab'), 7 => __('Dom')] as $n => $label)
-                    <label><input type="checkbox" name="days[]" value="{{ $n }}" @checked(in_array($n, $selDays, true))><span>{{ $label }}</span></label>
-                @endforeach
-            </div>
-            <div class="qs-times">
-                <span>{{ __('Mattina') }}</span><input type="time" name="open1" aria-label="{{ __('Mattina') }}" value="{{ old('open1', $ranges[0][0] ?? '') }}"><input type="time" name="close1" aria-label="{{ __('Mattina') }}" value="{{ old('close1', $ranges[0][1] ?? '') }}">
-                <span>{{ __('Pomeriggio') }}</span><input type="time" name="open2" aria-label="{{ __('Pomeriggio') }}" value="{{ old('open2', $ranges[1][0] ?? '') }}"><input type="time" name="close2" aria-label="{{ __('Pomeriggio') }}" value="{{ old('close2', $ranges[1][1] ?? '') }}">
-            </div>
+            @include('hub-sitebuilder::partials.hours', ['schedule' => $more['schedule'] ?? null])
             <p class="qs-note" style="text-align:left;margin-bottom:14px">{{ __('Orario continuato? Compila solo «Mattina» (es. 9:00 – 19:00).') }}</p>
             <label class="qs-field">
                 <input name="hours" maxlength="300" placeholder="{{ __('Note sugli orari (facoltativo): es. domenica su prenotazione') }}" value="{{ old('hours', $more['hours'] ?? '') }}">
@@ -214,7 +194,7 @@
 
     // Un passo facoltativo senza niente scritto: il tasto dice «Salta».
     function filled(step) {
-        return [...step.querySelectorAll('input:not([type=hidden]), textarea')].some(i => (i.type === 'checkbox' ? i.checked : (i.type === 'file' ? i.files.length : i.value.trim() !== '')));
+        return [...step.querySelectorAll('input:not([type=hidden]):not([data-hrs-same]):not(:disabled), textarea')].some(i => (i.type === 'checkbox' ? i.checked : (i.type === 'file' ? i.files.length : i.value.trim() !== '')));
     }
     function render() {
         steps.forEach(s => s.classList.toggle('on', +s.dataset.step === cur));

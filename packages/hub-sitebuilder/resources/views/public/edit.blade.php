@@ -37,8 +37,15 @@
 </div>
 <main>
     @if (session('saved'))
-        <div class="ok">{{ __('Salvato! Il sito è già aggiornato.') }}</div>
+        <div class="ok">{{ is_string(session('saved')) ? session('saved') : __('Salvato! Il sito è già aggiornato.') }}</div>
     @endif
+    {{-- «Completa il tuo sito» anche senza password: foto, orari e marchi qui; vendite e promo nell'app. --}}
+    <div class="card">
+        <h2 style="margin:0 0 4px;font-size:1.15rem">{{ __('Completa il tuo sito') }}</h2>
+        <p class="note" style="margin:0 0 12px">{{ __('Un tasto per cosa. Prodotti e promo si fanno nell\'app.') }}</p>
+        @include('hub-sitebuilder::complete._list', ['items' => \M35\HubSitebuilder\Services\SiteCompletion::items($tenant, $site, $token)])
+    </div>
+    <h2 style="margin:18px 4px 8px;font-size:1.15rem">{{ __('I testi') }}</h2>
     @if ($errors->any())
         <div class="err">{{ $errors->first() }}</div>
     @endif

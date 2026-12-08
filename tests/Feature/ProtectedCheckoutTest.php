@@ -332,8 +332,9 @@ class ProtectedCheckoutTest extends TestCase
         $order = PayableOrder::sole();
         $this->platformWebhook($this->paidSession($order))->assertOk();
 
+        // 100 € − Stripe circa 1,75 € − trattenuta Hub Core 3% + 0,30 € (3,30 €) = 94,95 €.
         $this->actingAs($user)->get(route('admin.orders.index', $tenant))->assertOk()
-            ->assertSee('Trattenuto')->assertSee('custoditi da Hub Core')->assertSee('ricevi circa 98,25 €');
+            ->assertSee('Trattenuto')->assertSee('custoditi da Hub Core')->assertSee('ricevi circa 94,95 €');
     }
 
     // ---- accettazione del compratore ----

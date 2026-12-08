@@ -50,6 +50,7 @@
                     </div>
                 </div>
                 <p>{!! __('Il cliente paga tramite Hub Core e tu ricevi i soldi <strong>dopo la consegna</strong>. Tutela chi compra e chi vende. Ti serve un IBAN e un documento.') !!}</p>
+                <p>{{ __('Carta o Klarna. Hub Core trattiene :primo per vendita, più la commissione di Stripe.', ['primo' => \M35\HubPayments\Support\TenantCommission::protectedRateLabel()]) }}</p>
                 <p>@include('layouts.partials.costs-link')</p>
                 <div class="acts">
                     <form method="POST" action="{{ route('admin.connect.start', $tenant) }}" style="display:grid;gap:10px;flex:1 1 100%">@csrf

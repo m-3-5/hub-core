@@ -160,33 +160,97 @@ class SiteContent
             'close1' => ['nullable', 'date_format:H:i'],
             'open2' => ['nullable', 'date_format:H:i'],
             'close2' => ['nullable', 'date_format:H:i'],
+            // «Stesso orario tutti i giorni» tolto (same_hours=0): orari giorno per giorno in week[1..7].
+            'same_hours' => ['nullable', 'in:0,1'],
+            'week' => ['nullable', 'array'],
+            'week.*.open' => ['nullable', 'in:0,1'],
+            'week.*.open1' => ['nullable', 'date_format:H:i'],
+            'week.*.close1' => ['nullable', 'date_format:H:i'],
+            'week.*.open2' => ['nullable', 'date_format:H:i'],
+            'week.*.close2' => ['nullable', 'date_format:H:i'],
         ];
     }
 
     /**
-     * Orario settimanale semplice: stessi orari per i giorni scelti, una o due fasce (anche oltre mezzanotte).
+     * Orario settimanale: stessi orari per i giorni scelti (una o due fasce, anche oltre mezzanotte),
+     * oppure giorno per giorno se «Stesso orario tutti i giorni» è tolto (same_hours=0).
+     * Se i giorni aperti hanno tutti gli stessi orari si salva sempre nella forma semplice {days, ranges};
+     * altrimenti c'è anche week = {giorno: fasce} (days = giorni aperti, ranges = fasce del primo, per chi legge solo quelle).
      *
      * @param  array<string, mixed>  $validated
-     * @return array{days: array<int, int>, ranges: array<int, array{0: string, 1: string}>}|null
+     * @return array{days: array<int, int>, ranges: array<int, array{0: string, 1: string}>, week?: array<int, array<int, array{0: string, 1: string}>>}|null
      */
     public static function schedule(array $validated): ?array
     {
-        $days = collect($validated['days'] ?? [])->map(fn ($d) => (int) $d)->filter(fn ($d) => $d >= 1 && $d <= 7)->unique()->sort()->values()->all();
-        $ranges = [];
-
-        foreach ([1, 2] as $i) {
-            $open = $validated['open'.$i] ?? null;
-            $close = $validated['close'.$i] ?? null;
-
-            if ($open && $close && $open !== $close) {
-                $ranges[] = [$open, $close];
+        if ((string) ($validated['same_hours'] ?? '1') === '0' && is_array($validated['week'] ?? null)) {
+            $week = [];
+            foreach (range(1, 7) as $d) {
+                $row = $validated['week'][$d] ?? $validated['week'][(string) $d] ?? null;
+                if (! is_array($row) || (string) ($row['open'] ?? '0') !== '1') {
+                    continue;
+                }
+                if ($ranges = self::ranges($row)) {
+                    $week[$d] = $ranges;
+                }
             }
+            if (! $week) {
+                return null;
+            }
+            $first = reset($week);
+            $same = collect($week)->every(fn ($r) => $r === $first);
+
+            return $same
+                ? ['days' => array_keys($week), 'ranges' => $first]
+                : ['days' => array_keys($week), 'ranges' => $first, 'week' => $week];
         }
+
+        $days = collect($validated['days'] ?? [])->map(fn ($d) => (int) $d)->filter(fn ($d) => $d >= 1 && $d <= 7)->unique()->sort()->values()->all();
+        $ranges = self::ranges($validated);
 
         return $days && $ranges ? ['days' => $days, 'ranges' => $ranges] : null;
     }
 
-    /** «Lun-Sab 9:00-13:00 e 16:00-20:00»: riassunto leggibile dell'orario settimanale. */
+    /** Una o due fasce da open1/close1 e open2/close2. @return array<int, array{0: string, 1: string}> */
+    private static function ranges(array $row): array
+    {
+        $ranges = [];
+
+        foreach ([1, 2] as $i) {
+            $open = $row['open'.$i] ?? null;
+            $close = $row['close'.$i] ?? null;
+
+            if (is_string($open) && is_string($close) && preg_match('/^\d{2}:\d{2}$/', $open) && preg_match('/^\d{2}:\d{2}$/', $close) && $open !== $close) {
+                $ranges[] = [$open, $close];
+            }
+        }
+
+        return $ranges;
+    }
+
+    /**
+     * Giorno per giorno (1=lunedì … 7=domenica) le fasce di apertura: vale per le due forme dell'orario.
+     *
+     * @return array<int, array<int, array{0: string, 1: string}>>
+     */
+    public static function weekly(?array $schedule): array
+    {
+        if (! $schedule) {
+            return [];
+        }
+        if (! empty($schedule['week']) && is_array($schedule['week'])) {
+            $week = [];
+            foreach ($schedule['week'] as $d => $ranges) {
+                $week[(int) $d] = $ranges;
+            }
+            ksort($week);
+
+            return $week;
+        }
+
+        return collect($schedule['days'] ?? [])->mapWithKeys(fn ($d) => [(int) $d => $schedule['ranges'] ?? []])->all();
+    }
+
+    /** «Lun-Sab 9:00-13:00 e 16:00-20:00» (oppure «Lun-Ven 9:00-19:00, Sab 9:00-13:00»): riassunto leggibile dell'orario. */
     public static function scheduleText(?array $schedule, string $lang = 'it'): ?string
     {
         if (! $schedule) {
@@ -194,23 +258,33 @@ class SiteContent
         }
 
         $names = SiteTranslations::dayNames($lang);
-        $groups = [];
-
-        foreach ($schedule['days'] as $d) {
-            $last = array_key_last($groups);
-
-            if ($last !== null && end($groups[$last]) === $d - 1) {
-                $groups[$last][] = $d;
-            } else {
-                $groups[] = [$d];
+        $time = fn ($t) => (int) substr($t, 0, 2).':'.substr($t, 3, 2);
+        $hoursOf = fn ($ranges) => collect($ranges)->map(fn ($r) => $time($r[0]).'-'.$time($r[1]))->implode(' '.SiteTranslations::ui($lang, 'e').' ');
+        $daysOf = function (array $days) use ($names) {
+            $groups = [];
+            foreach ($days as $d) {
+                $last = array_key_last($groups);
+                if ($last !== null && end($groups[$last]) === $d - 1) {
+                    $groups[$last][] = $d;
+                } else {
+                    $groups[] = [$d];
+                }
             }
+
+            return collect($groups)->map(fn ($g) => count($g) > 2 ? $names[$g[0]].'-'.$names[end($g)] : implode(', ', array_map(fn ($d) => $names[$d], $g)))->implode(', ');
+        };
+
+        if (empty($schedule['week'])) {
+            return $daysOf($schedule['days']).' '.$hoursOf($schedule['ranges']);
         }
 
-        $days = collect($groups)->map(fn ($g) => count($g) > 2 ? $names[$g[0]].'-'.$names[end($g)] : implode(', ', array_map(fn ($d) => $names[$d], $g)))->implode(', ');
-        $time = fn ($t) => (int) substr($t, 0, 2).':'.substr($t, 3, 2);
-        $hours = collect($schedule['ranges'])->map(fn ($r) => $time($r[0]).'-'.$time($r[1]))->implode(' '.SiteTranslations::ui($lang, 'e').' ');
+        // Giorno per giorno: i giorni con gli stessi orari vanno insieme, in ordine dal lunedì.
+        $byHours = [];
+        foreach (self::weekly($schedule) as $d => $ranges) {
+            $byHours[$hoursOf($ranges)][] = $d;
+        }
 
-        return $days.' '.$hours;
+        return collect($byHours)->map(fn ($days, $hours) => $daysOf($days).' '.$hours)->implode(', ');
     }
 
     /** @return array<string, string> */
@@ -457,8 +531,8 @@ class SiteContent
         }
 
         // Le lingue pagate restano sempre (si ritraducono a parte se i testi cambiano).
-        // Così come le novità e i lavori arrivati da Facebook (#novita, #evento, #blog, #lavori).
-        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at', 'blocked_at'] as $key) {
+        // Così come le novità e i lavori arrivati da Facebook (#novita, #evento, #blog, #lavori) e i loghi dei marchi («Completa il tuo sito»).
+        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at', 'blocked_at', 'brand_logos'] as $key) {
             if (isset($site->answers[$key])) {
                 $answers[$key] = $site->answers[$key];
             }

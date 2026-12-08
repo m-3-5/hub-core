@@ -9,6 +9,8 @@
         .dn-link { display: block; background: var(--card); border: 2px dashed var(--c); border-radius: 18px; padding: 16px; margin: 18px 0; font-weight: 800; font-size: 1.05rem; color: var(--c-dark); word-break: break-all; text-decoration: none; }
         .dn-btns { display: grid; gap: 12px; }
         .dn-info { background: var(--card); border-radius: 18px; padding: 14px 16px; margin-top: 20px; text-align: left; display: grid; gap: 8px; font-size: 1rem; }
+        .dn-more { margin-top: 30px; }
+        .dn-more h2 { font-size: 1.45rem; margin: 0 0 4px; }
         .dn-app { display: inline-flex; align-items: center; min-height: 52px; color: var(--c-dark); font-weight: 800; text-decoration: none; margin-top: 8px; }
     </style>
 </head>
@@ -27,6 +29,12 @@
         <a class="qs-btn qs-btn--wa" href="https://wa.me/?text={{ rawurlencode(__('Guarda il sito di :nome: :url', ['nome' => $tenant->name, 'url' => $url])) }}" target="_blank" rel="noopener">📲 {{ __('Condividi su WhatsApp') }}</a>
         <button class="qs-btn qs-btn--light" type="button" id="dn-copy" data-done="✅ {{ __('Link copiato') }}" data-ask="{{ __('Copia il link:') }}">📋 {{ __('Copia il link') }}</button>
     </div>
+
+    <section class="dn-more" id="completa">
+        <h2>{{ __('Completa il tuo sito') }}</h2>
+        <p class="qs-sub">{{ __('Aggiungi quello che vuoi, anche più tardi.') }}</p>
+        @include('hub-sitebuilder::complete._list', ['items' => $items])
+    </section>
 
     <div class="dn-info">
         @if ($credit !== null)

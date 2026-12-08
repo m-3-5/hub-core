@@ -23,12 +23,11 @@ class ConnectController extends Controller
         }
 
         // Prima di vendere si accettano le condizioni economiche (chi sopporta commissioni, rimborsi e contestazioni).
-        if (! SellerTerms::accepted($tenant)) {
-            if (! $request->boolean('accept_terms')) {
-                return back()->withErrors(['connect' => __('Per collegare i pagamenti protetti devi prima accettare le condizioni economiche.')]);
-            }
-
+        // Chi ha accettato una versione di prima ancora valida può accettare quella nuova quando vuole (casella facoltativa).
+        if (! SellerTerms::acceptedCurrent($tenant) && $request->boolean('accept_terms')) {
             SellerTerms::accept($tenant, $request->user(), $request->ip());
+        } elseif (! SellerTerms::accepted($tenant)) {
+            return back()->withErrors(['connect' => __('Per collegare i pagamenti protetti devi prima accettare le condizioni economiche.')]);
         }
 
         $stripe = StripeConnectService::make();

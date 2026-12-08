@@ -89,7 +89,7 @@ class PaymentRecorder
                 $order->amount_cents = $session['amount_total'];
             }
 
-            $order->commission_cents = TenantCommission::compute($tenant, $order->channel, $order->amount_cents);
+            $order->commission_cents = TenantCommission::compute($tenant, $order->channel, $order->amount_cents, $order->isProtected());
 
             // Pagamento protetto: i soldi sono sul conto Stripe di M 3.5 e restano trattenuti fino alla conferma o alla scadenza.
             if ($order->isProtected()) {

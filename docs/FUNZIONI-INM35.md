@@ -35,7 +35,7 @@ Sono richieste di Max, salvate in memoria.
 | Sito con l'IA | «Sito web», `/crea-sito` | `packages/hub-sitebuilder` (SiteBuilderController, SiteContent, show.blade.php) | Vedi la sezione sotto |
 | Annunci | «Annunci» (attività); `/annunci/nuovo` (privati) | `ClassifiedAdController`, `PrivateAdController`, `ClassifiedReviewController` | Gratis. I privati confermano con un link via email; li controlla Max; durano 3 mesi, avviso 7 giorni prima con «Rinnova» |
 | Facebook | «Facebook» | `FacebookController`, `Services/FacebookPages.php`, `Services/FacebookSections.php` | Vedi la sezione sotto |
-| Pagamenti protetti | «Pagamenti protetti» | `hub-payments`, Stripe Connect | Paga Hub Core; il venditore riceve dopo la conferma o dopo 7 giorni |
+| Pagamenti protetti | «Pagamenti protetti» | `hub-payments`, Stripe Connect | Paga Hub Core (carta o Klarna, se attivo sul conto Stripe di M 3.5); il venditore riceve dopo la conferma o dopo 7 giorni, meno Stripe e la **trattenuta Hub Core 3% + 0,30 €** (Max 08/12/2026, `hub-payments.protected.commission_*`). Vale per chi ha accettato le condizioni `SellerTerms::VERSION` 2026-12-08; chi aveva accettato la versione 2026-10-15 (`STILL_VALID`) vende come prima a 0 finché non accetta la nuova. Una commissione messa a mano in `/admin/commissioni` vale al posto di questa. La vendita diretta sul conto Stripe del cliente non ha trattenuta |
 | Messaggi clienti | «Messaggi» | `customerTickets` (da promo e annunci) | Arrivano anche per email |
 | «Scrivi a Max» | ticket verso Max | `Admin/TicketController` | Solo dal cliente a Max: la risposta resta salvata ma **non** parte un'email |
 
@@ -185,6 +185,23 @@ Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 - **3 · Registrazione**: «Continua con Google» (passa da `GoogleLoginController::claimGuest` → `GuestClaimController::afterClaim`, che vede `guest_claim.site`) oppure email + **codice di 6 cifre** (`QuickSiteCodeNotification`, 30 minuti, 5 tentativi, nessuna password). Se l'email ha già un account, l'attività passa a quell'account.
 - **4 · Online**: `QuickSiteController::publish` scala 1 € (`PayPerUse::charge`, il regalo di 15 € arriva qui). Se il titolare ha già avuto il regalo con un'altra attività: pagina del credito e il sito va online da solo dopo la ricarica. Parte l'email con il link segreto per modificarlo. Pagina `/sito-veloce/fatto`: link, Apri, Condividi su WhatsApp, Copia, credito rimasto, WhatsApp assistenza 348 756 4418.
 - Il `ref` resta in `tenants.settings.source`: si contano gli arrivi per manifesto.
+
+### «Completa il tuo sito» (dal 08/12/2026, chiesto da Max)
+
+Dopo la pubblicazione: niente domande in più prima, tutto si aggiunge dopo. Lista di tasti grandi con ✓ quando la cosa è fatta (`SiteCompletion::items`, vista `hub-sitebuilder::complete._list`) in tre posti: pagina `/sito-veloce/fatto`, scheda del sito nell'app (riepilogo di `admin.sitebuilder.show`) e pagina del link segreto per email (`/sito/modifica/{token}`). Pagina propria nell'app: `/admin/tenants/{tenant}/sito/completa`. Codice: `SiteCompleteController`, viste `packages/hub-sitebuilder/resources/views/complete/`.
+
+| Tasto | Cosa fa | ✓ quando | Costo |
+|---|---|---|---|
+| 📷 Foto e logo | aggiunge o toglie foto (max 6), cambia il logo; logo nuovo → colori del sito e figura in alto rifatti | c'è almeno una foto | gratis |
+| 🕒 Orari e indirizzo | solo orari, note sugli orari e indirizzo | orari e indirizzo ci sono | gratis |
+| 🏷️ Marchi che tratti | nomi + logo facoltativo per marchio (max 12 loghi, `answers.brand_logos` chiave = nome in minuscolo); sul sito i loghi al posto delle etichette | almeno un marchio | gratis |
+| 🛒 Prodotti e servizi | scelta Prodotto / Servizio → creazione guidata (`admin.wizard.show`); spiega i due modi di farsi pagare e porta a «Come vuoi ricevere i soldi?» (`admin.payout.setup`) | almeno uno sul sito | prezzo vero di `PayPerUse::priceCents` («Incluso col sito (ne restano 3)» o «1 € quando lo pubblichi») |
+| 🎁 Promo | creazione guidata delle promo | una promo attiva | come sopra |
+| ✋ Chiedi a Max | ticket `site-changes` (`SiteReviewController::sendToMax`); il sito online resta online | — | gratis |
+
+- Foto, orari e marchi **non** ripassano dall'IA che scrive i testi: si salvano solo quei dati (`answers.media`, `answers.info`, `answers.brands`/`brand_logos`, `tenants.address`). `SiteGuard` controlla solo le cose nuove (foto e loghi nuovi, nomi di marchi nuovi, indirizzo o note cambiati); i rifiuti contano per il blocco dei 3 in 24 ore. Se il controllo non risponde non si salva.
+- Dal link segreto: foto, orari, marchi e Chiedi a Max; prodotti e promo portano all'app (si pagano col credito, serve entrare).
+- **Orari giorno per giorno**: spunta «Stesso orario tutti i giorni» (accesa all'inizio) in tutti e tre i moduli (percorso dal QR, creazione guidata, Completa), partial `hub-sitebuilder::partials.hours`. Tolta la spunta: una riga per giorno (`same_hours=0`, `week[1..7][open|open1|close1|open2|close2]`). Se i giorni aperti hanno tutti gli stessi orari si salva la forma semplice `{days, ranges}`, altrimenti c'è anche `week` (`SiteContent::schedule/weekly/scheduleText`); «Aperto ora», dati per Google e riassunto leggono tutte e due le forme.
 
 ## Aiuto ai clienti
 
