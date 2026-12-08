@@ -45,6 +45,21 @@ Tre strade, dalla più semplice:
 2. Programma EEA «offerte esterne»: tasto che apre la pagina di ricarica sul web, con l'avviso di Google e la commissione ridotta.
 3. Google Play Billing per le ricariche (Digital Goods API nella TWA): più lavoro e 15% a Google.
 
+## Prova dell'app (09/12/2026)
+
+Copia locale con lo stesso codice di inm35.it (commit `0309430`, controllato: `/privacy` online ha già `#chat` e `#eliminazione`). Database vuoto, email solo nel registro, nessun pagamento. Schermo da telefono 375×812.
+
+- **Pagine pubbliche (34):** tutte rispondono, niente fuori dallo schermo, nessuna immagine rotta. `/entra/link` dà 403 senza firma (giusto).
+- **Registrazione a passi** (Azienda → Promo → nome → email → telefono → riepilogo) → email di conferma → «Imposta la password» → entrata: funziona.
+- **Pagine del cliente (28):** tutte a posto, tranne:
+  - **Pagamenti (`/carta`)**: le schede dei pacchetti uscivano dallo schermo di 11 px. **Corretto** (`pk-grid` a una colonna `minmax(0,1fr)`); tradotte anche le parole «mese/mesi» nella scelta dei mesi.
+  - `/admin`, `/admin/leads` ecc. danno 403 al cliente: sono pagine solo per Max, va bene.
+- **Elimina account:** Profilo → «⚙️ Account» → spunta → «Elimina account» → «Tutto è offline, il 07/01/2027 cancelliamo» → «Annulla l'eliminazione» → tutto torna come prima. Funziona.
+- **Da sistemare prima di Play (non ancora fatto):**
+  - la frase in fondo alla registrazione («Registrandoti accetti…») non ha il link a `/privacy`;
+  - niente «Segnala» su annunci, promo e siti pubblici, niente «Blocca» nella chat (vedi punto 14).
+- Non provati qui: pagamenti con carta (Stripe), testi con l'IA (niente chiavi nella copia di prova), chat tra due persone (coperta dai test automatici).
+
 ## Prossimi passi (in ordine)
 
 1. **Max:** completare la verifica dell'account Play Console che c'è già (Organizzazione, limitato dal 24/10/2024): documenti e, se lo chiede, numero D-U-N-S.

@@ -2943,5 +2943,7 @@
     "«Spegni il sito» (Profilo → Account): il sito non si vede più, resta salvato e lo riaccendi quando vuoi.": "«Switch off the website» (Profile → Account): the website is no longer visible, it stays saved and you switch it back on whenever you want.",
     "«Elimina account»: sito, promo, annunci e prodotti vanno offline subito. Dopo 30 giorni cancelliamo per sempre dati, foto, testi e chat. Prima di allora puoi annullare.": "«Delete account»: website, promos, listings and products go offline immediately. After 30 days we permanently delete data, photos, texts and chats. Until then you can cancel.",
     "Teniamo solo i dati di fatture e ricevute per 10 anni, come chiede la legge. Una chat segnalata resta finché la segnalazione non è chiusa.": "We only keep invoice and receipt data for 10 years, as the law requires. A reported chat stays until the report is closed.",
-    "Prima di eliminare devono chiudersi i pagamenti protetti in corso e va pagato il credito già usato.": "Before deleting, protected payments in progress must be closed and credit already used must be paid."
+    "Prima di eliminare devono chiudersi i pagamenti protetti in corso e va pagato il credito già usato.": "Before deleting, protected payments in progress must be closed and credit already used must be paid.",
+    "mese": "month",
+    "mesi": "months"
 }

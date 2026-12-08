@@ -85,7 +85,7 @@
             };
         @endphp
         <style>
-            .pk-grid { display: grid; gap: 10px; margin-bottom: 18px; }
+            .pk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
             .pk { border: 2px solid #fde4b0; background: #fffaf0; border-radius: 18px; padding: 14px; }
             .pk.best { border-color: #f59e0b; }
             .pk h3 { margin: 0; font-size: 1.1rem; }
@@ -127,7 +127,7 @@
                             <input type="hidden" name="plan" value="{{ $key }}">
                             <select name="months" aria-label="{{ __('Per quanti mesi') }}">
                                 @foreach ($monthOptions as $m => $disc)
-                                    <option value="{{ $m }}">{{ $m }} {{ $m === 1 ? 'mese' : 'mesi' }} · {{ $eur(\App\Support\Packages::priceCents($key, $m)) }}{{ $disc ? ' (−'.$disc.'%)' : '' }}</option>
+                                    <option value="{{ $m }}">{{ $m }} {{ $m === 1 ? __('mese') : __('mesi') }} · {{ $eur(\App\Support\Packages::priceCents($key, $m)) }}{{ $disc ? ' (−'.$disc.'%)' : '' }}</option>
                                 @endforeach
                             </select>
                             <button type="submit" class="btn" data-busy="{{ __('Attivo…') }}">{{ __('Attiva') }}</button>
