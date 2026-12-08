@@ -31,7 +31,7 @@ inm35.it è già una **PWA** (app installabile dal browser):
 | 11 | **Account sviluppatore (25 $ una volta)** | **Sì, ma limitato** (visto l'08/12/2026): account «Organizzazione» a nome di Antonio Massimo Castronuovo, ID 8035509811592479668, rimosso da Google Play il 24/10/2024 perché le verifiche non erano state completate. Si sblocca con «Completa la verifica dell'account» (Stato dell'account → Dettagli). | **Consiglio: account «Organizzazione» a nome M 3.5 S.R.L.** Serve il numero **D-U-N-S** (gratis, qualche giorno) e la verifica dell'identità. Vantaggio: niente test obbligatorio dei 12 tester. | Max a mano |
 | 12 | **Test chiuso 12 tester × 14 giorni** | — | Obbligatorio **solo** per account **personali** nuovi. Con l'account Organizzazione non serve (un test interno con 3–5 persone è comunque utile). | Max (se sceglie account personale: trovare 12 persone con Android) |
 | 13 | **Pagamenti** | Stripe per tutto | Vedi sotto: è il punto più delicato. | Decisione di Max |
-| 14 | **Contenuti degli utenti (UGC)** | In parte: chat con «🚩 Segnala un problema», avvisi truffa, `/admin/segnalazioni`, controllo IA sui contenuti degli ospiti, annunci privati approvati da Max | **Fatto il 09/12/2026 (sul ramo):** «🚩 Segnala» su annunci, promo e siti (`/segnala`, arriva a Max e in `/admin/segnalazioni`) e «🚫 Blocca questa chat». Manca ancora: una pagina pubblica di **regole d'uso** (cosa non si può pubblicare) con link dall'app. | Codice |
+| 14 | **Contenuti degli utenti (UGC)** | In parte: chat con «🚩 Segnala un problema», avvisi truffa, `/admin/segnalazioni`, controllo IA sui contenuti degli ospiti, annunci privati approvati da Max | **Fatto e ONLINE dal 09/12/2026 (b304633):** «🚩 Segnala» su annunci, promo e siti (`/segnala`, arriva a Max e in `/admin/segnalazioni`) e «🚫 Blocca questa chat». Manca ancora: una pagina pubblica di **regole d'uso** (cosa non si può pubblicare) con link dall'app. | Codice |
 
 ## Pagamenti: cosa dice Google Play
 
@@ -57,7 +57,7 @@ Copia locale con lo stesso codice di inm35.it (commit `0309430`, controllato: `/
 - **Elimina account:** Profilo → «⚙️ Account» → spunta → «Elimina account» → «Tutto è offline, il 07/01/2027 cancelliamo» → «Annulla l'eliminazione» → tutto torna come prima. Funziona.
 - **Da sistemare prima di Play:**
   - ~~la frase in fondo alla registrazione non ha il link a `/privacy`~~ → **fatto** (link «Leggi la privacy»);
-  - ~~niente «Segnala» su annunci, promo e siti, niente «Blocca» nella chat~~ → **fatto** il 09/12 (vedi punto 14).
+  - ~~niente «Segnala» su annunci, promo e siti, niente «Blocca» nella chat~~ → **fatto e ONLINE** dal 09/12 (b304633, vedi punto 14).
 - Non provati qui: pagamenti con carta (Stripe), testi con l'IA (niente chiavi nella copia di prova), chat tra due persone (coperta dai test automatici).
 
 ## Prossimi passi (in ordine)

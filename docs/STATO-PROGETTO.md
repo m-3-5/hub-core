@@ -259,3 +259,9 @@ Il cittadino chiede «c'è questo a Senise?» (da piramide35.com «Il tuo paese�
 - Il sito prende i colori del logo e mostra il logo sopra la figura in alto anche senza foto.
 - Ogni sito IA ha la sua pagina «Privacy e cookie» con i dati dell'attività (`/site/{slug}/privacy`) e un piccolo avviso cookie.
 - Provato in locale su cellulare (foto in `storage/app/campagna/percorso-qr-completo/`), 485 test verdi.
+
+## Google Play: preparazione (09/12/2026), ONLINE su inm35.it (b304633)
+- Rapporto completo: `docs/PLAY-STORE.md` (cosa manca, chi lo fa, pagamenti col credito).
+- Account Play Console «Organizzazione» già esistente ma **limitato dal 24/10/2024** (verifiche non completate): Max deve completare la verifica.
+- Online: «🚩 Segnala» su annunci/promo/siti (`/segnala`, `/admin/segnalazioni`), «🚫 Blocca» nella chat, link privacy nella registrazione, pacchetti in Pagamenti dentro lo schermo. Migrazione `2026_12_10_000001` fatta.
+- Mancano: TWA (Bubblewrap) + `assetlinks.json`, pagina pubblica `/elimina-account`, «Regole d'uso», niente ricariche nell'app Android, grafiche e moduli di Play Console.
