@@ -1,0 +1,60 @@
+# inm35.it su Google Play — cosa c'è e cosa manca (08/12/2026)
+
+Solo verifica: niente pubblicato, niente account creati, niente deploy.
+
+## Com'è oggi l'app
+
+inm35.it è già una **PWA** (app installabile dal browser):
+
+- `public/manifest.webmanifest` (copia in `manifest.json`): nome «Hub Core · inm35.it», `start_url` `/app?app=1`, `scope` `/`, `standalone`, verticale, colore `#6366f1`.
+- Icone in `public/pwa/`: 192 e 512, normali e *maskable* (logo M 3.5 Piramide).
+- `public/sw.js`: pagina «Sei offline» (`public/offline.html`), niente cache dei dati.
+- Partial `resources/views/layouts/partials/pwa.blade.php` (niente manifest sulle pagine col marchio dei clienti) e tasto «Installa l'app» (`install-app.blade.php` + `public/js/hub-pwa.js`).
+- **Non c'è** nessun progetto Android (TWA/Bubblewrap o Capacitor) e **non c'è** `public/.well-known/assetlinks.json`.
+
+**Strada consigliata:** una **TWA** fatta con **Bubblewrap** (o PWABuilder, che usa Bubblewrap). L'app Android apre inm35.it a tutto schermo, senza barra del browser: il codice resta uno solo e ogni deploy su Plesk aggiorna anche l'app. Capacitor serve solo se un giorno vogliamo funzioni del telefono che il web non ha.
+
+## Requisiti uno per uno
+
+| # | Requisito | C'è già? | Cosa manca | Chi |
+|---|-----------|----------|------------|-----|
+| 1 | **Pacchetto Android + firma** | No | Progetto TWA con Bubblewrap (nome pacchetto es. `it.inm35.app`), file `.aab` firmato. Usare **Play App Signing**: Google tiene la chiave di firma, noi solo la chiave di caricamento (keystore + password **fuori dal repo**, in un posto sicuro). | Codice (io) + Max sceglie dove tenere il keystore |
+| 2 | **Digital Asset Links** (`/.well-known/assetlinks.json`) | No | File con nome pacchetto e impronta SHA-256 **della chiave di Play App Signing** (si copia da Play Console → Integrità app). Senza, la TWA mostra la barra dell'indirizzo. Controllare che Plesk/nginx serva `/.well-known/` (c'è già per Let's Encrypt). | Codice, dopo che Max ha creato l'app in Play Console |
+| 3 | **Target API recente** | — | Oggi le app nuove devono puntare ad **Android 16 (API 36)**. Bubblewrap aggiornato lo fa da solo: va solo usata l'ultima versione. | Codice |
+| 4 | **Icona 512×512 + grafica in evidenza 1024×500** | Icona sì (`public/pwa/icon-512.png`) | Grafica 1024×500 (logo + frase corta, niente testo piccolo). Icona Play: 512×512 PNG 32 bit, max 1 MB — controllare che quella attuale vada bene. | Max sceglie la grafica (io posso prepararla) |
+| 5 | **Screenshot** | No | Almeno 2 (meglio 4–8) dal telefono: home app, crea sito, promo, annunci, chat. Formato 9:16. | Max dal telefono, o io da browser con dati finti |
+| 6 | **Informativa privacy pubblica** | Sì: `https://inm35.it/privacy` (con `#chat` e `#eliminazione`) | Aggiungere una riga «App Android»: stessi dati del sito, nessun dato in più dal telefono (la TWA non legge contatti, posizione ecc.). | Codice (testo) + Max approva |
+| 7 | **Elimina account nell'app** | Sì: Profilo → «⚙️ Account» (`admin.account.show`), online dall'08/12/2026, 30 giorni per annullare | Niente. | — |
+| 8 | **Elimina account via link web** (chiesto da Google nella scheda Data safety) | Quasi: `/privacy#eliminazione` spiega, ma la pagina vera chiede di entrare | Pagina pubblica semplice, es. `/elimina-account`: passi («entra → Profilo → Account → Elimina») + modulo/email per chi non riesce a entrare, e cosa resta (fatture 10 anni). Controllare anche i **privati senza attività** (es. annunci): devono poter chiedere l'eliminazione. | Codice |
+| 9 | **Modulo Data safety** | No | Da compilare in Play Console. Dati raccolti: nome, email, telefono, indirizzo attività, foto, messaggi chat, cronologia acquisti; pagamenti via Stripe (carte **non** passano da noi); login Google; IA Gemini per i testi; crittografia in transito sì; eliminazione sì. Io preparo le risposte, Max le incolla. | Io preparo la bozza, Max compila |
+| 10 | **Classificazione dei contenuti** (questionario IARC) | No | Questionario in Play Console: app business/annunci, contenuti degli utenti **sì**, chat tra utenti **sì**, acquisti **sì**. | Max (5 minuti, io posso dire le risposte) |
+| 11 | **Account sviluppatore (25 $ una volta)** | No | **Consiglio: account «Organizzazione» a nome M 3.5 S.R.L.** Serve il numero **D-U-N-S** (gratis, qualche giorno) e la verifica dell'identità. Vantaggio: niente test obbligatorio dei 12 tester. | Max a mano |
+| 12 | **Test chiuso 12 tester × 14 giorni** | — | Obbligatorio **solo** per account **personali** nuovi. Con l'account Organizzazione non serve (un test interno con 3–5 persone è comunque utile). | Max (se sceglie account personale: trovare 12 persone con Android) |
+| 13 | **Pagamenti** | Stripe per tutto | Vedi sotto: è il punto più delicato. | Decisione di Max |
+| 14 | **Contenuti degli utenti (UGC)** | In parte: chat con «🚩 Segnala un problema», avvisi truffa, `/admin/segnalazioni`, controllo IA sui contenuti degli ospiti, annunci privati approvati da Max | Google chiede anche: **segnalare** annunci/promo/siti pubblici (oggi il tasto c'è solo nella chat) e **bloccare un utente** nella chat. Regole d'uso pubbliche (cosa non si può pubblicare) con link dall'app. | Codice |
+
+## Pagamenti: cosa dice Google Play
+
+- **Va bene Stripe** (senza Google) per: **beni fisici** e **servizi fuori dall'app** (prodotti, servizi, preventivi, pagamenti protetti tra chi compra e chi vende, Stripe Connect). Restano come sono.
+- **Problema:** il **credito a consumo** e i **pacchetti Base/Premium/Business** pagano cose **digitali usate nell'app** (pubblicare promo, sito con l'IA, lingue, servizi del sito). Per Google sono «contenuti digitali»: dentro un'app scaricata da Play andrebbero pagati con **Google Play Billing** (commissione 15% fino a 1 M$ l'anno).
+- In **Europa (EEA)** Google permette, con il programma DMA, **fatturazione alternativa** o **link a un'offerta esterna** (pagina web), con commissioni ridotte ma da registrare e segnalare a Google. Le regole e le percentuali sono cambiate nel 2026: vanno lette in Play Console prima di scegliere.
+
+Tre strade, dalla più semplice:
+
+1. **Nell'app Android niente ricariche e niente pacchetti** (si vedono saldo e movimenti, ma non i tasti «Ricarica» / «Compra pacchetto» né link per farlo). Si ricarica dal sito nel browser. In codice: riconoscere la TWA (es. `?app=android` nello `start_url` o l'header `Referer: android-app://…`) e nascondere quei tasti. **Consigliata per partire.**
+2. Programma EEA «offerte esterne»: tasto che apre la pagina di ricarica sul web, con l'avviso di Google e la commissione ridotta.
+3. Google Play Billing per le ricariche (Digital Goods API nella TWA): più lavoro e 15% a Google.
+
+## Prossimi passi (in ordine)
+
+1. **Max:** chiedere il numero D-U-N-S per M 3.5 S.R.L. e aprire l'account Play Console «Organizzazione» (25 $).
+2. **Max:** scegliere la strada per i pagamenti (consigliata la 1: niente ricariche nell'app Android).
+3. **Codice:** TWA con Bubblewrap, `assetlinks.json`, pagina pubblica `/elimina-account`, nascondere ricariche nella TWA, tasto «Segnala» su annunci/promo/siti e «Blocca» nella chat, riga «App Android» nella privacy.
+4. **Max + io:** screenshot, grafica 1024×500, Data safety e questionario dei contenuti.
+5. **Max:** test interno con 3–5 persone, poi invio in produzione.
+
+## Fonti (controllate l'08/12/2026)
+
+- Target API: <https://support.google.com/googleplay/android-developer/answer/11926878>
+- Test 12 tester / 14 giorni (solo account personali creati dopo il 13/11/2023): <https://support.google.com/googleplay/android-developer/answer/14151465>
+- Pagamenti EEA (fatturazione alternativa, offerte esterne): <https://support.google.com/googleplay/android-developer/answer/12348241>, <https://support.google.com/googleplay/android-developer/answer/14372887>

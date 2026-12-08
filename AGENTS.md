@@ -28,6 +28,7 @@ php artisan hub:provision-workspace {slug} --skip-create
 - `docs/MODULO-PAGAMENTI.md` — servizi Stripe
 - `docs/DEPLOY-PLESK.md` — deploy produzione
 - `docs/PIANO-SVILUPPO.md` — roadmap
+- `docs/PLAY-STORE.md` — cosa manca per pubblicare l'app su Google Play
 - `docs/workspace-credentials.local.md` — credenziali (gitignored, solo locale)
 
 ## Regole
