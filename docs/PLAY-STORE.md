@@ -28,7 +28,7 @@ inm35.it è già una **PWA** (app installabile dal browser):
 | 8 | **Elimina account via link web** (chiesto da Google nella scheda Data safety) | Quasi: `/privacy#eliminazione` spiega, ma la pagina vera chiede di entrare | Pagina pubblica semplice, es. `/elimina-account`: passi («entra → Profilo → Account → Elimina») + modulo/email per chi non riesce a entrare, e cosa resta (fatture 10 anni). Controllare anche i **privati senza attività** (es. annunci): devono poter chiedere l'eliminazione. | Codice |
 | 9 | **Modulo Data safety** | No | Da compilare in Play Console. Dati raccolti: nome, email, telefono, indirizzo attività, foto, messaggi chat, cronologia acquisti; pagamenti via Stripe (carte **non** passano da noi); login Google; IA Gemini per i testi; crittografia in transito sì; eliminazione sì. Io preparo le risposte, Max le incolla. | Io preparo la bozza, Max compila |
 | 10 | **Classificazione dei contenuti** (questionario IARC) | No | Questionario in Play Console: app business/annunci, contenuti degli utenti **sì**, chat tra utenti **sì**, acquisti **sì**. | Max (5 minuti, io posso dire le risposte) |
-| 11 | **Account sviluppatore (25 $ una volta)** | No | **Consiglio: account «Organizzazione» a nome M 3.5 S.R.L.** Serve il numero **D-U-N-S** (gratis, qualche giorno) e la verifica dell'identità. Vantaggio: niente test obbligatorio dei 12 tester. | Max a mano |
+| 11 | **Account sviluppatore (25 $ una volta)** | **Sì, ma limitato** (visto l'08/12/2026): account «Organizzazione» a nome di Antonio Massimo Castronuovo, ID 8035509811592479668, rimosso da Google Play il 24/10/2024 perché le verifiche non erano state completate. Si sblocca con «Completa la verifica dell'account» (Stato dell'account → Dettagli). | **Consiglio: account «Organizzazione» a nome M 3.5 S.R.L.** Serve il numero **D-U-N-S** (gratis, qualche giorno) e la verifica dell'identità. Vantaggio: niente test obbligatorio dei 12 tester. | Max a mano |
 | 12 | **Test chiuso 12 tester × 14 giorni** | — | Obbligatorio **solo** per account **personali** nuovi. Con l'account Organizzazione non serve (un test interno con 3–5 persone è comunque utile). | Max (se sceglie account personale: trovare 12 persone con Android) |
 | 13 | **Pagamenti** | Stripe per tutto | Vedi sotto: è il punto più delicato. | Decisione di Max |
 | 14 | **Contenuti degli utenti (UGC)** | In parte: chat con «🚩 Segnala un problema», avvisi truffa, `/admin/segnalazioni`, controllo IA sui contenuti degli ospiti, annunci privati approvati da Max | Google chiede anche: **segnalare** annunci/promo/siti pubblici (oggi il tasto c'è solo nella chat) e **bloccare un utente** nella chat. Regole d'uso pubbliche (cosa non si può pubblicare) con link dall'app. | Codice |
@@ -47,7 +47,7 @@ Tre strade, dalla più semplice:
 
 ## Prossimi passi (in ordine)
 
-1. **Max:** chiedere il numero D-U-N-S per M 3.5 S.R.L. e aprire l'account Play Console «Organizzazione» (25 $).
+1. **Max:** completare la verifica dell'account Play Console che c'è già (Organizzazione, limitato dal 24/10/2024): documenti e, se lo chiede, numero D-U-N-S.
 2. **Max:** scegliere la strada per i pagamenti (consigliata la 1: niente ricariche nell'app Android).
 3. **Codice:** TWA con Bubblewrap, `assetlinks.json`, pagina pubblica `/elimina-account`, nascondere ricariche nella TWA, tasto «Segnala» su annunci/promo/siti e «Blocca» nella chat, riga «App Android» nella privacy.
 4. **Max + io:** screenshot, grafica 1024×500, Data safety e questionario dei contenuti.
