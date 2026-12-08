@@ -233,6 +233,8 @@
     </div>
 </form>
 
+<p style="margin:8px 0 24px"><a href="{{ route('admin.account.show', $tenant) }}" style="display:inline-flex;align-items:center;min-height:48px;gap:8px;font-weight:600">⚙️ {{ __('Account: spegni il sito o elimina l\'account') }}</a></p>
+
 <script>
 (function () {
     const colorInput = document.getElementById('brand_color');

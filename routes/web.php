@@ -341,6 +341,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::post('/tenants/{tenant}/max/query', [MaxController::class, 'query'])->name('max.query');
 
+        Route::get('/tenants/{tenant}/account', [\App\Http\Controllers\Admin\AccountController::class, 'show'])->name('account.show');
+        Route::post('/tenants/{tenant}/account/elimina', [\App\Http\Controllers\Admin\AccountController::class, 'close'])->middleware('throttle:5,1')->name('account.close');
+        Route::post('/tenants/{tenant}/account/annulla', [\App\Http\Controllers\Admin\AccountController::class, 'cancel'])->middleware('throttle:5,1')->name('account.cancel');
+
         Route::get('/tenants/{tenant}/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/tenants/{tenant}/profile', [ProfileController::class, 'update'])->name('profile.update');
     });

@@ -242,6 +242,9 @@ class SiteBuilderController extends Controller
 
         $answers = $site->answers ?? [];
         $max = (bool) auth()->user()?->isSuperAdmin();
+        if ($tenant->isClosing()) {
+            return back()->withErrors(['tagline' => __('Hai chiesto di eliminare l\'account: prima annulla l\'eliminazione.')]);
+        }
         if ($site->isBlocked() && ! $max) {
             return back()->withErrors(['tagline' => __('Abbiamo messo offline questo sito: scrivi a Max per sapere perché e rimetterlo online.')]);
         }

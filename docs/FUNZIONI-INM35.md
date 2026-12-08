@@ -225,6 +225,22 @@ Per **tutte** le vendite (annunci, promo, prodotti, servizi; privati e attività
 - **Attenzione:** le email del *primo* contatto di promo e annunci vanno ancora in copia nascosta a `LEADS_MONITOR_EMAIL` (com'era prima). I messaggi seguenti della chat no. Max ha deciso di lasciarla (08/12/2026).
 - **Prenotazioni del magazzino:** hanno ancora la loro chat (`prenotazione_messaggi`), senza avvisi automatici.
 
+## Spegni il sito ed Elimina account (08/12/2026, chiesto da Max)
+
+Pagina **Profilo → «⚙️ Account»** (`admin.account.show`, `App\Http\Controllers\Admin\AccountController`). Tasti grandi, una conferma per ogni azione.
+
+- **«Spegni il sito»:** usa il tasto che c'era già (`admin.sitebuilder.visibility`, `answers.offline_at`). Il sito non si vede, resta salvato e si riaccende quando si vuole.
+- **«Elimina account»** (`App\Support\AccountClosure`): serve la spunta «Ho capito».
+  - Subito: sito offline, promo e annunci in bozza, prodotti e servizi archiviati. Cosa era online resta scritto in `tenants.closing_snapshot`. L'abbonamento Stripe si ferma alla fine del periodo pagato. Email al titolare con la data.
+  - Per 30 giorni (`tenants.delete_after`) si può annullare dalla stessa pagina: torna online solo quello che era online prima.
+  - Dopo 30 giorni, `hub:chiudi-account` (ogni notte alle 04:30) cancella attività, sito, foto (`sites/`, `promos/`, `ads/`, `brand/`, `magazzino/`), chat e utenti che non hanno altre attività. Ultima email al titolare.
+  - Restano solo i dati di fatture e ricevute in `closed_accounts` per 10 anni (vendite pagate, addebiti, ricariche, numeri Stripe), poi si cancellano anche quelli.
+  - Una chat segnalata o sospetta ancora aperta fa aspettare l'eliminazione finché Max non la chiude.
+- **Blocchi:** non si può eliminare con un pagamento protetto in corso (`held`/`frozen`), credito negativo, addebiti o pubblicazioni ancora da pagare.
+- **Mentre è in eliminazione** il tasto «Riaccendi il sito» è bloccato.
+- **Privacy:** `/privacy#eliminazione` e il punto 4 (per quanto tempo).
+- **Super admin:** resta `admin.tenants.destroy`, che cancella subito (senza i 30 giorni).
+
 ## Da fare dopo (idee di Max)
 
 - **Pubblicità a pagamento (ads)**: comparire subito in alto nella bacheca degli annunci, delle promo o nella home. Non è ancora fatta; quando arriva va messa nei prezzi e nelle guide.

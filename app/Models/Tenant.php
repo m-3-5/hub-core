@@ -55,7 +55,16 @@ class Tenant extends Model
             'trial_ends_at' => 'datetime',
             'guest_verified_at' => 'datetime',
             'guest_email_token_expires_at' => 'datetime',
+            'closing_requested_at' => 'datetime',
+            'delete_after' => 'datetime',
+            'closing_snapshot' => 'array',
         ];
+    }
+
+    /** Ha chiesto «Elimina account»: tutto è offline e verrà cancellato il giorno delete_after (si può ancora annullare). */
+    public function isClosing(): bool
+    {
+        return $this->closing_requested_at !== null;
     }
 
     public function isGuestPending(): bool

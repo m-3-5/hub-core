@@ -135,4 +135,11 @@
     <li>{!! __('Se un messaggio chiede di pagare fuori, ricariche, codici SMS o ha link strani, compare un <strong>avviso giallo</strong>. Le altre chat non le leggiamo.') !!}</li>
     <li>{!! __('Hai un dubbio? Ti rispondiamo noi, con l\'aiuto della nostra intelligenza artificiale: chat qui in basso a destra o <a href="mailto::primo">:secondo</a>.', ['primo' => e(config('company.email')), 'secondo' => e(config('company.email'))]) !!}</li>
 </ul>
+
+<h2 id="account">{{ __('⚙️ Spegni il sito o elimina l\'account') }}</h2>
+<ul>
+    <li>{!! __('Vai in <strong>Profilo → «⚙️ Account»</strong>.') !!}</li>
+    <li>{!! __('<strong>«Spegni il sito»</strong>: nessuno lo vede, resta salvato e lo riaccendi quando vuoi.') !!}</li>
+    <li>{!! __('<strong>«Elimina account»</strong>: tutto va offline subito e dopo 30 giorni cancelliamo tutto. Prima puoi annullare.') !!}</li>
+</ul>
 @endsection
