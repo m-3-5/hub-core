@@ -222,7 +222,7 @@ Per **tutte** le vendite (annunci, promo, prodotti, servizi; privati e attività
 - **Avvisi automatici:** `App\Support\ScamCheck` cerca pagare fuori, ricariche e cripto, codici OTP/SMS, dati della carta o dei documenti, anticipi al corriere e link strani. Il messaggio parte lo stesso; chi lo riceve vede un riquadro giallo. La chat diventa «sospetta» e Max riceve un'email, senza il testo dei messaggi.
 - **Max:** vede in `/admin/segnalazioni` solo le chat segnalate o sospette. Ogni apertura resta scritta in `customer_ticket_accesses`, anche quando entra dal pannello dell'attività. Da lì può scrivere a tutti e due (firma «M 3.5 (Max)») e chiudere la segnalazione.
 - **Privacy:** `/privacy#chat` (scopo antifrode, legittimo interesse art. 6.1.f, 12 mesi) e la privacy dei siti IA (`#chat`). `hub:pulisci-chat` cancella ogni notte le chat ferme da 12 mesi, tranne le segnalazioni aperte.
-- **Attenzione:** le email del *primo* contatto di promo e annunci vanno ancora in copia nascosta a `LEADS_MONITOR_EMAIL` (com'era prima). I messaggi seguenti della chat no.
+- **Attenzione:** le email del *primo* contatto di promo e annunci vanno ancora in copia nascosta a `LEADS_MONITOR_EMAIL` (com'era prima). I messaggi seguenti della chat no. Max ha deciso di lasciarla (08/12/2026).
 - **Prenotazioni del magazzino:** hanno ancora la loro chat (`prenotazione_messaggi`), senza avvisi automatici.
 
 ## Da fare dopo (idee di Max)
