@@ -251,7 +251,7 @@ Il cittadino chiede «c'è questo a Senise?» (da piramide35.com «Il tuo paese�
 - Dettagli tecnici: `docs/FUNZIONI-INM35.md`, sezione «Percorso veloce dal QR dei manifesti».
 - **Deploy:** nessuna migrazione; servono `git pull` e `php artisan route:cache` e `view:cache`. Prima di stampare: provarlo dal telefono su inm35.it, con Google e con l'email.
 
-### Percorso dal QR: versione completa (08/12/2026), da pubblicare
+### Percorso dal QR: versione completa (08/12/2026), ONLINE su inm35.it dal 08/12 (82d004e)
 
 - Tornate tutte le domande della creazione guidata, ma una per schermata con «Salta»: telefono e indirizzo, orari, **logo obbligatorio** (+ foto facoltative), P.IVA e social.
 - Il sito prende i colori del logo e mostra il logo sopra la figura in alto anche senza foto.
