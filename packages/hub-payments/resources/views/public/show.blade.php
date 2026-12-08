@@ -169,6 +169,9 @@
                 @endif
             </div>
             @endif
+            @if (empty($embedMode))
+                <a class="btn-info" href="{{ route('chat.create', [$tenant, 'servizio' => $service->id]) }}" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px">{{ __('💬 Scrivi in chat (consigliato)') }}</a>
+            @endif
             @if ($protectedBuy)
                 <p class="trust-note">{!! __('<a href=":primo" target="_blank" rel="noopener">Leggi termini e condizioni</a>', ['primo' => e(route('terms.buyer'))]) !!}</p>
             @elseif ($directUrl)

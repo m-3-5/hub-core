@@ -23,6 +23,7 @@
 
 ## 2. Pagamenti protetti: stato e regole decise
 
+- **Chat compratore/venditore (08/12/2026, da deployare con migrazione):** chat in app per tutte le vendite, anche dirette; avvisi automatici per le truffe, «Segnala un problema», Max legge solo le chat segnalate o sospette (`/admin/segnalazioni`). Dettagli in `FUNZIONI-INM35.md`.
 - Modello: il cliente paga Hub Core (Stripe, conto M 3.5); il venditore riceve **dopo conferma del cliente o dopo 7 giorni** senza segnalazioni. Il venditore può sempre vendere anche direttamente (proprie chiavi Stripe, PayPal, bonifico).
 - **Tutti i costi sono del venditore** (commissioni Stripe, rimborsi, contestazioni, recupero somme); il prezzo del cliente non cambia. Scritto in «Condizioni economiche» §4; accettazione obbligatoria prima di collegare (registrata in `tenants.settings.seller_terms`, versione `SellerTerms::VERSION`). Se il testo cambia in modo rilevante: alzare la versione.
 - Commissione Hub Core: oggi 0 €; sugli ordini protetti si tratterrà al rilascio (non più mensile).

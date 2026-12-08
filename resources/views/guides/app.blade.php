@@ -130,7 +130,9 @@
 
 <h2 id="assistenza">{{ __('💬 Messaggi e aiuto') }}</h2>
 <ul>
-    <li>{!! __('Chi ti scrive da una promo o da un annuncio: lo trovi nell\'app in <strong>«Messaggi»</strong> e ti arriva anche per email.') !!}</li>
+    <li>{!! __('Chi ti scrive da una promo, un annuncio, un prodotto o un servizio: lo trovi nell\'app in <strong>«Messaggi»</strong> e ti arriva anche per email. Premi <strong>«💬 Rispondi in chat»</strong>.') !!}</li>
+    <li>{!! __('Telefono ed email restano liberi, ma la chat è <strong>consigliata</strong>: se qualcosa va storto, premi <strong>«🚩 Segnala un problema»</strong> e noi leggiamo la chat per capire chi ha ragione.') !!}</li>
+    <li>{!! __('Se un messaggio chiede di pagare fuori, ricariche, codici SMS o ha link strani, compare un <strong>avviso giallo</strong>. Le altre chat non le leggiamo.') !!}</li>
     <li>{!! __('Hai un dubbio? Ti rispondiamo noi, con l\'aiuto della nostra intelligenza artificiale: chat qui in basso a destra o <a href="mailto::primo">:secondo</a>.', ['primo' => e(config('company.email')), 'secondo' => e(config('company.email'))]) !!}</li>
 </ul>
 @endsection

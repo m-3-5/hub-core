@@ -111,14 +111,8 @@ class ClassifiedPublicController extends Controller
             'message' => ['required', 'string', 'max:2000'],
         ]);
 
-        $tenant->customerTickets()->create([
-            'classified_ad_id' => $classifiedAd->id,
-            'name' => $validated['name'],
-            'email' => $validated['email'] ?? null,
-            'phone' => $validated['phone'] ?? null,
-            'message' => $validated['message'],
-            'status' => 'new',
-        ]);
+        // Il contatto diventa una chat in app (link per email al cliente); i contatti restano liberi.
+        $ticket = \App\Support\BuyerChat::start($tenant, $validated, ['classified_ad_id' => $classifiedAd->id]);
 
         // Utenti dell'attività con un indirizzo vero (gli account ospite hanno un indirizzo segnaposto che rimbalza).
         $recipients = $tenant->users->reject(fn ($u) => ! $u->email || str_ends_with(strtolower($u->email), '@guest.hub-core.local'));
@@ -129,6 +123,7 @@ class ClassifiedPublicController extends Controller
             $validated['email'] ?? null,
             $validated['phone'] ?? null,
             $validated['message'],
+            $ticket,
         );
 
         try {
@@ -147,6 +142,6 @@ class ClassifiedPublicController extends Controller
             // Il messaggio è già salvato tra i "Messaggi clienti": non far fallire la richiesta.
         }
 
-        return back()->with('contact_success', true);
+        return back()->with('contact_success', true)->with('chat_url', $ticket->hasChat() ? $ticket->buyerChatUrl() : null);
     }
 }

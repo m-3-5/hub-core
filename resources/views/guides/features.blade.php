@@ -26,7 +26,7 @@
         ['📌', 'Annunci', 'Vendo, cerco, lavoro, affitti: gratis per tutti, anche per i privati.', 'annunci'],
         ['📘', 'Pubblica da Facebook', 'Scrivi il post con #promo, #prodotto, #servizio… e va da solo su inm35.it e nel tuo sito.', 'facebook'],
         ['🛡️', 'Pagamenti protetti', 'Chi compra paga tramite inm35.it, tu ricevi i soldi dopo la consegna.', 'pagamenti'],
-        ['💬', 'Messaggi dei clienti', 'Chi ti scrive da una promo o da un annuncio: lo trovi nell\'app e ti arriva per email.', 'assistenza'],
+        ['💬', 'Chat con chi compra', 'Chi ti scrive da promo, annunci, prodotti o servizi: rispondi nella chat dell\'app. Avvisi per le truffe e tasto «Segnala un problema».', 'assistenza'],
     ];
 @endphp
 

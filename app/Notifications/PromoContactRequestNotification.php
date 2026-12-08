@@ -14,6 +14,7 @@ class PromoContactRequestNotification extends Notification
         private readonly ?string $visitorEmail,
         private readonly ?string $visitorPhone,
         private readonly string $message,
+        private readonly ?\App\Models\CustomerTicket $ticket = null,
     ) {}
 
     /** @return array<int, string> */
@@ -40,8 +41,20 @@ class PromoContactRequestNotification extends Notification
         $mail->line(__('**Messaggio:**'))
             ->line($this->message)
             ->line(__('Rispondi direttamente a questa email o contatta la persona ai recapiti sopra.'))
-            ->line(__('Puoi rivedere questo e tutti gli altri messaggi ricevuti, e segnarli come gestiti una volta risposto, nella sezione "Messaggi clienti" del tuo pannello.'))
-            ->action(__('Vai ai messaggi clienti'), route('admin.customer-tickets.index', $this->promo->tenant))
+            ->line(__('Puoi rivedere questo e tutti gli altri messaggi ricevuti, e segnarli come gestiti una volta risposto, nella sezione "Messaggi clienti" del tuo pannello.'));
+
+        foreach ($this->ticket?->messages()->first()?->warnings ?? [] as $key) {
+            $mail->line('⚠️ '.\App\Support\ScamCheck::label($key));
+        }
+
+        if ($this->ticket?->hasChat()) {
+            $mail->line(__("Consigliato: rispondi nella chat dell'app. Se c'è un problema possiamo leggerla e aiutarti."))
+                ->action(__('💬 Rispondi in chat'), route('admin.customer-tickets.show', [$this->promo->tenant, $this->ticket]));
+        } else {
+            $mail->action(__('Vai ai messaggi clienti'), route('admin.customer-tickets.index', $this->promo->tenant));
+        }
+
+        $mail
             ->salutation('Hub Core');
 
         if ($this->visitorEmail) {

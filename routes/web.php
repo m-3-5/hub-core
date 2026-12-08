@@ -145,6 +145,13 @@ Route::get('/accesso/{user}/{tenant}', [MagicLoginController::class, 'login'])
 
 Route::get('/annunci',[ClassifiedPublicController::class, 'board'])->name('classifieds.board');
 
+// Chat in app tra chi compra e chi vende (tutte le vendite): il cliente rientra con il link segreto dell'email.
+Route::get('/chat/nuova/{tenant}', [\App\Http\Controllers\ChatController::class, 'create'])->name('chat.create');
+Route::post('/chat/nuova/{tenant}', [\App\Http\Controllers\ChatController::class, 'store'])->middleware('throttle:10,10')->name('chat.store');
+Route::get('/chat/{token}', [\App\Http\Controllers\ChatController::class, 'show'])->middleware('throttle:60,1')->name('chat.show');
+Route::post('/chat/{token}', [\App\Http\Controllers\ChatController::class, 'write'])->middleware('throttle:20,1')->name('chat.write');
+Route::post('/chat/{token}/segnala', [\App\Http\Controllers\ChatController::class, 'report'])->middleware('throttle:5,10')->name('chat.report');
+
 // Entra con un link via email, senza password (privati: annunci, buoni dei giochi).
 Route::get('/entra', [\App\Http\Controllers\EmailLoginController::class, 'show'])->name('email-login.show');
 Route::post('/entra', [\App\Http\Controllers\EmailLoginController::class, 'send'])->middleware('throttle:5,10')->name('email-login.send');
@@ -315,6 +322,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/tenants/{tenant}/customer-tickets', [CustomerTicketController::class, 'index'])->name('customer-tickets.index');
         Route::post('/tenants/{tenant}/customer-tickets/{customerTicket}/toggle-status', [CustomerTicketController::class, 'toggleStatus'])->name('customer-tickets.toggle-status');
+        Route::get('/tenants/{tenant}/customer-tickets/{customerTicket}', [CustomerTicketController::class, 'show'])->name('customer-tickets.show');
+        Route::post('/tenants/{tenant}/customer-tickets/{customerTicket}/scrivi', [CustomerTicketController::class, 'write'])->middleware('throttle:30,1')->name('customer-tickets.write');
+        Route::post('/tenants/{tenant}/customer-tickets/{customerTicket}/segnala', [CustomerTicketController::class, 'report'])->middleware('throttle:5,10')->name('customer-tickets.report');
+
+        // Chat segnalate o sospette (solo Max)
+        Route::get('/segnalazioni', [\App\Http\Controllers\Admin\ChatReportController::class, 'index'])->name('segnalazioni.index');
+        Route::get('/segnalazioni/{customerTicket}', [\App\Http\Controllers\Admin\ChatReportController::class, 'show'])->name('segnalazioni.show');
+        Route::post('/segnalazioni/{customerTicket}/scrivi', [\App\Http\Controllers\Admin\ChatReportController::class, 'write'])->middleware('throttle:30,1')->name('segnalazioni.write');
+        Route::post('/segnalazioni/{customerTicket}/chiudi', [\App\Http\Controllers\Admin\ChatReportController::class, 'close'])->name('segnalazioni.close');
 
         Route::get('/leads', [SiteLeadController::class, 'index'])->name('leads.index');
         Route::post('/leads/{lead}/toggle', [SiteLeadController::class, 'toggle'])->name('leads.toggle');

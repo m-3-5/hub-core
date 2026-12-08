@@ -21,6 +21,7 @@
     <li>{!! __('<strong>Contenuti che pubblichi:</strong> testi, foto, prezzi e contatti di promo, servizi, prodotti, annunci e del tuo sito. Sono pubblici per scelta tua.') !!}</li>
     <li>{!! __('<strong>Testi scritti o controllati con l\'IA:</strong> quando chiedi all\'IA di scrivere i testi del sito o di leggere una foto, e quando controlliamo che un contenuto sia serio prima di pubblicarlo, quei testi o foto vengono inviati a Google (Gemini) per essere elaborati.') !!}</li>
     <li>{!! __('<strong>Messaggi e richieste:</strong> quello che scrivi a noi o alle attività tramite i moduli e la chat.') !!}</li>
+    <li id="chat">{!! __('<strong>Chat tra chi compra e chi vende:</strong> i messaggi che vi scrivete nella chat dell\'app, con data e ora. Un controllo automatico cerca le frasi tipiche delle truffe (pagare fuori, ricariche, codici, link strani). Le chat le leggiamo <strong>solo</strong> se una delle due parti le segnala o se scatta un avviso di truffa; ogni nostra lettura resta registrata.') !!}</li>
     <li>{!! __('<strong>Pagamenti:</strong> carta, IBAN e dati di pagamento li inserisci tu sulle pagine sicure di Stripe. Noi non vediamo il numero completo della carta: teniamo solo identificativi tecnici e l\'esito dei pagamenti.') !!}</li>
     <li>{!! __('<strong>Dati tecnici:</strong> indirizzo IP, data e ora delle richieste e cookie tecnici indispensabili (per restare collegato), nei registri del server per sicurezza e antispam.') !!}</li>
 </ul>
@@ -31,6 +32,7 @@
     <li>{{ __('Darti il servizio che hai chiesto (account, pubblicazioni, sito, pagamenti, assistenza): art. 6.1.b GDPR.') }}</li>
     <li>{{ __('Obblighi contabili e fiscali: art. 6.1.c GDPR.') }}</li>
     <li>{{ __('Sicurezza, blocco di spam e contenuti vietati, recupero di somme dovute: nostro legittimo interesse, art. 6.1.f GDPR.') }}</li>
+    <li>{{ __('Prevenire e scoprire truffe tra chi compra e chi vende (controllo automatico delle chat e lettura delle chat segnalate o sospette): nostro legittimo interesse e quello degli utenti a comprare e vendere sicuri, art. 6.1.f GDPR. Puoi sempre usare telefono o email al posto della chat.') }}</li>
 </ul>
 <p>{{ __('Non facciamo marketing senza un tuo consenso separato e non prendiamo decisioni automatiche che ti riguardano: il controllo dell\'IA può solo fermare una pubblicazione, e puoi sempre scriverci.') }}</p>
 
@@ -38,6 +40,7 @@
 <ul>
     <li>{{ __('Account e contenuti: finché usi Hub Core; i siti di chi non paga o non usa vengono tolti dopo un avviso.') }}</li>
     <li>{{ __('Richieste e messaggi: al massimo 24 mesi dall\'ultimo contatto, salvo contratto.') }}</li>
+    <li>{{ __('Chat tra chi compra e chi vende: 12 mesi dall\'ultimo messaggio; quelle segnalate, finché la segnalazione non è chiusa e, se serve, per difendere i diritti.') }}</li>
     <li>{{ __('Fatture e documenti contabili: 10 anni, come vuole la legge.') }}</li>
     <li>{{ __('Registri tecnici: di norma non oltre 12 mesi.') }}</li>
 </ul>
@@ -50,6 +53,7 @@
     <li>{{ __('Meta Platforms Ireland Ltd. (solo se colleghi la tua pagina Facebook);') }}</li>
     <li>{{ __('fornitori di hosting, server e posta elettronica del sito;') }}</li>
     <li>{{ __('commercialista e consulenti, per gli obblighi fiscali;') }}</li>
+    <li>{{ __('chi compra o vende con te, per i messaggi che gli scrivi in chat;') }}</li>
     <li>{{ __('autorità pubbliche, quando la legge lo richiede.') }}</li>
 </ul>
 <p>{{ __('Alcuni fornitori (come Google e Stripe) possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard della Commissione europea).') }}</p>

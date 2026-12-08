@@ -35,6 +35,9 @@
     <p>Questo sito non ha moduli di registrazione e non raccoglie dati per pubblicità. Se ci contatti per telefono, WhatsApp, email o sui social, usiamo il tuo nome, il tuo recapito e quello che ci scrivi solo per risponderti e per darti il servizio che chiedi (art. 6.1.b GDPR), e li conserviamo per il tempo necessario o per gli obblighi di legge (per esempio fiscali).</p>
     <p>Quando visiti il sito il server registra in automatico dati tecnici (indirizzo IP, browser, pagine viste) per farlo funzionare e tenerlo sicuro (legittimo interesse, art. 6.1.f). Questi registri si conservano solo per il tempo strettamente necessario.</p>
 
+    <h2 id="chat">Chat di inm35.it</h2>
+    <p>Se ci scrivi dalla <b>chat di inm35.it</b> (tasto «Scrivi in chat»), i messaggi passano da {{ config('company.name') }}. Per prevenire truffe, {{ config('company.name') }} controlla in automatico le frasi sospette e legge una chat solo se qualcuno la segnala o se scatta un avviso (legittimo interesse, art. 6.1.f GDPR). Le chat si cancellano 12 mesi dopo l'ultimo messaggio. Dettagli nella <a href="{{ route('privacy') }}#chat">privacy di inm35.it</a>.</p>
+
     <h2>Chi ospita il sito</h2>
     <p>Il sito è ospitato da {{ config('company.name') }} (inm35.it), P.IVA {{ config('company.vat') }}, {{ config('company.seat.street') }}, {{ config('company.seat.zip') }} {{ config('company.seat.city') }} ({{ config('company.seat.province') }}), che tratta i dati tecnici solo per conto del titolare (responsabile del trattamento, art. 28 GDPR).</p>
 

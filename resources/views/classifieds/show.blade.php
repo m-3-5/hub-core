@@ -166,6 +166,7 @@
 
             @if ($contactSuccess)
                 <p class="ok">{{ __('Messaggio inviato! Ti risponderemo il prima possibile.') }}</p>
+                @if (session('chat_url'))<a class="cta" href="{{ session('chat_url') }}">{{ __('💬 Apri la chat') }}</a>@endif
             @else
                 <form class="form" method="POST" action="{{ route('classifieds.contact', [$tenant, $ad]) }}">
                     @csrf
@@ -178,7 +179,8 @@
                     @error('phone')<div class="err">{{ $message }}</div>@enderror
                     <textarea name="message" rows="4" required maxlength="2000" placeholder="{{ __('Scrivi il tuo messaggio (date, numero di persone...)') }}">{{ old('message') }}</textarea>
                     @error('message')<div class="err">{{ $message }}</div>@enderror
-                    <button type="submit">{{ __('Invia messaggio') }}</button>
+                    <p style="font-size:.85rem;color:#667;margin:0">{{ __("Lascia l'email: ti mandiamo il link della chat. È più sicuro.") }}</p>
+                    <button type="submit">{{ __('💬 Scrivi in chat') }}</button>
                 </form>
             @endif
         </div>

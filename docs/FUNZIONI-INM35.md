@@ -1,6 +1,6 @@
 # Funzioni di inm35.it: promemoria per chi lavora sul codice (persone e IA)
 
-Aggiornato il 28/11/2026. Leggilo **prima** di cambiare una funzione per i clienti. Per il contesto generale (tenant, deploy, decisioni) leggi `docs/CONTESTO-PROGETTO.md`. Per lo stato del progetto leggi `docs/STATO-PROGETTO.md`.
+Aggiornato l'08/12/2026. Leggilo **prima** di cambiare una funzione per i clienti. Per il contesto generale (tenant, deploy, decisioni) leggi `docs/CONTESTO-PROGETTO.md`. Per lo stato del progetto leggi `docs/STATO-PROGETTO.md`.
 
 ## Regola d'oro: le guide pubbliche seguono il codice
 
@@ -208,6 +208,22 @@ Dopo la pubblicazione: niente domande in più prima, tutto si aggiunge dopo. Lis
 - Max risponde con l'aiuto dell'IA. Nelle guide si scrive: «ti rispondiamo noi, con l'aiuto della nostra intelligenza artificiale».
 - La chat pubblica è `partials/max-public-chat` (home e guide). La guida IA *dentro* l'app non c'è ancora.
 - Non esiste un ticket aperto da Max verso il cliente: per scrivere per primo si usa l'email.
+
+## Chat tra chi compra e chi vende (08/12/2026)
+
+Per **tutte** le vendite (annunci, promo, prodotti, servizi; privati e attività, pagamento protetto o diretto). Serve a Max per capire chi truffa.
+
+- **Contatti liberi:** telefono, WhatsApp ed email restano visibili. La chat è *consigliata*, non obbligatoria.
+- **Dove nasce:** il modulo contatti di annunci e promo e il tasto «💬 Scrivi in chat (consigliato)» di prodotti e servizi (`/chat/nuova/{tenant}?servizio=|annuncio=|promo=`). Tutto passa da `App\Support\BuyerChat::start()`.
+- **Dati:** ogni `CustomerTicket` («Messaggi clienti») è una chat; i messaggi sono in `customer_ticket_messages` (sender: cliente, venditore, max).
+- **Cliente:** entra con il link segreto `/chat/{chat_token}` che riceve per email, senza password. Senza email non c'è chat: il venditore lo chiama.
+- **Venditore:** risponde da «Messaggi» → «💬 Rispondi in chat» (`admin.customer-tickets.show`).
+- **«🚩 Segnala un problema»:** c'è per tutti e due e manda un'email a Max (super admin, oppure `LEADS_MONITOR_EMAIL`).
+- **Avvisi automatici:** `App\Support\ScamCheck` cerca pagare fuori, ricariche e cripto, codici OTP/SMS, dati della carta o dei documenti, anticipi al corriere e link strani. Il messaggio parte lo stesso; chi lo riceve vede un riquadro giallo. La chat diventa «sospetta» e Max riceve un'email, senza il testo dei messaggi.
+- **Max:** vede in `/admin/segnalazioni` solo le chat segnalate o sospette. Ogni apertura resta scritta in `customer_ticket_accesses`, anche quando entra dal pannello dell'attività. Da lì può scrivere a tutti e due (firma «M 3.5 (Max)») e chiudere la segnalazione.
+- **Privacy:** `/privacy#chat` (scopo antifrode, legittimo interesse art. 6.1.f, 12 mesi) e la privacy dei siti IA (`#chat`). `hub:pulisci-chat` cancella ogni notte le chat ferme da 12 mesi, tranne le segnalazioni aperte.
+- **Attenzione:** le email del *primo* contatto di promo e annunci vanno ancora in copia nascosta a `LEADS_MONITOR_EMAIL` (com'era prima). I messaggi seguenti della chat no.
+- **Prenotazioni del magazzino:** hanno ancora la loro chat (`prenotazione_messaggi`), senza avvisi automatici.
 
 ## Da fare dopo (idee di Max)
 

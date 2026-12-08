@@ -23,6 +23,10 @@
         <a class="tile" href="{{ route('admin.classified-review.index') }}"><span class="ti">📋</span>Annunci da controllare
             @if ($adsToReview > 0)<span class="tb">{{ $adsToReview }}</span>@endif
         </a>
+        @php $chatDaGuardare = \App\Models\CustomerTicket::whereNull('review_closed_at')->where(fn ($q) => $q->whereNotNull('reported_at')->orWhereNotNull('suspicious_at'))->count(); @endphp
+        <a class="tile" href="{{ route('admin.segnalazioni.index') }}"><span class="ti">🚩</span>{{ __('Chat segnalate') }}
+            @if ($chatDaGuardare > 0)<span class="tb">{{ $chatDaGuardare }}</span>@endif
+        </a>
         <a class="tile" href="{{ route('admin.schede-ricerca.index') }}"><span class="ti">📍</span>Schede per la ricerca</a>
         <a class="tile" href="{{ route('admin.prenotazioni.index') }}"><span class="ti">🛒</span>Prenotazioni e chat@php $prAttesa = \App\Models\Prenotazione::where('stato', 'in_attesa')->count(); @endphp @if ($prAttesa) ({{ $prAttesa }})@endif</a>
         <a class="tile" href="{{ route('pricing.show') }}" target="_blank"><span class="ti">🏷️</span>Listino prezzi</a>
