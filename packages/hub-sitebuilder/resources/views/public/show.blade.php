@@ -250,7 +250,10 @@
         .hm-art p.lead { color: var(--muted); opacity: 1; }
         .hm-art .btn.ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
         .hm-art .hero-trust { color: var(--muted); }
-        .hero-art { margin: 26px auto 0; max-width: min(320px, 86vw); }
+        .hero-art { position: relative; margin: 26px auto 0; max-width: min(320px, 86vw); }
+        /* Il logo del cliente sulla figura: il sito sembra subito suo, anche senza foto. */
+        .hero-logo { position: absolute; left: 0; bottom: 6%; width: 34%; aspect-ratio: 1; display: grid; place-items: center; padding: 10%; background: #fff; border-radius: 24%; box-shadow: 0 18px 40px rgba(0,0,0,.18), 0 0 0 6px color-mix(in srgb, var(--primary) 18%, transparent); animation: heroFloat 7s ease-in-out infinite reverse; }
+        .hero-logo img { width: 100%; height: 100%; object-fit: contain; filter: none !important; animation: none !important; }
         .hero-art img { width: 100%; height: auto; filter: drop-shadow(0 24px 40px color-mix(in srgb, var(--primary) 22%, transparent)); animation: heroFloat 7s ease-in-out infinite; }
         @keyframes heroFloat { 50% { transform: translateY(-10px); } }
         @media (prefers-reduced-motion: reduce) { .hero-art img { animation: none; } }
@@ -489,7 +492,7 @@
                 @if ($ratingCount)<span class="hero-badge">⭐ {{ $t('Clienti soddisfatti') }}</span>@endif
             </div>
         @elseif ($heroMode === 'art')
-            <div class="hero-art"><img src="{{ $heroArt }}" alt="" width="800" height="640"></div>
+            <div class="hero-art"><img src="{{ $heroArt }}" alt="" width="800" height="640">@if ($logo)<span class="hero-logo"><img src="{{ $logo }}" alt="{{ $tenant->name }}"></span>@endif</div>
         @elseif ($heroMode === 'brand')
             <div class="hero-card" aria-hidden="true">
                 @if ($logo)<img src="{{ $logo }}" alt="">@else<b>{{ $initial }}</b>@endif
@@ -744,7 +747,7 @@
             </div>
         </div>
         <div class="legal">
-            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('privacy') }}">Privacy</a> · <a href="{{ route('privacy') }}#cookie">Cookie</a> · <a href="mailto:{{ config('company.email') }}?subject={{ rawurlencode('Segnalazione sito '.$tenant->slug) }}" rel="nofollow">{{ $t('Segnala') }}</a></span>
+            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('site.public.privacy', $tenant) }}">Privacy</a> · <a href="{{ route('site.public.privacy', $tenant) }}#cookie">Cookie</a> · <a href="mailto:{{ config('company.email') }}?subject={{ rawurlencode('Segnalazione sito '.$tenant->slug) }}" rel="nofollow">{{ $t('Segnala') }}</a></span>
             <a class="made" href="{{ route('site.start', ['ref' => 'sito-'.$tenant->slug]) }}">{{ $t("Sito creato con l'IA di") }} <b>Hub Core</b> · {{ $t('crea il tuo') }}</a>
         </div>
     </div>
@@ -826,6 +829,30 @@
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+{{-- Avviso cookie: solo tecnici, quindi basta informare (nessun consenso da chiedere). Una volta sola. --}}
+<div class="cookie-note" id="cookie-note" hidden>
+    <span>🍪 {{ $t('Questo sito usa solo cookie tecnici.') }} <a href="{{ route('site.public.privacy', $tenant) }}#cookie">{{ $t('Info') }}</a></span>
+    <button type="button" id="cookie-ok">OK</button>
+</div>
+<style>
+    .cookie-note { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 90; max-width: 460px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #16171d; color: #fff; font-size: .92rem; box-shadow: 0 14px 34px rgba(0,0,0,.3); }
+    .cookie-note[hidden] { display: none; }
+    .cookie-note span { flex: 1; }
+    .cookie-note a { color: #fff; font-weight: 700; }
+    .cookie-note button { flex: none; min-width: 64px; min-height: 44px; border: 0; border-radius: 12px; background: var(--primary); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+</style>
+<script>
+(function () {
+    if (window.self !== window.top) return; // anteprima dentro l'app: niente avviso
+    try { if (localStorage.getItem('cookie-ok')) return; } catch (e) {}
+    var box = document.getElementById('cookie-note');
+    box.hidden = false;
+    document.getElementById('cookie-ok').addEventListener('click', function () {
+        box.hidden = true;
+        try { localStorage.setItem('cookie-ok', '1'); } catch (e) {}
+    });
 })();
 </script>
 </body>

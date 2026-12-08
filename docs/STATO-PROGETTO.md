@@ -250,3 +250,10 @@ Il cittadino chiede «c'è questo a Senise?» (da piramide35.com «Il tuo paese�
 - Provato in locale su hub-core.test dall'inizio alla pubblicazione (07/12): sito online, credito 15 → 14 €, `source = locandina-senise`. Foto da telefono in `storage/app/campagna/percorso-qr/`. In locale «Continua con Google» non compare (chiavi Google solo in produzione); il percorso Google è coperto dai test.
 - Dettagli tecnici: `docs/FUNZIONI-INM35.md`, sezione «Percorso veloce dal QR dei manifesti».
 - **Deploy:** nessuna migrazione; servono `git pull` e `php artisan route:cache` e `view:cache`. Prima di stampare: provarlo dal telefono su inm35.it, con Google e con l'email.
+
+### Percorso dal QR: versione completa (08/12/2026), da pubblicare
+
+- Tornate tutte le domande della creazione guidata, ma una per schermata con «Salta»: telefono e indirizzo, orari, **logo obbligatorio** (+ foto facoltative), P.IVA e social.
+- Il sito prende i colori del logo e mostra il logo sopra la figura in alto anche senza foto.
+- Ogni sito IA ha la sua pagina «Privacy e cookie» con i dati dell'attività (`/site/{slug}/privacy`) e un piccolo avviso cookie.
+- Provato in locale su cellulare (foto in `storage/app/campagna/percorso-qr-completo/`), 485 test verdi.

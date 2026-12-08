@@ -57,6 +57,9 @@ class HubSitebuilderServiceProvider extends ServiceProvider
             ->get('/site/{tenant}/llms.txt', [SiteController::class, 'llms'])
             ->name('site.public.llms');
         Route::middleware('web')
+            ->get('/site/{tenant}/privacy', [SiteController::class, 'privacy'])
+            ->name('site.public.privacy');
+        Route::middleware('web')
             ->get('/site/{tenant}/{lang}', [SiteController::class, 'show'])
             ->where('lang', 'en|de|fr|es')
             ->name('site.public.lang');

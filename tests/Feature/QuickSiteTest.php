@@ -7,10 +7,12 @@ use App\Models\User;
 use App\Notifications\QuickSiteCodeNotification;
 use App\Services\ContentModerator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 use M35\HubSitebuilder\Notifications\SiteEditLinkNotification;
 use Tests\TestCase;
 
@@ -28,6 +30,7 @@ class QuickSiteTest extends TestCase
             'services.hub_billing.pay_per_use.welcome_credit_cents' => 1500,
             'services.gemini.api_key' => 'test-key',
         ]);
+        Storage::fake('public');
         Cache::put('gemini.model_catalog', ['text_models' => ['gemini-test'], 'text_best' => 'gemini-test']);
         $this->mock(ContentModerator::class, fn ($m) => $m->shouldReceive('check')->andReturn(['allowed' => true, 'unavailable' => false, 'category' => 'ok', 'reason' => '']));
     }
@@ -44,12 +47,24 @@ class QuickSiteTest extends TestCase
             : Http::response(['error' => ['message' => 'overloaded']], 503)]);
     }
 
-    private function createSite(): Tenant
+    /** Un logo rosso, come una foto dell'insegna dal telefono. */
+    private function logo(): UploadedFile
+    {
+        $img = imagecreatetruecolor(120, 120);
+        imagefill($img, 0, 0, imagecolorallocate($img, 255, 255, 255));
+        imagefilledellipse($img, 60, 60, 100, 100, imagecolorallocate($img, 200, 30, 30));
+        ob_start();
+        imagepng($img);
+
+        return UploadedFile::fake()->createWithContent('logo.png', (string) ob_get_clean());
+    }
+
+    private function createSite(array $more = []): Tenant
     {
         $this->fakeGemini();
         $this->post(route('quick-site.create'), [
             'ref' => 'locandina-senise', 'name' => 'Pizzeria da Mario', 'description' => 'Pizza nel forno a legna, anche da asporto.',
-            'comune' => 'Senise', 'phone' => '333 123 4567',
+            'comune' => 'Senise', 'phone' => '333 123 4567', 'logo' => $this->logo(), ...$more,
         ])->assertRedirect(route('quick-site.preview'));
 
         return Tenant::where('name', 'Pizzeria da Mario')->sole();
@@ -72,7 +87,7 @@ class QuickSiteTest extends TestCase
         $this->get('/crea-sito?ref=campagna-prova&lingua=it')->assertOk()->assertSee('Il tuo sito web in pochi minuti');
 
         $this->fakeGemini();
-        $this->post(route('quick-site.create'), ['ref' => 'facebook-gennaio', 'name' => 'Bar Prova', 'description' => 'Colazioni, aperitivi e panini tutto il giorno.']);
+        $this->post(route('quick-site.create'), ['ref' => 'facebook-gennaio', 'name' => 'Bar Prova', 'description' => 'Colazioni, aperitivi e panini tutto il giorno.', 'logo' => $this->logo()]);
         $this->assertSame('facebook-gennaio', Tenant::where('name', 'Bar Prova')->sole()->settings['source']);
         $this->get(route('quick-site.preview').'?lingua=en')->assertOk()->assertSee('Publish it for free: sign up');
     }
@@ -195,9 +210,59 @@ class QuickSiteTest extends TestCase
     {
         $this->fakeGemini(false);
         $this->from('/crea-sito?ref=locandina-senise')->post(route('quick-site.create'), [
-            'ref' => 'locandina-senise', 'name' => 'Pizzeria da Mario', 'description' => 'Pizza nel forno a legna, anche da asporto.',
+            'ref' => 'locandina-senise', 'name' => 'Pizzeria da Mario', 'description' => 'Pizza nel forno a legna, anche da asporto.', 'logo' => $this->logo(),
         ])->assertSessionHasErrors('description');
 
         $this->assertNull(Tenant::where('name', 'Pizzeria da Mario')->first()?->generatedSite);
+    }
+
+    public function test_the_logo_is_required(): void
+    {
+        $this->fakeGemini();
+        $this->from('/crea-sito?ref=locandina-senise')->post(route('quick-site.create'), [
+            'ref' => 'locandina-senise', 'name' => 'Pizzeria da Mario', 'description' => 'Pizza nel forno a legna, anche da asporto.',
+        ])->assertSessionHasErrors('logo');
+
+        $this->assertNull(Tenant::where('name', 'Pizzeria da Mario')->first());
+    }
+
+    public function test_all_the_questions_make_a_complete_site_with_the_logo_colours_and_legal_pages(): void
+    {
+        $tenant = $this->createSite([
+            'address' => 'Via Roma 1, Senise', 'days' => [2, 3, 4, 5, 6], 'open1' => '09:00', 'close1' => '13:00', 'open2' => '16:30', 'close2' => '20:00',
+            'hours' => 'Domenica su prenotazione', 'vat' => '01234567890', 'facebook' => 'facebook.com/pizzeriamario', 'instagram' => '@pizzeriamario',
+        ]);
+        $answers = $tenant->generatedSite->answers;
+
+        $this->assertSame('Via Roma 1, Senise', $tenant->address);
+        $this->assertSame([2, 3, 4, 5, 6], $answers['info']['schedule']['days']);
+        $this->assertSame('01234567890', $answers['info']['vat']);
+        $this->assertSame('https://www.instagram.com/pizzeriamario', $answers['info']['instagram']);
+        Storage::disk('public')->assertExists($answers['media']['logo']);
+        // Il sito prende il rosso del logo.
+        $this->assertMatchesRegularExpression('/^#([a-f0-9]{2})([a-f0-9]{2})\2$/', $tenant->primary_color);
+        $this->assertGreaterThan(150, hexdec(substr($tenant->primary_color, 1, 2)));
+
+        $this->get(route('site.public.show', $tenant))->assertOk()
+            ->assertSee('class="hero-logo"', false)
+            ->assertSee('P.IVA')->assertSee('01234567890')
+            ->assertSee(route('site.public.privacy', $tenant), false)
+            ->assertSee('Questo sito usa solo cookie tecnici.');
+        $this->get(route('site.public.privacy', $tenant))->assertOk()
+            ->assertSee('Pizzeria da Mario')->assertSee('Via Roma 1, Senise')->assertSee('P.IVA 01234567890')->assertSee('cookie tecnici', false);
+
+        // Riscrivendo senza scegliere di nuovo il logo resta quello di prima.
+        $this->get('/crea-sito?ref=locandina-senise&riscrivi=1')->assertOk()->assertSee('Cambia il logo')->assertSee('value="Via Roma 1, Senise"', false);
+        $this->post(route('quick-site.create'), ['ref' => 'locandina-senise', 'name' => 'Pizzeria da Mario', 'description' => 'Pizza nel forno a legna e fritti.'])
+            ->assertRedirect(route('quick-site.preview'));
+        $this->assertSame($answers['media']['logo'], $tenant->fresh()->generatedSite->answers['media']['logo']);
+    }
+
+    public function test_the_privacy_page_of_a_site_is_not_public_before_it_goes_online(): void
+    {
+        $tenant = $this->createSite();
+        auth()->logout();
+
+        $this->get(route('site.public.privacy', $tenant))->assertNotFound();
     }
 }

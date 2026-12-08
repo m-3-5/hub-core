@@ -55,6 +55,78 @@ class SiteContent
         });
     }
 
+    /**
+     * Il colore principale di un logo (il più presente tra quelli vivi: niente bianco, nero, grigi o trasparente),
+     * scurito quanto basta perché il testo bianco dei pulsanti si legga. Null se il logo è solo bianco/nero/grigio.
+     */
+    public static function logoColor(string $path): ?string
+    {
+        if (! is_file($path) || ! function_exists('imagecreatefromstring')) {
+            return null;
+        }
+        $src = @imagecreatefromstring((string) file_get_contents($path));
+        if (! $src) {
+            return null;
+        }
+        $small = imagecreatetruecolor(48, 48);
+        imagealphablending($small, false);
+        imagesavealpha($small, true);
+        imagecopyresampled($small, $src, 0, 0, 0, 0, 48, 48, imagesx($src), imagesy($src));
+        imagedestroy($src);
+
+        $buckets = []; // tinta (24 spicchi) => [quanti, r, g, b]
+        for ($y = 0; $y < 48; $y++) {
+            for ($x = 0; $x < 48; $x++) {
+                $c = imagecolorat($small, $x, $y);
+                if ((($c >> 24) & 127) > 60) {
+                    continue; // trasparente
+                }
+                [$r, $g, $b] = [($c >> 16) & 255, ($c >> 8) & 255, $c & 255];
+                $max = max($r, $g, $b);
+                $min = min($r, $g, $b);
+                if ($max < 40 || $max - $min < 45) {
+                    continue; // nero o grigio/bianco
+                }
+                $h = self::hue($r, $g, $b, $max, $min);
+                $k = (int) floor($h / 15);
+                $buckets[$k] ??= [0, 0, 0, 0];
+                $buckets[$k][0]++;
+                $buckets[$k][1] += $r;
+                $buckets[$k][2] += $g;
+                $buckets[$k][3] += $b;
+            }
+        }
+        imagedestroy($small);
+
+        uasort($buckets, fn ($a, $b) => $b[0] <=> $a[0]);
+        $top = reset($buckets);
+        if (! $top || $top[0] < 12) {
+            return null; // pochi pixel colorati: meglio il colore scelto dall'IA
+        }
+        [$n, $r, $g, $b] = $top;
+        [$r, $g, $b] = [$r / $n, $g / $n, $b / $n];
+
+        // Troppo chiaro per il testo bianco (giallo, celeste…): si scurisce mantenendo la tinta.
+        $lum = fn ($r, $g, $b) => (0.2126 * $r + 0.7152 * $g + 0.0722 * $b) / 255;
+        while ($lum($r, $g, $b) > 0.5) {
+            [$r, $g, $b] = [$r * 0.9, $g * 0.9, $b * 0.9];
+        }
+
+        return sprintf('#%02x%02x%02x', (int) round($r), (int) round($g), (int) round($b));
+    }
+
+    private static function hue(int $r, int $g, int $b, int $max, int $min): float
+    {
+        $d = $max - $min;
+        $h = match ($max) {
+            $r => fmod(($g - $b) / $d, 6),
+            $g => ($b - $r) / $d + 2,
+            default => ($r - $g) / $d + 4,
+        };
+
+        return fmod($h * 60 + 360, 360);
+    }
+
     /** @return array<string, array<int, string>> */
     public static function rules(): array
     {

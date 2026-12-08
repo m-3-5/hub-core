@@ -271,6 +271,8 @@ PROMPT;
     }
 
     private const UI = [
+        'Questo sito usa solo cookie tecnici.' => ['en' => 'This site only uses technical cookies.', 'de' => 'Diese Website verwendet nur technische Cookies.', 'fr' => 'Ce site utilise uniquement des cookies techniques.', 'es' => 'Este sitio solo usa cookies técnicas.'],
+        'Info' => ['en' => 'Info', 'de' => 'Info', 'fr' => 'Infos', 'es' => 'Info'],
         'Servizi' => ['en' => 'Services', 'de' => 'Leistungen', 'fr' => 'Services', 'es' => 'Servicios'],
         'Chi siamo' => ['en' => 'About us', 'de' => 'Über uns', 'fr' => 'Qui sommes-nous', 'es' => 'Quiénes somos'],
         'Offerte' => ['en' => 'Offers', 'de' => 'Angebote', 'fr' => 'Offres', 'es' => 'Ofertas'],

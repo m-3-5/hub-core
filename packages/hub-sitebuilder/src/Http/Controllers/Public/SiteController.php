@@ -19,6 +19,21 @@ class SiteController extends Controller
         return response(\M35\HubSitebuilder\Services\SiteAddons::llmsText($tenant, $site), 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
+    /** Privacy e cookie del sito, con i dati dell'attività (titolare) e di chi lo ospita. */
+    public function privacy(Tenant $tenant): View
+    {
+        $site = $tenant->generatedSite;
+        $user = auth()->user();
+        $preview = $user && ($user->isSuperAdmin() || $user->belongsToTenant($tenant));
+
+        abort_unless($site && ($site->isLive() || ($preview && ($site->isPublished() || $site->isPreview()))), 404);
+
+        return view('hub-sitebuilder::public.privacy', [
+            'tenant' => $tenant,
+            'vat' => $site->answers['info']['vat'] ?? null,
+        ]);
+    }
+
     public function show(Tenant $tenant, ?string $lang = null): View
     {
         $site = $tenant->generatedSite;

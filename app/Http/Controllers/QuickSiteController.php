@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use M35\HubSitebuilder\Notifications\SiteEditLinkNotification;
@@ -63,23 +64,42 @@ class QuickSiteController extends Controller
             'ref' => $ref,
             'tenant' => $tenant,
             'info' => $tenant?->settings['quick_site'] ?? [],
+            // Riscrivendo restano orari, social, logo e foto già dati.
+            'more' => $tenant?->generatedSite?->answers['info'] ?? [],
+            'media' => $tenant?->generatedSite?->answers['media'] ?? [],
         ]);
     }
 
     /** L'IA scrive il sito e lo salva come anteprima (la vede solo chi l'ha creato). */
     public function create(Request $request, SiteCopyWriter $writer, SiteGuard $guard): RedirectResponse
     {
+        // Le stesse domande facoltative della creazione guidata: logo, foto, indirizzo, orari, social, partita IVA.
+        $optional = array_intersect_key(SiteContent::rules(), array_flip([
+            'address', 'hours', 'facebook', 'instagram', 'vat', 'logo', 'photos', 'photos.*', 'days', 'days.*', 'open1', 'close1', 'open2', 'close2',
+        ]));
         $validated = $request->validate([
             'ref' => ['nullable', 'string', 'max:40'],
             'name' => ['required', 'string', 'max:120'],
             'description' => ['required', 'string', 'min:10', 'max:600'],
             'comune' => ['nullable', 'string', 'max:80'],
             'phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+()\s.\-]{6,30}$/'],
+            ...$optional,
+            // Il logo è obbligatorio (Max): fa sembrare il sito davvero dell'attività. Riscrivendo resta quello già dato.
+            'logo' => [empty($this->guestTenant($request)?->generatedSite?->answers['media']['logo']) ? 'required' : 'nullable', ...array_diff($optional['logo'], ['nullable'])],
         ], [
+            'logo.required' => __('Scegli il logo: anche una foto dell\'insegna o del biglietto da visita va bene.'),
             'name.required' => __('Scrivi il nome della tua attività.'),
             'description.required' => __('Scrivi in due righe cosa fai.'),
             'description.min' => __('Scrivi qualche parola in più (almeno 10 lettere).'),
             'phone.regex' => __('Controlla il numero di telefono: usa solo cifre.'),
+            'facebook.regex' => __('Scrivi l\'indirizzo della pagina Facebook (es. facebook.com/latuaattivita).'),
+            'instagram.regex' => __('Scrivi il nome Instagram (es. @latuaattivita).'),
+            'vat.regex' => __('La partita IVA ha 11 cifre.'),
+            'photos.max' => __('Al massimo 6 foto.'),
+            'photos.*.image' => __('Una delle foto non è un\'immagine.'),
+            'photos.*.max' => __('Una delle foto è troppo pesante (max 8 MB).'),
+            'logo.image' => __('Il logo deve essere un\'immagine.'),
+            'logo.max' => __('Il logo è troppo pesante (max 4 MB).'),
         ]);
 
         if (function_exists('set_time_limit')) {
@@ -116,9 +136,17 @@ class QuickSiteController extends Controller
             'extras' => $copy['extras'],
         ];
 
+        // Logo e foto dal telefono (facoltativi): si controllano solo quelli nuovi, come nella creazione guidata.
+        $disk = Storage::disk('public');
+        $oldMedia = $tenant->generatedSite?->answers['media'] ?? [];
+        $stored = SiteContent::storeMedia($tenant, $request, $oldMedia);
+        $answers['info'] = SiteContent::info($validated);
+        $answers['media'] = $stored['media'];
+
         // Solo siti seri: se il controllo non risponde non si va avanti (come nella creazione guidata).
-        $check = $guard->check($tenant, $answers);
+        $check = $guard->check($tenant, $answers, SiteContent::imagesForCheck($stored['new']));
         if (! $check['ok']) {
+            $disk->delete($stored['new']);
             if (! $check['unavailable']) {
                 SiteGuard::refused($tenant, $check['reason']);
             }
@@ -126,13 +154,32 @@ class QuickSiteController extends Controller
             return back()->withInput()->withErrors(['description' => $check['unavailable'] ? $check['reason'] : __('Non posso creare questo sito: :motivo', ['motivo' => $check['reason']])]);
         }
 
+        // Foto e logo sostituiti: via dal disco.
+        $kept = array_filter([$answers['media']['logo'] ?? null, ...($answers['media']['photos'] ?? [])]);
+        $disk->delete(array_values(array_diff(array_filter([$oldMedia['logo'] ?? null, ...($oldMedia['photos'] ?? [])]), $kept)));
+
+        // Il sito prende i colori del logo; l'indirizzo serve alla mappa e ai contatti.
+        $color = $request->hasFile('logo') && $answers['media']['logo'] ? SiteContent::logoColor($disk->path($answers['media']['logo'])) : null;
+        $tenant->update(array_filter([
+            'address' => SiteCopyWriter::clean($validated['address'] ?? '', 200) ?: null,
+            'primary_color' => $color,
+        ]));
+        if (empty($answers['extras']['style'])) {
+            $answers['extras']['style'] = SiteArtLibrary::style(SiteArtLibrary::sector($tenant, $answers));
+        }
+
+        // La figura in alto, a tema e coi colori del sito (si rifà se il logo ha cambiato i colori).
         $hero = null;
-        if (! $tenant->generatedSite?->hero_svg_path) {
+        $oldArt = $tenant->generatedSite?->hero_svg_path;
+        if (! $oldArt || $color) {
             $art = SiteArtLibrary::make($tenant, $answers, SiteContent::heroDir($tenant));
             $hero = $art ? ['svg_path' => $art, 'video_path' => null] : null;
         }
 
         SiteContent::save($tenant, $answers, $hero, draft: true);
+        if ($hero && $oldArt && $oldArt !== $hero['svg_path']) {
+            $disk->delete($oldArt);
+        }
 
         return redirect()->route('quick-site.preview');
     }

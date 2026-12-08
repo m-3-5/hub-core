@@ -205,7 +205,7 @@ class SiteWithAiJourneyTest extends TestCase
             ->assertSee('Serve prenotare?')
             ->assertSee('Prenota il tuo momento')
             ->assertSee('Quicksand') // stile «amichevole» proposto dall'IA
-            ->assertSee(route('privacy'))
+            ->assertSee(route('site.public.privacy', $tenant))
             ->assertSee(route('site.start', ['ref' => 'sito-salone-anna']), false)
             ->assertSee('https://wa.me/393331234567', false);
 
