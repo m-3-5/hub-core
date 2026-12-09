@@ -127,7 +127,7 @@ class CustomerOrdersApiController extends Controller
             'failure_reason' => $outcome === 'failed' ? $order->failure_reason : null,
             'receipt_url' => $outcome === 'paid' ? $order->receipt_url : null,
             'can_retry' => in_array($outcome, ['pending', 'failed', 'expired'], true),
-            'retry_starts_over' => $outcome === 'expired',
+            'retry_starts_over' => ! $order->checkoutStillOpen(),
         ];
     }
 }

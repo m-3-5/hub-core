@@ -273,6 +273,56 @@ class StripePaymentLinkService
         }
     }
 
+    /**
+     * Tutte le voci di un elenco di Stripe, pagina dopo pagina (dalla più recente).
+     *
+     * @param  array<string, mixed>  $query
+     * @return \Generator<int, array<string, mixed>>
+     */
+    public function each(string $path, array $query = []): \Generator
+    {
+        $after = null;
+
+        do {
+            $page = $this->get($path, ['limit' => 100] + $query + ($after ? ['starting_after' => $after] : []));
+            $rows = $page['data'] ?? [];
+
+            foreach ($rows as $row) {
+                $after = $row['id'] ?? $after;
+                yield $row;
+            }
+        } while (($page['has_more'] ?? false) && $rows);
+    }
+
+    /** @param  array<string, mixed>  $query */
+    public function retrieve(string $path, array $query = []): array
+    {
+        return $this->get($path, $query);
+    }
+
+    /** @return array<int, array{title: string, quantity: int, unit_amount_cents: int}> */
+    public function checkoutLineItems(string $sessionId): array
+    {
+        $items = [];
+
+        foreach ($this->each('/v1/checkout/sessions/'.$sessionId.'/line_items') as $line) {
+            $quantity = max(1, (int) ($line['quantity'] ?? 1));
+            $items[] = [
+                'title' => (string) ($line['description'] ?? 'Voce'),
+                'quantity' => $quantity,
+                'unit_amount_cents' => (int) ($line['price']['unit_amount'] ?? intdiv((int) ($line['amount_total'] ?? 0), $quantity)),
+            ];
+        }
+
+        return $items;
+    }
+
+    /** Riattiva un webhook che Stripe ha spento dopo troppi errori. */
+    public function enableWebhookEndpoint(string $endpointId): void
+    {
+        $this->post('/v1/webhook_endpoints/'.$endpointId, ['disabled' => 'false']);
+    }
+
     /** @param  array<string, mixed>  $query */
     private function get(string $path, array $query = []): array
     {

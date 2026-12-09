@@ -202,7 +202,7 @@ class CheckoutApiController extends Controller
         ]);
     }
 
-    private static function withSessionId(string $url): string
+    public static function withSessionId(string $url): string
     {
         if (str_contains($url, '{CHECKOUT_SESSION_ID}')) {
             return $url;

@@ -4,25 +4,26 @@ namespace M35\HubPayments;
 
 use App\Models\Tenant;
 use Illuminate\Support\Facades\Route;
-use M35\HubPayments\Http\Controllers\Admin\ServiceController;
+use Illuminate\Support\ServiceProvider;
 use M35\HubPayments\Http\Controllers\Admin\CommissionAdminController;
 use M35\HubPayments\Http\Controllers\Admin\ConnectController;
 use M35\HubPayments\Http\Controllers\Admin\OrderController;
 use M35\HubPayments\Http\Controllers\Admin\PayoutSetupController;
 use M35\HubPayments\Http\Controllers\Admin\ProtectedOrdersAdminController;
 use M35\HubPayments\Http\Controllers\Admin\QuoteController;
+use M35\HubPayments\Http\Controllers\Admin\ServiceController;
 use M35\HubPayments\Http\Controllers\Admin\StripePaymentLinksController;
 use M35\HubPayments\Http\Controllers\Admin\StripeWebhookSettingsController;
 use M35\HubPayments\Http\Controllers\Api\CheckoutApiController;
 use M35\HubPayments\Http\Controllers\Api\CustomerOrdersApiController;
 use M35\HubPayments\Http\Controllers\Api\QuoteApiController;
 use M35\HubPayments\Http\Controllers\Api\ServiceApiController;
+use M35\HubPayments\Http\Controllers\Api\StaffPaymentsApiController;
 use M35\HubPayments\Http\Controllers\Api\TenantStripeWebhookController;
-use M35\HubPayments\Http\Middleware\VerifyHubSignature;
 use M35\HubPayments\Http\Controllers\Public\ProtectedOrderController;
 use M35\HubPayments\Http\Controllers\Public\ServicePublicController;
+use M35\HubPayments\Http\Middleware\VerifyHubSignature;
 use M35\HubPayments\Models\PayableService;
-use Illuminate\Support\ServiceProvider;
 
 class HubPaymentsServiceProvider extends ServiceProvider
 {
@@ -127,6 +128,13 @@ class HubPaymentsServiceProvider extends ServiceProvider
                 Route::delete('/payout-setup/bonifico', [PayoutSetupController::class, 'forgetBank'])->name('payout.bank.forget');
 
                 Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+                Route::get('/orders/clienti', [OrderController::class, 'customers'])->name('orders.customers');
+                Route::get('/orders/bonifici', [OrderController::class, 'payouts'])->name('orders.payouts');
+                Route::post('/orders/aggiorna', [OrderController::class, 'refresh'])->middleware('throttle:6,1')->name('orders.refresh');
+                Route::post('/orders/sezioni', [OrderController::class, 'sections'])->name('orders.sections');
+                Route::post('/orders/{order}/controlla', [OrderController::class, 'sync'])->whereNumber('order')->name('orders.sync');
+                Route::post('/orders/{order}/link', [OrderController::class, 'link'])->whereNumber('order')->name('orders.link');
+                Route::post('/orders/{order}/nota', [OrderController::class, 'note'])->whereNumber('order')->name('orders.note');
             });
 
         // Commissioni sul canale hub: solo super admin (controllo nel controller).
@@ -162,6 +170,21 @@ class HubPaymentsServiceProvider extends ServiceProvider
                     // Storico pagamenti del cliente per il suo profilo sul sito, e «paga di nuovo».
                     Route::get('{tenantSlug}/customer-orders', [CustomerOrdersApiController::class, 'index'])->name('customer-orders.index');
                     Route::post('{tenantSlug}/customer-orders/{orderId}/retry', [CustomerOrdersApiController::class, 'retry'])->whereNumber('orderId')->name('customer-orders.retry');
+
+                    // Area titolari del sito: tutto lo storico dei pagamenti, clienti, bonifici e i comandi per sistemare.
+                    Route::prefix('{tenantSlug}/staff')->name('staff-payments.')->group(function () {
+                        $c = StaffPaymentsApiController::class;
+                        Route::get('summary', [$c, 'summary'])->name('summary');
+                        Route::get('orders', [$c, 'orders'])->name('orders');
+                        Route::get('orders/{orderId}', [$c, 'order'])->whereNumber('orderId')->name('order');
+                        Route::post('orders/{orderId}/sync', [$c, 'sync'])->whereNumber('orderId')->name('sync');
+                        Route::post('orders/{orderId}/link', [$c, 'link'])->whereNumber('orderId')->name('link');
+                        Route::post('orders/{orderId}/note', [$c, 'note'])->whereNumber('orderId')->name('note');
+                        Route::get('customers', [$c, 'customers'])->name('customers');
+                        Route::get('customer', [$c, 'customer'])->name('customer');
+                        Route::get('payouts', [$c, 'payouts'])->name('payouts');
+                        Route::post('refresh', [$c, 'refresh'])->name('refresh');
+                    });
                     Route::post('{tenantSlug}/quotes', [QuoteApiController::class, 'store'])->name('quotes.store');
                     Route::get('{tenantSlug}/quotes', [QuoteApiController::class, 'index'])->name('quotes.index');
                     Route::get('{tenantSlug}/quotes/{quoteId}', [QuoteApiController::class, 'show'])->whereNumber('quoteId')->name('quotes.show');

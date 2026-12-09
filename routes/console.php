@@ -22,6 +22,9 @@ Schedule::command('hub:launch-offer-reminders')->dailyAt('10:00');
 // Pagamenti protetti: gira ai venditori i soldi il cui compratore ha confermato o la cui attesa è finita.
 Schedule::command('hub:release-protected-payments')->hourly()->withoutOverlapping();
 
+// Ogni notte: recupera da Stripe pagamenti, rifiutati, scaduti e rimborsi degli ultimi 3 giorni (avvisi persi), clienti e bonifici.
+Schedule::command('pagamenti:sincronizza-stripe --giorni=3')->dailyAt('03:40')->withoutOverlapping();
+
 // Siti creati con Max: avviso e poi archivio per chi non paga o non li usa. Resta spento finché HUB_SITE_LIFECYCLE=true.
 Schedule::command('hub:sites-lifecycle --apply')->dailyAt('04:30')->when(fn () => (bool) config('hub.site_lifecycle.enabled'))->withoutOverlapping();
 
