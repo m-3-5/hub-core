@@ -151,6 +151,12 @@ class HubPaymentsServiceProvider extends ServiceProvider
                     ->middleware([VerifyHubSignature::class, 'throttle:30,1'])
                     ->name('checkout.store');
 
+                // Esito del pagamento per la pagina di ritorno del sito (stessa firma, nessun corpo).
+                Route::get('{tenantSlug}/checkout/{sessionId}', [CheckoutApiController::class, 'show'])
+                    ->where('sessionId', 'cs_(live|test)_[A-Za-z0-9]+')
+                    ->middleware([VerifyHubSignature::class, 'throttle:60,1'])
+                    ->name('checkout.show');
+
                 Route::middleware([VerifyHubSignature::class, 'throttle:60,1'])->group(function () {
                     Route::post('{tenantSlug}/quotes', [QuoteApiController::class, 'store'])->name('quotes.store');
                     Route::get('{tenantSlug}/quotes', [QuoteApiController::class, 'index'])->name('quotes.index');

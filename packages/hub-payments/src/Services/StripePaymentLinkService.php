@@ -155,6 +155,12 @@ class StripePaymentLinkService
         return ['id' => $session['id'], 'url' => $session['url']];
     }
 
+    /** Stato di una sessione di cassa: status (open|complete|expired) e payment_status (paid|unpaid|no_payment_required). */
+    public function getCheckoutSession(string $sessionId): array
+    {
+        return $this->get('/v1/checkout/sessions/'.$sessionId);
+    }
+
     public function deactivatePaymentLink(string $paymentLinkId): void
     {
         $this->post('/v1/payment_links/'.$paymentLinkId, [

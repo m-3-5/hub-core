@@ -119,6 +119,7 @@ class CartCheckoutApiTest extends TestCase
                 && str_contains($body, urlencode('line_items[1][price]').'='.$b->stripe_price_id)
                 && str_contains($body, urlencode('phone_number_collection[enabled]').'=true')
                 && str_contains($body, 'mode=payment')
+                && str_contains($body, 'success_url='.urlencode('https://app.beauty.example/ordine/grazie?session_id={CHECKOUT_SESSION_ID}'))
                 && ! str_contains($body, 'amount');
         });
 
@@ -242,5 +243,89 @@ class CartCheckoutApiTest extends TestCase
 
             auth()->logout();
         }
+    }
+
+    private function signedGet(string $slug, string $sessionId, ?string $secret = null)
+    {
+        $ts = (string) time();
+        $sig = 'sha256='.hash_hmac('sha256', $ts.'.', $secret ?? self::SECRET);
+
+        return $this->call('GET', "/api/v1/$slug/checkout/$sessionId", [], [], [], [
+            'HTTP_X_HUB_TIMESTAMP' => $ts,
+            'HTTP_X_HUB_SIGNATURE' => $sig,
+        ]);
+    }
+
+    private function order(Tenant $tenant, string $sessionId, string $status = 'pending'): PayableOrder
+    {
+        return PayableOrder::create([
+            'tenant_id' => $tenant->id, 'channel' => 'site', 'status' => $status, 'items' => [],
+            'currency' => 'eur', 'amount_cents' => 74000, 'stripe_session_id' => $sessionId,
+        ]);
+    }
+
+    public function test_success_url_keeps_its_query_and_anchor_when_the_session_id_is_added(): void
+    {
+        $this->fakeStripe();
+        $tenant = $this->tenant();
+        $items = [['id' => $this->item($tenant, 'Crema', 2500)->id, 'quantity' => 1]];
+
+        $this->signedPost('beauty', $this->payload($items, ['success_url' => 'https://beauty.example/grazie?lang=en#ordine']))->assertCreated();
+
+        $sent = collect(Http::recorded())->map(fn ($pair) => urldecode($pair[0]->body()))->implode("\n");
+        $this->assertStringContainsString('success_url=https://beauty.example/grazie?lang=en&session_id={CHECKOUT_SESSION_ID}#ordine', $sent);
+    }
+
+    public function test_the_site_learns_whether_a_returning_customer_really_paid(): void
+    {
+        $tenant = $this->tenant();
+        $this->order($tenant, 'cs_live_paid');
+        $this->order($tenant, 'cs_live_klarna');
+        $this->order($tenant, 'cs_live_late');
+        $this->order($tenant, 'cs_live_slow');
+        $this->order($tenant, 'cs_live_webhook', 'paid');
+
+        Http::fake(function (HttpRequest $request) {
+            $id = basename(parse_url($request->url(), PHP_URL_PATH));
+
+            return Http::response(match ($id) {
+                'cs_live_paid' => ['id' => $id, 'status' => 'complete', 'payment_status' => 'paid'],
+                'cs_live_klarna' => ['id' => $id, 'status' => 'open', 'payment_status' => 'unpaid'],
+                'cs_live_late' => ['id' => $id, 'status' => 'expired', 'payment_status' => 'unpaid'],
+                'cs_live_slow' => ['id' => $id, 'status' => 'complete', 'payment_status' => 'unpaid'],
+            });
+        });
+
+        $this->signedGet('beauty', 'cs_live_paid')->assertOk()->assertJsonPath('status', 'paid')->assertJsonPath('amount_cents', 74000);
+        $this->signedGet('beauty', 'cs_live_klarna')->assertOk()->assertJsonPath('status', 'unpaid');
+        $this->signedGet('beauty', 'cs_live_late')->assertOk()->assertJsonPath('status', 'expired');
+        $this->signedGet('beauty', 'cs_live_slow')->assertOk()->assertJsonPath('status', 'processing');
+
+        // Già segnato pagato dal webhook: nessuna chiamata a Stripe.
+        $this->signedGet('beauty', 'cs_live_webhook')->assertOk()->assertJsonPath('status', 'paid');
+        Http::assertSentCount(4);
+    }
+
+    public function test_payment_status_is_private_to_the_tenant_and_signed(): void
+    {
+        $beauty = $this->tenant();
+        $this->tenant('salone');
+        $this->order($beauty, 'cs_live_abc');
+        Http::fake();
+
+        $this->signedGet('salone', 'cs_live_abc')->assertNotFound();
+        $this->signedGet('beauty', 'cs_live_nope')->assertNotFound();
+        $this->signedGet('beauty', 'cs_live_abc', 'altro-segreto')->assertUnauthorized();
+        $this->get('/api/v1/beauty/checkout/cs_live_abc')->assertUnauthorized();
+        Http::assertNothingSent();
+    }
+
+    public function test_stripe_down_is_reported_as_unknown(): void
+    {
+        $tenant = $this->tenant();
+        $this->order($tenant, 'cs_live_abc');
+        Http::fake(['api.stripe.com/*' => Http::response(['error' => ['message' => 'boom']], 500)]);
+
+        $this->signedGet('beauty', 'cs_live_abc')->assertStatus(502)->assertJsonPath('status', 'unknown');
     }
 }

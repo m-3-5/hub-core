@@ -106,7 +106,9 @@ class CheckoutApiController extends Controller
 
         $fields += [
             'mode' => 'payment',
-            'success_url' => $data['success_url'],
+            // Al ritorno il sito riceve il codice della sessione e chiede all'hub se il pagamento è davvero arrivato
+            // (con Klarna, Scalapay e simili il cliente può tornare senza aver finito).
+            'success_url' => self::withSessionId($data['success_url']),
             'cancel_url' => $data['cancel_url'],
             // Il telefono serve per ritiro o prenotazione in salone (nessuna spedizione).
             'phone_number_collection[enabled]' => 'true',
@@ -140,5 +142,62 @@ class CheckoutApiController extends Controller
         $order->update(['stripe_session_id' => $session['id']]);
 
         return response()->json(['id' => $session['id'], 'url' => $session['url']], 201);
+    }
+
+    /**
+     * Esito di un pagamento del carrello, per la pagina di ritorno del sito.
+     * status: paid (incassato), processing (in attesa di conferma della banca), unpaid (non concluso), expired (cassa scaduta).
+     */
+    public function show(string $tenantSlug, string $sessionId): JsonResponse
+    {
+        $tenant = Tenant::where('slug', $tenantSlug)->firstOrFail();
+
+        $order = PayableOrder::query()
+            ->where('tenant_id', $tenant->id)
+            ->where('channel', 'site')
+            ->where('stripe_session_id', $sessionId)
+            ->firstOrFail();
+
+        $status = $order->status === 'paid' ? 'paid' : null;
+
+        if (! $status) {
+            $secretKey = TenantStripeConfig::secretKey($tenant);
+
+            try {
+                $session = $secretKey ? (new StripePaymentLinkService($secretKey))->getCheckoutSession($sessionId) : null;
+            } catch (RuntimeException $e) {
+                Log::warning('Stato del pagamento non leggibile', ['tenant' => $tenant->slug, 'order' => $order->id, 'message' => $e->getMessage()]);
+                $session = null;
+            }
+
+            if (! $session) {
+                return response()->json(['message' => 'Non riesco a leggere lo stato del pagamento.', 'status' => 'unknown'], 502);
+            }
+
+            $status = match (true) {
+                in_array($session['payment_status'] ?? null, ['paid', 'no_payment_required'], true) => 'paid',
+                ($session['status'] ?? null) === 'complete' => 'processing',
+                ($session['status'] ?? null) === 'expired' => 'expired',
+                default => 'unpaid',
+            };
+        }
+
+        return response()->json([
+            'status' => $status,
+            'order_id' => $order->id,
+            'amount_cents' => $order->amount_cents,
+            'currency' => $order->currency,
+        ]);
+    }
+
+    private static function withSessionId(string $url): string
+    {
+        if (str_contains($url, '{CHECKOUT_SESSION_ID}')) {
+            return $url;
+        }
+
+        [$base, $fragment] = array_pad(explode('#', $url, 2), 2, null);
+
+        return $base.(str_contains($base, '?') ? '&' : '?').'session_id={CHECKOUT_SESSION_ID}'.($fragment !== null ? '#'.$fragment : '');
     }
 }
