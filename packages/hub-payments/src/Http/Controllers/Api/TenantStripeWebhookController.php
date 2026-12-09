@@ -7,6 +7,7 @@ use App\Models\Tenant;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use M35\HubPayments\Support\PaymentOutcome;
 use M35\HubPayments\Support\PaymentRecorder;
 use M35\HubPayments\Support\TenantStripeWebhook;
 
@@ -44,7 +45,9 @@ class TenantStripeWebhookController extends Controller
 
         if (in_array($type, TenantStripeWebhook::EVENTS, true) && is_array($object)) {
             try {
-                PaymentRecorder::record($tenant, $object);
+                in_array($type, TenantStripeWebhook::PROBLEM_EVENTS, true)
+                    ? PaymentOutcome::record($tenant, $type, $object)
+                    : PaymentRecorder::record($tenant, $object);
             } catch (\Throwable $e) {
                 // 500: Stripe riprova la consegna, l'operazione è idempotente.
                 Log::error('Webhook Stripe tenant: registrazione pagamento fallita', [

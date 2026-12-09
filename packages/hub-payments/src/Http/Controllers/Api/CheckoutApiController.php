@@ -45,6 +45,18 @@ class CheckoutApiController extends Controller
             $quantities[(int) $row['id']] = ($quantities[(int) $row['id']] ?? 0) + (int) $row['quantity'];
         }
 
+        return self::open($tenant, $quantities, $data['success_url'], $data['cancel_url'], $data['customer_email'] ?? null);
+    }
+
+    /**
+     * Apre la cassa di Stripe per un carrello del tenant (prezzi decisi dall'hub) e registra l'ordine in attesa.
+     *
+     * @param  array<int, int>  $quantities  id voce => quantità
+     */
+    public static function open(Tenant $tenant, array $quantities, string $successUrl, string $cancelUrl, ?string $email): JsonResponse
+    {
+        $data = ['success_url' => $successUrl, 'cancel_url' => $cancelUrl, 'customer_email' => $email];
+
         $services = PayableService::query()
             ->where('tenant_id', $tenant->id)
             ->whereIn('id', array_keys($quantities))
@@ -139,7 +151,7 @@ class CheckoutApiController extends Controller
             return response()->json(['message' => 'Risposta di pagamento non valida.'], 502);
         }
 
-        $order->update(['stripe_session_id' => $session['id']]);
+        $order->update(['stripe_session_id' => $session['id'], 'checkout_url' => $session['url']]);
 
         return response()->json(['id' => $session['id'], 'url' => $session['url']], 201);
     }

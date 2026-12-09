@@ -92,6 +92,27 @@ class StripePaymentLinkService
         return ['id' => $endpoint['id'], 'secret' => $endpoint['secret']];
     }
 
+    /** @param  array<int, string>  $events */
+    public function updateWebhookEndpointEvents(string $endpointId, array $events): void
+    {
+        $fields = [];
+
+        foreach (array_values($events) as $i => $event) {
+            $fields["enabled_events[$i]"] = $event;
+        }
+
+        $this->post('/v1/webhook_endpoints/'.$endpointId, $fields);
+    }
+
+    /** Ricevuta di Stripe di un pagamento riuscito (pagina pubblica con importo, data e metodo). */
+    public function receiptUrl(string $paymentIntentId): ?string
+    {
+        $intent = $this->get('/v1/payment_intents/'.$paymentIntentId, ['expand' => ['latest_charge']]);
+        $url = $intent['latest_charge']['receipt_url'] ?? null;
+
+        return is_string($url) && $url !== '' ? $url : null;
+    }
+
     public function deleteWebhookEndpoint(string $endpointId): void
     {
         try {

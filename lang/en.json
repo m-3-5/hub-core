@@ -2982,5 +2982,16 @@
     "💬 Chat": "💬 Chats",
     "Leggi la privacy": "Read the privacy policy",
     "<strong>Segnalazioni:</strong> se segnali un annuncio, una promo o un sito ci arrivano il motivo, quello che scrivi e, solo se la lasci, la tua email per risponderti. Nella chat puoi anche <strong>bloccare</strong> l'altra persona: nessuno dei due può più scrivere.": "<strong>Reports:</strong> if you report a listing, a promo or a website we receive the reason, what you write and, only if you leave it, your email so we can reply. In the chat you can also <strong>block</strong> the other person: neither of you can write anymore.",
-    "Segnalazioni di annunci, promo e siti: 12 mesi dalla chiusura della segnalazione.": "Reports of listings, promos and websites: 12 months after the report is closed."
+    "Segnalazioni di annunci, promo e siti: 12 mesi dalla chiusura della segnalazione.": "Reports of listings, promos and websites: 12 months after the report is closed.",
+    "Pagamento rifiutato — :n": "Payment declined — :n",
+    "Pagamento non completato — :n": "Payment not completed — :n",
+    "Un pagamento è stato rifiutato": "A payment was declined",
+    "Un pagamento non è stato completato": "A payment was not completed",
+    "Il cliente ha provato a pagare ma il pagamento non è andato a buon fine. Non è stato addebitato nulla: può riprovare dalla stessa cassa o con un altro metodo.": "The customer tried to pay but the payment did not go through. Nothing was charged: they can try again from the same checkout or with another method.",
+    "La cassa di Stripe è scaduta senza pagamento: al cliente non è stato addebitato nulla. Per pagare deve rifare il pagamento da capo.": "The Stripe checkout expired without payment: nothing was charged to the customer. To pay, they need to start the payment again.",
+    "**Metodo scelto:** :m": "**Chosen method:** :m",
+    "**Motivo indicato da Stripe:** :m": "**Reason given by Stripe:** :m",
+    "**Tentativi rifiutati:** :n": "**Declined attempts:** :n",
+    "Ordine n. :id del :data": "Order no. :id of :data",
+    "Se il cliente ha un account sul sito, vede questo tentativo nei suoi acquisti con il pulsante per pagare di nuovo.": "If the customer has an account on the site, they see this attempt in their purchases with a button to pay again."
 }

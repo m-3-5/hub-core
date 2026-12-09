@@ -82,6 +82,7 @@ class PaymentRecorder
             $order->fill(self::customerFields($session) + [
                 'status' => 'paid',
                 'paid_at' => now(),
+                'stripe_payment_intent_id' => is_string($session['payment_intent'] ?? null) ? $session['payment_intent'] : $order->stripe_payment_intent_id,
                 'stripe_session_id' => $order->stripe_session_id ?: ($session['id'] ?? null),
             ]);
 
@@ -143,9 +144,12 @@ class PaymentRecorder
                 ? PayableOrder::query()->where('stripe_session_id', $session['id'])->first()
                 : null;
 
-            if ($existing) {
+            if ($existing?->status === 'paid') {
                 return [$existing, false];
             }
+
+            // Prima non riuscito e poi pagato (stessa cassa del link): l'ordine registrato diventa pagato.
+            $existing?->delete();
 
             // Il preventivo si esaurisce con il pagamento; servizi e prodotti restano in vendita.
             if ($isQuote) {
@@ -159,6 +163,7 @@ class PaymentRecorder
                 'channel' => $channel,
                 'status' => 'paid',
                 'stripe_session_id' => $session['id'] ?? null,
+                'stripe_payment_intent_id' => is_string($session['payment_intent'] ?? null) ? $session['payment_intent'] : null,
                 'items' => [[
                     'id' => $quote->id,
                     'type' => $quote->type,
@@ -180,7 +185,7 @@ class PaymentRecorder
      * @param  array<string, mixed>  $session
      * @return array<string, string|null>
      */
-    private static function customerFields(array $session): array
+    public static function customerFields(array $session): array
     {
         $details = $session['customer_details'] ?? [];
 

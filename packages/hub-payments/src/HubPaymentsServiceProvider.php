@@ -14,6 +14,7 @@ use M35\HubPayments\Http\Controllers\Admin\QuoteController;
 use M35\HubPayments\Http\Controllers\Admin\StripePaymentLinksController;
 use M35\HubPayments\Http\Controllers\Admin\StripeWebhookSettingsController;
 use M35\HubPayments\Http\Controllers\Api\CheckoutApiController;
+use M35\HubPayments\Http\Controllers\Api\CustomerOrdersApiController;
 use M35\HubPayments\Http\Controllers\Api\QuoteApiController;
 use M35\HubPayments\Http\Controllers\Api\ServiceApiController;
 use M35\HubPayments\Http\Controllers\Api\TenantStripeWebhookController;
@@ -158,6 +159,9 @@ class HubPaymentsServiceProvider extends ServiceProvider
                     ->name('checkout.show');
 
                 Route::middleware([VerifyHubSignature::class, 'throttle:60,1'])->group(function () {
+                    // Storico pagamenti del cliente per il suo profilo sul sito, e «paga di nuovo».
+                    Route::get('{tenantSlug}/customer-orders', [CustomerOrdersApiController::class, 'index'])->name('customer-orders.index');
+                    Route::post('{tenantSlug}/customer-orders/{orderId}/retry', [CustomerOrdersApiController::class, 'retry'])->whereNumber('orderId')->name('customer-orders.retry');
                     Route::post('{tenantSlug}/quotes', [QuoteApiController::class, 'store'])->name('quotes.store');
                     Route::get('{tenantSlug}/quotes', [QuoteApiController::class, 'index'])->name('quotes.index');
                     Route::get('{tenantSlug}/quotes/{quoteId}', [QuoteApiController::class, 'show'])->whereNumber('quoteId')->name('quotes.show');

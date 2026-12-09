@@ -2982,5 +2982,16 @@
     "💬 Chat": "💬 Discussions",
     "Leggi la privacy": "Lire la politique de confidentialité",
     "<strong>Segnalazioni:</strong> se segnali un annuncio, una promo o un sito ci arrivano il motivo, quello che scrivi e, solo se la lasci, la tua email per risponderti. Nella chat puoi anche <strong>bloccare</strong> l'altra persona: nessuno dei due può più scrivere.": "<strong>Signalements :</strong> si vous signalez une annonce, une promo ou un site, nous recevons le motif, ce que vous écrivez et, seulement si vous la laissez, votre e-mail pour vous répondre. Dans la discussion, vous pouvez aussi <strong>bloquer</strong> l'autre personne : aucun de vous deux ne peut plus écrire.",
-    "Segnalazioni di annunci, promo e siti: 12 mesi dalla chiusura della segnalazione.": "Signalements d'annonces, de promos et de sites : 12 mois après la clôture du signalement."
+    "Segnalazioni di annunci, promo e siti: 12 mesi dalla chiusura della segnalazione.": "Signalements d'annonces, de promos et de sites : 12 mois après la clôture du signalement.",
+    "Pagamento rifiutato — :n": "Paiement refusé — :n",
+    "Pagamento non completato — :n": "Paiement non finalisé — :n",
+    "Un pagamento è stato rifiutato": "Un paiement a été refusé",
+    "Un pagamento non è stato completato": "Un paiement n'a pas été finalisé",
+    "Il cliente ha provato a pagare ma il pagamento non è andato a buon fine. Non è stato addebitato nulla: può riprovare dalla stessa cassa o con un altro metodo.": "Le client a essayé de payer mais le paiement n'a pas abouti. Rien n'a été débité : il peut réessayer depuis la même caisse ou avec un autre moyen.",
+    "La cassa di Stripe è scaduta senza pagamento: al cliente non è stato addebitato nulla. Per pagare deve rifare il pagamento da capo.": "La caisse Stripe a expiré sans paiement : rien n'a été débité au client. Pour payer, il doit recommencer le paiement.",
+    "**Metodo scelto:** :m": "**Moyen choisi :** :m",
+    "**Motivo indicato da Stripe:** :m": "**Motif indiqué par Stripe :** :m",
+    "**Tentativi rifiutati:** :n": "**Tentatives refusées :** :n",
+    "Ordine n. :id del :data": "Commande n° :id du :data",
+    "Se il cliente ha un account sul sito, vede questo tentativo nei suoi acquisti con il pulsante per pagare di nuovo.": "Si le client a un compte sur le site, il voit cette tentative dans ses achats avec un bouton pour payer à nouveau."
 }
