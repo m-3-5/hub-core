@@ -35,6 +35,8 @@
 
     @if ($tenant->isFreeTier())
         {{-- Niente pulsanti abbonamento hub per i privati: il loro modello è a quota, non a canone fisso --}}
+    @elseif ($androidApp ?? false)
+        <p style="color:#666">{{ __('Questo pagamento non si può fare dall\'app Android.') }}</p>
     @elseif (! $configured)
         <p style="color:#666">{{ __('La fatturazione non è ancora attiva — contatta il team Hub Core.') }}</p>
     @elseif (! $tenant->hasActiveSubscription())

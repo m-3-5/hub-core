@@ -63,6 +63,8 @@
                 <form method="POST" action="{{ route('admin.credit.publish', $tenant) }}" style="margin-top:10px">@csrf
                     <button class="btn cr-cta" type="submit" data-busy="{{ __('Pubblico…') }}">{{ __('🚀 Pubblica ora') }}</button>
                 </form>
+            @elseif ($androidApp ?? false)
+                <p style="margin-top:6px">{{ __('Il credito non basta per pubblicare.') }}</p>
             @else
                 <p style="margin-top:6px">{{ __('Ricarica il credito qui sotto (da :primo): poi si pubblica da solo.', ['primo' => $eur($topUpMin)]) }}</p>
             @endif
@@ -100,6 +102,7 @@
             <div class="pk-on">
                 <b style="font-size:1.15rem">{{ __(':primo :secondo attivo fino al :terzo', ['primo' => $package['stars'], 'secondo' => $package['label'], 'terzo' => $premiumUntil]) }}</b>
                 <p style="margin:6px 0">{!! __('Questo mese ti restano <b>:primo</b> pubblicazioni incluse su :secondo; dopo, :terzo l\'una.', ['primo' => e($packageItemsLeft), 'secondo' => e($package['items']), 'terzo' => e($eur($overCents))]) !!}</p>
+                @unless ($androidApp ?? false)
                 <form method="POST" action="{{ route('admin.credit.premium.renewal', $tenant) }}">@csrf
                     @if (! empty($premium['renew']))
                         <p style="margin:0 0 8px;font-size:.9rem">{{ __('Si rinnova da solo dal credito.') }}</p>
@@ -110,9 +113,11 @@
                         <button type="submit" class="btn btn-secondary" style="width:100%;min-height:46px">{{ __('Rinnova da solo') }}</button>
                     @endif
                 </form>
+                @endunless
             </div>
         @endif
 
+        @unless ($androidApp ?? false)
         <details class="cr-more" @if (! $package) open @endif>
             <summary>⭐ {{ $package ? __('Cambia o allunga il pacchetto') : __('Pubblichi tanto? Scegli un pacchetto') }}</summary>
             <p class="cr-note" style="margin-top:8px">{{ __('Facoltativo: senza pacchetto paghi solo quello che pubblichi. Si paga solo con soldi ricaricati (adesso :n), non col credito in regalo o dei giochi. Si rinnova da solo e lo fermi quando vuoi. Più mesi insieme costano meno.', ['n' => $eur($recharged)]) }}@if ($package) {{ __('Se cambi pacchetto, la parte non usata di quello di adesso torna nel credito.') }}@endif</p>
@@ -137,8 +142,10 @@
             </div>
             <p class="cr-note">{{ __('Oltre le pubblicazioni del mese: :primo l\'una. Gli annunci sono sempre gratis.', ['primo' => $eur($overCents)]) }}</p>
         </details>
+        @endunless
     @endif
 
+    @unless ($androidApp ?? false)
     <h2 style="font-size:1rem;margin:0 0 8px">{{ __('Ricarica il credito') }}</h2>
     <div class="cr-top">
         @foreach ([5, 10, 20] as $amount)
@@ -155,6 +162,7 @@
         <button type="submit" class="btn btn-secondary" data-busy="{{ __('Apro…') }}">{{ __('Ricarica') }}</button>
     </form>
     <p class="cr-note">{{ __('Paghi subito con la carta sulla pagina sicura di Stripe. Ricevuta per email a te e a noi.') }}</p>
+    @endunless
 
     <form method="POST" action="{{ route('voucher.redeem') }}" class="cr-custom" style="margin-top:4px">@csrf
         <input type="hidden" name="attivita" value="{{ $tenant->slug }}">
@@ -162,8 +170,13 @@
         <button type="submit" class="btn btn-secondary">{{ __('Usa') }}</button>
     </form>
     @error('codice')<p class="error">{{ $message }}</p>@enderror
+    @if ($androidApp ?? false)
+    <p class="cr-note">{{ __('I buoni vinti ai giochi di piramide35.com diventano credito.') }}</p>
+    @else
     <p class="cr-note">{{ __('I buoni vinti ai giochi di piramide35.com diventano credito: :primo si usano subito, il resto dopo la prima ricarica da :secondo.', ['primo' => $eur($gameFree), 'secondo' => $eur($topUpMin)]) }}</p>
+    @endif
 
+    @unless ($androidApp ?? false)
     <details class="cr-more" @if ($credit < 0) open @endif>
         <summary>{{ __('Altri modi per pagare') }}</summary>
         @if ($cardEnabled || $toBill > 0)
@@ -186,6 +199,7 @@
         <p>{!! __('<strong>🏦 Bonifico o contanti:</strong> scrivi a <a href="mailto::primo?subject=:secondo">:terzo</a> con il nome dell\'attività: segniamo noi la ricarica e ti arriva la ricevuta.', ['primo' => e(config('company.email')), 'secondo' => e(rawurlencode('Ricarica credito '.$tenant->name)), 'terzo' => e(config('company.email'))]) !!}</p>
         @if ($overdraft > 0)<p>{!! __('<strong>⏳ Credito finito?</strong> Puoi andare avanti lo stesso fino a :primo (fido): ti avvisiamo per email e saldi con la prossima ricarica.', ['primo' => e($eur($overdraft))]) !!}</p>@endif
     </details>
+    @endunless
 
     @if (auth()->user()?->isSuperAdmin())
         <form method="POST" action="{{ route('admin.credit.manual', $tenant) }}" class="cr-custom" style="margin-top:12px">@csrf

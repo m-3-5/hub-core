@@ -22,7 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: ['stripe/billing/webhook']);
 
         // Condivisione fluttuante e discreta su tutte le pagine pubbliche (HTML indicizzabili), senza toccare le viste.
-        $middleware->web(append: [\App\Http\Middleware\ImpostaLingua::class, \App\Http\Middleware\InjectFloatingShare::class]);
+        $middleware->web(append: [\App\Http\Middleware\ImpostaLingua::class, \App\Http\Middleware\InjectFloatingShare::class, \App\Http\Middleware\RicordaAppAndroid::class]);
+
+        // Il cookie dell'app Android lo deve poter togliere anche lo script nella pagina (vedi RicordaAppAndroid).
+        $middleware->encryptCookies(except: [\App\Support\AndroidApp::COOKIE]);
 
         $middleware->redirectGuestsTo(fn (Request $request) => route('admin.login'));
     })

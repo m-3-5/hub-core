@@ -30,7 +30,7 @@ inm35.it è già una **PWA** (app installabile dal browser):
 | 10 | **Classificazione dei contenuti** (questionario IARC) | No | Questionario in Play Console: app business/annunci, contenuti degli utenti **sì**, chat tra utenti **sì**, acquisti **sì**. | Max (5 minuti, io posso dire le risposte) |
 | 11 | **Account sviluppatore (25 $ una volta)** | **Sì, ma limitato** (visto l'08/12/2026): account «Organizzazione» a nome di Antonio Massimo Castronuovo, ID 8035509811592479668, rimosso da Google Play il 24/10/2024 perché le verifiche non erano state completate. Si sblocca con «Completa la verifica dell'account» (Stato dell'account → Dettagli). | **Consiglio: account «Organizzazione» a nome M 3.5 S.R.L.** Serve il numero **D-U-N-S** (gratis, qualche giorno) e la verifica dell'identità. Vantaggio: niente test obbligatorio dei 12 tester. | Max a mano |
 | 12 | **Test chiuso 12 tester × 14 giorni** | — | Obbligatorio **solo** per account **personali** nuovi. Con l'account Organizzazione non serve (un test interno con 3–5 persone è comunque utile). | Max (se sceglie account personale: trovare 12 persone con Android) |
-| 13 | **Pagamenti** | Stripe per tutto | Vedi sotto: è il punto più delicato. | Decisione di Max |
+| 13 | **Pagamenti** | ✅ Max ha scelto la strada 1 (09/12): nell'app Android niente pagamenti digitali | Fatto nel codice: vedi sotto «Come funziona nell'app». | Fatto |
 | 14 | **Contenuti degli utenti (UGC)** | In parte: chat con «🚩 Segnala un problema», avvisi truffa, `/admin/segnalazioni`, controllo IA sui contenuti degli ospiti, annunci privati approvati da Max | **Fatto e ONLINE dal 09/12/2026 (b304633):** «🚩 Segnala» su annunci, promo e siti (`/segnala`, arriva a Max e in `/admin/segnalazioni`) e «🚫 Blocca questa chat». Manca ancora: una pagina pubblica di **regole d'uso** (cosa non si può pubblicare) con link dall'app. | Codice |
 
 ## Pagamenti: cosa dice Google Play
@@ -42,6 +42,11 @@ inm35.it è già una **PWA** (app installabile dal browser):
 Tre strade, dalla più semplice:
 
 1. **Nell'app Android niente ricariche e niente pacchetti** (si vedono saldo e movimenti, ma non i tasti «Ricarica» / «Compra pacchetto» né link per farlo). Si ricarica dal sito nel browser. In codice: riconoscere la TWA (es. `?app=android` nello `start_url` o l'header `Referer: android-app://…`) e nascondere quei tasti. **Consigliata per partire.**
+   **Come funziona nell'app (fatto 09/12):** la TWA deve aprire `https://inm35.it/?app=android` (lo `startUrl` di Bubblewrap). `RicordaAppAndroid` salva il cookie di sessione `inm35_app=android` e un piccolo script lo toglie se la stessa persona apre il sito nel Chrome normale (il cookie è condiviso con Chrome). Nell'app:
+   - nella pagina Pagamenti (`/carta`) spariscono ricarica, pacchetti, «Salva la carta», bonifico e rinnovo del pacchetto; nella pagina Abbonamento non ci sono più i tasti per attivarlo;
+   - ogni rimando a una pagina `*.stripe.com` viene fermato con «Non disponibile nell'app». Fanno eccezione le vendite di cose vere (`classifieds.buy`, l'elenco in `AndroidApp::ALLOWED_PAYMENT_ROUTES`);
+   - restano saldo, movimenti e **buoni dei giochi** (credito vinto, non comprato: si può usare). Nessun testo dice di andare a ricaricare sul sito, perché Google non lo permette fuori dai programmi EEA;
+   - test: `tests/Feature/AndroidAppPaymentsTest.php`.
 2. Programma EEA «offerte esterne»: tasto che apre la pagina di ricarica sul web, con l'avviso di Google e la commissione ridotta.
 3. Google Play Billing per le ricariche (Digital Goods API nella TWA): più lavoro e 15% a Google.
 
@@ -63,8 +68,8 @@ Copia locale con lo stesso codice di inm35.it (commit `0309430`, controllato: `/
 ## Prossimi passi (in ordine)
 
 1. **Max:** completare la verifica dell'account Play Console che c'è già (Organizzazione, limitato dal 24/10/2024): documenti e, se lo chiede, numero D-U-N-S.
-2. **Max:** scegliere la strada per i pagamenti (consigliata la 1: niente ricariche nell'app Android).
-3. **Codice:** TWA con Bubblewrap, `assetlinks.json`, pagina pubblica `/elimina-account`, nascondere ricariche nella TWA, pagina «Regole d'uso», riga «App Android» nella privacy. («Segnala» e «Blocca»: fatti.)
+2. ~~Max: scegliere la strada per i pagamenti~~ → scelta la 1, fatta nel codice il 09/12.
+3. **Codice:** TWA con Bubblewrap (`startUrl` = `/?app=android`), `assetlinks.json`, pagina pubblica `/elimina-account`, pagina «Regole d'uso», riga «App Android» nella privacy. («Segnala» e «Blocca»: fatti.)
 4. **Max + io:** screenshot, grafica 1024×500, Data safety e questionario dei contenuti.
 5. **Max:** test interno con 3–5 persone, poi invio in produzione.
 
