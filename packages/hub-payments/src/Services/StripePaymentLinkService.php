@@ -8,7 +8,39 @@ use RuntimeException;
 
 class StripePaymentLinkService
 {
+    /** Pagina del sito dell'attività dove torna il cliente dopo un link di pagamento (esito verificato con Stripe). */
+    private ?string $returnUrl = null;
+
     public function __construct(private readonly string $secretKey) {}
+
+    /** Servizio con la chiave dell'attività e la sua pagina di esito per i link di pagamento. */
+    public static function forTenant(\App\Models\Tenant $tenant): self
+    {
+        $service = new self((string) \M35\HubPayments\Support\TenantStripeConfig::secretKey($tenant));
+        $service->returnUrl = \M35\HubPayments\Support\PaymentReturnPage::url($tenant);
+
+        return $service;
+    }
+
+    /**
+     * Campi comuni a ogni link: metodi di pagamento decisi dalle impostazioni Stripe dell'attività
+     * (carta, Klarna, Scalapay, PayPal... secondo importo e paese) e ritorno alla pagina di esito del sito.
+     *
+     * @return array<string, string>
+     */
+    public function linkDefaults(): array
+    {
+        return $this->returnUrl ? [
+            'after_completion[type]' => 'redirect',
+            'after_completion[redirect][url]' => \M35\HubPayments\Http\Controllers\Api\CheckoutApiController::withSessionId($this->returnUrl),
+        ] : [];
+    }
+
+    /** Aggiorna un link già esistente: tutti i metodi di pagamento attivi e ritorno alla pagina di esito. */
+    public function refreshPaymentLink(string $paymentLinkId): void
+    {
+        $this->post('/v1/payment_links/'.$paymentLinkId, ['payment_method_types' => ''] + $this->linkDefaults());
+    }
 
     private function base(): string
     {
@@ -264,13 +296,9 @@ class StripePaymentLinkService
      */
     private function createPaymentLinkForPrice(string $priceId, array $extra = []): array
     {
-        $base = ['line_items[0][price]' => $priceId, 'line_items[0][quantity]' => 1] + $extra;
-
-        try {
-            return $this->post('/v1/payment_links', $base + ['automatic_payment_methods[enabled]' => 'true']);
-        } catch (RuntimeException) {
-            return $this->post('/v1/payment_links', $base + ['payment_method_types[0]' => 'card']);
-        }
+        // Nessun payment_method_types: Stripe mostra tutti i metodi attivi nel conto (Klarna, Scalapay, PayPal...).
+        // Prima qui si chiedeva automatic_payment_methods, che i link non accettano: il ripiego era «solo carta».
+        return $this->post('/v1/payment_links', ['line_items[0][price]' => $priceId, 'line_items[0][quantity]' => 1] + $extra + $this->linkDefaults());
     }
 
     /**

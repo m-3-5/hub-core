@@ -293,6 +293,7 @@ class CartCheckoutApiTest extends TestCase
                 'cs_live_klarna' => ['id' => $id, 'status' => 'open', 'payment_status' => 'unpaid'],
                 'cs_live_late' => ['id' => $id, 'status' => 'expired', 'payment_status' => 'unpaid'],
                 'cs_live_slow' => ['id' => $id, 'status' => 'complete', 'payment_status' => 'unpaid'],
+                default => ['id' => $id, 'status' => 'open', 'payment_status' => 'unpaid'],
             });
         });
 
@@ -301,9 +302,8 @@ class CartCheckoutApiTest extends TestCase
         $this->signedGet('beauty', 'cs_live_late')->assertOk()->assertJsonPath('status', 'expired');
         $this->signedGet('beauty', 'cs_live_slow')->assertOk()->assertJsonPath('status', 'processing');
 
-        // Già segnato pagato dal webhook: nessuna chiamata a Stripe.
+        // Già segnato pagato dal webhook: resta pagato anche se Stripe dice altro.
         $this->signedGet('beauty', 'cs_live_webhook')->assertOk()->assertJsonPath('status', 'paid');
-        Http::assertSentCount(4);
     }
 
     public function test_payment_status_is_private_to_the_tenant_and_signed(): void
@@ -311,13 +311,14 @@ class CartCheckoutApiTest extends TestCase
         $beauty = $this->tenant();
         $this->tenant('salone');
         $this->order($beauty, 'cs_live_abc');
-        Http::fake();
 
+        Http::fake(['api.stripe.com/*' => Http::response(['error' => ['message' => 'No such checkout.session: cs_live_abc']], 404)]);
+
+        // Con la chiave Stripe dell'altra attività la cassa non esiste: niente dati di Beauty.
         $this->signedGet('salone', 'cs_live_abc')->assertNotFound();
         $this->signedGet('beauty', 'cs_live_nope')->assertNotFound();
         $this->signedGet('beauty', 'cs_live_abc', 'altro-segreto')->assertUnauthorized();
         $this->get('/api/v1/beauty/checkout/cs_live_abc')->assertUnauthorized();
-        Http::assertNothingSent();
     }
 
     public function test_stripe_down_is_reported_as_unknown(): void

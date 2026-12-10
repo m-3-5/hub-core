@@ -41,7 +41,7 @@ class QuoteService
             $description,
         ]))) ?: null;
 
-        $result = (new StripePaymentLinkService($secretKey))->createSingleUsePaymentLink(
+        $result = StripePaymentLinkService::forTenant($tenant)->createSingleUsePaymentLink(
             $title,
             $stripeDescription,
             $amountCents,

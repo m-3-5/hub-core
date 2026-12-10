@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use M35\HubPayments\Models\PayableOrder;
 use M35\HubPayments\Models\PayableService;
 use M35\HubPayments\Services\StripePaymentLinkService;
+use M35\HubPayments\Support\PaymentRecorder;
 use M35\HubPayments\Support\TenantReturnHosts;
 use M35\HubPayments\Support\TenantStripeConfig;
 use RuntimeException;
@@ -160,6 +161,11 @@ class CheckoutApiController extends Controller
      * Esito di un pagamento del carrello, per la pagina di ritorno del sito.
      * status: paid (incassato), processing (in attesa di conferma della banca), unpaid (non concluso), expired (cassa scaduta).
      */
+    /**
+     * Esito del pagamento per la pagina di ritorno del sito, letto da Stripe con la chiave dell'attività
+     * (anche per i link di pagamento, che non hanno un ordine finché Stripe non avvisa).
+     * paid | processing (la banca o la finanziaria deve ancora confermare) | unpaid | expired, con i dettagli di Stripe.
+     */
     public function show(string $tenantSlug, string $sessionId): JsonResponse
     {
         $tenant = Tenant::where('slug', $tenantSlug)->firstOrFail();
@@ -168,38 +174,86 @@ class CheckoutApiController extends Controller
             ->where('tenant_id', $tenant->id)
             ->where('channel', 'site')
             ->where('stripe_session_id', $sessionId)
-            ->firstOrFail();
+            ->first();
 
-        $status = $order->status === 'paid' ? 'paid' : null;
-
-        if (! $status) {
-            $secretKey = TenantStripeConfig::secretKey($tenant);
-
-            try {
-                $session = $secretKey ? (new StripePaymentLinkService($secretKey))->getCheckoutSession($sessionId) : null;
-            } catch (RuntimeException $e) {
-                Log::warning('Stato del pagamento non leggibile', ['tenant' => $tenant->slug, 'order' => $order->id, 'message' => $e->getMessage()]);
-                $session = null;
-            }
-
-            if (! $session) {
-                return response()->json(['message' => 'Non riesco a leggere lo stato del pagamento.', 'status' => 'unknown'], 502);
-            }
-
-            $status = match (true) {
-                in_array($session['payment_status'] ?? null, ['paid', 'no_payment_required'], true) => 'paid',
-                ($session['status'] ?? null) === 'complete' => 'processing',
-                ($session['status'] ?? null) === 'expired' => 'expired',
-                default => 'unpaid',
-            };
+        if ($order?->status === 'paid' && $order->receipt_url) {
+            return response()->json(self::result('paid', $order, null));
         }
 
-        return response()->json([
+        $secretKey = TenantStripeConfig::secretKey($tenant);
+
+        if (! $secretKey) {
+            abort_unless($order, 404);
+
+            return response()->json(['message' => 'Non riesco a leggere lo stato del pagamento.', 'status' => 'unknown'], 502);
+        }
+
+        try {
+            $session = (new StripePaymentLinkService($secretKey))->retrieve('/v1/checkout/sessions/'.$sessionId, [
+                'expand' => ['payment_intent.latest_charge', 'payment_intent.payment_method'],
+            ]);
+        } catch (RuntimeException $e) {
+            if (! $order && str_contains($e->getMessage(), 'No such checkout')) {
+                abort(404);
+            }
+
+            Log::warning('Stato del pagamento non leggibile', ['tenant' => $tenant->slug, 'session' => $sessionId, 'message' => $e->getMessage()]);
+
+            return $order?->status === 'paid'
+                ? response()->json(self::result('paid', $order, null))
+                : response()->json(['message' => 'Non riesco a leggere lo stato del pagamento.', 'status' => 'unknown'], 502);
+        }
+
+        $intent = is_array($session['payment_intent'] ?? null) ? $session['payment_intent'] : [];
+
+        $status = match (true) {
+            $order?->status === 'paid', in_array($session['payment_status'] ?? null, ['paid', 'no_payment_required'], true) => 'paid',
+            ($session['status'] ?? null) === 'complete', in_array($intent['status'] ?? null, ['processing', 'requires_capture'], true) => 'processing',
+            ($session['status'] ?? null) === 'expired' => 'expired',
+            default => 'unpaid',
+        };
+
+        // Il cliente è tornato prima dell'avviso di Stripe: si registra subito (stessi passaggi del webhook, email una volta sola).
+        if ($status === 'paid' && $order?->status !== 'paid') {
+            try {
+                $order = PaymentRecorder::record($tenant, $session) ?? $order;
+            } catch (\Throwable $e) {
+                Log::warning('Pagamento non registrato al ritorno', ['tenant' => $tenant->slug, 'session' => $sessionId, 'message' => $e->getMessage()]);
+            }
+        }
+
+        return response()->json(self::result($status, $order, $session));
+    }
+
+    /** @return array<string, mixed> esito con i dettagli di Stripe per la pagina di ritorno */
+    private static function result(string $status, ?PayableOrder $order, ?array $session): array
+    {
+        $intent = is_array($session['payment_intent'] ?? null) ? $session['payment_intent'] : [];
+        $charge = is_array($intent['latest_charge'] ?? null) ? $intent['latest_charge'] : [];
+        $error = is_array($intent['last_payment_error'] ?? null) ? $intent['last_payment_error'] : [];
+        $method = $charge['payment_method_details']['type'] ?? ($intent['payment_method']['type'] ?? null) ?? ($error['payment_method']['type'] ?? null) ?? $order?->payment_method_type;
+        $link = is_string($session['payment_link'] ?? null) && $status !== 'paid'
+            ? PayableService::query()->where('stripe_payment_link_id', $session['payment_link'])->where('status', 'active')->value('payment_url')
+            : null;
+
+        $receipt = $order?->receipt_url ?: ($charge['receipt_url'] ?? null);
+
+        if ($order && $status === 'paid' && $receipt && ! $order->receipt_url) {
+            $order->forceFill(['receipt_url' => $receipt, 'payment_method_type' => $order->payment_method_type ?: $method])->save();
+        }
+
+        return [
             'status' => $status,
-            'order_id' => $order->id,
-            'amount_cents' => $order->amount_cents,
-            'currency' => $order->currency,
-        ]);
+            'order_id' => $order?->id,
+            'amount_cents' => (int) ($session['amount_total'] ?? $order?->amount_cents ?? 0),
+            'currency' => $session['currency'] ?? $order?->currency ?? 'eur',
+            'items' => array_map(fn ($i) => ['title' => $i['title'] ?? 'Voce', 'quantity' => (int) ($i['quantity'] ?? 1)], (array) ($order?->items ?? [])),
+            'payment_method' => $method ? (PayableOrder::METHODS[$method] ?? ucfirst(str_replace('_', ' ', $method))) : null,
+            'receipt_url' => $status === 'paid' ? $receipt : null,
+            'failure_reason' => $status !== 'paid' && $error ? trim(($error['message'] ?? '').(isset($error['decline_code']) ? ' ('.$error['decline_code'].')' : '')) : null,
+            'customer_email' => $session['customer_details']['email'] ?? $order?->customer_email,
+            'retry_url' => $link,
+        ];
     }
 
     public static function withSessionId(string $url): string

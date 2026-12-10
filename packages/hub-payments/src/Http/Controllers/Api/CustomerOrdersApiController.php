@@ -74,17 +74,24 @@ class CustomerOrdersApiController extends Controller
             }
         }
 
-        if (! $quantities) {
-            return response()->json(['message' => 'Gli articoli di questo ordine non sono più in vendita.'], 410);
+        $response = $quantities
+            ? CheckoutApiController::open($tenant, $quantities, $data['success_url'], $data['cancel_url'], mb_strtolower(trim($data['email'])))
+            : null;
+
+        if ($response && $response->getStatusCode() !== 422) {
+            return $response;
         }
 
-        $response = CheckoutApiController::open($tenant, $quantities, $data['success_url'], $data['cancel_url'], mb_strtolower(trim($data['email'])));
+        // Ordine importato da Stripe o voce non più nel catalogo del sito: nuova cassa con le stesse voci e lo stesso importo.
+        try {
+            $new = \M35\HubPayments\Support\PaymentRetry::freshCheckout($tenant, $order, $data['success_url'], $data['cancel_url']);
+        } catch (RuntimeException $e) {
+            Log::warning('Paga di nuovo non riuscito', ['tenant' => $tenant->slug, 'order' => $order->id, 'message' => $e->getMessage()]);
 
-        if ($response->getStatusCode() === 422) {
-            return response()->json(['message' => 'Gli articoli di questo ordine non sono più in vendita.'], 410);
+            return response()->json(['message' => 'Non riesco ad aprire la cassa in questo momento. Riprova.'], 502);
         }
 
-        return $response;
+        return response()->json(['id' => $new->stripe_session_id, 'url' => $new->checkout_url], 201);
     }
 
     private function orders(Tenant $tenant, string $email)

@@ -214,7 +214,7 @@ class ServiceController extends Controller
         $publish = $publish && ! $needsCard;
 
         try {
-            $stripe = $stripeOn ? new StripePaymentLinkService(TenantStripeConfig::secretKey($tenant)) : null;
+            $stripe = $stripeOn ? StripePaymentLinkService::forTenant($tenant) : null;
 
             // Era in vetrina e ora c'è Stripe: si crea il link di pagamento.
             if ($stripe && ! $service->stripe_payment_link_id) {
@@ -325,7 +325,7 @@ class ServiceController extends Controller
         }
 
         try {
-            $stripe = new StripePaymentLinkService(TenantStripeConfig::secretKey($tenant));
+            $stripe = StripePaymentLinkService::forTenant($tenant);
             $link = $stripe->replacePaymentLink($service->stripe_payment_link_id, $service->stripe_price_id);
 
             $service->update([
@@ -409,7 +409,7 @@ class ServiceController extends Controller
     /** @return array{product_id: string, price_id: string, payment_link_id: string, url: string} */
     private function createStripeLink(Tenant $tenant, string $title, ?string $description, int $amountCents, ?string $coverImagePath): array
     {
-        return (new StripePaymentLinkService(TenantStripeConfig::secretKey($tenant)))->createPaymentLink(
+        return StripePaymentLinkService::forTenant($tenant)->createPaymentLink(
             $title,
             $description,
             $amountCents,
