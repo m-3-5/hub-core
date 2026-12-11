@@ -17,6 +17,7 @@
     <a class="card" href="#prodotti-servizi"><span class="ico">🛍️</span><div>{!! __('<b>Prodotti e servizi</b>') !!}</div></a>
     <a class="card" href="#preventivi"><span class="ico">🧾</span><div>{!! __('<b>Preventivi</b>') !!}</div></a>
     <a class="card" href="#sito"><span class="ico">🌐</span><div>{!! __('<b>Il tuo sito con l\'IA</b>') !!}</div></a>
+    <a class="card" href="#sito-tuo"><span class="ico">🔗</span><div>{!! __('<b>Hai già un sito? Lo colleghiamo</b>') !!}</div></a>
     <a class="card" href="#annunci"><span class="ico">📌</span><div>{!! __('<b>Annunci</b>') !!}</div></a>
     <a class="card" href="#facebook"><span class="ico">📘</span><div>{!! __('<b>Pubblica da Facebook</b>') !!}</div></a>
     <a class="card" href="#credito"><span class="ico">💶</span><div>{!! __('<b>Credito e ricariche</b>') !!}</div></a>
@@ -91,6 +92,14 @@
         <li>{{ __('Nel sito compaiono da sole le tue promo, prodotti e servizi, e i post di Facebook con #novita, #evento, #blog, #lavori.') }}</li>
     </ul>
 </details>
+
+<h2 id="sito-tuo">{{ __('🔗 Hai già il tuo sito? Lo colleghiamo a inm35.it') }}</h2>
+<ul>
+    <li>{!! __('Il collegamento lo fa lo staff di inm35.it, una volta sola: <strong>scrivici</strong> da «Messaggi». Il tuo sito resta com\'è, con la sua grafica e il suo indirizzo.') !!}</li>
+    <li>{!! __('Da quel momento nel tuo sito compaiono da sole le <strong>promo</strong> (anche in un riquadro che si apre in home), i <strong>servizi</strong> e i <strong>prodotti</strong>, e i post di Facebook con #novita, #evento, #blog, #lavori.') !!}</li>
+    <li>{!! __('Pubblichi come sempre, dall\'app o da Facebook: il sito si aggiorna in pochi secondi. Se cancelli una promo o scade, sparisce anche dal sito.') !!}</li>
+    <li>{!! __('I costi sono gli stessi dell\'app: promo, prodotti e servizi a pagamento, novità, eventi, articoli e lavori gratis.') !!}</li>
+</ul>
 
 <h2 id="annunci">{{ __('📌 Annunci') }}</h2>
 <ul>
