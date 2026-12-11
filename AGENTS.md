@@ -1,6 +1,6 @@
 # Hub Core — guida per l'agente AI
 
-Leggi prima **`docs/CONTESTO-PROGETTO.md`** per architettura, tenant, deploy e decisioni prodotto.
+Leggi prima **`docs/CONTESTO-PROGETTO.md`**: è la guida unica, aggiornata all'11/12/2026. Contiene chi è Max e come lavorare con lui, i repo, l'architettura, il deploy e lo stato di oggi.
 
 ## Repo e ambienti
 
