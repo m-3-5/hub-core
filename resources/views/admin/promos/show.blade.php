@@ -45,7 +45,7 @@
             @elseif ($tenant->hasAutoSiteSync())
                 <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}">
                     @csrf
-                    <button type="submit" class="btn btn-secondary">{{ __('Risincronizza WordPress') }}</button>
+                    <button type="submit" class="btn btn-secondary">{{ __('Aggiorna il sito') }}</button>
                 </form>
             @endif
             <a class="btn btn-secondary" href="{{ route('admin.promos.edit', [$tenant, $promo]) }}">{{ __('Modifica') }}</a>
