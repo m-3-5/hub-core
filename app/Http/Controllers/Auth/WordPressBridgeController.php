@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Support\TenantBridge;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,12 +14,6 @@ class WordPressBridgeController extends Controller
 {
     public function __invoke(Request $request): RedirectResponse
     {
-        $secret = config('hub.bridge_secret');
-
-        if (! $secret) {
-            abort(503, 'Bridge non configurato.');
-        }
-
         $validated = $request->validate([
             'tenant' => ['required', 'string'],
             'wp_user' => ['required', 'string', 'max:100'],
@@ -27,6 +22,13 @@ class WordPressBridgeController extends Controller
         ]);
 
         $tenant = Tenant::where('slug', $validated['tenant'])->firstOrFail();
+
+        // La chiave del tenant (TenantBridge); senza chiave propria vale HUB_BRIDGE_SECRET.
+        $secret = TenantBridge::secret($tenant);
+
+        if (! $secret) {
+            abort(503, 'Bridge non configurato.');
+        }
 
         if (abs(time() - (int) $validated['ts']) > 300) {
             abort(403, 'Link scaduto.');
@@ -41,7 +43,10 @@ class WordPressBridgeController extends Controller
 
         $user = User::findByWpUsername($validated['wp_user']);
 
-        if (! $user || (! $user->isSuperAdmin() && ! $user->belongsToTenant($tenant))) {
+        // Con la chiave di un solo tenant si entra solo come utente di quel tenant: mai come super admin.
+        $superAdminAllowed = $user?->isSuperAdmin() && ! TenantBridge::hasOwnSecret($tenant);
+
+        if (! $user || (! $superAdminAllowed && ! $user->belongsToTenant($tenant))) {
             abort(403, 'Utente non autorizzato per questa attività.');
         }
 

@@ -167,6 +167,12 @@ class Tenant extends Model
         return $this->hasMany(\M35\HubPayments\Models\PayableService::class);
     }
 
+    /** Novità e lavori da Facebook per chi ha un sito esterno (senza sito IA). */
+    public function feedItems(): HasMany
+    {
+        return $this->hasMany(TenantFeedItem::class);
+    }
+
     public function generatedSite(): HasOne
     {
         return $this->hasOne(\M35\HubSitebuilder\Models\GeneratedSite::class);

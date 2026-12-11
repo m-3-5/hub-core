@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Tenant;
+use App\Models\TenantFeedItem;
 use App\Support\PayPerUse;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -16,6 +17,7 @@ use Throwable;
  *  #prodotto → un prodotto in vetrina (1 €), #servizio → un servizio (1 €),
  *  #novita, #evento, #blog → la sezione «Novità ed eventi» del sito (gratis),
  *  #lavori → una foto in più nella galleria del sito (gratis).
+ * Senza sito IA (sito esterno del cliente) novità e lavori vanno in tenant_feed_items e il sito li legge dall'API.
  * #promo (e gli hashtag scelti dal cliente) restano in FacebookPages: diventano promo.
  */
 class FacebookSections
@@ -134,8 +136,8 @@ class FacebookSections
         try {
             return match ($type) {
                 'product', 'service' => $this->catalog($tenant, $type, $postId, $post, $message, $check),
-                'event', 'news', 'blog' => $check['allowed'] ? $this->news($tenant, $type, $postId, $post, $message) : null,
-                'work' => $check['allowed'] ? $this->work($tenant, $postId, $post) : null,
+                'event', 'news', 'blog' => $check['allowed'] ? $this->notifySite($tenant, $this->news($tenant, $type, $postId, $post, $message)) : null,
+                'work' => $check['allowed'] ? $this->notifySite($tenant, $this->work($tenant, $postId, $post)) : null,
                 default => null,
             };
         } catch (Throwable $e) {
@@ -191,12 +193,26 @@ class FacebookSections
         return $item;
     }
 
-    /** #novita, #evento, #blog: in «Novità ed eventi» del sito, con la sua foto. Gratis. */
-    private function news(Tenant $tenant, string $type, string $postId, array $post, string $message): ?array
+    /** Qualcosa è cambiato in novità o lavori: avvisa il sito del cliente (solo il suo indirizzo, hub:site-sync). */
+    private function notifySite(Tenant $tenant, mixed $created): mixed
+    {
+        if ($created !== null) {
+            app(WordPressWebhookDispatcher::class)->newsSync($tenant);
+        }
+
+        return $created;
+    }
+
+    /**
+     * #novita, #evento, #blog: in «Novità ed eventi» del sito, con la sua foto. Gratis.
+     * Con il sito IA vanno in answers.news; con un sito esterno (senza sito IA) in tenant_feed_items,
+     * che il sito legge da /api/v1/{tenant}/news.
+     */
+    private function news(Tenant $tenant, string $type, string $postId, array $post, string $message): mixed
     {
         $site = $tenant->generatedSite;
         if (! $site) {
-            return null; // senza sito non c'è dove metterle
+            return $this->externalNews($tenant, $type, $postId, $post, $message);
         }
 
         $answers = $site->answers ?? [];
@@ -236,11 +252,15 @@ class FacebookSections
     }
 
     /** #lavori: una foto in più nella galleria del sito, subito dopo le prime due. Gratis. */
-    private function work(Tenant $tenant, string $postId, array $post): ?string
+    private function work(Tenant $tenant, string $postId, array $post): mixed
     {
-        $site = $tenant->generatedSite;
-        if (! $site || empty($post['full_picture'])) {
+        if (empty($post['full_picture'])) {
             return null;
+        }
+
+        $site = $tenant->generatedSite;
+        if (! $site) {
+            return $this->externalWork($tenant, $postId, $post);
         }
 
         $answers = $site->answers ?? [];
@@ -262,5 +282,75 @@ class FacebookSections
         $site->forceFill(['answers' => $answers])->save();
 
         return $path;
+    }
+    /** Novità per un sito esterno: una riga in tenant_feed_items, al massimo MAX_NEWS (le più vecchie si tolgono con la foto). */
+    private function externalNews(Tenant $tenant, string $type, string $postId, array $post, string $message): ?TenantFeedItem
+    {
+        $existing = $tenant->feedItems()->where('source', 'facebook')->where('source_id', $postId)->first();
+        if ($existing) {
+            return $existing;
+        }
+
+        ['title' => $title, 'text' => $text] = self::text($message);
+        if ($title === '') {
+            return null;
+        }
+
+        $postedAt = ! empty($post['created_time']) ? Carbon::parse($post['created_time']) : now();
+        $item = $tenant->feedItems()->create([
+            'kind' => $type,
+            'source' => 'facebook',
+            'source_id' => $postId,
+            'title' => $title,
+            'text' => Str::limit($text, 3000, ''),
+            'image_path' => ! empty($post['full_picture']) ? $this->photos->downloadPhoto($tenant, (string) $post['full_picture'], 'sites/'.$tenant->slug.'/news') : null,
+            'url' => $post['permalink_url'] ?? null,
+            'posted_at' => $postedAt,
+            'event_at' => $type === 'event' ? self::eventDate($message, $postedAt) : null,
+        ]);
+
+        $this->keepLatest($tenant, TenantFeedItem::NEWS_KINDS, self::MAX_NEWS);
+
+        return $item;
+    }
+
+    /** Lavoro per un sito esterno: foto, didascalia (prima riga) e link al post, al massimo MAX_PHOTOS. */
+    private function externalWork(Tenant $tenant, string $postId, array $post): ?TenantFeedItem
+    {
+        $existing = $tenant->feedItems()->where('source', 'facebook')->where('source_id', $postId)->first();
+        if ($existing) {
+            return null;
+        }
+
+        ['title' => $title, 'text' => $text] = self::text(trim((string) ($post['message'] ?? '')));
+        $item = $tenant->feedItems()->create([
+            'kind' => 'work',
+            'source' => 'facebook',
+            'source_id' => $postId,
+            'title' => $title !== '' ? $title : null,
+            'text' => $text !== '' ? Str::limit($text, 3000, '') : null,
+            'image_path' => $this->photos->downloadPhoto($tenant, (string) $post['full_picture'], 'sites/'.$tenant->slug.'/media'),
+            'url' => $post['permalink_url'] ?? null,
+            'posted_at' => ! empty($post['created_time']) ? Carbon::parse($post['created_time']) : now(),
+        ]);
+
+        $this->keepLatest($tenant, ['work'], self::MAX_PHOTOS);
+
+        return $item;
+    }
+
+    /** @param  list<string>  $kinds */
+    private function keepLatest(Tenant $tenant, array $kinds, int $max): void
+    {
+        $old = $tenant->feedItems()->whereIn('kind', $kinds)
+            ->orderByDesc('posted_at')->orderByDesc('id')
+            ->skip($max)->take(1000)->get();
+
+        foreach ($old as $item) {
+            if ($item->image_path) {
+                Storage::disk('public')->delete($item->image_path);
+            }
+            $item->delete();
+        }
     }
 }

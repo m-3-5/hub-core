@@ -64,7 +64,7 @@ class WordPressWebhookDispatcher
             return null;
         }
 
-        $result = $this->send($url, TenantSiteSync::secret($tenant) ?? config('services.hub.webhook_secret'), 'site.ping', $tenant, [
+        $result = $this->send($url, self::signingSecret($tenant), 'site.ping', $tenant, [
             'services_index_url' => route('api.services.index', ['tenantSlug' => $tenant->slug]),
             'products_index_url' => route('api.products.index', ['tenantSlug' => $tenant->slug]),
         ]);
@@ -73,33 +73,63 @@ class WordPressWebhookDispatcher
     }
 
     /**
+     * Novità, blog e lavori del tenant cambiati (da Facebook): solo all'indirizzo del tenant.
+     */
+    public function newsSync(Tenant $tenant): void
+    {
+        $this->dispatch('news.sync', $tenant, [
+            'news_index_url' => route('api.news.index', ['tenantSlug' => $tenant->slug]),
+            'works_index_url' => route('api.works.index', ['tenantSlug' => $tenant->slug]),
+        ], ownOnly: true);
+    }
+
+    /**
+     * Segreto che firma gli avvisi all'indirizzo del tenant: il suo; HUB_WEBHOOK_SECRET solo per i tenant di Beauty.
+     * Così un cliente non conosce mai il segreto con cui l'hub firma gli avvisi di un altro.
+     */
+    public static function signingSecret(Tenant $tenant): ?string
+    {
+        return TenantSiteSync::secret($tenant)
+            ?? (self::usesGlobalAddresses($tenant) ? (config('services.hub.webhook_secret') ?: null) : null);
+    }
+
+    /** I vecchi indirizzi globali del .env (sito di Beauty) valgono solo per i tenant elencati in HUB_WEBHOOK_TENANTS. */
+    public static function usesGlobalAddresses(Tenant $tenant): bool
+    {
+        return in_array($tenant->slug, (array) config('services.hub.global_webhook_tenants', []), true);
+    }
+
+    /**
      * Indirizzi che ricevono l'evento.
-     * - catalogo (servizi/prodotti): indirizzo del tenant; se manca, i vecchi indirizzi globali del .env;
-     * - promo: vecchio indirizzo globale (finché il vecchio sito convive) e indirizzo del tenant.
+     * - catalogo (servizi/prodotti): indirizzo del tenant; se manca, i vecchi indirizzi globali del .env (solo tenant di Beauty);
+     * - promo: vecchio indirizzo globale (solo tenant di Beauty, finché il vecchio sito convive) e indirizzo del tenant;
+     * - novità e lavori: solo l'indirizzo del tenant.
      *
      * @return array<int, array{0: string, 1: ?string}> coppie [indirizzo, segreto di firma]
      */
-    private function targets(Tenant $tenant, bool $catalog): array
+    private function targets(Tenant $tenant, bool $catalog, bool $ownOnly = false): array
     {
         $global = config('services.hub.webhook_secret');
         $own = TenantSiteSync::url($tenant);
-        $ownTarget = $own ? [$own, TenantSiteSync::secret($tenant) ?? $global] : null;
-
+        $legacyAllowed = self::usesGlobalAddresses($tenant);
+        $ownTarget = $own ? [$own, self::signingSecret($tenant)] : null;
         $targets = [];
 
-        if ($catalog) {
+        if ($ownOnly) {
             if ($ownTarget) {
                 $targets[] = $ownTarget;
-            } elseif ($fallback = config('services.hub.services_webhook_url') ?: config('services.hub.webhook_url')) {
+            }
+        } elseif ($catalog) {
+            if ($ownTarget) {
+                $targets[] = $ownTarget;
+            } elseif ($legacyAllowed && ($fallback = config('services.hub.services_webhook_url') ?: config('services.hub.webhook_url'))) {
                 $targets[] = [$fallback, $global];
             }
         } else {
             $legacy = config('services.hub.webhook_url');
-
-            if ($legacy && (! $own || TenantSiteSync::sendsLegacyPromos($tenant))) {
+            if ($legacyAllowed && $legacy && (! $own || TenantSiteSync::sendsLegacyPromos($tenant))) {
                 $targets[] = [$legacy, $global];
             }
-
             if ($ownTarget && TenantSiteSync::sendsPromos($tenant)) {
                 $targets[] = $ownTarget;
             }
@@ -117,13 +147,13 @@ class WordPressWebhookDispatcher
     }
 
     /** @param  array<string, mixed>  $extra */
-    private function dispatch(string $event, Tenant $tenant, array $extra = [], bool $catalog = false): void
+    private function dispatch(string $event, Tenant $tenant, array $extra = [], bool $catalog = false, bool $ownOnly = false): void
     {
         if (! $tenant->hasAutoSiteSync()) {
             return;
         }
 
-        foreach ($this->targets($tenant, $catalog) as [$url, $secret]) {
+        foreach ($this->targets($tenant, $catalog, $ownOnly) as [$url, $secret]) {
             $this->send($url, $secret, $event, $tenant, $extra);
         }
     }
@@ -135,7 +165,7 @@ class WordPressWebhookDispatcher
     private function send(string $url, ?string $secret, string $event, Tenant $tenant, array $extra): array
     {
         if (! $secret) {
-            return ['status' => null, 'error' => 'Segreto di firma mancante (HUB_WEBHOOK_SECRET).'];
+            return ['status' => null, 'error' => 'Segreto di firma mancante: dagli il suo con hub:site-sync {tenant} --generate-secret.'];
         }
 
         $payload = array_merge([

@@ -75,6 +75,9 @@ return [
         'webhook_url' => env('HUB_WEBHOOK_URL'),
         'webhook_secret' => env('HUB_WEBHOOK_SECRET'),
         'services_webhook_url' => env('HUB_SERVICES_WEBHOOK_URL'),
+        // I vecchi indirizzi globali qui sopra sono del sito di Beauty of Image: avvisano SOLO questi tenant.
+        // Ogni altro cliente riceve gli avvisi solo al suo indirizzo (hub:site-sync).
+        'global_webhook_tenants' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_WEBHOOK_TENANTS', 'beauty-of-image'))))),
     ],
 
     // IndexNow: avvisa i motori di ricerca dei contenuti nuovi o cambiati (attivo da solo in produzione).

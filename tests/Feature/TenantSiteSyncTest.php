@@ -30,6 +30,7 @@ class TenantSiteSyncTest extends TestCase
             'services.hub.webhook_url' => self::LEGACY,
             'services.hub.webhook_secret' => 'global-secret',
             'services.hub.services_webhook_url' => self::GLOBAL_SERVICES,
+            'services.hub.global_webhook_tenants' => ['beauty'],
         ]);
         Http::fake(['*' => Http::response(['ok' => true])]);
     }

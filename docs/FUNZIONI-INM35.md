@@ -1,6 +1,6 @@
 # Funzioni di inm35.it: promemoria per chi lavora sul codice (persone e IA)
 
-Aggiornato l'08/12/2026. Leggilo **prima** di cambiare una funzione per i clienti. Per il contesto generale (tenant, deploy, decisioni) leggi `docs/CONTESTO-PROGETTO.md`. Per lo stato del progetto leggi `docs/STATO-PROGETTO.md`.
+Aggiornato l'11/12/2026. Leggilo **prima** di cambiare una funzione per i clienti. Per il contesto generale (tenant, deploy, decisioni) leggi `docs/CONTESTO-PROGETTO.md`. Per lo stato del progetto leggi `docs/STATO-PROGETTO.md`.
 
 ## Regola d'oro: le guide pubbliche seguono il codice
 
@@ -143,8 +143,20 @@ Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 | #lavori, #galleria | galleria del sito | gratis |
 
 - Le novità e i lavori stanno in `answers.news` / `answers.facebook_works` del sito; se ne tengono al massimo 12.
+- **Clienti con un sito esterno** (senza sito IA, es. D-Technology; Max 11/12/2026): novità, eventi, blog e lavori vanno nella tabella `tenant_feed_items` (12 novità + 12 lavori, le foto vecchie si cancellano). Ogni sito li legge da `GET /api/v1/{tenant}/news` e `GET /api/v1/{tenant}/works` (pubbliche come le promo; con il sito IA leggono `answers.news` e `answers.media.photos`). Quando cambiano, l'hub manda l'avviso `news.sync` **solo** all'indirizzo del tenant (`hub:site-sync`).
 - **Va online da solo** se `PayPerUse::canPay` e se il controllo dei contenuti passa. Altrimenti resta «da completare» nel pannello.
 - **Beauty of Image** ha un sistema suo in beauty-app: la guida vale per tutti gli altri clienti.
+
+## Siti esterni collegati all'hub (Beauty, D-Technology, i prossimi)
+
+Il sito del cliente resta suo; i contenuti (promo, servizi, prodotti, novità, lavori) stanno nel tenant su inm35.it.
+
+- **Lettura (pubblica):** `/api/v1/{tenant}/promos`, `/services`, `/products`, `/news`, `/works`. Il sito tiene una copia per 15 minuti.
+- **Avvisi al sito:** `php artisan hub:site-sync {tenant} https://sito/… --generate-secret --auto --test`. Eventi `promo.published`, `promos.sync`, `service.published`, `services.sync`, `news.sync`, `site.ping`, firmati `X-Hub-Signature: sha256=HMAC(corpo, segreto del tenant)`.
+- **Ogni cliente ha i suoi segreti.** Gli avvisi a un indirizzo di tenant si firmano col suo segreto; senza segreto proprio non parte niente (tranne i tenant di Beauty, che usano ancora `HUB_WEBHOOK_SECRET`).
+- **Vecchi indirizzi globali del `.env`** (`HUB_WEBHOOK_URL`, `HUB_SERVICES_WEBHOOK_URL`): sono del sito di Beauty e ricevono solo gli avvisi dei tenant in `HUB_WEBHOOK_TENANTS` (di base `beauty-of-image`). Prima arrivavano gli avvisi di tutti i clienti.
+- **Chiave del ponte** (chiamate firmate: cassa, preventivi, staff, bozze promo; ingresso dei titolari `/auth/wp-bridge`): `php artisan hub:bridge-secret {tenant} --generate` (`App\Support\TenantBridge`, cifrata in `tenants.settings.bridge`). Con la chiave propria vale solo quella; dal ponte di un tenant con chiave propria non entra mai un super admin. Senza chiave propria vale `HUB_BRIDGE_SECRET` (Beauty).
+- Le chiavi si mostrano una volta sola nel terminale del server: non vanno in chat, email o GitHub.
 
 ## Sito con l'IA (`packages/hub-sitebuilder`)
 

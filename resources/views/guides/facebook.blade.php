@@ -44,7 +44,7 @@
 <ul>
     <li>{!! __('<strong>Promo, prodotti e servizi</strong> vanno online subito se hai credito (15 € in regalo la prima volta, poi ricariche da 5 € in «Pagamenti»), e il testo passa il controllo. Prodotti e servizi servono anche del prezzo.') !!}</li>
     <li>{!! __('Altrimenti restano <strong>da completare</strong>: li trovi in Promo, Prodotti o Servizi del pannello, aggiungi quello che manca e pubblichi tu.') !!}</li>
-    <li>{!! __('<strong>Novità, eventi, articoli e lavori</strong> sono gratis e vanno nel tuo sito, se hai fatto il sito su inm35.it.') !!}</li>
+    <li>{!! __('<strong>Novità, eventi, articoli e lavori</strong> sono gratis e vanno nel tuo sito: quello fatto su inm35.it oppure il sito che hai già, se lo abbiamo collegato a inm35.it.') !!}</li>
     <li>{{ __('Con il sito fatto su inm35.it hai 3 promo, 3 prodotti e 3 servizi inclusi.') }}</li>
 </ul>
 
