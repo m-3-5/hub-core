@@ -80,7 +80,7 @@ inm35.it (Hub Core) ── Stripe (credito, pagamenti protetti, Connect)
 piramide35.com (repo separato): annunci condivisi, buoni dei giochi, ricerca nel paese (API firmate)
 ```
 
-- **Chiavi dei siti esterni.** Oggi su master c'è una sola `HUB_BRIDGE_SECRET` per tutti. Nel ramo `claude/hub-siti-esterni` (non ancora online) arriva una chiave per ogni cliente: vedi §8.
+- **Chiavi dei siti esterni (online dall'11/12, 77ea72a).** Ogni cliente può avere la sua chiave del ponte (`hub:bridge-secret {tenant} --generate`). Chi non ce l'ha usa `HUB_BRIDGE_SECRET`: oggi solo Beauty. Gli avvisi agli altri tenant partono solo se il tenant ha un segreto proprio (`hub:site-sync ... --generate-secret`).
 - **Email:** SMTP Aruba, mittente `noreply@inm35.net`.
 - **`LEADS_MONITOR_EMAIL`:** Max riceve in copia nascosta il primo contatto di promo e annunci. È una sua scelta: lasciala.
 
@@ -137,13 +137,14 @@ piramide35.com (repo separato): annunci condivisi, buoni dei giochi, ricerca nel
 - **Pagamenti:** ogni pagamento passa come il carrello (anche Klarna e Scalapay), l'esito si legge sempre da Stripe, lo storico completo arriva da Stripe e i titolari hanno un'area pagamenti (commit 85793b6).
 - Percorso veloce dal QR dei manifesti (`/crea-sito?ref=...`), «Completa il tuo sito», trattenuta 3% + 0,30 € sui pagamenti protetti.
 
-**Pronto in un ramo, NON online** (serve il sì di Max e poi `migrate --force`):
-- `claude/hub-siti-esterni` (0e113d9), siti esterni collegati all'hub:
-  - una chiave del ponte per ogni cliente (`hub:bridge-secret`);
-  - gli avvisi vanno solo al sito giusto (`HUB_WEBHOOK_TENANTS`, `--generate-secret`);
-  - novità, blog e lavori da Facebook anche per i siti esterni (tabella `tenant_feed_items`, API `/news` e `/works`);
+- **Siti esterni collegati all'hub** (online dall'11/12, 77ea72a, migrazione `tenant_feed_items` fatta):
+  - una chiave del ponte per ogni cliente;
+  - gli avvisi vanno solo al sito giusto (`HUB_WEBHOOK_TENANTS`);
+  - novità, blog e lavori da Facebook anche per i siti esterni (API `/api/v1/{tenant}/news` e `/works`);
   - il kit `deploy/sito-esterno-php`.
-- Prima del deploy controlla in produzione quali tenant hanno già un indirizzo `hub:site-sync` senza segreto proprio: dopo il deploy smetterebbero di ricevere gli avvisi, tranne Beauty.
+  - Beauty è rimasta com'era. Da controllare: un altro tenant con un indirizzo `hub:site-sync` senza segreto proprio non riceve più gli avvisi, e gli va dato con `--generate-secret`.
+
+**Pronto in un ramo, NON online:**
 - Nel ramo di `play-store-check` c'è il commit 4d50e59: l'app Android nasconde ricariche e pacchetti (`?app=android`). Va controllato se è già su master prima di rifarlo.
 
 **In corso:**
