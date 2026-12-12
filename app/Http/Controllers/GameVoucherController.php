@@ -47,7 +47,7 @@ class GameVoucherController extends Controller
         }
 
         if (! $tenant) {
-            return back()->withInput()->withErrors(['codice' => 'Questo account non ha un credito su cui caricare il buono.']);
+            return back()->withInput()->withErrors(['codice' => __('Questo account non ha un credito su cui caricare il buono.')]);
         }
 
         $result = GameVoucher::redeem($tenant, $user, $data['codice']);
@@ -57,6 +57,6 @@ class GameVoucherController extends Controller
         }
 
         return redirect()->route('admin.credit.show', $tenant)
-            ->with('success', '🎉 + '.PayPerUse::euro($result['cents']).' sul tuo credito (buono gioco piramide35).');
+            ->with('success', __('🎉 + :n sul tuo credito (buono gioco piramide35).', ['n' => PayPerUse::euro($result['cents'])]));
     }
 }

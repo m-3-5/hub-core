@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="robots" content="noindex, nofollow">
@@ -74,14 +74,14 @@
     <div style="display:flex;gap:8px;align-items:center">
         @auth
             @if (auth()->user()->accessibleTenants()->count() === 1)
-                <a href="{{ route('app.home', auth()->user()->accessibleTenants()->first()) }}" class="btn btn-secondary" style="padding:8px 14px">Home app</a>
+                <a href="{{ route('app.home', auth()->user()->accessibleTenants()->first()) }}" class="btn btn-secondary" style="padding:8px 14px">{{ __('Home app') }}</a>
             @elseif (auth()->user()->accessibleTenants()->isNotEmpty())
-                <a href="{{ route('app.index') }}" class="btn btn-secondary" style="padding:8px 14px">Home app</a>
+                <a href="{{ route('app.index') }}" class="btn btn-secondary" style="padding:8px 14px">{{ __('Home app') }}</a>
             @endif
         @endauth
         <form method="POST" action="{{ route('admin.logout') }}" style="display:inline">
             @csrf
-            <button type="submit" class="btn btn-secondary" style="border:0">Esci</button>
+            <button type="submit" class="btn btn-secondary" style="border:0">{{ __('Esci') }}</button>
         </form>
     </div>
 </header>

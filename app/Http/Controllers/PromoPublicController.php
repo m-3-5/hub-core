@@ -42,14 +42,8 @@ class PromoPublicController extends Controller
             'message' => ['required', 'string', 'max:2000'],
         ]);
 
-        $tenant->customerTickets()->create([
-            'promo_id' => $promo->id,
-            'name' => $validated['name'],
-            'email' => $validated['email'] ?? null,
-            'phone' => $validated['phone'] ?? null,
-            'message' => $validated['message'],
-            'status' => 'new',
-        ]);
+        // Il contatto diventa una chat in app (link per email al cliente); i contatti restano liberi.
+        $ticket = \App\Support\BuyerChat::start($tenant, $validated, ['promo_id' => $promo->id]);
 
         $recipients = $tenant->users;
 
@@ -63,6 +57,7 @@ class PromoPublicController extends Controller
                         $validated['email'] ?? null,
                         $validated['phone'] ?? null,
                         $validated['message'],
+                        $ticket,
                     ),
                 );
             } catch (Throwable $e) {

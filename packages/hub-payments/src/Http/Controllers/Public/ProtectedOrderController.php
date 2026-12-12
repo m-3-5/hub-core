@@ -34,12 +34,12 @@ class ProtectedOrderController extends Controller
 
             return $fallback
                 ? redirect()->away($fallback)
-                : back()->withErrors(['buy' => 'Questo articolo non è acquistabile online al momento.']);
+                : back()->withErrors(['buy' => __('Questo articolo non è acquistabile online al momento.')]);
         }
 
         // Il compratore deve aver letto e accettato le condizioni di acquisto protetto.
         if (! $request->boolean('accept_buyer_terms')) {
-            return back()->withErrors(['buy' => 'Per acquistare devi accettare le condizioni di acquisto protetto.'])->withInput();
+            return back()->withErrors(['buy' => __('Per acquistare devi accettare le condizioni di acquisto protetto.')])->withInput();
         }
 
         try {
@@ -53,7 +53,7 @@ class ProtectedOrderController extends Controller
         } catch (RuntimeException $e) {
             Log::warning('Pagamento protetto: sessione non creata', ['tenant' => $tenant->slug, 'service' => $service->id, 'message' => $e->getMessage()]);
 
-            return back()->withErrors(['buy' => 'Non riesco ad aprire il pagamento in questo momento. Riprova tra poco.']);
+            return back()->withErrors(['buy' => __('Non riesco ad aprire il pagamento in questo momento. Riprova tra poco.')]);
         }
 
         return redirect()->away($url);
@@ -77,7 +77,7 @@ class ProtectedOrderController extends Controller
             Log::warning('Pagamento protetto: rilascio dopo conferma rimandato', ['order' => $order->id, 'message' => $e->getMessage()]);
         }
 
-        return redirect()->route('protected.order.show', $token)->with('status', 'Grazie! Hai confermato: il pagamento viene consegnato al venditore.');
+        return redirect()->route('protected.order.show', $token)->with('status', __('Grazie! Hai confermato: il pagamento viene consegnato al venditore.'));
     }
 
     /** «Segnala un problema»: ferma il rilascio e avvisa venditore e team. */
@@ -91,7 +91,7 @@ class ProtectedOrderController extends Controller
 
         ProtectedPayout::reportProblem($order, trim(strip_tags($data['message'])));
 
-        return redirect()->route('protected.order.show', $token)->with('status', 'Segnalazione ricevuta: il pagamento resta fermo finché il problema non è risolto.');
+        return redirect()->route('protected.order.show', $token)->with('status', __('Segnalazione ricevuta: il pagamento resta fermo finché il problema non è risolto.'));
     }
 
     private function orderByToken(string $token): PayableOrder

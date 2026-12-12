@@ -93,7 +93,7 @@ class PromoController extends Controller
             return back()
                 ->withInput()
                 ->withErrors([
-                    'promo_source' => 'La generazione volantino da logo è disponibile solo con il pacchetto IA a pagamento.',
+                    'promo_source' => __('La generazione volantino da logo è disponibile solo con il pacchetto IA a pagamento.'),
                 ]);
         }
 
@@ -122,7 +122,7 @@ class PromoController extends Controller
 
             if (! $flyer) {
                 return back()->withInput()->withErrors([
-                    'promo_source' => 'Non sono riuscito a generare il volantino automaticamente. Riprova o carica una tua immagine.',
+                    'promo_source' => __('Non sono riuscito a generare il volantino automaticamente. Riprova o carica una tua immagine.'),
                 ]);
             }
 
@@ -166,7 +166,7 @@ class PromoController extends Controller
                     return back()->withInput()->withErrors(['image' => $e->getMessage()]);
                 }
             } catch (Throwable $e) {
-                return back()->withInput()->withErrors(['image' => 'Errore durante la generazione: '.$e->getMessage()]);
+                return back()->withInput()->withErrors(['image' => __('Errore durante la generazione: :errore', ['errore' => $e->getMessage()])]);
             }
         }
 
@@ -280,7 +280,7 @@ class PromoController extends Controller
 
             $redirect = redirect()
                 ->route('admin.promos.show', [$tenant, $promo])
-                ->with('success', 'Promo pubblicata! Popup, card WordPress e landing sono ora attivi.');
+                ->with('success', __('Promo pubblicata! Popup, card WordPress e landing sono ora attivi.'));
 
             if ($flashWarning) {
                 $redirect->with('warning', $flashWarning);
@@ -540,7 +540,7 @@ class PromoController extends Controller
 
         return redirect()
             ->route('admin.promos.show', [$tenant, $promo])
-            ->with('success', 'Promo aggiornata.');
+            ->with('success', __('Promo aggiornata.'));
     }
 
     public function publish(Request $request, Tenant $tenant, Promo $promo, WordPressWebhookDispatcher $webhook): RedirectResponse
@@ -562,7 +562,7 @@ class PromoController extends Controller
 
         return redirect()
             ->route('admin.promos.show', [$tenant, $promo])
-            ->with('success', 'Promo pubblicata! Popup, card WordPress e landing sono ora attivi.');
+            ->with('success', __('Promo pubblicata! Popup, card WordPress e landing sono ora attivi.'));
     }
 
     public function generateVideo(Tenant $tenant, Promo $promo, FlyerVideoGenerator $videoGenerator): RedirectResponse
@@ -573,7 +573,7 @@ class PromoController extends Controller
 
         if (! $svgPath) {
             return back()->withErrors([
-                'video' => 'Questa promo non ha un volantino generato automaticamente da cui creare il video (serve un volantino SVG).',
+                'video' => __('Questa promo non ha un volantino generato automaticamente da cui creare il video (serve un volantino SVG).'),
             ]);
         }
 
@@ -584,7 +584,7 @@ class PromoController extends Controller
 
         if (! $result) {
             return back()->withErrors([
-                'video' => 'Non sono riuscito a creare il video. Il server potrebbe non supportare la creazione di GIF animate (serve l\'estensione Imagick).',
+                'video' => __('Non sono riuscito a creare il video. Il server potrebbe non supportare la creazione di GIF animate (serve l\'estensione Imagick).'),
             ]);
         }
 
@@ -599,7 +599,7 @@ class PromoController extends Controller
 
         return redirect()
             ->route('admin.promos.show', [$tenant, $promo])
-            ->with('success', 'Video creato! Scaricalo qui sotto e condividilo su Instagram/WhatsApp.');
+            ->with('success', __('Video creato! Scaricalo qui sotto e condividilo su Instagram/WhatsApp.'));
     }
 
     public function generateImagePack(Tenant $tenant, Promo $promo, FlyerImagePackGenerator $packGenerator): RedirectResponse
@@ -610,7 +610,7 @@ class PromoController extends Controller
 
         if (! $svgPath) {
             return back()->withErrors([
-                'image_pack' => 'Questa promo non ha un volantino generato automaticamente da cui derivare le immagini (serve un volantino SVG).',
+                'image_pack' => __('Questa promo non ha un volantino generato automaticamente da cui derivare le immagini (serve un volantino SVG).'),
             ]);
         }
 
@@ -621,7 +621,7 @@ class PromoController extends Controller
 
         if (! $pack) {
             return back()->withErrors([
-                'image_pack' => 'Non sono riuscito a creare il pack immagini. Il server potrebbe non supportare l\'estensione Imagick.',
+                'image_pack' => __('Non sono riuscito a creare il pack immagini. Il server potrebbe non supportare l\'estensione Imagick.'),
             ]);
         }
 
@@ -640,7 +640,7 @@ class PromoController extends Controller
 
         return redirect()
             ->route('admin.promos.show', [$tenant, $promo])
-            ->with('success', 'Pack immagini creato: quadrata per il feed, verticale per le storie, e l\'originale.');
+            ->with('success', __('Pack immagini creato: quadrata per il feed, verticale per le storie, e l\'originale.'));
     }
 
     public function destroy(Tenant $tenant, Promo $promo, WordPressWebhookDispatcher $webhook): RedirectResponse
@@ -659,7 +659,7 @@ class PromoController extends Controller
 
         return redirect()
             ->route('admin.promos.index', $tenant)
-            ->with('success', 'Promo eliminata.');
+            ->with('success', __('Promo eliminata.'));
     }
 
     private function deletePromoFiles(Promo $promo): void

@@ -23,13 +23,13 @@ class SiteOrderWelcomeNotification extends Notification
 
         return (new MailMessage)
             ->from(config('mail.from.address'), 'M 3.5')
-            ->subject('Abbiamo ricevuto il tuo pagamento — iniziamo il tuo sito '.$o->planLabel())
-            ->greeting('Ciao '.$o->name.', grazie!')
-            ->line('Abbiamo ricevuto '.SiteOrder::euro($o->start_cents).' € per far partire il tuo sito web **'.$o->planLabel().'**.')
-            ->line('Ti contattiamo a breve per iniziare insieme: ti aiutiamo a creare il sito con la nostra intelligenza artificiale, partendo dalle foto e dai testi della tua attività.')
-            ->line('**Come funziona il pagamento:** hai '.$o->trial_days.' giorni di prova. Dopo parte un abbonamento a riscatto di '.$o->installments.' rate mensili da '.SiteOrder::euro($o->installment_cents).' € + IVA; finite le rate il sito è tuo e l\'addebito si ferma da solo.')
-            ->line(config('landing.start.terms'))
-            ->line('Se vuoi scriverci subito: WhatsApp https://wa.me/'.preg_replace('/\D+/', '', (string) config('landing.whatsapp')))
+            ->subject(__('Abbiamo ricevuto il tuo pagamento — iniziamo il tuo sito :piano', ['piano' => __($o->planLabel())]))
+            ->greeting(__('Ciao :nome, grazie!', ['nome' => $o->name]))
+            ->line(__('Abbiamo ricevuto :n € per far partire il tuo sito web **:piano**.', ['n' => SiteOrder::euro($o->start_cents), 'piano' => __($o->planLabel())]))
+            ->line(__('Ti contattiamo a breve per iniziare insieme: ti aiutiamo a creare il sito con la nostra intelligenza artificiale, partendo dalle foto e dai testi della tua attività.'))
+            ->line(__('**Come funziona il pagamento:** hai :giorni giorni di prova. Dopo parte un abbonamento a riscatto di :rate rate mensili da :n € + IVA; finite le rate il sito è tuo e l\'addebito si ferma da solo.', ['giorni' => $o->trial_days, 'rate' => $o->installments, 'n' => SiteOrder::euro($o->installment_cents)]))
+            ->line(__(config('landing.start.terms')))
+            ->line(__('Se vuoi scriverci subito: WhatsApp :link', ['link' => 'https://wa.me/'.preg_replace('/\D+/', '', (string) config('landing.whatsapp'))]))
             ->salutation('M 3.5 S.R.L. — '.config('landing.place').', '.config('landing.city'));
     }
 }

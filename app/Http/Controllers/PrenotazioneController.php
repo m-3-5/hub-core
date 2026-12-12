@@ -45,7 +45,7 @@ class PrenotazioneController extends Controller
         abort_unless($prenotazione->aperta(), 422, 'Questa prenotazione è chiusa.');
         Prenotazioni::rispondi($prenotazione, $d['stato'], $d['testo'] ?? null, $this->da($request));
 
-        return back()->with('ok', 'Risposta inviata al cliente.');
+        return back()->with('ok', __('Risposta inviata al cliente.'));
     }
 
     public function scrivi(Request $request, Prenotazione $prenotazione): RedirectResponse
@@ -55,7 +55,7 @@ class PrenotazioneController extends Controller
         abort_if($prenotazione->stato === 'annullata', 422, 'Il cliente ha annullato questa prenotazione.');
         Prenotazioni::scrivi($prenotazione, $this->da($request), $testo);
 
-        return back()->with('ok', 'Messaggio inviato.');
+        return back()->with('ok', __('Messaggio inviato.'));
     }
 
     /** Pannello di Max: tutte le prenotazioni e l'interruttore delle email ai negozi. */
@@ -75,7 +75,7 @@ class PrenotazioneController extends Controller
         $accese = $request->boolean('accese');
         Impostazioni::set('prenotazioni.email_aziende', $accese ? '1' : '0');
 
-        return back()->with('success', $accese ? 'Email ai negozi ACCESE.' : 'Email ai negozi spente: arrivano solo a te.');
+        return back()->with('success', $accese ? __('Email ai negozi ACCESE.') : __('Email ai negozi spente: arrivano solo a te.'));
     }
 
     private function da(Request $request): string

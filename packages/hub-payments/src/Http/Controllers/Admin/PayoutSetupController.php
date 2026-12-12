@@ -45,14 +45,14 @@ class PayoutSetupController extends Controller
         TenantBankTransfer::store($tenant, $data['bank_holder'], $data['bank_iban']);
         ActivityLog::record($tenant, 'payout_bank_saved');
 
-        return redirect()->route('admin.payout.setup', $tenant)->with('status', 'Fatto! Ora i clienti possono pagarti con bonifico.');
+        return redirect()->route('admin.payout.setup', $tenant)->with('status', __('Fatto! Ora i clienti possono pagarti con bonifico.'));
     }
 
     public function forgetBank(Tenant $tenant): RedirectResponse
     {
         TenantBankTransfer::forget($tenant);
 
-        return redirect()->route('admin.payout.setup', $tenant)->with('status', 'IBAN tolto: i clienti non vedono più il bonifico.');
+        return redirect()->route('admin.payout.setup', $tenant)->with('status', __('IBAN tolto: i clienti non vedono più il bonifico.'));
     }
 
     /** PayPal / bonifico: per ora si attivano con noi, quindi registriamo l'interesse e avvisiamo il team. */
@@ -74,6 +74,6 @@ class PayoutSetupController extends Controller
 
         return redirect()
             ->route('admin.payout.setup', $tenant)
-            ->with('status', 'Fatto! Ti scriviamo noi per attivare «'.self::INTEREST[$method].'». Intanto puoi leggere la guida.');
+            ->with('status', __('Fatto! Ti scriviamo noi per attivare «:nome». Intanto puoi leggere la guida.', ['nome' => __(self::INTEREST[$method])]));
     }
 }

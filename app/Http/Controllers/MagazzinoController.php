@@ -7,6 +7,7 @@ use App\Models\ProdottoMagazzino;
 use App\Models\Tenant;
 use App\Support\ListinoFile;
 use App\Support\Magazzino;
+use App\Support\PayPerUse;
 use App\Support\XlsxScrittore;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -60,6 +61,8 @@ class MagazzinoController extends Controller
             'categorie' => (clone $base)->whereNotNull('categoria')->distinct()->orderBy('categoria')->limit(40)->pluck('categoria'),
             'limite' => Magazzino::limite($tenant),
             'vetrina' => Magazzino::vetrinaAttiva($tenant),
+            'attivo' => Magazzino::attivo($tenant),
+            'prezzi' => ['accendi' => Magazzino::prezzo($tenant, 'attiva'), 'piu' => Magazzino::prezzo($tenant, 'piu'), 'vetrina' => Magazzino::prezzo($tenant, 'vetrina')],
             'cercati' => DB::table('prodotti_cercati')->where('tenant_id', $tenant->id)->where('created_at', '>=', $da)->count(),
             'piuCercati' => DB::table('prodotti_cercati')->join('prodotti_ricerca', 'prodotti_ricerca.id', '=', 'prodotti_cercati.prodotto_id')
                 ->where('prodotti_cercati.tenant_id', $tenant->id)->where('prodotti_cercati.created_at', '>=', $da)
@@ -85,8 +88,11 @@ class MagazzinoController extends Controller
     public function salva(Request $request, Tenant $tenant): RedirectResponse
     {
         $this->consenti($request, $tenant);
+        if (! Magazzino::accendi($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
         if (ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->count() >= Magazzino::limite($tenant)) {
-            return back()->withInput()->withErrors(['nome' => 'Avete raggiunto i '.number_format(Magazzino::limite($tenant), 0, ',', '.').' prodotti del vostro piano. Con Premium arrivate a '.number_format(Magazzino::LIMITE_PREMIUM, 0, ',', '.').'.']);
+            return back()->withInput()->withErrors(['nome' => __('Avete raggiunto i :n prodotti che potete caricare. Altri :blocco prodotti costano :prezzo, una volta sola: tasto «＋ :blocco prodotti» nel magazzino.', ['n' => number_format(Magazzino::limite($tenant), 0, ',', '.'), 'blocco' => Magazzino::BLOCCO, 'prezzo' => PayPerUse::euro(Magazzino::prezzo($tenant, 'piu'))])]);
         }
         $d = $this->dati($request, $tenant);
         $quantita = $d['quantita'] ?? null;
@@ -96,7 +102,7 @@ class MagazzinoController extends Controller
         }
         $this->foto($request, $tenant, $p);
 
-        return redirect()->route('magazzino.modifica', [$tenant, $p])->with('ok', 'Prodotto salvato.');
+        return redirect()->route('magazzino.modifica', [$tenant, $p])->with('ok', __('Prodotto salvato.'));
     }
 
     public function modifica(Request $request, Tenant $tenant, ProdottoMagazzino $prodotto): View
@@ -128,7 +134,7 @@ class MagazzinoController extends Controller
         }
         $this->foto($request, $tenant, $prodotto);
 
-        return redirect()->route('magazzino.modifica', [$tenant, $prodotto])->with('ok', 'Modifiche salvate.');
+        return redirect()->route('magazzino.modifica', [$tenant, $prodotto])->with('ok', __('Modifiche salvate.'));
     }
 
     /** +1 / −1 (o un numero) con una nota facoltativa: carico o scarico. */
@@ -146,7 +152,7 @@ class MagazzinoController extends Controller
     {
         $this->consenti($request, $tenant, $prodotto);
         if ($quale === 'in_vetrina' && ! $prodotto->in_vetrina && ! Magazzino::vetrinaAttiva($tenant)) {
-            return back()->withErrors(['vetrina' => 'La vetrina pubblica non è ancora attiva: è compresa in Premium, oppure chiedetecela.']);
+            return back()->withErrors(['vetrina' => __('La vetrina pubblica non è ancora attiva: accendetela dal magazzino (:prezzo una volta sola).', ['prezzo' => PayPerUse::euro(Magazzino::prezzo($tenant, 'vetrina'))])]);
         }
         $prodotto->update([$quale => ! $prodotto->{$quale}]);
 
@@ -161,7 +167,7 @@ class MagazzinoController extends Controller
         $this->consenti($request, $tenant, $prodotto);
         $prodotto->delete();
 
-        return redirect()->route('magazzino.index', $tenant)->with('ok', 'Prodotto tolto dal magazzino.');
+        return redirect()->route('magazzino.index', $tenant)->with('ok', __('Prodotto tolto dal magazzino.'));
     }
 
     public function scansiona(Request $request, Tenant $tenant): View
@@ -182,7 +188,7 @@ class MagazzinoController extends Controller
         $p = ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->where('codice', $codice)->first();
 
         return $p ? redirect()->route('magazzino.modifica', [$tenant, $p])
-            : redirect()->route('magazzino.nuovo', [$tenant, 'codice' => $codice])->with('ok', 'Codice nuovo: scrivete il nome e salvate.');
+            : redirect()->route('magazzino.nuovo', [$tenant, 'codice' => $codice])->with('ok', __('Codice nuovo: scrivete il nome e salvate.'));
     }
 
     public function esporta(Request $request, Tenant $tenant, string $formato): StreamedResponse|BinaryFileResponse
@@ -217,7 +223,7 @@ class MagazzinoController extends Controller
             return back()->withErrors(['file' => $e->getMessage()]);
         }
         if (count($righe) < 2) {
-            return back()->withErrors(['file' => 'Il file sembra vuoto.']);
+            return back()->withErrors(['file' => __('Il file sembra vuoto.')]);
         }
         $token = Str::random(32);
         Cache::put('listino:'.$tenant->id.':'.$token, $righe, now()->addMinutes(30));
@@ -239,7 +245,7 @@ class MagazzinoController extends Controller
         $d = $request->validate(['token' => ['required', 'alpha_num', 'size:32'], 'mappa' => ['array'], 'intestazione' => ['nullable', 'boolean']]);
         $righe = Cache::pull('listino:'.$tenant->id.':'.$d['token']);
         if (! $righe) {
-            return redirect()->route('magazzino.index', $tenant)->withErrors(['file' => 'Il caricamento è scaduto: caricate di nuovo il file.']);
+            return redirect()->route('magazzino.index', $tenant)->withErrors(['file' => __('Il caricamento è scaduto: caricate di nuovo il file.')]);
         }
         $mappa = [];
         foreach (array_keys(ListinoFile::CAMPI) as $c) {
@@ -247,14 +253,55 @@ class MagazzinoController extends Controller
             $mappa[$c] = $v === '' || $v === null ? null : (int) $v;
         }
         if ($mappa['nome'] === null) {
-            return redirect()->route('magazzino.index', $tenant)->withErrors(['file' => 'Scegliete quale colonna è il nome del prodotto.']);
+            return redirect()->route('magazzino.index', $tenant)->withErrors(['file' => __('Scegliete quale colonna è il nome del prodotto.')]);
+        }
+        if (! Magazzino::accendi($tenant)) {
+            return $this->creditoFinito($tenant);
         }
         $e = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa, $this->chi($request));
 
         return redirect()->route('magazzino.index', $tenant)->with('ok', Magazzino::esito($e));
     }
 
-    /** Solo Max: accende o spegne la vetrina pubblica (dopo l'avvio «Vetrina e Google»). */
+    /** Il titolare accende il magazzino: 1 € una volta sola, fino a 300 prodotti. */
+    public function accendi(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if (! Magazzino::accendi($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
+
+        return back()->with('ok', __('Magazzino acceso: potete caricare fino a :n prodotti.', ['n' => number_format(Magazzino::limite($tenant->fresh()), 0, ',', '.')]));
+    }
+
+    /** 500 prodotti in più: 1 € una volta sola. */
+    public function posti(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if (! Magazzino::accendi($tenant) || ! Magazzino::aggiungiPosti($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
+
+        return back()->with('ok', __('Fatto: ora potete caricare fino a :n prodotti.', ['n' => number_format(Magazzino::limite($tenant->fresh()), 0, ',', '.')]));
+    }
+
+    /** Il titolare accende la vetrina pubblica: 1 € una volta sola. */
+    public function compraVetrina(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if (! Magazzino::compraVetrina($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
+
+        return back()->with('ok', __('Vetrina accesa: ora scegliete i prodotti «in vetrina».'));
+    }
+
+    private function creditoFinito(Tenant $tenant): RedirectResponse
+    {
+        return redirect()->route('admin.credit.show', $tenant)->withErrors(['credito' => __('Credito finito: ricaricate da 5 € e poi tornate al magazzino.')]);
+    }
+
+    /** Solo Max: accende o spegne la vetrina pubblica a chi non ha un pacchetto che la comprende. */
     public function attivaVetrina(Request $request, Tenant $tenant): RedirectResponse
     {
         abort_unless($request->user()?->isSuperAdmin(), 403);
@@ -262,7 +309,7 @@ class MagazzinoController extends Controller
         $settings['vetrina'] = ! ($settings['vetrina'] ?? false);
         $tenant->forceFill(['settings' => $settings])->save();
 
-        return back()->with('ok', $settings['vetrina'] ? 'Vetrina accesa.' : 'Vetrina spenta.');
+        return back()->with('ok', $settings['vetrina'] ? __('Vetrina accesa.') : __('Vetrina spenta.'));
     }
 
     private function consenti(Request $request, Tenant $tenant, ?ProdottoMagazzino $prodotto = null): void
@@ -294,7 +341,7 @@ class MagazzinoController extends Controller
 
         $codice = isset($d['codice']) ? trim($d['codice']) : null;
         if ($codice && ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->where('codice', $codice)->when($p, fn ($q) => $q->where('id', '!=', $p->id))->exists()) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['codice' => 'C\'è già un prodotto con questo codice.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['codice' => __('C\'è già un prodotto con questo codice.')]);
         }
 
         $out = [

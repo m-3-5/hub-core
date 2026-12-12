@@ -24,6 +24,6 @@ class AvvisoPrenotazioneNotification extends Notification
             $m->line($r);
         }
 
-        return $m->action($this->tasto, $this->url)->salutation('inm35.it e piramide35.com · M 3.5 S.R.L.');
+        return $m->action($this->tasto, $this->url)->salutation(__('inm35.it e piramide35.com · M 3.5 S.R.L.'));
     }
 }

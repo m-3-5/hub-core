@@ -2,6 +2,8 @@
 
 namespace M35\HubPayments\Http\Middleware;
 
+use App\Models\Tenant;
+use App\Support\TenantBridge;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -10,7 +12,10 @@ use Symfony\Component\HttpFoundation\Response;
  * Chiamate riservate dal sito del cliente verso l'hub (checkout, preventivi).
  *
  * X-Hub-Timestamp: <unix time>
- * X-Hub-Signature: sha256=HMAC_SHA256(timestamp + "." + corpo_grezzo, HUB_BRIDGE_SECRET)
+ * X-Hub-Signature: sha256=HMAC_SHA256(timestamp + "." + corpo_grezzo, chiave)
+ *
+ * La chiave è quella del tenant della rotta (App\Support\TenantBridge, comando hub:bridge-secret);
+ * se il tenant non ne ha una, HUB_BRIDGE_SECRET.
  */
 class VerifyHubSignature
 {
@@ -20,7 +25,9 @@ class VerifyHubSignature
     {
         $request->headers->set('Accept', 'application/json');
 
-        $secret = config('hub.bridge_secret');
+        $slug = $request->route('tenantSlug');
+        $tenant = is_string($slug) ? Tenant::where('slug', $slug)->first() : null;
+        $secret = $tenant ? TenantBridge::secret($tenant) : config('hub.bridge_secret');
 
         if (! $secret) {
             return $this->reject('Firma non configurata sul server.', 503);

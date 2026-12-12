@@ -1,6 +1,6 @@
 # Hub Core — guida per l'agente AI
 
-Leggi prima **`docs/CONTESTO-PROGETTO.md`** per architettura, tenant, deploy e decisioni prodotto.
+Leggi prima **`docs/CONTESTO-PROGETTO.md`**: è la guida unica, aggiornata all'11/12/2026. Contiene chi è Max e come lavorare con lui, i repo, l'architettura, il deploy e lo stato di oggi.
 
 ## Repo e ambienti
 
@@ -28,6 +28,7 @@ php artisan hub:provision-workspace {slug} --skip-create
 - `docs/MODULO-PAGAMENTI.md` — servizi Stripe
 - `docs/DEPLOY-PLESK.md` — deploy produzione
 - `docs/PIANO-SVILUPPO.md` — roadmap
+- `docs/PLAY-STORE.md` — cosa manca per pubblicare l'app su Google Play
 - `docs/workspace-credentials.local.md` — credenziali (gitignored, solo locale)
 
 ## Regole

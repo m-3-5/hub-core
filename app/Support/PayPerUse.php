@@ -105,6 +105,10 @@ class PayPerUse
             return $packagePrice;
         }
 
+        if (str_starts_with($kind, 'mag_')) {
+            return max(0, (int) config('services.hub_billing.pay_per_use.magazzino_cents', 100));
+        }
+
         if ($kind === self::SITE || str_starts_with($kind, 'lang_') || str_starts_with($kind, 'addon_')) {
             return max(0, (int) config('services.hub_billing.pay_per_use.site_cents', 100));
         }
@@ -462,6 +466,9 @@ class PayPerUse
         }
         if (str_starts_with($kind, 'addon_')) {
             return 'opzione del sito';
+        }
+        if (str_starts_with($kind, 'mag_')) {
+            return 'magazzino digitale';
         }
 
         return $kind === self::SITE ? 'sito web' : (self::KINDS[$kind] ?? $kind);

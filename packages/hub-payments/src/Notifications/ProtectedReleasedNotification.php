@@ -25,25 +25,25 @@ class ProtectedReleasedNotification extends Notification
     {
         $o = $this->order;
         $eur = fn (?int $cents) => number_format(((int) $cents) / 100, 2, ',', '.').' €';
-        $items = collect($o->items)->map(fn ($i) => ($i['title'] ?? 'Articolo'))->implode(', ');
+        $items = collect($o->items)->map(fn ($i) => ($i['title'] ?? __('Articolo')))->implode(', ');
 
         $mail = (new MailMessage)
             ->from(config('mail.from.address'), 'Hub Core - '.$this->tenant->name)
-            ->subject('Soldi in arrivo: '.$eur($o->payout_cents).' per l\'ordine #'.$o->id)
-            ->greeting('Pagamento protetto liberato!')
-            ->line('Ordine #'.$o->id.': '.$items)
-            ->line('**Pagato dal cliente:** '.$eur($o->amount_cents))
-            ->line('**Commissione Stripe:** − '.$eur($o->stripe_fee_cents));
+            ->subject(__('Soldi in arrivo: :n per l\'ordine #:id', ['n' => $eur($o->payout_cents), 'id' => $o->id]))
+            ->greeting(__('Pagamento protetto liberato!'))
+            ->line(__('Ordine #:id: :articoli', ['id' => $o->id, 'articoli' => $items]))
+            ->line(__('**Pagato dal cliente:** :n', ['n' => $eur($o->amount_cents)]))
+            ->line(__('**Commissione Stripe:** − :n', ['n' => $eur($o->stripe_fee_cents)]));
 
         if ((int) $o->commission_cents > 0) {
-            $mail->line('**Commissione Hub Core:** − '.$eur($o->commission_cents));
+            $mail->line(__('**Commissione Hub Core:** − :n', ['n' => $eur($o->commission_cents)]));
         }
 
-        $mail->line('**Ti viene accreditato: '.$eur($o->payout_cents).'**')
+        $mail->line(__('**Ti viene accreditato: :n**', ['n' => $eur($o->payout_cents)]))
             ->line($o->confirmed_at
-                ? 'Il cliente ha confermato di aver ricevuto quanto acquistato.'
-                : 'Sono passati i giorni di attesa senza segnalazioni del cliente.')
-            ->line('I soldi arrivano sul tuo conto Stripe e poi, con i bonifici di Stripe, sul tuo IBAN (di solito entro pochi giorni lavorativi).')
+                ? __('Il cliente ha confermato di aver ricevuto quanto acquistato.')
+                : __('Sono passati i giorni di attesa senza segnalazioni del cliente.'))
+            ->line(__('I soldi arrivano sul tuo conto Stripe e poi, con i bonifici di Stripe, sul tuo IBAN (di solito entro pochi giorni lavorativi).'))
             ->salutation('Hub Core');
 
         if ($monitor = config('mail.leads_monitor_email')) {

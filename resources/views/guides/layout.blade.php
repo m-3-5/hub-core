@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>@yield('title') — Hub Core</title>
     <meta name="description" content="@yield('description')">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica(url()->current()) }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="@yield('title') — Hub Core">
     <meta property="og:description" content="@yield('description')">
@@ -52,8 +52,8 @@
 <body>
 @include('layouts.partials.public-nav')
 <header class="top">
-    <a class="btn" href="@yield('back_url', route('guides.index'))" id="g-back">← Indietro</a>
-    <b>@yield('top', 'Guide')</b>
+    <a class="btn" href="@yield('back_url', route('guides.index'))" id="g-back">{{ __('← Indietro') }}</a>
+    <b>@yield('top', __('Guide'))</b>
     <a class="btn" href="{{ route('welcome') }}">🏠</a>
 </header>
 <main class="wrap">
@@ -62,8 +62,8 @@
     @include('layouts.partials.app-footer')
 </main>
 <div class="dock">
-    <a class="b" href="@yield('back_url', route('guides.index'))" id="g-back2">← Indietro</a>
-    <a class="m" href="{{ route('registration.create') }}">Registrati gratis</a>
+    <a class="b" href="@yield('back_url', route('guides.index'))" id="g-back2">{{ __('← Indietro') }}</a>
+    <a class="m" href="{{ route('registration.create') }}">{{ __('Registrati gratis') }}</a>
 </div>
 @include('partials.max-public-chat', ['autoOpen' => false, 'lift' => 72])
 <script>

@@ -25,6 +25,6 @@ class SiteArchiveController extends Controller
 
         $archivedSite->delete();
 
-        return back()->with('success', 'Eliminato definitivamente dall\'archivio.');
+        return back()->with('success', __('Eliminato definitivamente dall\'archivio.'));
     }
 }

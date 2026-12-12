@@ -22,12 +22,12 @@ class LaunchOfferReminderNotification extends Notification
         $launch = config('services.hub_billing.launch_offer_price_eur', 1);
 
         return (new MailMessage)
-            ->subject('La tua prova gratuita su Hub Core è finita — continua con '.$launch.' €')
-            ->greeting('Ciao '.$notifiable->name.'!')
-            ->line('Sono passati i primi giorni gratuiti di **'.$this->tenant->name.'** su Hub Core: speriamo ti siano serviti.')
-            ->line('Per continuare ti chiediamo solo l\'**offerta di lancio da '.$launch.' €** (tutti i moduli inclusi). Poi hai altri '.config('services.hub_billing.trial_days', 90).' giorni di prova e solo dopo parte il canone di **€'.config('services.hub_billing.monthly_price_eur', 9).'/mese**. Disdici quando vuoi.')
-            ->action('Attiva con '.$launch.' €', route('admin.billing.show', $this->tenant))
-            ->line('Se non vuoi continuare non devi fare nulla: non ti addebitiamo niente.')
-            ->salutation('A presto, il team Hub Core');
+            ->subject(__('La tua prova gratuita su Hub Core è finita — continua con :n €', ['n' => $launch]))
+            ->greeting(__('Ciao :nome!', ['nome' => $notifiable->name]))
+            ->line(__('Sono passati i primi giorni gratuiti di **:nome** su Hub Core: speriamo ti siano serviti.', ['nome' => $this->tenant->name]))
+            ->line(__('Per continuare ti chiediamo solo l\'**offerta di lancio da :n €** (tutti i moduli inclusi). Poi hai altri :giorni giorni di prova e solo dopo parte il canone di **€:mese/mese**. Disdici quando vuoi.', ['n' => $launch, 'giorni' => config('services.hub_billing.trial_days', 90), 'mese' => config('services.hub_billing.monthly_price_eur', 9)]))
+            ->action(__('Attiva con :n €', ['n' => $launch]), route('admin.billing.show', $this->tenant))
+            ->line(__('Se non vuoi continuare non devi fare nulla: non ti addebitiamo niente.'))
+            ->salutation(__('A presto, il team Hub Core'));
     }
 }

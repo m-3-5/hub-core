@@ -58,7 +58,7 @@ class ServiceController extends Controller
             $request->string('stripe_publishable_key')->toString() ?: null,
         );
 
-        return back()->with('status', 'Chiavi Stripe salvate per '.$tenant->name.'.');
+        return back()->with('status', __('Chiavi Stripe salvate per :nome.', ['nome' => $tenant->name]));
     }
 
     public function create(Tenant $tenant): View|RedirectResponse
@@ -141,8 +141,8 @@ class ServiceController extends Controller
         }
 
         $status = $service->payment_url
-            ? 'Fatto! Link di pagamento pronto.'
-            : 'Fatto! È in vetrina: i clienti possono chiederti informazioni.';
+            ? __('Fatto! Link di pagamento pronto.')
+            : __('Fatto! È in vetrina: i clienti possono chiederti informazioni.');
 
         if ($overQuota) {
             TenantModuleCharge::create([
@@ -155,7 +155,7 @@ class ServiceController extends Controller
                 'paid' => false,
             ]);
 
-            $status .= ' Hai superato i '.TenantServiceQuota::includedLimit($tenant).' servizi inclusi: questo è stato registrato come extra a pagamento.';
+            $status .= ' '.__('Hai superato i :n servizi inclusi: questo è stato registrato come extra a pagamento.', ['n' => TenantServiceQuota::includedLimit($tenant)]);
         }
 
         return redirect()
@@ -214,7 +214,7 @@ class ServiceController extends Controller
         $publish = $publish && ! $needsCard;
 
         try {
-            $stripe = $stripeOn ? new StripePaymentLinkService(TenantStripeConfig::secretKey($tenant)) : null;
+            $stripe = $stripeOn ? StripePaymentLinkService::forTenant($tenant) : null;
 
             // Era in vetrina e ora c'è Stripe: si crea il link di pagamento.
             if ($stripe && ! $service->stripe_payment_link_id) {
@@ -283,7 +283,7 @@ class ServiceController extends Controller
 
         return redirect()
             ->route('admin.'.$this->kind()['route'].'.show', [$tenant, $service])
-            ->with('status', ucfirst($this->kind()['singular']).' aggiornato.');
+            ->with('status', ($this->kind()['type'] === 'product' ? __('Prodotto aggiornato.') : __('Servizio aggiornato.')));
     }
 
     public function destroy(Tenant $tenant, PayableService $service): RedirectResponse
@@ -313,7 +313,7 @@ class ServiceController extends Controller
 
         return redirect()
             ->route('admin.'.$this->kind()['route'].'.index', $tenant)
-            ->with('status', ucfirst($this->kind()['singular']).' archiviato.');
+            ->with('status', ($this->kind()['type'] === 'product' ? __('Prodotto archiviato.') : __('Servizio archiviato.')));
     }
 
     public function refreshPaymentMethods(Tenant $tenant, PayableService $service): RedirectResponse
@@ -321,11 +321,11 @@ class ServiceController extends Controller
         abort_unless($service->tenant_id === $tenant->id && $service->type === $this->kind()['type'], 404);
 
         if (! TenantStripeConfig::isConfigured($tenant) || ! $service->stripe_price_id || ! $service->stripe_payment_link_id) {
-            return back()->withErrors(['stripe' => ucfirst($this->kind()['singular']).' non collegato correttamente a Stripe.']);
+            return back()->withErrors(['stripe' => ($this->kind()['type'] === 'product' ? __('Prodotto non collegato correttamente a Stripe.') : __('Servizio non collegato correttamente a Stripe.'))]);
         }
 
         try {
-            $stripe = new StripePaymentLinkService(TenantStripeConfig::secretKey($tenant));
+            $stripe = StripePaymentLinkService::forTenant($tenant);
             $link = $stripe->replacePaymentLink($service->stripe_payment_link_id, $service->stripe_price_id);
 
             $service->update([
@@ -336,7 +336,7 @@ class ServiceController extends Controller
             return back()->withErrors(['stripe' => $e->getMessage()]);
         }
 
-        return back()->with('status', 'Nuovo link generato con i metodi di pagamento attivi su Stripe. Aggiorna il link inviato ai clienti.');
+        return back()->with('status', __('Nuovo link generato con i metodi di pagamento attivi su Stripe. Aggiorna il link inviato ai clienti.'));
     }
 
     public function togglePublish(Tenant $tenant, PayableService $service): RedirectResponse
@@ -354,8 +354,8 @@ class ServiceController extends Controller
         $tenantSite = $tenant->website ? preg_replace('#^https?://#', '', $tenant->website) : $tenant->name;
 
         return back()->with('status', $service->published_to_site
-            ? ucfirst($this->kind()['singular']).' visibile su inm35.it e '.$tenantSite.'.'
-            : ucfirst($this->kind()['singular']).' nascosto dal sito.');
+            ? ($this->kind()['type'] === 'product' ? __('Prodotto visibile su inm35.it e :sito.', ['sito' => $tenantSite]) : __('Servizio visibile su inm35.it e :sito.', ['sito' => $tenantSite]))
+            : ($this->kind()['type'] === 'product' ? __('Prodotto nascosto dal sito.') : __('Servizio nascosto dal sito.')));
     }
 
     /** @return array{type: string, route: string, singular: string, plural: string, new: string, quota: bool} */
@@ -409,7 +409,7 @@ class ServiceController extends Controller
     /** @return array{product_id: string, price_id: string, payment_link_id: string, url: string} */
     private function createStripeLink(Tenant $tenant, string $title, ?string $description, int $amountCents, ?string $coverImagePath): array
     {
-        return (new StripePaymentLinkService(TenantStripeConfig::secretKey($tenant)))->createPaymentLink(
+        return StripePaymentLinkService::forTenant($tenant)->createPaymentLink(
             $title,
             $description,
             $amountCents,

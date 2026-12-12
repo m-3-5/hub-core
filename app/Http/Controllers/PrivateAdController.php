@@ -82,7 +82,7 @@ class PrivateAdController extends Controller
         if (! $user) {
             $existing = User::whereRaw('LOWER(email) = ?', [Str::lower(trim($data['email']))])->first();
             if ($existing?->isSuperAdmin()) {
-                return back()->withInput()->withErrors(['email' => 'Con questa email entra prima con la password.']);
+                return back()->withInput()->withErrors(['email' => __('Con questa email entra prima con la password.')]);
             }
             $owner = $existing ?? EmailLogin::userFor($data['email'], $data['name']);
         } else {
@@ -91,11 +91,11 @@ class PrivateAdController extends Controller
 
         $tenant = EmailLogin::tenantFor($owner);
         if (! $tenant) {
-            return back()->withInput()->withErrors(['email' => 'Questo account non ha un\'attività con cui pubblicare.']);
+            return back()->withInput()->withErrors(['email' => __('Questo account non ha un\'attività con cui pubblicare.')]);
         }
 
         if (ClassifiedAd::where('tenant_id', $tenant->id)->where('created_at', '>=', now()->subDay())->count() >= self::DAILY_LIMIT) {
-            return back()->withInput()->withErrors(['title' => 'Hai già scritto molti annunci oggi: riprova domani.']);
+            return back()->withInput()->withErrors(['title' => __('Hai già scritto molti annunci oggi: riprova domani.')]);
         }
 
         $dir = 'ads/'.$tenant->slug;
@@ -125,7 +125,7 @@ class PrivateAdController extends Controller
         if ($user) {
             self::notifyMax($ad);
 
-            return redirect()->route('classifieds.private.mine')->with('success', 'Inviato! Lo controlliamo e va online.');
+            return redirect()->route('classifieds.private.mine')->with('success', __('Inviato! Lo controlliamo e va online.'));
         }
 
         EmailLogin::send($owner->email, route('classifieds.private.confirm', $ad, false), 'confermare il tuo annuncio');
@@ -143,7 +143,7 @@ class PrivateAdController extends Controller
             self::notifyMax($classifiedAd);
         }
 
-        return redirect()->route('classifieds.private.mine')->with('success', 'Email confermata! Lo controlliamo e va online.');
+        return redirect()->route('classifieds.private.mine')->with('success', __('Email confermata! Lo controlliamo e va online.'));
     }
 
     public function mine(Request $request): View
@@ -164,7 +164,7 @@ class PrivateAdController extends Controller
             $classifiedAd->renew();
         }
 
-        return back()->with('success', 'Rinnovato per altri 3 mesi.');
+        return back()->with('success', __('Rinnovato per altri 3 mesi.'));
     }
 
     /** Dal link firmato dell'email di avviso. Chi ha pubblicato da piramide35.com torna lì; gli altri vedono l'annuncio. */
@@ -191,7 +191,7 @@ class PrivateAdController extends Controller
         }
         $classifiedAd->delete();
 
-        return back()->with('success', 'Annuncio tolto.');
+        return back()->with('success', __('Annuncio tolto.'));
     }
 
     public static function notifyMax(ClassifiedAd $ad): void

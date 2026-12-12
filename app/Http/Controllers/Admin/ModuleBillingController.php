@@ -47,7 +47,7 @@ class ModuleBillingController extends Controller
 
         return redirect()
             ->route('admin.module-billing.show', $tenant)
-            ->with('status', 'Voce aggiunta al registro.');
+            ->with('status', __('Voce aggiunta al registro.'));
     }
 
     public function togglePaid(Tenant $tenant, TenantModuleCharge $charge): RedirectResponse
@@ -64,7 +64,7 @@ class ModuleBillingController extends Controller
 
         return redirect()
             ->route('admin.module-billing.show', $tenant)
-            ->with('status', $nowPaid ? 'Segnato come pagato.' : 'Segnato come non pagato.');
+            ->with('status', $nowPaid ? __('Segnato come pagato.') : __('Segnato come non pagato.'));
     }
 
     /** Le commissioni le gestisce solo un super admin: l'azienda le vede ma non le segna pagate né le elimina. */
@@ -82,6 +82,6 @@ class ModuleBillingController extends Controller
 
         return redirect()
             ->route('admin.module-billing.show', $tenant)
-            ->with('status', 'Voce eliminata.');
+            ->with('status', __('Voce eliminata.'));
     }
 }

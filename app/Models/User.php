@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,9 +13,9 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use App\Notifications\ResetPasswordNotification;
 
-#[Fillable(['name', 'email', 'phone', 'password', 'is_super_admin', 'wp_username'])]
+#[Fillable(['name', 'email', 'phone', 'password', 'is_super_admin', 'wp_username', 'lingua'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements HasLocalePreference
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -26,6 +27,12 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_super_admin' => 'boolean',
         ];
+    }
+
+    /** Email e avvisi nella lingua scelta dall'utente (null = lingua della pagina in corso). */
+    public function preferredLocale(): ?string
+    {
+        return \App\Support\Lingua::valida($this->lingua);
     }
 
     public function tenants(): BelongsToMany

@@ -23,27 +23,30 @@ class MonthlyTipsNotification extends Notification
     {
         $unsubscribe = MarketingEmails::unsubscribeUrl($this->tenant);
         [$title, $text, $url] = $this->tips[0];
+        $title = __($title);
+        $text = __($text);
+
         // Oggetto: il titolo senza emoji iniziale, con il nome dell'attività.
         $subject = trim(preg_replace('/^[^\p{L}\p{N}]+/u', '', $title) ?? $title).' — '.$this->tenant->name;
 
         $mail = (new MailMessage)
             ->subject($subject)
-            ->greeting('Ciao, '.$notifiable->name.'!')
+            ->greeting(__('Ciao, :nome!', ['nome' => $notifiable->name]))
             ->line('**'.$title.'**')
             ->line($text)
-            ->action('Provalo ora', $url);
+            ->action(__('Provalo ora'), $url);
 
         if ($extra = $this->tips[1] ?? null) {
-            $mail->line('**Lo sapevi?** '.$extra[0].' — '.$extra[1].' [Scopri →]('.$extra[2].')');
+            $mail->line(__('**Lo sapevi?** :titolo — :testo [Scopri →](:link)', ['titolo' => __($extra[0]), 'testo' => __($extra[1]), 'link' => $extra[2]]));
         }
 
         if ($offer = config('hub.marketing.offer')) {
-            $mail->line('🎁 **Offerta del momento:** '.$offer);
+            $mail->line(__('🎁 **Offerta del momento:** :offerta', ['offerta' => $offer]));
         }
 
         return $mail
-            ->line('Ricevi un\'idea a settimana perché usi Hub Core. Non vuoi più queste email? [Non mandatemele più]('.$unsubscribe.') — le email su pagamenti e accesso continuano ad arrivare.')
-            ->salutation('A presto, il team Hub Core')
+            ->line(__('Ricevi un\'idea a settimana perché usi Hub Core. Non vuoi più queste email? [Non mandatemele più](:link) — le email su pagamenti e accesso continuano ad arrivare.', ['link' => $unsubscribe]))
+            ->salutation(__('A presto, il team Hub Core'))
             ->withSymfonyMessage(fn ($m) => $m->getHeaders()->addTextHeader('List-Unsubscribe', '<'.$unsubscribe.'>'));
     }
 }

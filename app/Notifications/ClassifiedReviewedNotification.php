@@ -21,20 +21,20 @@ class ClassifiedReviewedNotification extends Notification
     {
         if ($this->approved) {
             return (new MailMessage)
-                ->subject('Il tuo annuncio è online: «'.$this->ad->title.'»')
-                ->greeting('Fatto!')
-                ->line('Il tuo annuncio è online fino al '.$this->ad->expires_at?->timezone(config('app.timezone'))->format('d/m/Y').'.')
-                ->line('Chi è interessato ti scrive dal modulo dell\'annuncio: ti arriva qui per email.')
-                ->action('Vedi l\'annuncio', $this->ad->publicUrl())
-                ->salutation('A presto, Hub Core · inm35.it');
+                ->subject(__('Il tuo annuncio è online: «:titolo»', ['titolo' => $this->ad->title]))
+                ->greeting(__('Fatto!'))
+                ->line(__('Il tuo annuncio è online fino al :data.', ['data' => $this->ad->expires_at?->timezone(config('app.timezone'))->format('d/m/Y')]))
+                ->line(__('Chi è interessato ti scrive dal modulo dell\'annuncio: ti arriva qui per email.'))
+                ->action(__('Vedi l\'annuncio'), $this->ad->publicUrl())
+                ->salutation(__('A presto, Hub Core · inm35.it'));
         }
 
         return (new MailMessage)
-            ->subject('Annuncio non approvato: «'.$this->ad->title.'»')
-            ->greeting('Ciao!')
-            ->line('Il tuo annuncio non è stato pubblicato.'.($this->reason ? ' Motivo: '.$this->reason : ''))
-            ->line('Puoi scriverne uno nuovo quando vuoi.')
-            ->action('Nuovo annuncio', route('classifieds.private.create'))
-            ->salutation('A presto, Hub Core · inm35.it');
+            ->subject(__('Annuncio non approvato: «:titolo»', ['titolo' => $this->ad->title]))
+            ->greeting(__('Ciao!'))
+            ->line($this->reason ? __('Il tuo annuncio non è stato pubblicato. Motivo: :motivo', ['motivo' => $this->reason]) : __('Il tuo annuncio non è stato pubblicato.'))
+            ->line(__('Puoi scriverne uno nuovo quando vuoi.'))
+            ->action(__('Nuovo annuncio'), route('classifieds.private.create'))
+            ->salutation(__('A presto, Hub Core · inm35.it'));
     }
 }

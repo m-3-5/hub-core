@@ -1,4 +1,11 @@
 {{-- Stile condiviso di tutte le pagine (foto uguali nelle card, navigazione sempre visibile). Va incluso per ultimo nell'<head>. --}}
+{{-- Stessa pagina nelle altre lingue (per Google e Bing) --}}
+@if (request()->isMethod('GET'))
+@foreach (\App\Support\Lingua::codici() as $codiceLingua)
+<link rel="alternate" hreflang="{{ $codiceLingua }}" href="{{ \App\Support\Lingua::canonica(url()->current(), $codiceLingua) }}">
+@endforeach
+<link rel="alternate" hreflang="x-default" href="{{ url()->current() }}">
+@endif
 <link rel="stylesheet" href="{{ asset('css/hub-ui.css') }}?v={{ @filemtime(public_path('css/hub-ui.css')) }}">
 {{-- Rotellina con scritta («Salvo…», «Ricerca in corso…») su moduli, filtri e chiamate: si attiva da sola --}}
 @include('layouts.partials.pwa')

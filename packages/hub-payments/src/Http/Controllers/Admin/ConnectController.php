@@ -19,16 +19,15 @@ class ConnectController extends Controller
     public function start(Request $request, Tenant $tenant): RedirectResponse
     {
         if (! StripeConnectService::isAvailable()) {
-            return back()->withErrors(['connect' => 'I pagamenti protetti non sono ancora attivi: scrivici e li abilitiamo.']);
+            return back()->withErrors(['connect' => __('I pagamenti protetti non sono ancora attivi: scrivici e li abilitiamo.')]);
         }
 
         // Prima di vendere si accettano le condizioni economiche (chi sopporta commissioni, rimborsi e contestazioni).
-        if (! SellerTerms::accepted($tenant)) {
-            if (! $request->boolean('accept_terms')) {
-                return back()->withErrors(['connect' => 'Per collegare i pagamenti protetti devi prima accettare le condizioni economiche.']);
-            }
-
+        // Chi ha accettato una versione di prima ancora valida può accettare quella nuova quando vuole (casella facoltativa).
+        if (! SellerTerms::acceptedCurrent($tenant) && $request->boolean('accept_terms')) {
             SellerTerms::accept($tenant, $request->user(), $request->ip());
+        } elseif (! SellerTerms::accepted($tenant)) {
+            return back()->withErrors(['connect' => __('Per collegare i pagamenti protetti devi prima accettare le condizioni economiche.')]);
         }
 
         $stripe = StripeConnectService::make();
@@ -50,7 +49,7 @@ class ConnectController extends Controller
         } catch (RuntimeException $e) {
             Log::warning('Stripe Connect: avvio collegamento fallito', ['tenant' => $tenant->slug, 'message' => $e->getMessage()]);
 
-            return back()->withErrors(['connect' => 'Non sono riuscito ad aprire la procedura di Stripe: riprova tra poco.']);
+            return back()->withErrors(['connect' => __('Non sono riuscito ad aprire la procedura di Stripe: riprova tra poco.')]);
         }
 
         return redirect()->away($url);
@@ -105,7 +104,7 @@ class ConnectController extends Controller
         try {
             return redirect()->away(StripeConnectService::make()->dashboardLink($accountId));
         } catch (RuntimeException) {
-            return back()->withErrors(['connect' => 'Non riesco ad aprire la tua pagina Stripe adesso: completa prima il collegamento.']);
+            return back()->withErrors(['connect' => __('Non riesco ad aprire la tua pagina Stripe adesso: completa prima il collegamento.')]);
         }
     }
 }

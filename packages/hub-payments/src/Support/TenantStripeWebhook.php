@@ -9,7 +9,10 @@ use Illuminate\Support\Facades\Crypt;
 class TenantStripeWebhook
 {
     /** Eventi che l'hub ascolta: pagamento riuscito, anche per metodi asincroni. */
-    public const EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
+    public const EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded', ...self::PROBLEM_EVENTS];
+
+    /** Pagamenti non andati a buon fine: registrati sull'ordine e segnalati al titolare e a M 3.5. */
+    public const PROBLEM_EVENTS = ['payment_intent.payment_failed', 'checkout.session.async_payment_failed', 'checkout.session.expired'];
 
     public static function url(Tenant $tenant): string
     {

@@ -30,16 +30,16 @@
 
 <div class="mreq-overlay" id="mreq-overlay" hidden>
     <div class="mreq-card">
-        <h3 id="mreq-title">Richiedi questo modulo</h3>
-        <p>Segnaci il tuo interesse — ti ricontattiamo per capire se e quando attivarlo per la tua attività.</p>
+        <h3 id="mreq-title">{{ __('Richiedi questo modulo') }}</h3>
+        <p>{{ __('Segnaci il tuo interesse — ti ricontattiamo per capire se e quando attivarlo per la tua attività.') }}</p>
         <form method="POST" action="{{ route('admin.tickets.store', $tenant) }}">
             @csrf
             <input type="hidden" name="context_type" value="module_request">
             <input type="hidden" name="context_label" id="mreq-label" value="">
-            <textarea name="message" rows="3" maxlength="2000" placeholder="Facoltativo: raccontaci a cosa ti servirebbe"></textarea>
+            <textarea name="message" rows="3" maxlength="2000" placeholder="{{ __('Facoltativo: raccontaci a cosa ti servirebbe') }}"></textarea>
             <div class="mreq-actions">
-                <button type="button" class="mreq-cancel" id="mreq-cancel">Annulla</button>
-                <button type="submit" class="mreq-submit">Invia richiesta</button>
+                <button type="button" class="mreq-cancel" id="mreq-cancel">{{ __('Annulla') }}</button>
+                <button type="submit" class="mreq-submit">{{ __('Invia richiesta') }}</button>
             </div>
         </form>
     </div>
@@ -55,7 +55,7 @@
     document.querySelectorAll('[data-request-module]').forEach(btn => {
         btn.addEventListener('click', () => {
             const moduleLabel = btn.dataset.requestModule;
-            title.textContent = 'Richiedi ' + moduleLabel;
+            title.textContent = @json(__('Richiedi')) + ' ' + moduleLabel;
             label.value = 'Modulo: ' + moduleLabel;
             overlay.hidden = false;
         });

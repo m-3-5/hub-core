@@ -13,8 +13,11 @@ class RichiestaRicercaMaxNotification extends Notification
     public function __construct(private readonly RichiestaRicerca $richiesta, private readonly string $evento, private readonly array $aziende = []) {}
 
     /** @return array<int, string> */
+    /** Email per Max: sempre in italiano. */
     public function via(object $notifiable): array
     {
+        $this->locale = 'it';
+
         return ['mail'];
     }
 

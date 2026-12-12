@@ -43,7 +43,7 @@ class BillingController extends Controller
 
         return redirect()
             ->route('admin.billing.show', $tenant)
-            ->with('status', 'Modulo "'.$moduleConfig['label'].'" '.(! $currentlyEnabled ? 'attivato' : 'disattivato').'.');
+            ->with('status', (! $currentlyEnabled ? __('Modulo «:nome» attivato.', ['nome' => __($moduleConfig['label'])]) : __('Modulo «:nome» disattivato.', ['nome' => __($moduleConfig['label'])])));
     }
 
     /** @return array<int, array<string, mixed>> */
@@ -82,7 +82,7 @@ class BillingController extends Controller
         $secretKey = config('services.hub_billing.secret_key');
 
         if (! $secretKey) {
-            return back()->withErrors(['billing' => 'Fatturazione hub non ancora configurata.']);
+            return back()->withErrors(['billing' => __('Fatturazione hub non ancora configurata.')]);
         }
 
         abort_if($tenant->isFreeTier() || $tenant->hasActiveSubscription(), 404);
@@ -107,7 +107,7 @@ class BillingController extends Controller
         $secretKey = config('services.hub_billing.secret_key');
 
         if (! $secretKey) {
-            return back()->withErrors(['billing' => 'Fatturazione hub non ancora configurata.']);
+            return back()->withErrors(['billing' => __('Fatturazione hub non ancora configurata.')]);
         }
 
         try {

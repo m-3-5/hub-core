@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Annunci da controllare')
+@section('title', __('Annunci da controllare'))
 
 @section('content')
 <div class="card" style="max-width:720px;margin:0 auto">

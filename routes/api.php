@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\FeedApiController;
 use App\Http\Controllers\Api\PromoApiController;
 use App\Http\Controllers\Api\PromoDraftApiController;
 use App\Http\Controllers\StripeBillingWebhookController;
@@ -10,7 +11,11 @@ Route::prefix('v1')->name('api.')->group(function () {
     Route::get('{tenantSlug}/promos', [PromoApiController::class, 'index'])->name('promos.index');
     Route::get('{tenantSlug}/promos/{promoSlug}', [PromoApiController::class, 'show'])->name('promos.show');
 
-    // Bozze create da un post esterno (Facebook…): chiamata firmata (HMAC con HUB_BRIDGE_SECRET), come checkout e preventivi.
+    // Novità (eventi, blog) e lavori da Facebook, per i siti dei clienti (anche esterni all'hub).
+    Route::get('{tenantSlug}/news', [FeedApiController::class, 'news'])->middleware('throttle:120,1')->name('news.index');
+    Route::get('{tenantSlug}/works', [FeedApiController::class, 'works'])->middleware('throttle:120,1')->name('works.index');
+
+    // Bozze create da un post esterno (Facebook…): chiamata firmata con la chiave del tenant (TenantBridge), come checkout e preventivi.
     Route::post('{tenantSlug}/promos/drafts', [PromoDraftApiController::class, 'store'])
         ->middleware([VerifyHubSignature::class, 'throttle:60,1'])
         ->name('promos.drafts.store');

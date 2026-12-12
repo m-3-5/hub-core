@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
     <title>{{ $tenant ? 'Annunci — '.$tenant->name : 'Annunci: immobili, oggetti, servizi e lezioni' }}</title>
     @include('layouts.partials.favicon')
     <meta name="description" content="Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni{{ $tenant ? ' di '.$tenant->name : '' }}.">
-    <link rel="canonical" href="{{ $tenant ? route('classifieds.tenant-board', $tenant) : route('classifieds.board') }}">
+    <link rel="canonical" href="{{ \App\Support\Lingua::canonica($tenant ? route('classifieds.tenant-board', $tenant) : route('classifieds.board')) }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $tenant ? 'Annunci — '.$tenant->name : 'Annunci: immobili, oggetti, servizi e lezioni' }}">
     <meta property="og:description" content="Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni{{ $tenant ? ' di '.$tenant->name : '' }}.">
@@ -60,32 +60,32 @@
 @include('layouts.partials.public-nav')
 <div class="top">
     <h1>{{ $tenant ? $tenant->name : 'Annunci' }}</h1>
-    <p>Immobili, oggetti in vendita, servizi e lezioni</p>
+    <p>{{ __('Immobili, oggetti in vendita, servizi e lezioni') }}</p>
     @unless ($tenant)
-        <a href="{{ route('classifieds.private.create') }}" style="display:inline-block;margin-top:14px;background:#fff;color:var(--primary-dark);font-weight:800;border-radius:14px;padding:12px 22px">+ Pubblica il tuo annuncio</a>
+        <a href="{{ route('classifieds.private.create') }}" style="display:inline-block;margin-top:14px;background:#fff;color:var(--primary-dark);font-weight:800;border-radius:14px;padding:12px 22px">{{ __('+ Pubblica il tuo annuncio') }}</a>
     @endunless
 </div>
 <div class="wrap">
-    <nav class="cats" data-ui-scroll aria-label="Categorie">
-        <a class="cat {{ $category === null ? 'on' : '' }}" href="{{ request()->url() }}{{ $qs ? '?'.http_build_query($qs) : '' }}"><span class="i">🧭</span> Tutti <small>{{ $total }}</small></a>
+    <nav class="cats" data-ui-scroll aria-label="{{ __('Categorie') }}">
+        <a class="cat {{ $category === null ? 'on' : '' }}" href="{{ request()->url() }}{{ $qs ? '?'.http_build_query($qs) : '' }}"><span class="i">🧭</span> {{ __('Tutti') }} <small>{{ $total }}</small></a>
         @foreach (\App\Models\ClassifiedAd::CATEGORIES as $key => $label)
-            <a class="cat {{ $category === $key ? 'on' : '' }}" href="{{ request()->url() }}?{{ http_build_query($qs + ['categoria' => $key]) }}"><span class="i">{{ \App\Models\ClassifiedAd::iconFor($key) }}</span> {{ $label }} <small>{{ $counts[$key] ?? 0 }}</small></a>
+            <a class="cat {{ $category === $key ? 'on' : '' }}" href="{{ request()->url() }}?{{ http_build_query($qs + ['categoria' => $key]) }}"><span class="i">{{ \App\Models\ClassifiedAd::iconFor($key) }}</span> {{ __($label) }} <small>{{ $counts[$key] ?? 0 }}</small></a>
         @endforeach
     </nav>
 
     <form class="filters" method="GET" style="margin-top:12px">
-        <input type="search" name="q" value="{{ $search }}" placeholder="Cerca per parola chiave o zona">
+        <input type="search" name="q" value="{{ $search }}" placeholder="{{ __('Cerca per parola chiave o zona') }}">
         <select name="categoria">
-            <option value="">Tutte le categorie</option>
+            <option value="">{{ __('Tutte le categorie') }}</option>
             @foreach (\App\Models\ClassifiedAd::CATEGORIES as $key => $label)
-                <option value="{{ $key }}" @selected($category === $key)>{{ $label }}</option>
+                <option value="{{ $key }}" @selected($category === $key)>{{ __($label) }}</option>
             @endforeach
         </select>
-        <button type="submit">Cerca</button>
+        <button type="submit">{{ __('Cerca') }}</button>
     </form>
 
     @if ($ads->isEmpty())
-        <p class="empty">Nessun annuncio trovato.</p>
+        <p class="empty">{{ __('Nessun annuncio trovato.') }}</p>
     @else
         <div class="grid">
             @foreach ($ads as $ad)

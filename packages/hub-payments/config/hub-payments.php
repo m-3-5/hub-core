@@ -22,6 +22,10 @@ return [
     // Pagamenti protetti: giorni di attesa prima di girare i soldi al venditore se il cliente non conferma né segnala problemi.
     'protected' => [
         'hold_days' => (int) env('HUB_PROTECTED_HOLD_DAYS', 7),
+        // Trattenuta di Hub Core sui pagamenti protetti (Max, 08/12/2026: 3% + 0,30 €), per chi ha accettato le condizioni
+        // da SellerTerms::VERSION in poi. Una commissione impostata a mano sul cliente (/admin/commissioni) vale al posto di questa.
+        'commission_percent' => (float) env('HUB_PROTECTED_COMMISSION_PERCENT', 3),
+        'commission_fixed_cents' => (int) env('HUB_PROTECTED_COMMISSION_FIXED_CENTS', 30),
     ],
 
     'types' => [

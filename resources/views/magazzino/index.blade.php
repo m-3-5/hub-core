@@ -2,9 +2,9 @@
     $filtri = ['' => 'Tutti', 'riordinare' => 'Da riordinare', 'nascosti' => 'Nascosti alla ricerca', 'vetrina' => 'In vetrina'];
 @endphp
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <title>Magazzino · {{ $t->name }}</title>
+    <title>{{ __('Magazzino · :primo', ['primo' => $t->name]) }}</title>
     <meta name="robots" content="noindex">
     @include('magazzino._testa')
 </head>
@@ -12,41 +12,47 @@
 @include('layouts.partials.public-nav')
 <main class="m-wrap">
     <div class="mg-top">
-        <h1>📦 Magazzino</h1>
+        <h1>{{ __('📦 Magazzino') }}</h1>
         <span class="m-muted">{{ $t->name }}</span>
     </div>
     @if (session('ok'))<p class="m-ok">{{ session('ok') }}</p>@endif
     @if ($errors->any())<p class="mg-err">{{ $errors->first() }}</p>@endif
 
-    <div class="mg-azioni">
-        <a class="mg-b mg-b--pieno" href="{{ route('magazzino.scansiona', $t) }}">📷 Scansiona</a>
-        <a class="mg-b" href="{{ route('magazzino.nuovo', $t) }}">＋ Nuovo prodotto</a>
+    @unless ($attivo)
+    <div class="mg-box" id="accendi" style="border-color:#0f766e;background:#effaf7">
+        <h2>{{ __('🔌 Accendi il magazzino') }}</h2>
+        <p class="m-small" style="margin-top:0">{{ __('Fino a :n prodotti, e chi cerca nel vostro paese su piramide35.com e inm35.it trova voi. Caricate a mano, con la scansione o da un file Excel o CSV.', ['n' => number_format(\App\Support\Magazzino::LIMITE_PROVA, 0, ',', '.')]) }}</p>
+        <p class="m-small"><b>{{ $prezzi['accendi'] > 0 ? __(':prezzo una volta sola, dal credito (anche dai 15 € in regalo). Niente canone.', ['prezzo' => \App\Support\PayPerUse::euro($prezzi['accendi'])]) : __('Gratis.') }}</b></p>
+        <form method="POST" action="{{ route('magazzino.accendi', $t) }}">@csrf<button class="mg-b mg-b--pieno" type="submit" style="width:100%">{{ $prezzi['accendi'] > 0 ? __('Accendi a :prezzo', ['prezzo' => \App\Support\PayPerUse::euro($prezzi['accendi'])]) : __('Accendi') }}</button></form>
     </div>
+    @endunless
+
+    <div class="mg-azioni">{!! __('<a class="mg-b mg-b--pieno" href=":primo">📷 Scansiona</a> <a class="mg-b" href=":secondo">＋ Nuovo prodotto</a>', ['primo' => e(route('magazzino.scansiona', $t)), 'secondo' => e(route('magazzino.nuovo', $t))]) !!}</div>
 
     <div class="mg-box">
-        <h2>🔎 Vi hanno cercato</h2>
+        <h2>{{ __('🔎 Vi hanno cercato') }}</h2>
         @if ($cercati > 0)
-            <p style="margin:0"><span class="mg-num">{{ $cercati }}</span> {{ $cercati === 1 ? 'volta' : 'volte' }} negli ultimi 30 giorni chi cercava nel paese ha trovato i vostri prodotti.</p>
+            <p style="margin:0"><span class="mg-num">{{ $cercati }}</span> {{ __(':primo negli ultimi 30 giorni chi cercava nel paese ha trovato i vostri prodotti.', ['primo' => $cercati === 1 ? 'volta' : 'volte']) }}</p>
             @if ($piuCercati->isNotEmpty())
-                <p class="m-small" style="margin:8px 0 0">I più cercati: @foreach ($piuCercati as $c){{ $c->nome }} ({{ $c->n }})@if (! $loop->last), @endif @endforeach</p>
+                <p class="m-small" style="margin:8px 0 0">{{ __('I più cercati:') }} @foreach ($piuCercati as $c){{ $c->nome }} ({{ $c->n }})@if (! $loop->last), @endif @endforeach</p>
             @endif
         @else
-            <p class="m-muted" style="margin:0">Negli ultimi 30 giorni nessuna ricerca ha trovato i vostri prodotti. Più prodotti caricate, più vi trovano.</p>
+            <p class="m-muted" style="margin:0">{{ __('Negli ultimi 30 giorni nessuna ricerca ha trovato i vostri prodotti. Più prodotti caricate, più vi trovano.') }}</p>
         @endif
     </div>
 
-    <a class="mg-b {{ $daRispondere ? 'mg-b--pieno' : '' }}" style="margin-bottom:12px" href="{{ route('magazzino.prenotazioni', $t) }}">🛒 Prenotazioni{{ $daRispondere ? ' · '.$daRispondere.' da rispondere' : '' }}</a>
+    <a class="mg-b {{ $daRispondere ? 'mg-b--pieno' : '' }}" style="margin-bottom:12px" href="{{ route('magazzino.prenotazioni', $t) }}">{{ __('🛒 Prenotazioni:primo', ['primo' => $daRispondere ? ' · '.__(':n da rispondere', ['n' => $daRispondere]) : '']) }}</a>
     @if ($riordinare > 0)
-        <a class="mg-b mg-b--rosso" style="margin-bottom:12px" href="{{ route('magazzino.index', [$t, 'filtro' => 'riordinare']) }}">⚠️ {{ $riordinare }} {{ $riordinare === 1 ? 'prodotto da riordinare' : 'prodotti da riordinare' }}</a>
+        <a class="mg-b mg-b--rosso" style="margin-bottom:12px" href="{{ route('magazzino.index', [$t, 'filtro' => 'riordinare']) }}">⚠️ {{ $riordinare === 1 ? __(':n prodotto da riordinare', ['n' => $riordinare]) : __(':n prodotti da riordinare', ['n' => $riordinare]) }}</a>
     @endif
 
     <form method="GET" action="{{ route('magazzino.index', $t) }}" role="search">
-        <label class="mg-l" for="mg-q">Cerca nel magazzino</label>
-        <input class="mg-campo" type="search" id="mg-q" name="q" value="{{ $q }}" placeholder="Nome, codice o categoria" enterkeyhint="search">
+        <label class="mg-l" for="mg-q">{{ __('Cerca nel magazzino') }}</label>
+        <input class="mg-campo" type="search" id="mg-q" name="q" value="{{ $q }}" placeholder="{{ __('Nome, codice o categoria') }}" enterkeyhint="search">
         @if ($filtro)<input type="hidden" name="filtro" value="{{ $filtro }}">@endif
     </form>
 
-    <nav class="mg-chips" aria-label="Filtri">
+    <nav class="mg-chips" aria-label="{{ __('Filtri') }}">
         @foreach ($filtri as $k => $nome)
             <a class="mg-chip" aria-current="{{ $filtro === $k && $categoria === '' ? 'true' : 'false' }}" href="{{ route('magazzino.index', array_filter([$t->slug, 'filtro' => $k ?: null, 'q' => $q ?: null])) }}">{{ $nome }}</a>
         @endforeach
@@ -55,10 +61,13 @@
         @endforeach
     </nav>
 
-    <p class="m-small m-muted">{{ number_format($totale, 0, ',', '.') }} prodotti su {{ number_format($limite, 0, ',', '.') }} del vostro piano.</p>
+    <p class="m-small m-muted">{{ __(':primo prodotti su :secondo che potete caricare.', ['primo' => number_format($totale, 0, ',', '.'), 'secondo' => number_format($limite, 0, ',', '.')]) }}</p>
+    @if ($attivo && $totale >= $limite * 0.8)
+        <form method="POST" action="{{ route('magazzino.posti', $t) }}">@csrf<button class="mg-b" type="submit" style="width:100%">{{ $prezzi['piu'] > 0 ? __('＋ :blocco prodotti: :prezzo una volta sola', ['blocco' => \App\Support\Magazzino::BLOCCO, 'prezzo' => \App\Support\PayPerUse::euro($prezzi['piu'])]) : __('＋ :blocco prodotti', ['blocco' => \App\Support\Magazzino::BLOCCO]) }}</button></form>
+    @endif
 
     @if ($prodotti->isEmpty())
-        <p class="m-muted">{{ $totale ? 'Nessun prodotto con questi filtri.' : 'Il magazzino è vuoto: scansionate un prodotto, aggiungetelo a mano o caricate il vostro Excel qui sotto.' }}</p>
+        <p class="m-muted">{{ $totale ? __('Nessun prodotto con questi filtri.') : __('Il magazzino è vuoto: scansionate un prodotto, aggiungetelo a mano o caricate il vostro Excel qui sotto.') }}</p>
     @else
         <ul class="mg-lista">
             @foreach ($prodotti as $p)
@@ -68,9 +77,9 @@
                         <span style="min-width:0">
                             <b>{{ $p->nome }}</b>
                             <small>{{ collect([$p->prezzo(), $p->categoria, $p->codice])->filter()->implode(' · ') }}</small>
-                            <small>{{ $p->trovabile ? '🔎 Si trova' : '🙈 Nascosto' }}{{ $p->in_vetrina ? ' · 🛍️ In vetrina' : '' }}</small>
+                            <small>{{ $p->trovabile ? __('🔎 Si trova') : __('🙈 Nascosto') }}{{ $p->in_vetrina ? ' · '.__('🛍️ In vetrina') : '' }}</small>
                         </span>
-                        <span class="mg-q {{ $p->daRiordinare() ? 'mg-q--basso' : '' }}" aria-label="Quantità">{{ $p->quantita ?? '—' }}</span>
+                        <span class="mg-q {{ $p->daRiordinare() ? 'mg-q--basso' : '' }}" aria-label="{{ __('Quantità') }}">{{ $p->quantita ?? '—' }}</span>
                     </a>
                 </li>
             @endforeach
@@ -79,18 +88,15 @@
     @endif
 
     <div class="mg-box">
-        <h2>📄 Excel e gestionale</h2>
-        <p class="m-muted m-small" style="margin-top:0">Caricate l'elenco così come lo avete (Excel .xlsx o CSV, anche dal gestionale): stesso codice = stesso prodotto, si aggiorna. Foto e storico restano.</p>
+        <h2>{{ __('📄 Excel e gestionale') }}</h2>
+        <p class="m-muted m-small" style="margin-top:0">{{ __('Caricate l\'elenco così come lo avete (Excel .xlsx o CSV, anche dal gestionale): stesso codice = stesso prodotto, si aggiorna. Foto e storico restano.') }}</p>
         <form method="POST" action="{{ route('magazzino.importa', $t) }}" enctype="multipart/form-data">@csrf
             <input class="mg-campo" type="file" name="file" accept=".xlsx,.csv,.txt" required style="padding:10px">
-            <button class="mg-b mg-b--pieno" type="submit" style="width:100%;margin-top:8px">Carica e controlla</button>
+            <button class="mg-b mg-b--pieno" type="submit" style="width:100%;margin-top:8px">{{ __('Carica e controlla') }}</button>
         </form>
-        <div class="mg-azioni" style="margin-bottom:0">
-            <a class="mg-b" href="{{ route('magazzino.esporta', [$t, 'xlsx']) }}">⬇️ Scarica Excel</a>
-            <a class="mg-b" href="{{ route('magazzino.esporta', [$t, 'csv']) }}">⬇️ Scarica CSV</a>
-        </div>
+        <div class="mg-azioni" style="margin-bottom:0">{!! __('<a class="mg-b" href=":primo">⬇️ Scarica Excel</a> <a class="mg-b" href=":secondo">⬇️ Scarica CSV</a>', ['primo' => e(route('magazzino.esporta', [$t, 'xlsx'])), 'secondo' => e(route('magazzino.esporta', [$t, 'csv']))]) !!}</div>
         <details style="margin-top:10px">
-            <summary style="min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer">Modelli Excel vuoti per settore</summary>
+            <summary style="min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer">{{ __('Modelli Excel vuoti per settore') }}</summary>
             <div class="mg-chips" style="flex-wrap:wrap">
                 @foreach (\App\Support\Magazzino::MODELLI as $k => [$nome])
                     <a class="mg-chip" href="{{ route('magazzino.modello', [$t, $k]) }}">{{ $nome }}</a>
@@ -100,15 +106,18 @@
     </div>
 
     <div class="mg-box">
-        <h2>🛍️ Vetrina pubblica</h2>
+        <h2>{{ __('🛍️ Vetrina pubblica') }}</h2>
         @if ($vetrina)
-            <p class="m-small" style="margin-top:0">Attiva. I prodotti «in vetrina» si vedono qui, con prezzo e foto: <a href="{{ route('vetrina.show', $t) }}" target="_blank" rel="noopener">{{ route('vetrina.show', $t) }}</a></p>
+            <p class="m-small" style="margin-top:0">{!! __('Attiva. I prodotti «in vetrina» si vedono qui, con prezzo e foto: <a href=":primo" target="_blank" rel="noopener">:secondo</a>', ['primo' => e(route('vetrina.show', $t)), 'secondo' => e(route('vetrina.show', $t))]) !!}</p>
         @else
-            <p class="m-small m-muted" style="margin-top:0">Per ora i vostri prodotti non si vedono da nessuna parte: chi cerca trova solo voi e i vostri contatti. La vetrina pubblica (anche su Google) è compresa in Premium, oppure si attiva a parte.</p>
+            <p class="m-small m-muted" style="margin-top:0">{{ __('Per ora i vostri prodotti non si vedono da nessuna parte: chi cerca trova solo voi e i vostri contatti.') }}</p>
+            <p class="m-small">{{ __('Con la vetrina i prodotti che scegliete «in vetrina» si vedono in una pagina vostra, con prezzo e foto, anche su Google.') }}</p>
+            <form method="POST" action="{{ route('magazzino.vetrina.compra', $t) }}">@csrf<button class="mg-b mg-b--pieno" type="submit" style="width:100%">{{ $prezzi['vetrina'] > 0 ? __('Accendi la vetrina: :prezzo una volta sola', ['prezzo' => \App\Support\PayPerUse::euro($prezzi['vetrina'])]) : __('Accendi la vetrina') }}</button></form>
+            <p class="m-small m-muted">{!! __('Per vendere qualche prodotto sul vostro sito, con pagamento, usate <a href=":primo">«Prodotti»</a>.', ['primo' => e(route('admin.wizard.show', [$t, 'product']))]) !!}</p>
         @endif
         @if ($max)
             <form method="POST" action="{{ route('magazzino.vetrina', $t) }}">@csrf
-                <button class="mg-b" type="submit" style="width:100%">Max: {{ ($t->settings['vetrina'] ?? false) ? 'spegni' : 'accendi' }} la vetrina</button>
+                <button class="mg-b" type="submit" style="width:100%">{{ __('Max: :primo la vetrina', ['primo' => ($t->settings['vetrina'] ?? false) ? 'spegni' : 'accendi']) }}</button>
             </form>
         @endif
     </div>

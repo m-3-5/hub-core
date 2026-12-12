@@ -183,7 +183,7 @@ class GoogleLoginController extends Controller
         Auth::login($user, remember: true);
         $request->session()->regenerate();
 
-        return app(AuthController::class)->redirectAfterLogin($user)->with('success', 'Benvenuto! Il tuo spazio è pronto.');
+        return app(AuthController::class)->redirectAfterLogin($user)->with('success', __('Benvenuto! Il tuo spazio è pronto.'));
     }
 
     private function failed(string $message): RedirectResponse

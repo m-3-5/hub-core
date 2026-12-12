@@ -42,7 +42,7 @@ class SiteTranslations
 
     public static function names(array $langs): string
     {
-        return implode(', ', array_map(fn ($l) => self::LANGS[$l][2] ?? $l, $langs));
+        return implode(', ', array_map(fn ($l) => self::LANGS[$l][app()->getLocale() === 'it' ? 2 : 0] ?? $l, $langs));
     }
 
     /** I testi del cliente da tradurre (stessa forma che si rimette nel sito). */
@@ -271,6 +271,9 @@ PROMPT;
     }
 
     private const UI = [
+        'Questo sito usa solo cookie tecnici.' => ['en' => 'This site only uses technical cookies.', 'de' => 'Diese Website verwendet nur technische Cookies.', 'fr' => 'Ce site utilise uniquement des cookies techniques.', 'es' => 'Este sitio solo usa cookies técnicas.'],
+        'Info' => ['en' => 'Info', 'de' => 'Info', 'fr' => 'Infos', 'es' => 'Info'],
+        'Segnala' => ['en' => 'Report', 'de' => 'Melden', 'fr' => 'Signaler', 'es' => 'Denunciar'],
         'Servizi' => ['en' => 'Services', 'de' => 'Leistungen', 'fr' => 'Services', 'es' => 'Servicios'],
         'Chi siamo' => ['en' => 'About us', 'de' => 'Über uns', 'fr' => 'Qui sommes-nous', 'es' => 'Quiénes somos'],
         'Offerte' => ['en' => 'Offers', 'de' => 'Angebote', 'fr' => 'Offres', 'es' => 'Ofertas'],

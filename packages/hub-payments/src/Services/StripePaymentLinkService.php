@@ -8,7 +8,39 @@ use RuntimeException;
 
 class StripePaymentLinkService
 {
+    /** Pagina del sito dell'attività dove torna il cliente dopo un link di pagamento (esito verificato con Stripe). */
+    private ?string $returnUrl = null;
+
     public function __construct(private readonly string $secretKey) {}
+
+    /** Servizio con la chiave dell'attività e la sua pagina di esito per i link di pagamento. */
+    public static function forTenant(\App\Models\Tenant $tenant): self
+    {
+        $service = new self((string) \M35\HubPayments\Support\TenantStripeConfig::secretKey($tenant));
+        $service->returnUrl = \M35\HubPayments\Support\PaymentReturnPage::url($tenant);
+
+        return $service;
+    }
+
+    /**
+     * Campi comuni a ogni link: metodi di pagamento decisi dalle impostazioni Stripe dell'attività
+     * (carta, Klarna, Scalapay, PayPal... secondo importo e paese) e ritorno alla pagina di esito del sito.
+     *
+     * @return array<string, string>
+     */
+    public function linkDefaults(): array
+    {
+        return $this->returnUrl ? [
+            'after_completion[type]' => 'redirect',
+            'after_completion[redirect][url]' => \M35\HubPayments\Http\Controllers\Api\CheckoutApiController::withSessionId($this->returnUrl),
+        ] : [];
+    }
+
+    /** Aggiorna un link già esistente: tutti i metodi di pagamento attivi e ritorno alla pagina di esito. */
+    public function refreshPaymentLink(string $paymentLinkId): void
+    {
+        $this->post('/v1/payment_links/'.$paymentLinkId, ['payment_method_types' => ''] + $this->linkDefaults());
+    }
 
     private function base(): string
     {
@@ -92,6 +124,27 @@ class StripePaymentLinkService
         return ['id' => $endpoint['id'], 'secret' => $endpoint['secret']];
     }
 
+    /** @param  array<int, string>  $events */
+    public function updateWebhookEndpointEvents(string $endpointId, array $events): void
+    {
+        $fields = [];
+
+        foreach (array_values($events) as $i => $event) {
+            $fields["enabled_events[$i]"] = $event;
+        }
+
+        $this->post('/v1/webhook_endpoints/'.$endpointId, $fields);
+    }
+
+    /** Ricevuta di Stripe di un pagamento riuscito (pagina pubblica con importo, data e metodo). */
+    public function receiptUrl(string $paymentIntentId): ?string
+    {
+        $intent = $this->get('/v1/payment_intents/'.$paymentIntentId, ['expand' => ['latest_charge']]);
+        $url = $intent['latest_charge']['receipt_url'] ?? null;
+
+        return is_string($url) && $url !== '' ? $url : null;
+    }
+
     public function deleteWebhookEndpoint(string $endpointId): void
     {
         try {
@@ -153,6 +206,12 @@ class StripePaymentLinkService
         }
 
         return ['id' => $session['id'], 'url' => $session['url']];
+    }
+
+    /** Stato di una sessione di cassa: status (open|complete|expired) e payment_status (paid|unpaid|no_payment_required). */
+    public function getCheckoutSession(string $sessionId): array
+    {
+        return $this->get('/v1/checkout/sessions/'.$sessionId);
     }
 
     public function deactivatePaymentLink(string $paymentLinkId): void
@@ -237,13 +296,59 @@ class StripePaymentLinkService
      */
     private function createPaymentLinkForPrice(string $priceId, array $extra = []): array
     {
-        $base = ['line_items[0][price]' => $priceId, 'line_items[0][quantity]' => 1] + $extra;
+        // Nessun payment_method_types: Stripe mostra tutti i metodi attivi nel conto (Klarna, Scalapay, PayPal...).
+        // Prima qui si chiedeva automatic_payment_methods, che i link non accettano: il ripiego era «solo carta».
+        return $this->post('/v1/payment_links', ['line_items[0][price]' => $priceId, 'line_items[0][quantity]' => 1] + $extra + $this->linkDefaults());
+    }
 
-        try {
-            return $this->post('/v1/payment_links', $base + ['automatic_payment_methods[enabled]' => 'true']);
-        } catch (RuntimeException) {
-            return $this->post('/v1/payment_links', $base + ['payment_method_types[0]' => 'card']);
+    /**
+     * Tutte le voci di un elenco di Stripe, pagina dopo pagina (dalla più recente).
+     *
+     * @param  array<string, mixed>  $query
+     * @return \Generator<int, array<string, mixed>>
+     */
+    public function each(string $path, array $query = []): \Generator
+    {
+        $after = null;
+
+        do {
+            $page = $this->get($path, ['limit' => 100] + $query + ($after ? ['starting_after' => $after] : []));
+            $rows = $page['data'] ?? [];
+
+            foreach ($rows as $row) {
+                $after = $row['id'] ?? $after;
+                yield $row;
+            }
+        } while (($page['has_more'] ?? false) && $rows);
+    }
+
+    /** @param  array<string, mixed>  $query */
+    public function retrieve(string $path, array $query = []): array
+    {
+        return $this->get($path, $query);
+    }
+
+    /** @return array<int, array{title: string, quantity: int, unit_amount_cents: int}> */
+    public function checkoutLineItems(string $sessionId): array
+    {
+        $items = [];
+
+        foreach ($this->each('/v1/checkout/sessions/'.$sessionId.'/line_items') as $line) {
+            $quantity = max(1, (int) ($line['quantity'] ?? 1));
+            $items[] = [
+                'title' => (string) ($line['description'] ?? 'Voce'),
+                'quantity' => $quantity,
+                'unit_amount_cents' => (int) ($line['price']['unit_amount'] ?? intdiv((int) ($line['amount_total'] ?? 0), $quantity)),
+            ];
         }
+
+        return $items;
+    }
+
+    /** Riattiva un webhook che Stripe ha spento dopo troppi errori. */
+    public function enableWebhookEndpoint(string $endpointId): void
+    {
+        $this->post('/v1/webhook_endpoints/'.$endpointId, ['disabled' => 'false']);
     }
 
     /** @param  array<string, mixed>  $query */

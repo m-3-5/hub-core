@@ -29,11 +29,11 @@ class TenantFeedbackRequestNotification extends Notification
         );
 
         return (new MailMessage)
-            ->subject('Aiutaci a migliorare Hub Core — 2 minuti, promesso')
-            ->greeting('Ciao '.$this->tenant->name.'!')
-            ->line('Stiamo migliorando Hub Core e la tua opinione conta davvero: qualche domanda veloce su quello che hai già creato, così sappiamo cosa sistemare e cosa aggiungere.')
-            ->action('Rispondi in 2 minuti', $url)
-            ->line('Il link resta valido per 30 giorni.')
-            ->salutation('Grazie, il team Hub Core');
+            ->subject(__('Aiutaci a migliorare Hub Core — 2 minuti, promesso'))
+            ->greeting(__('Ciao :nome!', ['nome' => $this->tenant->name]))
+            ->line(__('Stiamo migliorando Hub Core e la tua opinione conta davvero: qualche domanda veloce su quello che hai già creato, così sappiamo cosa sistemare e cosa aggiungere.'))
+            ->action(__('Rispondi in 2 minuti'), $url)
+            ->line(__('Il link resta valido per 30 giorni.'))
+            ->salutation(__('Grazie, il team Hub Core'));
     }
 }

@@ -25,35 +25,35 @@ class BuyerOrderUpdateNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $total = number_format($this->order->amount_cents / 100, 2, ',', '.').' €';
+        $v = ['nome' => $this->tenant->name, 'n' => $total];
         $mail = (new MailMessage)->from(config('mail.from.address'), 'Hub Core - '.$this->tenant->name);
 
         [$subject, $greeting, $lines] = match ($this->kind) {
             'problem' => [
-                'Abbiamo ricevuto la tua segnalazione — '.$this->tenant->name,
-                'Segnalazione ricevuta',
-                ['Il pagamento di '.$total.' resta **fermo**: '.$this->tenant->name.' non lo riceve finché il problema non è risolto.', 'Ti contatteremo noi o il venditore. Se non si risolve, ti rimborsiamo.'],
+                __('Abbiamo ricevuto la tua segnalazione — :nome', $v),
+                __('Segnalazione ricevuta'),
+                [__('Il pagamento di :n resta **fermo**: :nome non lo riceve finché il problema non è risolto.', $v), __('Ti contatteremo noi o il venditore. Se non si risolve, ti rimborsiamo.')],
             ],
             'refunded' => [
-                'Rimborso effettuato — '.$this->tenant->name,
-                'Ti abbiamo rimborsato',
-                ['Abbiamo rimborsato '.$total.' sulla carta con cui hai pagato.', 'I tempi di accredito dipendono dalla tua banca (di solito qualche giorno lavorativo).'],
+                __('Rimborso effettuato — :nome', $v),
+                __('Ti abbiamo rimborsato'),
+                [__('Abbiamo rimborsato :n sulla carta con cui hai pagato.', $v), __('I tempi di accredito dipendono dalla tua banca (di solito qualche giorno lavorativo).')],
             ],
             default => [
-                'Pagamento consegnato al venditore — '.$this->tenant->name,
-                'Ordine concluso',
-                ['Il pagamento di '.$total.' è stato consegnato a '.$this->tenant->name.'.'.($this->order->confirmed_at ? ' Grazie per aver confermato.' : ' Non ci sono state segnalazioni nei giorni di attesa.'), 'Se hai ancora un problema, scrivici.'],
+                __('Pagamento consegnato al venditore — :nome', $v),
+                __('Ordine concluso'),
+                [__('Il pagamento di :n è stato consegnato a :nome.', $v).' '.($this->order->confirmed_at ? __('Grazie per aver confermato.') : __('Non ci sono state segnalazioni nei giorni di attesa.')), __('Se hai ancora un problema, scrivici.')],
             ],
         };
 
         $mail->subject($subject)->greeting($greeting);
-
         foreach ($lines as $line) {
             $mail->line($line);
         }
 
         return $mail
-            ->action('Vedi il tuo ordine', route('protected.order.show', $this->order->buyer_token))
-            ->line('Condizioni di acquisto: '.route('terms.buyer'))
+            ->action(__('Vedi il tuo ordine'), route('protected.order.show', $this->order->buyer_token))
+            ->line(__('Condizioni di acquisto: :link', ['link' => route('terms.buyer')]))
             ->salutation('Hub Core');
     }
 }

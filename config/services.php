@@ -75,6 +75,9 @@ return [
         'webhook_url' => env('HUB_WEBHOOK_URL'),
         'webhook_secret' => env('HUB_WEBHOOK_SECRET'),
         'services_webhook_url' => env('HUB_SERVICES_WEBHOOK_URL'),
+        // I vecchi indirizzi globali qui sopra sono del sito di Beauty of Image: avvisano SOLO questi tenant.
+        // Ogni altro cliente riceve gli avvisi solo al suo indirizzo (hub:site-sync).
+        'global_webhook_tenants' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_WEBHOOK_TENANTS', 'beauty-of-image'))))),
     ],
 
     // IndexNow: avvisa i motori di ricerca dei contenuti nuovi o cambiati (attivo da solo in produzione).
@@ -105,6 +108,8 @@ return [
             'bill_after_days' => (int) env('HUB_PPU_BILL_AFTER_DAYS', 30),
             // Sito con l'IA: prezzo fisso, una volta sola alla prima pubblicazione (le modifiche non costano).
             'site_cents' => (int) env('HUB_PPU_SITE_CENTS', 100),
+            // Magazzino digitale (Max 12/12/2026): accensione (300 prodotti), ogni +500 prodotti e la vetrina, 1 € l'uno una volta sola.
+            'magazzino_cents' => (int) env('HUB_PPU_MAGAZZINO_CENTS', 100),
             // [da quante pubblicazioni pagate nel mese => centesimi]
             'steps' => [1 => 100, 6 => 80, 21 => 50],
             // Credito prepagato: 15 € in regalo la prima volta (li finanzia Hub Core), ricariche da 5 € in su,
@@ -130,11 +135,12 @@ return [
                 // mesi comprati insieme => sconto in %
                 'months' => [1 => 0, 3 => 10, 6 => 15, 12 => 20],
                 // Pacchetti (Max 28/11/2026). items = promo+prodotti+servizi al mese; addons = SEO, IA, indicizza inclusi;
-                // langs = lingue del sito incluse (99 = tutte); done_for_you = lo facciamo noi.
+                // langs = lingue del sito incluse (99 = tutte); done_for_you = lo facciamo noi;
+                // magazzino = prodotti che si possono caricare; vetrina = vetrina pubblica del magazzino inclusa (Max 12/12/2026).
                 'plans' => [
-                    'base' => ['label' => 'Base', 'stars' => '⭐', 'cents' => (int) env('HUB_PACK_BASE_CENTS', 900), 'items' => 15, 'addons' => false, 'langs' => 0, 'done_for_you' => false, 'priority' => false],
-                    'premium' => ['label' => 'Premium', 'stars' => '⭐⭐', 'cents' => (int) env('HUB_PPU_PREMIUM_CENTS', 1900), 'items' => 50, 'addons' => true, 'langs' => 2, 'done_for_you' => false, 'priority' => false],
-                    'business' => ['label' => 'Business', 'stars' => '⭐⭐⭐', 'cents' => (int) env('HUB_PACK_BUSINESS_CENTS', 3900), 'items' => 150, 'addons' => true, 'langs' => 99, 'done_for_you' => true, 'priority' => true],
+                    'base' => ['label' => 'Base', 'stars' => '⭐', 'cents' => (int) env('HUB_PACK_BASE_CENTS', 900), 'items' => 15, 'addons' => false, 'langs' => 0, 'done_for_you' => false, 'priority' => false, 'magazzino' => 500, 'vetrina' => false],
+                    'premium' => ['label' => 'Premium', 'stars' => '⭐⭐', 'cents' => (int) env('HUB_PPU_PREMIUM_CENTS', 1900), 'items' => 50, 'addons' => true, 'langs' => 2, 'done_for_you' => false, 'priority' => false, 'magazzino' => 5000, 'vetrina' => true],
+                    'business' => ['label' => 'Business', 'stars' => '⭐⭐⭐', 'cents' => (int) env('HUB_PACK_BUSINESS_CENTS', 3900), 'items' => 150, 'addons' => true, 'langs' => 99, 'done_for_you' => true, 'priority' => true, 'magazzino' => 5000, 'vetrina' => true],
                 ],
             ],
         ],

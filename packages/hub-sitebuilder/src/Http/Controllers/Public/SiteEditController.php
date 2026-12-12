@@ -34,7 +34,7 @@ class SiteEditController extends Controller
         $answers = SiteContent::answers($validated);
 
         if (SiteGuard::locked($tenant)) {
-            return back()->withInput()->withErrors(['tagline' => 'Per oggi non posso controllare altri testi: Max è stato avvisato.']);
+            return back()->withInput()->withErrors(['tagline' => __('Per oggi non posso controllare altri testi: Max è stato avvisato.')]);
         }
 
         $check = $guard->check($tenant, $answers);

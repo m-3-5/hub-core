@@ -20,14 +20,15 @@ class ClassifiedExpiringNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $site = $this->ad->origin() === 'piramide35' ? 'piramide35.com' : 'inm35.it';
+        $data = $this->ad->expires_at?->timezone(config('app.timezone'))->format('d/m/Y');
 
         return (new MailMessage)
-            ->subject('Il tuo annuncio scade il '.$this->ad->expires_at?->timezone(config('app.timezone'))->format('d/m/Y').': «'.$this->ad->title.'»')
-            ->greeting('Ciao!')
-            ->line('Il tuo annuncio **'.$this->ad->title.'** ('.$this->ad->zone.') resta online fino al '.$this->ad->expires_at?->timezone(config('app.timezone'))->format('d/m/Y').'.')
-            ->line('Vuoi tenerlo? Tocca il tasto: resta online altri 3 mesi. È gratis.')
-            ->action('Rinnova per 3 mesi', $this->ad->renewLink())
-            ->line('Se non ti serve più non fare nulla: alla scadenza sparisce da solo.')
-            ->salutation('A presto, '.$site.' · M 3.5 S.R.L.');
+            ->subject(__('Il tuo annuncio scade il :data: «:titolo»', ['data' => $data, 'titolo' => $this->ad->title]))
+            ->greeting(__('Ciao!'))
+            ->line(__('Il tuo annuncio **:titolo** (:zona) resta online fino al :data.', ['titolo' => $this->ad->title, 'zona' => $this->ad->zone, 'data' => $data]))
+            ->line(__('Vuoi tenerlo? Tocca il tasto: resta online altri 3 mesi. È gratis.'))
+            ->action(__('Rinnova per 3 mesi'), $this->ad->renewLink())
+            ->line(__('Se non ti serve più non fare nulla: alla scadenza sparisce da solo.'))
+            ->salutation(__('A presto, :sito · M 3.5 S.R.L.', ['sito' => $site]));
     }
 }

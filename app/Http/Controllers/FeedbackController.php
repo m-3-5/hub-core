@@ -14,7 +14,7 @@ class FeedbackController extends Controller
     public function show(Request $request, Tenant $tenant): View|RedirectResponse
     {
         if (! $request->hasValidSignature()) {
-            return redirect()->route('welcome')->withErrors(['feedback' => 'Link non valido o scaduto.']);
+            return redirect()->route('welcome')->withErrors(['feedback' => __('Link non valido o scaduto.')]);
         }
 
         $campaign = $request->string('c', 'general')->toString();
@@ -32,7 +32,7 @@ class FeedbackController extends Controller
     public function store(Request $request, Tenant $tenant): RedirectResponse
     {
         if (! $request->hasValidSignature()) {
-            return redirect()->route('welcome')->withErrors(['feedback' => 'Link non valido o scaduto.']);
+            return redirect()->route('welcome')->withErrors(['feedback' => __('Link non valido o scaduto.')]);
         }
 
         $campaign = $request->string('c', 'general')->toString();
@@ -46,7 +46,7 @@ class FeedbackController extends Controller
             ->all();
 
         if (empty($answers)) {
-            return back()->withErrors(['answers' => 'Rispondi ad almeno una domanda prima di inviare.']);
+            return back()->withErrors(['answers' => __('Rispondi ad almeno una domanda prima di inviare.')]);
         }
 
         $tenant->feedbackResponses()->create([

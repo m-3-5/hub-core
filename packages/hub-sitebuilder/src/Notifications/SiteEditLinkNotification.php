@@ -22,12 +22,12 @@ class SiteEditLinkNotification extends Notification
     {
         return (new MailMessage)
             ->from(config('mail.from.address'), 'Hub Core - '.$this->tenant->name)
-            ->subject('Il tuo sito: modificalo quando vuoi')
-            ->greeting('Il sito di '.$this->tenant->name.' è pronto')
-            ->line('Puoi cambiare testi e pulsante del tuo sito quando vuoi, anche dal telefono e senza password.')
-            ->action('Modifica il tuo sito', route('site.edit.show', $this->token))
-            ->line('Il link è **solo tuo**: non inoltrarlo a nessuno. Vale '.GeneratedSite::EDIT_LINK_DAYS.' giorni e se ne chiedi uno nuovo quello vecchio smette di funzionare.')
-            ->line('Il sito è online qui: '.route('site.public.show', $this->tenant))
+            ->subject(__('Il tuo sito: modificalo quando vuoi'))
+            ->greeting(__('Il sito di :nome è pronto', ['nome' => $this->tenant->name]))
+            ->line(__('Puoi cambiare testi e pulsante del tuo sito quando vuoi, anche dal telefono e senza password.'))
+            ->action(__('Modifica il tuo sito'), route('site.edit.show', $this->token))
+            ->line(__('Il link è **solo tuo**: non inoltrarlo a nessuno. Vale :n giorni e se ne chiedi uno nuovo quello vecchio smette di funzionare.', ['n' => GeneratedSite::EDIT_LINK_DAYS]))
+            ->line(__('Il sito è online qui: :link', ['link' => route('site.public.show', $this->tenant)]))
             ->salutation('Hub Core');
     }
 }

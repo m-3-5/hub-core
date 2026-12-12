@@ -4,7 +4,7 @@ namespace M35\HubPayments\Support;
 
 /**
  * Differenze tra le voci vendibili del pannello: stesso flusso (Stripe prodotto + prezzo + Payment Link),
- * cambiano solo tipo, rotte e testi. Servizi e prodotti condividono la tabella payable_services.
+ * cambiano solo tipo, rotte e testi (già tradotti nella lingua della pagina). Servizi e prodotti condividono la tabella payable_services.
  */
 class CatalogKind
 {
@@ -17,17 +17,17 @@ class CatalogKind
             'product' => [
                 'type' => 'product',
                 'route' => 'products',
-                'singular' => 'prodotto',
-                'plural' => 'Prodotti',
-                'new' => 'Nuovo prodotto',
+                'singular' => __('prodotto'),
+                'plural' => __('Prodotti'),
+                'new' => __('Nuovo prodotto'),
                 'quota' => false,
             ],
             default => [
                 'type' => 'service',
                 'route' => 'services',
-                'singular' => 'servizio',
-                'plural' => 'Servizi a pagamento',
-                'new' => 'Nuovo servizio',
+                'singular' => __('servizio'),
+                'plural' => __('Servizi a pagamento'),
+                'new' => __('Nuovo servizio'),
                 'quota' => true,
             ],
         };

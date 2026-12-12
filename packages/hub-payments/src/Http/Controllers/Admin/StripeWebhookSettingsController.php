@@ -20,7 +20,7 @@ class StripeWebhookSettingsController extends Controller
         $secretKey = TenantStripeConfig::secretKey($tenant);
 
         if (! $secretKey) {
-            return back()->withErrors(['stripe' => 'Salva prima la Secret key Stripe.']);
+            return back()->withErrors(['stripe' => __('Salva prima la Secret key Stripe.')]);
         }
 
         $stripe = new StripePaymentLinkService($secretKey);
@@ -37,7 +37,7 @@ class StripeWebhookSettingsController extends Controller
 
             return back()
                 ->with('webhook_manual', true)
-                ->withErrors(['webhook' => 'Non sono riuscito a creare il webhook in automatico: probabilmente la chiave Stripe non ha il permesso "Webhook endpoints: scrittura". Segui i passi manuali qui sotto (ci vuole un minuto).']);
+                ->withErrors(['webhook' => __('Non sono riuscito a creare il webhook in automatico: probabilmente la chiave Stripe non ha il permesso "Webhook endpoints: scrittura". Segui i passi manuali qui sotto (ci vuole un minuto).')]);
         }
 
         TenantStripeWebhook::store($tenant, $endpoint['secret'], $endpoint['id']);
@@ -51,7 +51,7 @@ class StripeWebhookSettingsController extends Controller
             }
         }
 
-        return back()->with('status', 'Webhook collegato al conto Stripe: da ora i pagamenti risultano "pagati" e ricevi l\'email.');
+        return back()->with('status', __('Webhook collegato al conto Stripe: da ora i pagamenti risultano "pagati" e ricevi l\'email.'));
     }
 
     public function store(Request $request, Tenant $tenant): RedirectResponse
@@ -64,6 +64,6 @@ class StripeWebhookSettingsController extends Controller
 
         TenantStripeWebhook::store($tenant, $data['webhook_secret']);
 
-        return back()->with('status', 'Segreto di firma salvato. Per provare: fai un pagamento di prova o usa "Invia evento di test" su Stripe.');
+        return back()->with('status', __('Segreto di firma salvato. Per provare: fai un pagamento di prova o usa "Invia evento di test" su Stripe.'));
     }
 }

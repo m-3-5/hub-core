@@ -12,7 +12,7 @@ class HubModules
         $enabled = $tenant->settings['modules'] ?? null;
         $tenantType = $tenant->type ?: 'azienda';
 
-        return collect(config('hub.modules'))
+        return collect(self::tutti())
             ->map(function (array $module) use ($tenant, $enabled, $tenantType) {
                 $builtAndEnabled = (bool) ($enabled[$module['key']] ?? $module['active']);
                 $fitsType = in_array($tenantType, $module['for_types'] ?? ['azienda', 'privato', 'ente'], true);
@@ -28,6 +28,15 @@ class HubModules
                     'url' => $active ? $this->urlFor($module['key'], $tenant) : null,
                 ];
             })
+            ->values()
+            ->all();
+    }
+
+    /** I moduli di config/hub.php con nome e descrizione nella lingua della pagina. */
+    public static function tutti(): array
+    {
+        return collect(config('hub.modules'))
+            ->map(fn (array $m) => ['label' => __($m['label']), 'description' => isset($m['description']) ? __($m['description']) : ''] + $m)
             ->values()
             ->all();
     }

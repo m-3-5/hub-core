@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Preventivi — '.$tenant->name)
+@section('title', __('Preventivi — :nome', ['nome' => $tenant->name]))
 
 @section('content')
 <style>
@@ -18,8 +18,8 @@
 
 <div class="card">
     <div style="margin-bottom:20px">
-        <h1 style="margin:0">Preventivi</h1>
-        <div class="fab-bar"><a class="btn" href="{{ $stripeConfigured ? '#nuovo-preventivo' : route('admin.payout.setup', $tenant) }}">+ Nuovo preventivo</a></div>
+        <h1 style="margin:0">{{ __('Preventivi') }}</h1>
+        <div class="fab-bar">{!! __('<a class="btn" href=":primo">+ Nuovo preventivo</a>', ['primo' => e($stripeConfigured ? '#nuovo-preventivo' : route('admin.payout.setup', $tenant))]) !!}</div>
     </div>
 
     @if (session('status'))
@@ -30,55 +30,52 @@
     @enderror
 
     @if (! $stripeConfigured)
-        <p class="error">Prima collega Stripe: <a href="{{ route('admin.services.index', $tenant) }}">imposta le chiavi nella sezione Servizi</a>.</p>
+        <p class="error">{!! __('Prima collega Stripe: <a href=":primo">imposta le chiavi nella sezione Servizi</a>.', ['primo' => e(route('admin.services.index', $tenant))]) !!}</p>
     @else
         @unless ($webhookConfigured)
-            <p class="alert" style="background:#fff7e0;color:#8a6100">
-                Il webhook dei pagamenti non è ancora collegato: i preventivi pagati resterebbero "in attesa".
-                <a href="{{ route('admin.services.index', $tenant) }}">Collegalo dalla sezione Servizi</a>.
-            </p>
+            <p class="alert" style="background:#fff7e0;color:#8a6100">{!! __('Il webhook dei pagamenti non è ancora collegato: i preventivi pagati resterebbero "in attesa". <a href=":primo">Collegalo dalla sezione Servizi</a>.', ['primo' => e(route('admin.services.index', $tenant))]) !!}</p>
         @endunless
 
-        <h2 id="nuovo-preventivo" style="margin:0 0 12px;font-size:1.1rem;scroll-margin-top:80px">Nuovo preventivo</h2>
+        <h2 id="nuovo-preventivo" style="margin:0 0 12px;font-size:1.1rem;scroll-margin-top:80px">{{ __('Nuovo preventivo') }}</h2>
         <form method="POST" action="{{ route('admin.quotes.store', $tenant) }}" class="q-form" style="margin-bottom:28px">
             @csrf
             <div>
-                <label for="title">Titolo</label>
-                <input type="text" name="title" id="title" value="{{ old('title') }}" maxlength="120" required placeholder="es. Pacchetto sposa">
+                <label for="title">{{ __('Titolo') }}</label>
+                <input type="text" name="title" id="title" value="{{ old('title') }}" maxlength="120" required placeholder="{{ __('es. Pacchetto sposa') }}">
                 @error('title')<p class="error">{{ $message }}</p>@enderror
             </div>
             <div>
-                <label for="amount">Importo totale (€)</label>
+                <label for="amount">{{ __('Importo totale (€)') }}</label>
                 <input type="number" name="amount" id="amount" value="{{ old('amount') }}" step="0.01" min="0.5" max="99999" required>
                 @error('amount')<p class="error">{{ $message }}</p>@enderror
             </div>
             <div>
-                <label for="customer_name">Cliente (opzionale)</label>
+                <label for="customer_name">{{ __('Cliente (opzionale)') }}</label>
                 <input type="text" name="customer_name" id="customer_name" value="{{ old('customer_name') }}" maxlength="120">
             </div>
             <div>
-                <label for="description">Nota (opzionale)</label>
+                <label for="description">{{ __('Nota (opzionale)') }}</label>
                 <textarea name="description" id="description" rows="3" maxlength="2000">{{ old('description') }}</textarea>
             </div>
-            <button type="submit" class="btn">Crea link di pagamento</button>
+            <button type="submit" class="btn">{{ __('Crea link di pagamento') }}</button>
         </form>
     @endif
 
-    <h2 style="margin:0 0 4px;font-size:1.1rem">I tuoi preventivi</h2>
+    <h2 style="margin:0 0 4px;font-size:1.1rem">{{ __('I tuoi preventivi') }}</h2>
     @if ($quotes->isEmpty())
-        <p style="color:#666">Nessun preventivo ancora.</p>
+        <p style="color:#666">{{ __('Nessun preventivo ancora.') }}</p>
     @else
         @foreach ($quotes as $quote)
             @php $paid = $quote->isPaid(); @endphp
             <div class="q-row">
                 <div>
                     <strong>{{ $quote->title }}</strong>
-                    <span class="q-badge {{ $paid ? 'q-badge--paid' : 'q-badge--pending' }}">{{ $paid ? 'Pagato' : 'In attesa' }}</span>
+                    <span class="q-badge {{ $paid ? 'q-badge--paid' : 'q-badge--pending' }}">{{ $paid ? 'Pagato' : __('In attesa') }}</span>
                     <div style="color:#555;margin-top:4px">
                         {{ $quote->amountEuros() }} €
                         @if (! empty($quote->metadata['customer_name'])) · {{ $quote->metadata['customer_name'] }} @endif
-                        · creato il {{ $quote->created_at->timezone(config('app.timezone'))->format('d/m/Y') }}
-                        @if ($paid && $quote->paid_at) · pagato il {{ $quote->paid_at->timezone(config('app.timezone'))->format('d/m/Y H:i') }} @endif
+                        · {{ __('creato il :data', ['data' => $quote->created_at->timezone(config('app.timezone'))->format('d/m/Y')]) }}
+                        @if ($paid && $quote->paid_at) · {{ __('pagato il :data', ['data' => $quote->paid_at->timezone(config('app.timezone'))->format('d/m/Y H:i')]) }} @endif
                     </div>
                     @if ($quote->description)
                         <div style="color:#777;font-size:.88rem;margin-top:2px">{{ $quote->description }}</div>
@@ -87,10 +84,10 @@
                 <div class="q-actions">
                     @unless ($paid)
                         <button type="button" class="q-btn" onclick="navigator.clipboard.writeText('{{ $quote->payment_url }}');this.textContent='✓ Copiato!';setTimeout(()=>this.textContent='🔗 Copia link',1500)">🔗 Copia link</button>
-                        <form method="POST" action="{{ route('admin.quotes.destroy', [$tenant, $quote]) }}" onsubmit="return confirm('Annullare questo preventivo e disattivare il link?')" style="display:contents">
+                        <form method="POST" action="{{ route('admin.quotes.destroy', [$tenant, $quote]) }}" onsubmit="return confirm({{ \Illuminate\Support\Js::from(__('Annullare questo preventivo e disattivare il link?')) }})" style="display:contents">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="q-btn q-btn--danger">Annulla</button>
+                            <button type="submit" class="q-btn q-btn--danger">{{ __('Annulla') }}</button>
                         </form>
                     @endunless
                 </div>

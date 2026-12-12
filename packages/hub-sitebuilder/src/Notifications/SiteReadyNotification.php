@@ -20,10 +20,10 @@ class SiteReadyNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Il sito di '.$this->tenant->name.' è pronto da guardare')
-            ->greeting('Abbiamo fatto le modifiche!')
-            ->line('Max ha sistemato il tuo sito come hai chiesto. Guardalo: se ti piace lo metti online con un tocco, altrimenti ci scrivi di nuovo.')
-            ->action('Guarda il sito', route('admin.sitebuilder.show', $this->tenant))
+            ->subject(__('Il sito di :nome è pronto da guardare', ['nome' => $this->tenant->name]))
+            ->greeting(__('Abbiamo fatto le modifiche!'))
+            ->line(__('Max ha sistemato il tuo sito come hai chiesto. Guardalo: se ti piace lo metti online con un tocco, altrimenti ci scrivi di nuovo.'))
+            ->action(__('Guarda il sito'), route('admin.sitebuilder.show', $this->tenant))
             ->salutation('Hub Core');
     }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Richieste sito')
+@section('title', __('Richieste sito'))
 
 @section('content')
 <div class="card">

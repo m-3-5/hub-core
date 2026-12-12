@@ -7,6 +7,8 @@ use App\Models\Tenant;
 use App\Services\TenantBrandManager;
 use App\Support\AppHomeTiles;
 use App\Support\HubModules;
+use App\Support\Packages;
+use App\Support\PayPerUse;
 use App\Support\TenantOverview;
 use Illuminate\View\View;
 use M35\HubPayments\Models\PayableService;
@@ -61,11 +63,46 @@ class AppController extends Controller
         $siteUrl = $showSite ? ($website['url'] ?? route('admin.billing.show', $tenant)) : null;
         $launchEur = (int) config('services.hub_billing.launch_offer_price_eur', 1);
         $tiles = app(AppHomeTiles::class)->forTenant($tenant);
+        $credit = $this->credit($tenant);
 
         return view('app.home', compact(
+            'credit',
             'tenant', 'user', 'hubModules', 'recentPromos', 'archivedPromos', 'expiredCount', 'recentServices',
             'brandHasColor', 'brandHasLogo', 'newCustomerTicketsCount', 'overview',
             'showSite', 'hasSite', 'siteUrl', 'launchEur', 'tiles',
         ));
+    }
+
+    /**
+     * Riquadro «Il tuo credito» in alto nella home (report di test 12/12/2026: «credito invisibile»).
+     * null quando il credito non c'entra (credito spento, abbonati, staff, ospiti).
+     *
+     * @return array{cents:int, sub:string, low:bool}|null
+     */
+    private function credit(Tenant $tenant): ?array
+    {
+        if (! PayPerUse::enabled() || PayPerUse::exempt($tenant) || $tenant->isGuestPending()) {
+            return null;
+        }
+
+        $cents = PayPerUse::spendableCents($tenant);
+        $low = $cents < 100; // meno di una pubblicazione
+
+        if ($low) {
+            $sub = __('Ricarica per continuare a pubblicare');
+        } elseif ($plan = Packages::current($tenant)) {
+            $sub = __('Pacchetto :nome attivo · storico e ricarica', ['nome' => $plan['label'] ?? '']);
+        } elseif (PayPerUse::hasSite($tenant)) {
+            $parts = [__(':n promo', ['n' => PayPerUse::includedLeft($tenant, 'promo')])];
+            if ($tenant->type !== 'privato') {
+                $parts[] = __(':n prodotti', ['n' => PayPerUse::includedLeft($tenant, 'product')]);
+                $parts[] = __(':n servizi', ['n' => PayPerUse::includedLeft($tenant, 'service')]);
+            }
+            $sub = __('Ancora gratis col sito: :elenco', ['elenco' => implode(' · ', $parts)]);
+        } else {
+            $sub = __('Annunci gratis, il resto 1 € l\'uno · storico e ricarica');
+        }
+
+        return ['cents' => $cents, 'sub' => $sub, 'low' => $low];
     }
 }

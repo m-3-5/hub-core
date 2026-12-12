@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\Promo;
 use App\Models\Tenant;
+use App\Models\TenantFeedItem;
 use App\Services\ContentModerator;
 use App\Services\FacebookPages;
 use App\Services\FacebookSections;
 use App\Support\PayPerUse;
+use App\Support\TenantSiteSync;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
@@ -146,16 +148,101 @@ class FacebookSectionsTest extends TestCase
         Storage::disk('public')->assertExists($path);
     }
 
-    public function test_without_a_site_news_are_skipped_and_promo_still_wins(): void
+    public function test_without_a_site_news_go_to_the_external_site_feed_and_promo_still_wins(): void
     {
         $tenant = $this->tenant(false);
-        $this->fbPost('Aperti anche a Natale #novita');
-        $this->assertNull(app(FacebookPages::class)->handlePost($tenant, '555_1'));
+        $this->fbPost("Aperti anche a Natale\nVi aspettiamo #novita");
+        $item = app(FacebookPages::class)->handlePost($tenant, '555_1');
+
+        $this->assertInstanceOf(TenantFeedItem::class, $item);
+        $this->assertSame('news', $item->kind);
+        $this->assertSame(0, PayPerUse::pendingCents($tenant));
+
+        $this->getJson('/api/v1/pizzeria-rocco/news')->assertOk()
+            ->assertJsonPath('news.0.id', '555_1')
+            ->assertJsonPath('news.0.title', 'Aperti anche a Natale')
+            ->assertJsonPath('news.0.text', 'Vi aspettiamo')
+            ->assertJsonPath('news.0.url', 'https://www.facebook.com/555/posts/1')
+            ->assertJsonPath('meta.count', 1);
+
+        // Lo stesso post non si duplica.
+        app(FacebookPages::class)->handlePost($tenant, '555_1');
+        $this->assertSame(1, TenantFeedItem::count());
 
         Http::swap(new \Illuminate\Http\Client\Factory);
         $this->fbPost('Pizza + bibita 7 € #promo #prodotto');
         $this->assertInstanceOf(Promo::class, app(FacebookPages::class)->handlePost($tenant, '555_2'));
         $this->assertSame(0, PayableService::count());
+    }
+
+    public function test_without_a_site_lavori_go_to_the_works_api_with_their_photo(): void
+    {
+        $tenant = $this->tenant(false);
+        $this->fbPost("Impianto finito a Saronno\nDue giorni di lavoro #lavori");
+        $item = app(FacebookPages::class)->handlePost($tenant, '555_1');
+
+        $this->assertSame('work', $item->kind);
+        Storage::disk('public')->assertExists($item->image_path);
+
+        $this->getJson('/api/v1/pizzeria-rocco/works')->assertOk()
+            ->assertJsonPath('works.0.title', 'Impianto finito a Saronno')
+            ->assertJsonPath('works.0.image_url', Storage::disk('public')->url($item->image_path));
+    }
+
+    public function test_external_feed_keeps_only_the_latest_news_and_deletes_old_photos(): void
+    {
+        $tenant = $this->tenant(false);
+        foreach (range(1, FacebookSections::MAX_NEWS + 2) as $i) {
+            $tenant->feedItems()->create([
+                'kind' => 'news', 'source' => 'facebook', 'source_id' => 'old_'.$i, 'title' => 'N'.$i,
+                'image_path' => 'sites/pizzeria-rocco/news/'.$i.'.jpg', 'posted_at' => Carbon::parse('2026-01-01')->addDays($i),
+            ]);
+            Storage::disk('public')->put('sites/pizzeria-rocco/news/'.$i.'.jpg', 'x');
+        }
+
+        $this->fbPost('Nuova apertura #novita');
+        app(FacebookPages::class)->handlePost($tenant, '555_1');
+
+        $this->assertSame(FacebookSections::MAX_NEWS, $tenant->feedItems()->count());
+        Storage::disk('public')->assertMissing('sites/pizzeria-rocco/news/1.jpg');
+        Storage::disk('public')->assertMissing('sites/pizzeria-rocco/news/3.jpg');
+        Storage::disk('public')->assertExists('sites/pizzeria-rocco/news/4.jpg');
+    }
+
+    public function test_news_api_reads_the_ai_site_when_there_is_one(): void
+    {
+        $tenant = $this->tenant();
+        $this->fbPost("Serata degustazione\nIl 24 dicembre alle 21 #evento");
+        app(FacebookPages::class)->handlePost($tenant, '555_1');
+
+        $this->assertSame(0, TenantFeedItem::count());
+        $this->getJson('/api/v1/pizzeria-rocco/news')->assertOk()
+            ->assertJsonPath('news.0.type', 'event')
+            ->assertJsonPath('news.0.title', 'Serata degustazione');
+        $this->getJson('/api/v1/pizzeria-rocco/works')->assertOk()->assertJsonPath('meta.count', 2);
+    }
+
+    public function test_the_tenant_site_is_told_when_news_change_and_the_old_beauty_address_is_not(): void
+    {
+        config([
+            'services.hub.webhook_url' => 'https://old.beauty.example/wp-json/sync',
+            'services.hub.webhook_secret' => 'global-secret',
+            'services.hub.global_webhook_tenants' => ['beauty-of-image'],
+        ]);
+        $tenant = $this->tenant(false);
+        $tenant->forceFill(['settings' => array_merge($tenant->settings, ['auto_site_sync' => true])])->save();
+        TenantSiteSync::update($tenant, ['url' => 'https://www.pizzeria.example/api/hub-sync.php', 'secret' => 'own-secret']);
+
+        $this->fbPost('Nuova apertura #novita');
+        app(FacebookPages::class)->handlePost($tenant->fresh(), '555_1');
+
+        $sent = collect(Http::recorded())->map(fn ($pair) => $pair[0])
+            ->filter(fn ($request) => $request->hasHeader('X-Hub-Event'));
+        $this->assertSame(['https://www.pizzeria.example/api/hub-sync.php'], $sent->map->url()->values()->all());
+        $request = $sent->first();
+        $this->assertSame('news.sync', $request->header('X-Hub-Event')[0]);
+        $this->assertSame('sha256='.hash_hmac('sha256', $request->body(), 'own-secret'), $request->header('X-Hub-Signature')[0]);
+        $this->assertStringContainsString('/api/v1/pizzeria-rocco/news', $request['news_index_url']);
     }
 
     public function test_the_public_guide_explains_every_hashtag(): void

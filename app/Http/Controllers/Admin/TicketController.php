@@ -30,7 +30,7 @@ class TicketController extends Controller
         }
 
         if ($message === '') {
-            return back()->withErrors(['message' => 'Scrivi qualche parola prima di inviare.']);
+            return back()->withErrors(['message' => __('Scrivi qualche parola prima di inviare.')]);
         }
 
         $ticket = $tenant->tickets()->create([
@@ -47,7 +47,7 @@ class TicketController extends Controller
             new NewTicketNotification($ticket),
         );
 
-        return back()->with('success', 'Messaggio inviato a Max — ti rispondiamo entro 24 ore.');
+        return back()->with('success', __('Messaggio inviato a Max — ti rispondiamo entro 24 ore.'));
     }
 
     public function index(): View
@@ -73,6 +73,6 @@ class TicketController extends Controller
             'answered_at' => now(),
         ]);
 
-        return back()->with('success', 'Risposta inviata.');
+        return back()->with('success', __('Risposta inviata.'));
     }
 }

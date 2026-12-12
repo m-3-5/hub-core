@@ -1,6 +1,6 @@
 # Funzioni di inm35.it: promemoria per chi lavora sul codice (persone e IA)
 
-Aggiornato il 28/11/2026. Leggilo **prima** di cambiare una funzione per i clienti. Per il contesto generale (tenant, deploy, decisioni) leggi `docs/CONTESTO-PROGETTO.md`. Per lo stato del progetto leggi `docs/STATO-PROGETTO.md`.
+Aggiornato l'11/12/2026. Leggilo **prima** di cambiare una funzione per i clienti. Per il contesto generale (tenant, deploy, decisioni) leggi `docs/CONTESTO-PROGETTO.md`. Per lo stato del progetto leggi `docs/STATO-PROGETTO.md`.
 
 ## Regola d'oro: le guide pubbliche seguono il codice
 
@@ -30,12 +30,12 @@ Sono richieste di Max, salvate in memoria.
 | Promo | «Crea promo» | `PromoController`, `Admin/WizardController` (route `admin.wizard.show`, kind `promo`) | Foto (l'IA propone i testi) o grafica disegnata dall'IA. Pagina pubblica `/p/{tenant}/{slug}`. Video e pacchetto immagini |
 | Prodotti | «Prodotti» | `packages/hub-payments`, wizard kind `product` | Prezzo obbligatorio, etichetta «In promo» fino a una data, «Mostralo sul tuo sito» |
 | Servizi | «Servizi» | `packages/hub-payments`, wizard kind `service` | Come i prodotti, più la durata |
-| Magazzino digitale | «Magazzino» (`/magazzino/{tenant}`), guida `/magazzino-guida` | `MagazzinoController`, `PrenotazioneController`, `AiutoMagazzino` | Scorte, codice a barre, import da file. «Si trova nella ricerca» (campo `trovabile`): lo trova la ricerca nel paese su piramide35.com, che prenota. Nella home, nel menu («Magazzino») e nel piede |
+| Magazzino digitale | «Magazzino» (`/magazzino/{tenant}`), guida `/magazzino-guida` | `MagazzinoController`, `PrenotazioneController`, `AiutoMagazzino` | Scorte, codice a barre, import da file. «Si trova nella ricerca» (campo `trovabile`): lo trova la ricerca nel paese su piramide35.com, che prenota. Nella home, nel menu («Magazzino») e nel piede. **Prezzi (Max 12/12/2026, `App\Support\Magazzino`, voci `mag_attiva`, `mag_piu`, `mag_vetrina` a `magazzino_cents` = 1 €):** si accende con 1 € una volta (tasto «Accendi a 1 €», oppure da solo al primo prodotto o file caricato, anche dalla scheda): fino a 300 prodotti; «＋ 500 prodotti» 1 € una volta (il tasto compare oltre l'80%); vetrina pubblica `/vetrina/{tenant}` 1 € una volta (o la accende Max). Modifiche, carico/scarico, Excel/CSV e prenotazioni gratis. Pacchetti Premium e Business (chiavi `magazzino` e `vetrina` dei piani) e vecchio livello Premium: 5.000 prodotti e vetrina inclusi. Chi aveva prodotti prima del 13/12/2026 (`VECCHI_FINO_AL`) resta acceso gratis con 500. Credito spento o staff: acceso con 500, come prima. La vetrina del magazzino non è la vetrina del sito (Prodotti e Servizi) |
 | Preventivi | «Preventivi» | `hub-payments` QuoteController | Importo libero con link di pagamento |
 | Sito con l'IA | «Sito web», `/crea-sito` | `packages/hub-sitebuilder` (SiteBuilderController, SiteContent, show.blade.php) | Vedi la sezione sotto |
 | Annunci | «Annunci» (attività); `/annunci/nuovo` (privati) | `ClassifiedAdController`, `PrivateAdController`, `ClassifiedReviewController` | Gratis. I privati confermano con un link via email; li controlla Max; durano 3 mesi, avviso 7 giorni prima con «Rinnova» |
 | Facebook | «Facebook» | `FacebookController`, `Services/FacebookPages.php`, `Services/FacebookSections.php` | Vedi la sezione sotto |
-| Pagamenti protetti | «Pagamenti protetti» | `hub-payments`, Stripe Connect | Paga Hub Core; il venditore riceve dopo la conferma o dopo 7 giorni |
+| Pagamenti protetti | «Pagamenti protetti» | `hub-payments`, Stripe Connect | Paga Hub Core (carta o Klarna, se attivo sul conto Stripe di M 3.5); il venditore riceve dopo la conferma o dopo 7 giorni, meno Stripe e la **trattenuta Hub Core 3% + 0,30 €** (Max 08/12/2026, `hub-payments.protected.commission_*`). Vale per chi ha accettato le condizioni `SellerTerms::VERSION` 2026-12-08; chi aveva accettato la versione 2026-10-15 (`STILL_VALID`) vende come prima a 0 finché non accetta la nuova. Una commissione messa a mano in `/admin/commissioni` vale al posto di questa. La vendita diretta sul conto Stripe del cliente non ha trattenuta |
 | Messaggi clienti | «Messaggi» | `customerTickets` (da promo e annunci) | Arrivano anche per email |
 | «Scrivi a Max» | ticket verso Max | `Admin/TicketController` | Solo dal cliente a Max: la risposta resta salvata ma **non** parte un'email |
 
@@ -61,6 +61,11 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 - sito, ogni lingua del sito, ogni opzione del sito: 1 €;
 - chi ha il sito ha 3 promo, 3 prodotti e 3 servizi inclusi (`included_with_site`);
 - si paga una volta per ogni oggetto: modificare non costa.
+
+**Il credito si vede sempre (report di test 12/12/2026):**
+- in alto nella **home dell'app** il riquadro «Il tuo credito: X €» (`AppController::credit`), con quante promo, prodotti e servizi restano gratis col sito, oppure «Ricarica per continuare a pubblicare» sotto 1 €; porta a «Pagamenti»;
+- nel **riepilogo della creazione guidata** (promo, prodotti, servizi) il costo prima di pubblicare (`App\Support\PublishCost`): «Gratis: incluso col sito (ne hai ancora N)», «Costa 1 €, dal tuo credito · dopo: X €» oppure «Credito finito» con il tasto per ricaricare;
+- niente riquadri per abbonati, staff, ospiti o con il credito spento.
 
 **Ordine in `charge()`:**
 1. credito **spendibile** (`spendableCents`);
@@ -96,6 +101,8 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 | SEO, «Fatti trovare dall'IA», «Indicizza» | — | inclusi | inclusi |
 | Lingue del sito | — | 2 | tutte |
 | «Lo facciamo noi» e assistenza prioritaria | — | — | sì |
+| Magazzino: prodotti caricabili | 300 (+500 a 1 €) | 5.000 | 5.000 |
+| Vetrina pubblica del magazzino (`/vetrina/{tenant}`) | 1 € una volta | inclusa | inclusa |
 
 - **Pagamento:** solo con soldi ricaricati (`PayPerUse::rechargedCents`, `Packages::buy`), mai col regalo o coi buoni dei giochi, per 1, 3, 6 o 12 mesi, con sconto del 0, 10, 15 o 20% (prezzo arrotondato ai 10 centesimi).
 - **Tetto mensile:** il «mese» dura 30 giorni dall'acquisto (`periodStart`). Oltre il tetto si paga `over_cents` (0,50 €).
@@ -143,8 +150,20 @@ Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 | #lavori, #galleria | galleria del sito | gratis |
 
 - Le novità e i lavori stanno in `answers.news` / `answers.facebook_works` del sito; se ne tengono al massimo 12.
+- **Clienti con un sito esterno** (senza sito IA, es. D-Technology; Max 11/12/2026): novità, eventi, blog e lavori vanno nella tabella `tenant_feed_items` (12 novità + 12 lavori, le foto vecchie si cancellano). Ogni sito li legge da `GET /api/v1/{tenant}/news` e `GET /api/v1/{tenant}/works` (pubbliche come le promo; con il sito IA leggono `answers.news` e `answers.media.photos`). Quando cambiano, l'hub manda l'avviso `news.sync` **solo** all'indirizzo del tenant (`hub:site-sync`).
 - **Va online da solo** se `PayPerUse::canPay` e se il controllo dei contenuti passa. Altrimenti resta «da completare» nel pannello.
 - **Beauty of Image** ha un sistema suo in beauty-app: la guida vale per tutti gli altri clienti.
+
+## Siti esterni collegati all'hub (Beauty, D-Technology, i prossimi)
+
+Il sito del cliente resta suo; i contenuti (promo, servizi, prodotti, novità, lavori) stanno nel tenant su inm35.it.
+
+- **Lettura (pubblica):** `/api/v1/{tenant}/promos`, `/services`, `/products`, `/news`, `/works`. Il sito tiene una copia per 15 minuti.
+- **Avvisi al sito:** `php artisan hub:site-sync {tenant} https://sito/… --generate-secret --auto --test`. Eventi `promo.published`, `promos.sync`, `service.published`, `services.sync`, `news.sync`, `site.ping`, firmati `X-Hub-Signature: sha256=HMAC(corpo, segreto del tenant)`.
+- **Ogni cliente ha i suoi segreti.** Gli avvisi a un indirizzo di tenant si firmano col suo segreto; senza segreto proprio non parte niente (tranne i tenant di Beauty, che usano ancora `HUB_WEBHOOK_SECRET`).
+- **Vecchi indirizzi globali del `.env`** (`HUB_WEBHOOK_URL`, `HUB_SERVICES_WEBHOOK_URL`): sono del sito di Beauty e ricevono solo gli avvisi dei tenant in `HUB_WEBHOOK_TENANTS` (di base `beauty-of-image`). Prima arrivavano gli avvisi di tutti i clienti.
+- **Chiave del ponte** (chiamate firmate: cassa, preventivi, staff, bozze promo; ingresso dei titolari `/auth/wp-bridge`): `php artisan hub:bridge-secret {tenant} --generate` (`App\Support\TenantBridge`, cifrata in `tenants.settings.bridge`). Con la chiave propria vale solo quella; dal ponte di un tenant con chiave propria non entra mai un super admin. Senza chiave propria vale `HUB_BRIDGE_SECRET` (Beauty).
+- Le chiavi si mostrano una volta sola nel terminale del server: non vanno in chat, email o GitHub.
 
 ## Sito con l'IA (`packages/hub-sitebuilder`)
 
@@ -176,11 +195,72 @@ Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 - le novità di Facebook hanno la loro sezione;
 - og:image e favicon vengono dal sito, mai da Hub Core.
 
+**Percorso veloce dal QR dei manifesti (Max 07/12/2026)** — `QuickSiteController`, viste `resources/views/quick-site/`, test `QuickSiteTest`:
+- Si attiva solo con `/crea-sito?ref=` che comincia con `locandina-`, `volantino-`, `facebook-`, `instagram-`, `google-` o `campagna-` (`QuickSiteController::isPosterRef`), es. `?ref=facebook-gennaio`. In 3 lingue (it/en/fr, tasti IT · EN · FR in alto, oppure `&lingua=en` nel link della campagna); l'email del codice parte nella lingua della pagina. Gli altri `ref` (es. `piramide35`) vanno alla registrazione a passi come prima. Chi è già registrato con un'attività va dritto al suo sito.
+- **1 · Le domande, una per schermata (dal 08/12, versione completa chiesta da Max)**: nome → cosa fai + paese → telefono + indirizzo → giorni e orari (per «Aperto ora») → **logo obbligatorio** (anche foto dell'insegna o del biglietto da visita) + foto facoltative → P.IVA, Facebook, Instagram. Le facoltative hanno il tasto «Salta». Foto rimpicciolite sul telefono prima dell'invio. Un solo `POST /sito-veloce` (multipart): l'IA scrive i testi (`SiteCopyWriter`), `SiteContent::storeMedia/info` salva logo, foto, orari, social e P.IVA, `SiteGuard` controlla testi e immagini nuove (se non risponde non si va avanti, i file nuovi si cancellano), il sito prende **il colore del logo** (`SiteContent::logoColor` → `primary_color`), figura pronta (`SiteArtLibrary`) con **il logo sopra** (`.hero-logo` in `public/show`), salvato come anteprima `draft`. Prima scrive l'IA, poi nasce l'ospite: se l'IA non risponde non resta niente nel database (il logo va scelto di nuovo: si riapre quel passo). «Riscrivi» tiene logo, foto e dati già dati.
+- **Sito in regola (tutti i siti IA)**: in fondo P.IVA, «Privacy» e «Cookie» portano a `/site/{slug}/privacy` (`SiteController::privacy`, vista `public/privacy`): titolare = l'attività (nome, indirizzo, P.IVA, telefono), M 3.5 S.R.L. come chi ospita, solo cookie tecnici, mappa/social solo se li tocchi. Avviso cookie piccolo una volta sola (non dentro l'anteprima dell'app).
+- L'ospite è un'attività `azienda` con utente `@guest.hub-core.local` e `settings.quick_site` (descrizione e paese). **Comune e `cosa_facciamo` si scrivono nell'attività solo dopo la registrazione**, così gli ospiti non finiscono nella ricerca del comune.
+- **2 · Anteprima** `/sito-veloce/anteprima`: il sito vero in un iframe, tasto fisso «Pubblicalo gratis: registrati» con sotto «costa 1 €, lo paghi con i 15 € in regalo».
+- **3 · Registrazione**: «Continua con Google» (passa da `GoogleLoginController::claimGuest` → `GuestClaimController::afterClaim`, che vede `guest_claim.site`) oppure email + **codice di 6 cifre** (`QuickSiteCodeNotification`, 30 minuti, 5 tentativi, nessuna password). Se l'email ha già un account, l'attività passa a quell'account.
+- **4 · Online**: `QuickSiteController::publish` scala 1 € (`PayPerUse::charge`, il regalo di 15 € arriva qui). Se il titolare ha già avuto il regalo con un'altra attività: pagina del credito e il sito va online da solo dopo la ricarica. Parte l'email con il link segreto per modificarlo. Pagina `/sito-veloce/fatto`: link, Apri, Condividi su WhatsApp, Copia, credito rimasto, WhatsApp assistenza 348 756 4418.
+- Il `ref` resta in `tenants.settings.source`: si contano gli arrivi per manifesto.
+
+### «Completa il tuo sito» (dal 08/12/2026, chiesto da Max)
+
+Dopo la pubblicazione: niente domande in più prima, tutto si aggiunge dopo. Lista di tasti grandi con ✓ quando la cosa è fatta (`SiteCompletion::items`, vista `hub-sitebuilder::complete._list`) in tre posti: pagina `/sito-veloce/fatto`, scheda del sito nell'app (riepilogo di `admin.sitebuilder.show`) e pagina del link segreto per email (`/sito/modifica/{token}`). Pagina propria nell'app: `/admin/tenants/{tenant}/sito/completa`. Codice: `SiteCompleteController`, viste `packages/hub-sitebuilder/resources/views/complete/`.
+
+| Tasto | Cosa fa | ✓ quando | Costo |
+|---|---|---|---|
+| 📷 Foto e logo | aggiunge o toglie foto (max 6), cambia il logo; logo nuovo → colori del sito e figura in alto rifatti | c'è almeno una foto | gratis |
+| 🕒 Orari e indirizzo | solo orari, note sugli orari e indirizzo | orari e indirizzo ci sono | gratis |
+| 🏷️ Marchi che tratti | nomi + logo facoltativo per marchio (max 12 loghi, `answers.brand_logos` chiave = nome in minuscolo); sul sito i loghi al posto delle etichette | almeno un marchio | gratis |
+| 🛒 Prodotti e servizi | scelta Prodotto / Servizio → creazione guidata (`admin.wizard.show`); spiega i due modi di farsi pagare e porta a «Come vuoi ricevere i soldi?» (`admin.payout.setup`) | almeno uno sul sito | prezzo vero di `PayPerUse::priceCents` («Incluso col sito (ne restano 3)» o «1 € quando lo pubblichi») |
+| 🎁 Promo | creazione guidata delle promo | una promo attiva | come sopra |
+| ✋ Chiedi a Max | ticket `site-changes` (`SiteReviewController::sendToMax`); il sito online resta online | — | gratis |
+
+- Foto, orari e marchi **non** ripassano dall'IA che scrive i testi: si salvano solo quei dati (`answers.media`, `answers.info`, `answers.brands`/`brand_logos`, `tenants.address`). `SiteGuard` controlla solo le cose nuove (foto e loghi nuovi, nomi di marchi nuovi, indirizzo o note cambiati); i rifiuti contano per il blocco dei 3 in 24 ore. Se il controllo non risponde non si salva.
+- Dal link segreto: foto, orari, marchi e Chiedi a Max; prodotti e promo portano all'app (si pagano col credito, serve entrare).
+- **Orari giorno per giorno**: spunta «Stesso orario tutti i giorni» (accesa all'inizio) in tutti e tre i moduli (percorso dal QR, creazione guidata, Completa), partial `hub-sitebuilder::partials.hours`. Tolta la spunta: una riga per giorno (`same_hours=0`, `week[1..7][open|open1|close1|open2|close2]`). Se i giorni aperti hanno tutti gli stessi orari si salva la forma semplice `{days, ranges}`, altrimenti c'è anche `week` (`SiteContent::schedule/weekly/scheduleText`); «Aperto ora», dati per Google e riassunto leggono tutte e due le forme.
+
 ## Aiuto ai clienti
 
 - Max risponde con l'aiuto dell'IA. Nelle guide si scrive: «ti rispondiamo noi, con l'aiuto della nostra intelligenza artificiale».
 - La chat pubblica è `partials/max-public-chat` (home e guide). La guida IA *dentro* l'app non c'è ancora.
 - Non esiste un ticket aperto da Max verso il cliente: per scrivere per primo si usa l'email.
+
+## Chat tra chi compra e chi vende (08/12/2026)
+
+Per **tutte** le vendite (annunci, promo, prodotti, servizi; privati e attività, pagamento protetto o diretto). Serve a Max per capire chi truffa.
+
+- **Contatti liberi:** telefono, WhatsApp ed email restano visibili. La chat è *consigliata*, non obbligatoria.
+- **Dove nasce:** il modulo contatti di annunci e promo e il tasto «💬 Scrivi in chat (consigliato)» di prodotti e servizi (`/chat/nuova/{tenant}?servizio=|annuncio=|promo=`). Tutto passa da `App\Support\BuyerChat::start()`.
+- **Dati:** ogni `CustomerTicket` («Messaggi clienti») è una chat; i messaggi sono in `customer_ticket_messages` (sender: cliente, venditore, max).
+- **Cliente:** entra con il link segreto `/chat/{chat_token}` che riceve per email, senza password. Senza email non c'è chat: il venditore lo chiama.
+- **Venditore:** risponde da «Messaggi» → «💬 Rispondi in chat» (`admin.customer-tickets.show`).
+- **«🚩 Segnala un problema»:** c'è per tutti e due e manda un'email a Max (super admin, oppure `LEADS_MONITOR_EMAIL`).
+- **Avvisi automatici:** `App\Support\ScamCheck` cerca pagare fuori, ricariche e cripto, codici OTP/SMS, dati della carta o dei documenti, anticipi al corriere e link strani. Il messaggio parte lo stesso; chi lo riceve vede un riquadro giallo. La chat diventa «sospetta» e Max riceve un'email, senza il testo dei messaggi.
+- **Max:** vede in `/admin/segnalazioni` solo le chat segnalate o sospette. Ogni apertura resta scritta in `customer_ticket_accesses`, anche quando entra dal pannello dell'attività. Da lì può scrivere a tutti e due (firma «M 3.5 (Max)») e chiudere la segnalazione.
+- **Privacy:** `/privacy#chat` (scopo antifrode, legittimo interesse art. 6.1.f, 12 mesi) e la privacy dei siti IA (`#chat`). `hub:pulisci-chat` cancella ogni notte le chat ferme da 12 mesi, tranne le segnalazioni aperte.
+- **«🚫 Blocca questa chat»** (09/12/2026, per Google Play): c'è per tutti e due (`chat.block`, `admin.customer-tickets.block`, `BuyerChat::toggleBlock`). Dopo il blocco nessuno dei due può scrivere (solo Max); sblocca solo chi ha bloccato. Colonne `blocked_at`, `blocked_by` in `customer_tickets`.
+- **«🚩 Segnala» su annunci, promo e siti** (09/12/2026, per Google Play): link in fondo all'annuncio, alla promo (anche stile agenzia) e nel footer dei siti IA → `/segnala?tipo=annuncio|promo|sito&id=…` (`ContentReportController`). Chiunque può segnalare, anche senza account: motivo (truffa, falso, offensivo, vietato, altro), testo ed email facoltativi. Salvata in `content_reports`, email a Max (`ContentReportNotification`), elenco in cima a `/admin/segnalazioni` con «Apri» e «Chiudi». Il contenuto lo toglie Max a mano. `hub:pulisci-chat` cancella le segnalazioni chiuse da 12 mesi. Privacy: `/privacy#segnalazioni`.
+- **Attenzione:** le email del *primo* contatto di promo e annunci vanno ancora in copia nascosta a `LEADS_MONITOR_EMAIL` (com'era prima). I messaggi seguenti della chat no. Max ha deciso di lasciarla (08/12/2026).
+- **Prenotazioni del magazzino:** hanno ancora la loro chat (`prenotazione_messaggi`), senza avvisi automatici.
+
+## Spegni il sito ed Elimina account (08/12/2026, chiesto da Max)
+
+Pagina **Profilo → «⚙️ Account»** (`admin.account.show`, `App\Http\Controllers\Admin\AccountController`). Tasti grandi, una conferma per ogni azione.
+
+- **«Spegni il sito»:** usa il tasto che c'era già (`admin.sitebuilder.visibility`, `answers.offline_at`). Il sito non si vede, resta salvato e si riaccende quando si vuole.
+- **«Elimina account»** (`App\Support\AccountClosure`): serve la spunta «Ho capito».
+  - Subito: sito offline, promo e annunci in bozza, prodotti e servizi archiviati. Cosa era online resta scritto in `tenants.closing_snapshot`. L'abbonamento Stripe si ferma alla fine del periodo pagato. Email al titolare con la data.
+  - Per 30 giorni (`tenants.delete_after`) si può annullare dalla stessa pagina: torna online solo quello che era online prima.
+  - Dopo 30 giorni, `hub:chiudi-account` (ogni notte alle 04:30) cancella attività, sito, foto (`sites/`, `promos/`, `ads/`, `brand/`, `magazzino/`), chat e utenti che non hanno altre attività. Ultima email al titolare.
+  - Restano solo i dati di fatture e ricevute in `closed_accounts` per 10 anni (vendite pagate, addebiti, ricariche, numeri Stripe), poi si cancellano anche quelli.
+  - Una chat segnalata o sospetta ancora aperta fa aspettare l'eliminazione finché Max non la chiude.
+- **Blocchi:** non si può eliminare con un pagamento protetto in corso (`held`/`frozen`), credito negativo, addebiti o pubblicazioni ancora da pagare.
+- **Mentre è in eliminazione** il tasto «Riaccendi il sito» è bloccato.
+- **Privacy:** `/privacy#eliminazione` e il punto 4 (per quanto tempo).
+- **Super admin:** resta `admin.tenants.destroy`, che cancella subito (senza i 30 giorni).
 
 ## Da fare dopo (idee di Max)
 

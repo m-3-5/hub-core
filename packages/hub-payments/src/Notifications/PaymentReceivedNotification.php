@@ -29,37 +29,34 @@ class PaymentReceivedNotification extends Notification
 
         $mail = (new MailMessage)
             ->from(config('mail.from.address'), 'Hub Core - '.$this->tenant->name)
-            ->subject(($isQuote ? 'Preventivo pagato' : 'Nuovo ordine pagato').' — '.$total)
-            ->greeting($isQuote ? 'Un preventivo è stato pagato!' : 'Hai ricevuto un pagamento!')
-            ->line('**Importo:** '.$total);
+            ->subject(($isQuote ? __('Preventivo pagato — :n', ['n' => $total]) : __('Nuovo ordine pagato — :n', ['n' => $total])))
+            ->greeting($isQuote ? __('Un preventivo è stato pagato!') : __('Hai ricevuto un pagamento!'))
+            ->line(__('**Importo:** :n', ['n' => $total]));
 
-        $mail->line('**'.($isQuote ? 'Preventivo' : 'Articoli').':**');
-
+        $mail->line($isQuote ? __('**Preventivo:**') : __('**Articoli:**'));
         foreach ($order->items as $item) {
             $quantity = (int) ($item['quantity'] ?? 1);
-            $line = ($quantity > 1 ? $quantity.' × ' : '').($item['title'] ?? 'Voce');
+            $line = ($quantity > 1 ? $quantity.' × ' : '').($item['title'] ?? __('Voce'));
             $unit = $this->money((int) ($item['unit_amount_cents'] ?? 0), $order->currency);
-
-            $mail->line('• '.$line.' — '.$unit.($quantity > 1 ? ' cad.' : ''));
+            $mail->line('• '.$line.' — '.$unit.($quantity > 1 ? ' '.__('cad.') : ''));
         }
 
-        $mail->line('**Dati del cliente:**');
-        $mail->line('Nome: '.($order->customer_name ?: 'non indicato'));
-        $mail->line('Email: '.($order->customer_email ?: 'non indicata'));
-        $mail->line('Telefono: '.($order->customer_phone ?: 'non indicato'));
-
-        $mail->line('Canale: '.($order->channel === 'hub' ? 'inm35.it' : 'sito '.($this->tenant->name)).' · Pagato il '.$order->paid_at?->timezone(config('app.timezone'))->format('d/m/Y H:i'))
+        $mail->line(__('**Dati del cliente:**'));
+        $mail->line(__('Nome: :n', ['n' => $order->customer_name ?: __('non indicato')]));
+        $mail->line(__('Email: :n', ['n' => $order->customer_email ?: __('non indicata')]));
+        $mail->line(__('Telefono: :n', ['n' => $order->customer_phone ?: __('non indicato')]));
+        $mail->line(__('Canale: :canale · Pagato il :data', ['canale' => $order->channel === 'hub' ? 'inm35.it' : __('sito :nome', ['nome' => $this->tenant->name]), 'data' => $order->paid_at?->timezone(config('app.timezone'))->format('d/m/Y H:i')]))
             ->line($order->isProtected()
-                ? '🛡️ **Pagamento protetto:** i soldi sono custoditi da Hub Core e ti vengono girati quando il cliente conferma di aver ricevuto, '
-                    .'oppure il '.($order->release_at?->timezone(config('app.timezone'))->locale('it')->translatedFormat('d F Y') ?? 'dopo la scadenza').' se non ci sono segnalazioni. '
-                    .'Riceverai l\'importo meno la commissione di Stripe (circa '.$this->money(\M35\HubPayments\Support\StripeFees::estimateCents($order->amount_cents), $order->currency).'). Contatta il cliente per ritiro o prenotazione e consegna con puntualità.'
-                : 'Il pagamento è già sul tuo conto Stripe. Contatta il cliente per ritiro o prenotazione.')
+                ? __('🛡️ **Pagamento protetto:** i soldi sono custoditi da Hub Core e ti vengono girati quando il cliente conferma di aver ricevuto, oppure il :data se non ci sono segnalazioni. Riceverai l\'importo meno la commissione di Stripe (circa :n). Contatta il cliente per ritiro o prenotazione e consegna con puntualità.', [
+                    'data' => $order->release_at?->timezone(config('app.timezone'))->locale(app()->getLocale())->translatedFormat('d F Y') ?? __('dopo la scadenza'),
+                    'n' => $this->money(\M35\HubPayments\Support\StripeFees::estimateCents($order->amount_cents), $order->currency),
+                ])
+                : __('Il pagamento è già sul tuo conto Stripe. Contatta il cliente per ritiro o prenotazione.'))
             ->salutation('Hub Core');
 
         if ($order->customer_email) {
             $mail->replyTo($order->customer_email, $order->customer_name ?: null);
         }
-
         if ($monitor = config('mail.leads_monitor_email')) {
             $mail->bcc($monitor);
         }
