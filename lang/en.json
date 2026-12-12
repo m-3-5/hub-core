@@ -1723,7 +1723,6 @@
     "Prova prima in <strong>modalità test</strong> di Stripe: puoi fare pagamenti finti senza rischi.": "Try Stripe's <strong>test mode</strong> first: you can make fake payments with no risk.",
     "Prova: 1 giorno": "Trial: 1 day",
     "Prova: :n giorni": "Trial: :n days",
-    "Provala gratis, senza carta": "Try it free, no card",
     "Provalo gratis": "Try it free",
     "Provalo ora": "Try it now",
     "Pubblica": "Publish",
@@ -3112,5 +3111,15 @@
     "Fatto: ora potete caricare fino a :n prodotti.": "Done: you can now upload up to :n products.",
     "Vetrina accesa: ora scegliete i prodotti «in vetrina».": "Showcase on: now choose the products “in showcase”.",
     "Credito finito: ricaricate da 5 € e poi tornate al magazzino.": "Out of credit: top up from €5 and come back to your stock.",
-    "Per caricare i prodotti serve 1 € di credito: scrivi a Max e te lo sistemiamo.": "Uploading products needs €1 of credit: write to Max and we'll sort it out."
+    "Per caricare i prodotti serve 1 € di credito: scrivi a Max e te lo sistemiamo.": "Uploading products needs €1 of credit: write to Max and we'll sort it out.",
+    "Ti regaliamo :credito di credito": "We give you :credito of credit",
+    "Il sito costa 1 €, pagato dai :credito in regalo · niente carta · niente abbonamento": "The site costs €1, paid from your :credito gift · no card · no subscription",
+    "Sito a 1 €, pagato dai 15 € in regalo": "Website for €1, paid from your €15 gift",
+    "Vetrina del magazzino": "Stock showcase",
+    "una volta sola · fino a 300 prodotti, trovati nella ricerca del paese": "one time only · up to 300 products, found in the town search",
+    "una volta sola · i prodotti con prezzo e foto, anche su Google": "one time only · products with price and photo, also on Google",
+    "Paese (per cercare nei negozi)": "Town (to search in shops)",
+    "Cerchi un prodotto in un negozio? Scrivi anche il paese: cerchiamo nei magazzini delle attività di quel paese.": "Looking for a product in a shop? Add the town too: we search the stock of businesses in that town.",
+    "Nei negozi di :paese": "In the shops of :paese",
+    "Ha": "Has"
 }

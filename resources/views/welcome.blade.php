@@ -158,7 +158,7 @@
 <section class="wl-hero">
     <div class="wl-hero__in">
         <div>
-            <span class="wl-chip"><i>@include('layouts.partials.icon', ['name' => 'check', 'size' => 13])</i> {{ __('Provala gratis, senza carta') }}</span>
+            <span class="wl-chip"><i>@include('layouts.partials.icon', ['name' => 'check', 'size' => 13])</i> {{ __('Sito a 1 €, pagato dai 15 € in regalo') }}</span>
             <h1>{!! __('Tutto per la tua attività, <em>in un\'unica app</em>') !!}</h1>
             <p class="lead">{!! __('Promo, servizi, negozio, magazzino digitale, annunci e sito web. Per <strong>aziende</strong>, <strong>privati</strong> ed <strong>enti</strong> — semplice come le app del telefono.') !!}</p>
             @error('registration')<p class="wl-err">{{ $message }}</p>@enderror
@@ -291,6 +291,8 @@
         <div class="wl-plan"><b>{{ __('Annunci') }}</b><strong>{{ __('Gratis') }}</strong> <small>{{ __('per tutti') }}</small></div>
         <div class="wl-plan wl-plan--hot"><b>{{ __('Promo, prodotti, servizi') }}</b><strong>1 €</strong> <small>{{ __('l\'uno · meno se pubblichi di più') }}</small></div>
         <div class="wl-plan"><b>{{ __('Sito web') }}</b><strong>1 €</strong> <small>{{ __('con :n promo, prodotti e servizi inclusi', ['n' => (int) config('services.hub_billing.pay_per_use.included_with_site', 3)]) }}</small></div>
+        <div class="wl-plan"><b>{{ __('Magazzino digitale') }}</b><strong>1 €</strong> <small>{{ __('una volta sola · fino a 300 prodotti, trovati nella ricerca del paese') }}</small></div>
+        <div class="wl-plan"><b>{{ __('Vetrina del magazzino') }}</b><strong>1 €</strong> <small>{{ __('una volta sola · i prodotti con prezzo e foto, anche su Google') }}</small></div>
     </div>
 </section>
 

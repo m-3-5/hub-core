@@ -17,6 +17,11 @@
         header .wrap { padding: 0; }
         header a { color: #fff; font-weight: 700; text-decoration: none; }
         form { display: flex; gap: 8px; margin-top: 12px; }
+        input.paese { flex: 0 0 120px; min-width: 0; min-height: 48px; border: 0; border-radius: 14px; padding: 0 12px; font: inherit; font-size: 1rem; }
+        @media (max-width: 520px) { form { flex-wrap: wrap; } input[type=search] { flex: 1 1 100%; } input.paese { flex: 1; } }
+        .neg { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+        .neg small { display: block; color: var(--muted); font-size: .8rem; } .neg b a { color: inherit; } .neg .t { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .neg .t a { background: var(--bg); border-radius: 10px; padding: 6px 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .85rem; }
         input[type=search] { flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 1rem; }
         button { min-height: 48px; border: 0; border-radius: 14px; padding: 0 18px; background: #17171f; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
         h2 { font-size: 1.05rem; margin: 22px 0 8px; }
@@ -38,6 +43,7 @@
         <a href="{{ route('welcome') }}">{{ __('← Hub Core') }}</a>
         <form method="GET" action="{{ route('search') }}" role="search">
             <input type="search" name="q" value="{{ $q }}" placeholder="{{ __('Cerca promo, servizi, prodotti, annunci…') }}" autofocus maxlength="80">
+            <input type="text" name="paese" value="{{ $paese }}" placeholder="{{ __('Paese') }}" maxlength="60" class="paese" aria-label="{{ __('Paese (per cercare nei negozi)') }}">
             <button type="submit">{{ __('Cerca') }}</button>
         </form>
     </div>
@@ -50,6 +56,9 @@
         <p class="empty">{{ __('Scrivi almeno due lettere.') }}</p>
     @elseif ($total === 0)
         <p class="empty">{!! __('Nessun risultato per «:q». Prova con una parola più semplice o guarda tutti gli <a href=":annunci">annunci</a> e le <a href=":promo">promozioni</a>.', ['q' => e($q), 'annunci' => route('classifieds.board'), 'promo' => route('promo.hub-archive')]) !!}</p>
+        @if ($paese === '')
+            <p class="empty">🏘️ {{ __('Cerchi un prodotto in un negozio? Scrivi anche il paese: cerchiamo nei magazzini delle attività di quel paese.') }}</p>
+        @endif
     @else
         @if ($results['promos']->isNotEmpty())
             <h2>{{ __('✨ Promozioni') }}</h2>
@@ -73,6 +82,25 @@
                     </a>
                 @endforeach
             </div>
+        @endif
+
+        @if ($results['negozi'])
+            <h2>🏘️ {{ __('Nei negozi di :paese', ['paese' => $paese]) }}</h2>
+            <div class="grid">
+                @foreach ($results['negozi'] as $at)
+                    @php($tel = preg_replace('/[^0-9+]/', '', (string) ($at['telefono'] ?? '')))
+                    <div class="neg">
+                        <b>@if ($at['link'])<a href="{{ $at['link'] }}" target="_blank" rel="noopener">{{ $at['nome'] }} ›</a>@else{{ $at['nome'] }}@endif</b>
+                        <small>{{ __('Ha') }}: {{ $at['cosa'] }}@if ($at['prezzo']) · <strong>{{ $at['prezzo'] }}</strong>@endif @if ($at['comune'])· {{ $at['comune'] }}@endif</small>
+                        <div class="t">
+                            @if ($tel)<a href="tel:{{ $tel }}">📞 {{ __('Chiama') }}</a>@endif
+                            @if ($at['link'])<a href="{{ $at['link'] }}" target="_blank" rel="noopener">🌐 {{ __('Sito') }}</a>@endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @elseif ($paese === '' && $total > 0)
+            <p class="empty">🏘️ {{ __('Cerchi un prodotto in un negozio? Scrivi anche il paese: cerchiamo nei magazzini delle attività di quel paese.') }}</p>
         @endif
 
         @if ($results['ads']->isNotEmpty())

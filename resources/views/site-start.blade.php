@@ -68,6 +68,7 @@
         .ss-alt { text-align: center; margin-top: 30px; color: var(--muted); }
         .ss-alt a { color: var(--c-dark); font-weight: 700; display: inline-flex; min-height: 48px; align-items: center; }
 
+        .ss-gift { display: block; width: fit-content; margin: 0 auto 10px; padding: 8px 16px; border-radius: 999px; background: #ffe066; color: #3a2a00; font-weight: 800; font-size: 1.05rem; }
         .ss-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--paper) 72%, transparent); }
         .ss-bar .ss-btn { width: 100%; max-width: 520px; margin: 0 auto; display: flex; }
         @media (min-width: 760px) {
@@ -87,11 +88,15 @@
 
 <main class="ss">
     <section class="ss-hero">
+        @php($regalo = \App\Support\PayPerUse::welcomeCents())
+        @if ($regalo > 0)
+            <span class="ss-gift">🎁 {{ __('Ti regaliamo :credito di credito', ['credito' => \App\Support\PayPerUse::euro($regalo)]) }}</span>
+        @endif
         <span class="ss-pill">{{ __('✨ Con l\'intelligenza artificiale') }}</span>
         <h1>{{ __('Il tuo sito, scritto dall\'IA in 5 minuti') }}</h1>
         <p>{{ __('Racconti in due righe cosa fai. L\'IA scrive i testi, tu controlli e lo metti online.') }}</p>
         <a class="ss-btn" href="{{ $startUrl }}">{{ $loggedIn ? 'Crea il mio sito' : 'Crea il mio sito a 1 €' }} →</a>
-        <span class="ss-note">{{ __('1 € dal credito in regalo · niente carta · niente abbonamento') }}</span>
+        <span class="ss-note">{{ $regalo > 0 ? __('Il sito costa 1 €, pagato dai :credito in regalo · niente carta · niente abbonamento', ['credito' => \App\Support\PayPerUse::euro($regalo)]) : __('1 € dal credito in regalo · niente carta · niente abbonamento') }}</span>
 
         <div class="ss-phone" aria-hidden="true">
             <div class="ss-phone__hero"><small>{{ __('Salone Anna') }}</small><b>{{ __('Il tuo prossimo taglio, come lo hai sempre immaginato') }}</b><span>{{ __('Prenota ora') }}</span></div>

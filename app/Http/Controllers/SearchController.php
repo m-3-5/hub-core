@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ClassifiedAd;
 use App\Models\Promo;
+use App\Support\RicercaLocale;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -20,7 +21,9 @@ class SearchController extends Controller
     public function index(Request $request): View
     {
         $q = trim(mb_substr((string) $request->query('q'), 0, 80));
-        $results = ['promos' => collect(), 'offers' => collect(), 'ads' => collect()];
+        // Col paese cerca anche nei negozi e nelle attività di quel paese (magazzino, servizi, scheda), come su piramide35
+        $paese = trim(mb_substr(strip_tags((string) $request->query('paese')), 0, 60));
+        $results = ['promos' => collect(), 'offers' => collect(), 'ads' => collect(), 'negozi' => []];
 
         if (mb_strlen($q) >= 2) {
             $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q).'%';
@@ -38,12 +41,17 @@ class SearchController extends Controller
             $results['ads'] = ClassifiedAd::query()->published()->with('tenant')
                 ->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('zone', 'like', $like)->orWhere('description', 'like', $like))
                 ->latest('published_at')->limit(self::LIMIT)->get();
+
+            if ($paese !== '') {
+                $results['negozi'] = RicercaLocale::cerca($q, $paese)['attivita'];
+            }
         }
 
         return view('search', [
             'q' => $q,
+            'paese' => $paese,
             'results' => $results,
-            'total' => $results['promos']->count() + $results['offers']->count() + $results['ads']->count(),
+            'total' => $results['promos']->count() + $results['offers']->count() + $results['ads']->count() + count($results['negozi']),
         ]);
     }
 

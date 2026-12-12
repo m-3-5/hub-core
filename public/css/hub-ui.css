@@ -289,19 +289,22 @@ body footer.ui-foot { max-width: 1120px; margin: 36px auto 0; padding: 0 16px ca
 .ui-pub__links a.is-active { background: color-mix(in srgb, var(--ui-brand) 12%, #fff); color: var(--ui-brand-dark); }
 .ui-pub__cta { flex: none; background: var(--ui-brand); color: #fff; text-decoration: none; font-weight: 700; font-size: .9rem; padding: 9px 16px; border-radius: 12px; }
 .ui-pub__cta:hover { background: var(--ui-brand-dark); }
+/* Sul telefono: in alto logo col nome, lingua e «Accedi»; sotto tutte le sezioni in una riga sola, senza scorrere né tagliare */
 @media (max-width: 700px) {
-    .ui-pub { padding: 6px 8px; gap: 4px; }
-    .ui-pub__name, .ui-pub__opt { display: none !important; }
-    .ui-pub__brand { margin-right: 2px; }
-    .ui-pub__links { justify-content: space-between; }
-    .ui-pub__links a { flex-direction: column; gap: 1px; padding: 4px 7px; font-size: .64rem; font-weight: 700; }
+    .ui-pub { flex-wrap: wrap; padding: 6px 8px 4px; gap: 4px 6px; }
+    .ui-pub__opt { display: none !important; }
+    .ui-pub__name { font-size: 1.02rem; }
+    .ui-pub__brand { margin-right: auto; }
+    .ui-pub__links { order: 3; flex: 1 1 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; overflow: visible; }
+    .ui-pub__links a { flex-direction: column; justify-content: center; gap: 1px; padding: 4px 1px; min-width: 0; font-size: .64rem; font-weight: 700; }
+    .ui-pub__links a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .ui-pub__ico { font-size: 1.2rem; line-height: 1.1; }
     .ui-pub__cta { padding: 8px 11px; font-size: .8rem; }
 }
 
 /* Intestazioni proprie delle pagine che restano sotto la barra pubblica quando si scorre */
 .ui-pub ~ header.top { top: 49px; }
-@media (max-width: 700px) { .ui-pub ~ header.top { top: 58px; } }
+@media (max-width: 700px) { .ui-pub ~ header.top { top: 96px; } }
 
 /* Il vecchio menu in basso è sostituito da .ui-tabbar */
 .bottom-nav { display: none !important; }

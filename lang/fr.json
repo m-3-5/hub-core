@@ -1723,7 +1723,6 @@
     "Prova prima in <strong>modalità test</strong> di Stripe: puoi fare pagamenti finti senza rischi.": "Essayez d'abord le <strong>mode test</strong> de Stripe : vous pouvez faire de faux paiements sans risque.",
     "Prova: 1 giorno": "Essai : 1 jour",
     "Prova: :n giorni": "Essai : :n jours",
-    "Provala gratis, senza carta": "Essai gratuit, sans carte",
     "Provalo gratis": "Essayez gratuitement",
     "Provalo ora": "L'essayer maintenant",
     "Pubblica": "Publier",
@@ -3112,5 +3111,15 @@
     "Fatto: ora potete caricare fino a :n prodotti.": "C'est fait : vous pouvez maintenant charger jusqu'à :n produits.",
     "Vetrina accesa: ora scegliete i prodotti «in vetrina».": "Vitrine activée : choisissez maintenant les produits « en vitrine ».",
     "Credito finito: ricaricate da 5 € e poi tornate al magazzino.": "Crédit épuisé : rechargez à partir de 5 € puis revenez au stock.",
-    "Per caricare i prodotti serve 1 € di credito: scrivi a Max e te lo sistemiamo.": "Pour charger les produits il faut 1 € de crédit : écris à Max et on s'en occupe."
+    "Per caricare i prodotti serve 1 € di credito: scrivi a Max e te lo sistemiamo.": "Pour charger les produits il faut 1 € de crédit : écris à Max et on s'en occupe.",
+    "Ti regaliamo :credito di credito": "Nous vous offrons :credito de crédit",
+    "Il sito costa 1 €, pagato dai :credito in regalo · niente carta · niente abbonamento": "Le site coûte 1 €, payé avec les :credito offerts · sans carte · sans abonnement",
+    "Sito a 1 €, pagato dai 15 € in regalo": "Site à 1 €, payé avec les 15 € offerts",
+    "Vetrina del magazzino": "Vitrine du stock",
+    "una volta sola · fino a 300 prodotti, trovati nella ricerca del paese": "une seule fois · jusqu'à 300 produits, trouvés dans la recherche de la ville",
+    "una volta sola · i prodotti con prezzo e foto, anche su Google": "une seule fois · produits avec prix et photo, aussi sur Google",
+    "Paese (per cercare nei negozi)": "Ville (pour chercher dans les magasins)",
+    "Cerchi un prodotto in un negozio? Scrivi anche il paese: cerchiamo nei magazzini delle attività di quel paese.": "Vous cherchez un produit dans un magasin ? Ajoutez la ville : nous cherchons dans les stocks des commerces de cette ville.",
+    "Nei negozi di :paese": "Dans les magasins de :paese",
+    "Ha": "Propose"
 }

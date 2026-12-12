@@ -93,6 +93,37 @@ class RicercaLocaleTest extends TestCase
         $this->assertNotNull($ferramenta);
     }
 
+    public function test_la_scheda_trovata_ha_prezzo_e_link_alla_pagina_dell_attivita(): void
+    {
+        $t = $this->azienda('Bottega Senise', 'bottega@example.com', ['comune' => 'Senise']);
+        \App\Models\ProdottoMagazzino::create(['tenant_id' => $t->id, 'nome' => 'Peperoni cruschi 100g', 'prezzo_centesimi' => 450, 'quantita' => 3]);
+
+        // Senza sito né vetrina: prezzo sì, link no
+        $this->cerca(['q' => 'peperoni cruschi', 'comune' => 'Senise', 'salva' => false])
+            ->assertJsonPath('attivita.0.prezzo', '€ 4,50')->assertJsonPath('attivita.0.prezzo_centesimi', 450)->assertJsonPath('attivita.0.link', null);
+
+        // Col sito suo il nome porta lì
+        $t->update(['website' => 'https://bottega.example.com']);
+        $this->cerca(['q' => 'peperoni cruschi', 'comune' => 'Senise', 'salva' => false])
+            ->assertJsonPath('attivita.0.link', 'https://bottega.example.com');
+
+        // Servizio con prezzo
+        $s = $this->azienda('Acqua Srl', 'acqua@example.com', ['comune' => 'Senise']);
+        DB::table('payable_services')->insert(['tenant_id' => $s->id, 'type' => 'service', 'title' => 'Riparazione caldaie', 'slug' => 'caldaie',
+            'amount_cents' => 5000, 'status' => 'active', 'published_to_site' => false, 'created_at' => now(), 'updated_at' => now()]);
+        $this->cerca(['q' => 'caldaia', 'comune' => 'Senise', 'salva' => false])->assertJsonPath('attivita.0.prezzo', '€ 50,00');
+    }
+
+    public function test_cerca_su_inm35_trova_anche_nei_negozi_del_paese(): void
+    {
+        $t = $this->azienda('Bottega Senise', 'bottega@example.com', ['comune' => 'Senise', 'website' => 'https://bottega.example.com']);
+        \App\Models\ProdottoMagazzino::create(['tenant_id' => $t->id, 'nome' => 'Peperoni cruschi 100g', 'prezzo_centesimi' => 450, 'quantita' => 3]);
+
+        $this->get('/cerca?q=peperoni+cruschi')->assertOk()->assertSee('Scrivi anche il paese');
+        $this->get('/cerca?q=peperoni+cruschi&paese=Senise')->assertOk()
+            ->assertSee('Nei negozi di Senise')->assertSee('Bottega Senise')->assertSee('€ 4,50')->assertSee('https://bottega.example.com', false);
+    }
+
     public function test_se_non_ce_chiede_alle_aziende_inerenti_con_avviso_acceso_e_il_si_insegna_e_avvisa(): void
     {
         $acceso = $this->azienda('Ferramenta Rossi', 'rossi@example.com', ['comune' => 'Senise', 'settore' => 'Ferramenta elettrica', 'riceve_domande' => true]);

@@ -26,6 +26,9 @@ class RicercaLocale
     /** Il prodotto del magazzino trovato dall'ultima trovaIn (per contare le ricerche). */
     private static ?int $ultimoProdotto = null;
 
+    /** Il prezzo (centesimi) della cosa trovata dall'ultima trovaIn, se ne ha uno. */
+    private static ?int $ultimoPrezzo = null;
+
     /**
      * Radici delle parole utili (minuscole, senza accenti, senza l'ultima vocale: «trapani» e «trapano» → «trapan»).
      *
@@ -75,7 +78,11 @@ class RicercaLocale
                     'anche_qui' => $comune !== null && ! str_starts_with(Str::lower((string) $t->comune), rtrim(self::prefisso($comune), '%')),
                     'telefono' => $t->phone,
                     'sito' => $t->website,
+                    // Dove porta il nome della scheda: il sito suo, il sito IA online o la vetrina del magazzino
+                    'link' => self::link($t),
                     'cosa' => $cosa,
+                    'prezzo_centesimi' => self::$ultimoPrezzo,
+                    'prezzo' => self::$ultimoPrezzo ? '€ '.number_format(self::$ultimoPrezzo / 100, 2, ',', '.') : null,
                     // Il prodotto del magazzino trovato: si può mettere nei desideri o prenotare
                     'prodotto_id' => self::$ultimoProdotto,
                 ];
@@ -134,24 +141,28 @@ class RicercaLocale
     private static function trovaIn(Tenant $t, array $radici): ?string
     {
         self::$ultimoProdotto = null;
+        self::$ultimoPrezzo = null;
         $servizio = DB::table('payable_services')->where('tenant_id', $t->id)->where('status', 'active')
             ->where(function ($q) use ($radici) {
                 foreach ($radici as $r) {
                     $q->orWhereRaw('LOWER(title) LIKE ?', ['%'.$r.'%'])->orWhereRaw('LOWER(description) LIKE ?', ['%'.$r.'%']);
                 }
-            })->value('title');
+            })->first(['title', 'amount_cents']);
         if ($servizio) {
-            return $servizio;
+            self::$ultimoPrezzo = $servizio->amount_cents > 0 ? (int) $servizio->amount_cents : null;
+
+            return $servizio->title;
         }
 
         // Prodotti del Magazzino 35 «trovabili» (non si vedono in giro): basta la parola più precisa; prima quelli disponibili
         $principale = collect($radici)->sortByDesc(fn ($x) => strlen($x))->first();
         // Tra quelli con la parola più precisa vince chi ha più parole della domanda («quintolo secchio» → il secchio, non la spugna)
         $prodotto = DB::table('prodotti_ricerca')->where('tenant_id', $t->id)->where('trovabile', true)->where('testo', 'like', '%'.$principale.'%')
-            ->orderByRaw('case when quantita = 0 then 1 else 0 end')->orderBy('id')->limit(200)->get(['id', 'nome', 'testo'])
+            ->orderByRaw('case when quantita = 0 then 1 else 0 end')->orderBy('id')->limit(200)->get(['id', 'nome', 'testo', 'prezzo_centesimi'])
             ->sortByDesc(fn ($p) => count(array_filter($radici, fn ($r) => str_contains($p->testo, $r))))->first();
         if ($prodotto) {
             self::$ultimoProdotto = (int) $prodotto->id;
+            self::$ultimoPrezzo = $prodotto->prezzo_centesimi > 0 ? (int) $prodotto->prezzo_centesimi : null;
 
             return $prodotto->nome;
         }
@@ -181,6 +192,22 @@ class RicercaLocale
         }
 
         return $t->settore ?: ($m[1] ?? $t->name);
+    }
+
+    /** La pagina pubblica dell'attività: il suo sito, poi il sito fatto con l'IA se è online, poi la vetrina del magazzino. */
+    public static function link(Tenant $t): ?string
+    {
+        if (filled($t->website)) {
+            return $t->website;
+        }
+        $sito = class_exists(\M35\HubSitebuilder\Models\GeneratedSite::class) ? $t->generatedSite : null;
+        if ($sito && $sito->isLive()) {
+            return route('site.public.show', $t);
+        }
+
+        // La vetrina vuota dà 404: si linka solo se ha almeno un prodotto «in vetrina»
+        return Magazzino::vetrinaAttiva($t) && \App\Models\ProdottoMagazzino::where('tenant_id', $t->id)->where('in_vetrina', true)->exists()
+            ? route('vetrina.show', $t) : null;
     }
 
     /** Almeno metà delle radici (o almeno una, se $basta) sono nel testo: «vorrei del metano per la macchina» trova il distributore; serve sempre la parola più precisa. */
