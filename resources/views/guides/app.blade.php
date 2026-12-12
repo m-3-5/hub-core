@@ -125,7 +125,7 @@
     <li>{!! __('⭐ <strong>Pacchetti</strong>, facoltativi, per chi pubblica tanto (in «Pagamenti»), pagati con soldi ricaricati (non col regalo o i buoni dei giochi):') !!}
         <ul>
             @foreach (\App\Support\Packages::plans() as $plan)
-                <li>{{ $plan['stars'] }} <strong>{{ $plan['label'] }}</strong> {{ __(':prezzo al mese: :n pubblicazioni al mese incluse', ['prezzo' => \App\Support\PayPerUse::euro($plan['cents']), 'n' => $plan['items']]) }}{{ $plan['addons'] ? __(', SEO, IA e Google/Bing') : '' }}{{ $plan['langs'] >= 99 ? __(', tutte le lingue') : ($plan['langs'] > 0 ? __(', :n lingue', ['n' => $plan['langs']]) : '') }}{{ $plan['done_for_you'] ? __(', lo facciamo noi') : '' }}.</li>
+                <li>{{ $plan['stars'] }} <strong>{{ $plan['label'] }}</strong> {{ __(':prezzo al mese: :n pubblicazioni al mese incluse', ['prezzo' => \App\Support\PayPerUse::euro($plan['cents']), 'n' => $plan['items']]) }}{{ $plan['addons'] ? __(', SEO, IA e Google/Bing') : '' }}{{ $plan['langs'] >= 99 ? __(', tutte le lingue') : ($plan['langs'] > 0 ? __(', :n lingue', ['n' => $plan['langs']]) : '') }}{{ ! empty($plan['vetrina']) ? __(', vetrina del magazzino') : '' }}{{ $plan['done_for_you'] ? __(', lo facciamo noi') : '' }}.</li>
             @endforeach
         </ul>
         {{ __('Per 3, 6 o 12 mesi costano meno (−10%, −15%, −20%). Oltre il tetto: :primo l\'una. Si rinnovano da soli; «Non rinnovare» quando vuoi. Dopo, per un mese paghi :secondo a pubblicazione, poi 1 €.', ['primo' => \App\Support\PayPerUse::euro(\App\Support\Packages::overCents()), 'secondo' => \App\Support\PayPerUse::euro(\App\Support\Packages::exitCents())]) }}</li>

@@ -79,6 +79,7 @@
                 if ($p['addons']) $l[] = e(__('SEO, «Fatti trovare dall\'IA» e segnalazione a Google e Bing'));
                 if ($p['langs'] >= 99) $l[] = e(__('Tutte le lingue del sito'));
                 elseif ($p['langs'] > 0) $l[] = e(__(':n lingue del sito', ['n' => $p['langs']]));
+                if (! empty($p['vetrina'])) $l[] = e(__('Vetrina del magazzino e fino a 5.000 prodotti'));
                 if ($p['done_for_you']) $l[] = e(__('«Lo facciamo noi»: sito e prime promo'));
                 if ($p['priority']) $l[] = e(__('Assistenza prioritaria'));
                 return $l;

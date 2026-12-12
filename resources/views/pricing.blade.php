@@ -172,6 +172,7 @@
                     <li>{{ __('Sito web incluso') }}</li>
                     @if ($plan['addons'])<li>{{ __('SEO, IA e segnalazione a Google e Bing incluse') }}</li>@endif
                     @if ($plan['langs'] >= 99)<li>{{ __('Tutte le lingue del sito') }}</li>@elseif ($plan['langs'] > 0)<li>{{ __(':primo lingue del sito', ['primo' => $plan['langs']]) }}</li>@endif
+                    @if (! empty($plan['vetrina']))<li>{{ __('Vetrina del magazzino e fino a 5.000 prodotti') }}</li>@endif
                     @if ($plan['done_for_you'])<li>{{ __('«Lo facciamo noi»: sito e prime promo') }}</li>@endif
                     @if ($plan['priority'])<li>{{ __('Assistenza prioritaria') }}</li>@endif
                 </ul>

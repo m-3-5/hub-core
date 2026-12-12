@@ -3084,5 +3084,12 @@
     "Ancora gratis col sito: :elenco": "Still free with the website: :elenco",
     "Annunci gratis, il resto 1 € l'uno · storico e ricarica": "Ads free, everything else €1 each · history and top-up",
     "Nel riepilogo leggi quanto costa (gratis se è incluso col sito, altrimenti 1 € dal credito) e premi <strong>«Pubblica»</strong>.": "In the summary you see what it costs (free if included with the website, otherwise €1 from your credit), then tap <strong>“Publish”</strong>.",
-    "👀 Il tuo credito lo vedi <strong>in alto nella home</strong>, con quante promo, prodotti e servizi hai ancora gratis col sito. Toccalo per lo storico e la ricarica.": "👀 You see your credit <strong>at the top of the home screen</strong>, with how many promos, products and services are still free with your website. Tap it for the history and to top up."
+    "👀 Il tuo credito lo vedi <strong>in alto nella home</strong>, con quante promo, prodotti e servizi hai ancora gratis col sito. Toccalo per lo storico e la ricarica.": "👀 You see your credit <strong>at the top of the home screen</strong>, with how many promos, products and services are still free with your website. Tap it for the history and to top up.",
+    ":primo prodotti su :secondo che potete caricare.": ":primo products of the :secondo you can upload.",
+    "Per ora i vostri prodotti non si vedono da nessuna parte: chi cerca trova solo voi e i vostri contatti.": "For now your products are not shown anywhere: people searching find only you and your contacts.",
+    "La vetrina del magazzino (anche su Google) è compresa nei pacchetti <b>Premium</b> e <b>Business</b>: <a href=\":primo\">Pagamenti</a>. Per mettere solo qualche prodotto sul vostro sito, con foto e pagamento, usate <a href=\":secondo\">«Prodotti»</a>.": "The stock showcase (on Google too) is included in the <b>Premium</b> and <b>Business</b> packages: <a href=\":primo\">Payments</a>. To put just a few products on your website, with photos and payment, use <a href=\":secondo\">“Products”</a>.",
+    "Avete raggiunto i :n prodotti che potete caricare. Con il pacchetto Premium o Business arrivate a :max.": "You have reached the :n products you can upload. With the Premium or Business package you get up to :max.",
+    "La vetrina pubblica non è ancora attiva: è compresa nei pacchetti Premium e Business, oppure chiedetela a Max.": "The public showcase is not active yet: it is included in the Premium and Business packages, or ask Max for it.",
+    "Vetrina del magazzino e fino a 5.000 prodotti": "Stock showcase and up to 5,000 products",
+    ", vetrina del magazzino": ", stock showcase"
 }

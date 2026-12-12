@@ -86,7 +86,7 @@ class MagazzinoController extends Controller
     {
         $this->consenti($request, $tenant);
         if (ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->count() >= Magazzino::limite($tenant)) {
-            return back()->withInput()->withErrors(['nome' => __('Avete raggiunto i :n prodotti del vostro piano. Con Premium arrivate a :max.', ['n' => number_format(Magazzino::limite($tenant), 0, ',', '.'), 'max' => number_format(Magazzino::LIMITE_PREMIUM, 0, ',', '.')])]);
+            return back()->withInput()->withErrors(['nome' => __('Avete raggiunto i :n prodotti che potete caricare. Con il pacchetto Premium o Business arrivate a :max.', ['n' => number_format(Magazzino::limite($tenant), 0, ',', '.'), 'max' => number_format(Magazzino::LIMITE_PREMIUM, 0, ',', '.')])]);
         }
         $d = $this->dati($request, $tenant);
         $quantita = $d['quantita'] ?? null;
@@ -146,7 +146,7 @@ class MagazzinoController extends Controller
     {
         $this->consenti($request, $tenant, $prodotto);
         if ($quale === 'in_vetrina' && ! $prodotto->in_vetrina && ! Magazzino::vetrinaAttiva($tenant)) {
-            return back()->withErrors(['vetrina' => __('La vetrina pubblica non è ancora attiva: è compresa in Premium, oppure chiedetecela.')]);
+            return back()->withErrors(['vetrina' => __('La vetrina pubblica non è ancora attiva: è compresa nei pacchetti Premium e Business, oppure chiedetela a Max.')]);
         }
         $prodotto->update([$quale => ! $prodotto->{$quale}]);
 
@@ -254,7 +254,7 @@ class MagazzinoController extends Controller
         return redirect()->route('magazzino.index', $tenant)->with('ok', Magazzino::esito($e));
     }
 
-    /** Solo Max: accende o spegne la vetrina pubblica (dopo l'avvio «Vetrina e Google»). */
+    /** Solo Max: accende o spegne la vetrina pubblica a chi non ha un pacchetto che la comprende. */
     public function attivaVetrina(Request $request, Tenant $tenant): RedirectResponse
     {
         abort_unless($request->user()?->isSuperAdmin(), 403);

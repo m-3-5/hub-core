@@ -143,7 +143,7 @@ class MagazzinoTest extends TestCase
         $this->post('/magazzino/'.$t->slug.'/'.$si->id.'/interruttore/in_vetrina')->assertSessionHasErrors('vetrina');
         $this->get('/vetrina/'.$t->slug)->assertNotFound();
 
-        // Max accende la vetrina (avvio «Vetrina e Google»); l'azienda da sola no
+        // Max accende la vetrina (senza pacchetto che la comprende); l'azienda da sola no
         $this->post('/magazzino/'.$t->slug.'/vetrina')->assertForbidden();
         $max = User::factory()->create(['is_super_admin' => true]);
         $this->actingAs($max)->post('/magazzino/'.$t->slug.'/vetrina')->assertSessionHas('ok', 'Vetrina accesa.');
@@ -153,6 +153,34 @@ class MagazzinoTest extends TestCase
         $this->get('/vetrina/'.$t->slug)->assertOk()->assertSee('Vernice bianca 5L')->assertSee('€ 24,50')->assertDontSee('Prodotto segreto')
             ->assertSee('wa.me/393331234567', false)->assertSee('"@type":"Product"', false);
         $this->assertTrue(Magazzino::vetrinaAttiva($t->fresh()));
+    }
+
+    public function test_pacchetti_premium_e_business_danno_vetrina_e_5000_prodotti(): void
+    {
+        [$t, $u] = $this->azienda();
+        $this->assertFalse(Magazzino::vetrinaAttiva($t));
+        $this->assertSame(500, Magazzino::limite($t));
+
+        $this->actingAs($u)->get('/magazzino/'.$t->slug)->assertOk()
+            ->assertSee('che potete caricare')->assertDontSee('del vostro piano')
+            ->assertSee('compresa nei pacchetti')->assertDontSee('si attiva a parte');
+
+        foreach (['base' => [false, 500], 'premium' => [true, 5000], 'business' => [true, 5000]] as $plan => [$vetrina, $limite]) {
+            $settings = $t->settings ?? [];
+            $settings['ppu_premium'] = ['plan' => $plan, 'months' => 1, 'bought_at' => now()->toIso8601String(), 'until' => now()->addDays(30)->toIso8601String(), 'renew' => true];
+            $t->forceFill(['settings' => $settings])->save();
+            $t = $t->fresh();
+
+            $this->assertSame($vetrina, Magazzino::vetrinaAttiva($t), $plan);
+            $this->assertSame($limite, Magazzino::limite($t), $plan);
+        }
+
+        // Pacchetto finito: si torna a 500 e vetrina spenta
+        $settings = $t->settings;
+        $settings['ppu_premium']['until'] = now()->subDay()->toIso8601String();
+        $t->forceFill(['settings' => $settings])->save();
+        $this->assertFalse(Magazzino::vetrinaAttiva($t->fresh()));
+        $this->assertSame(500, Magazzino::limite($t->fresh()));
     }
 
     public function test_excel_aggiorna_senza_perdere_foto_e_rispetta_il_limite(): void

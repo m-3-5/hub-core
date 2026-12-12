@@ -5,9 +5,10 @@ namespace App\Support;
 use App\Models\Tenant;
 
 /**
- * Regole del Magazzino 35 (prezzi approvati da Max il 4/12/2026):
- * «Trovabile» compreso in Silver fino a 500 prodotti e in Premium fino a 5.000;
- * «Vetrina e Google» con avvio a parte (199 €), compresa in Premium.
+ * Regole del Magazzino 35, allineate ai prezzi col credito (12/12/2026):
+ * «Si trova nella ricerca» gratis per tutti fino a 500 prodotti;
+ * pacchetti Premium e Business (e il vecchio livello Premium): fino a 5.000 prodotti e vetrina pubblica inclusa;
+ * per gli altri la vetrina la accende Max.
  */
 class Magazzino
 {
@@ -31,13 +32,19 @@ class Magazzino
 
     public static function limite(Tenant $tenant): int
     {
-        return $tenant->tier() === 'premium' ? self::LIMITE_PREMIUM : self::LIMITE_SILVER;
+        if ($tenant->tier() === 'premium') {
+            return self::LIMITE_PREMIUM; // vecchio abbonamento Premium
+        }
+
+        return max(self::LIMITE_SILVER, (int) (Packages::current($tenant)['magazzino'] ?? 0));
     }
 
-    /** La vetrina pubblica: Premium, oppure accesa da Max dopo l'avvio «Vetrina e Google». */
+    /** La vetrina pubblica: pacchetto Premium o Business (o vecchio Premium), oppure accesa da Max. */
     public static function vetrinaAttiva(Tenant $tenant): bool
     {
-        return $tenant->tier() === 'premium' || (bool) ($tenant->settings['vetrina'] ?? false);
+        return $tenant->tier() === 'premium'
+            || (bool) (Packages::current($tenant)['vetrina'] ?? false)
+            || (bool) ($tenant->settings['vetrina'] ?? false);
     }
 
     /** Messaggio dopo un caricamento da file. */
@@ -45,7 +52,7 @@ class Magazzino
     {
         $t = $e['salvati'].' prodotti salvati ('.$e['nuovi'].' nuovi, '.$e['aggiornati'].' aggiornati). Chi cerca uno di questi nel vostro comune trova voi.';
         if ($e['oltre'] > 0) {
-            $t .= ' '.$e['oltre'].' non entrano nel vostro piano: con Premium arrivate a '.number_format(self::LIMITE_PREMIUM, 0, ',', '.').' prodotti.';
+            $t .= ' '.$e['oltre'].' non entrano: con il pacchetto Premium o Business arrivate a '.number_format(self::LIMITE_PREMIUM, 0, ',', '.').' prodotti.';
         }
 
         return $t;

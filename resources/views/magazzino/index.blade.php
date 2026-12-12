@@ -52,7 +52,7 @@
         @endforeach
     </nav>
 
-    <p class="m-small m-muted">{{ __(':primo prodotti su :secondo del vostro piano.', ['primo' => number_format($totale, 0, ',', '.'), 'secondo' => number_format($limite, 0, ',', '.')]) }}</p>
+    <p class="m-small m-muted">{{ __(':primo prodotti su :secondo che potete caricare.', ['primo' => number_format($totale, 0, ',', '.'), 'secondo' => number_format($limite, 0, ',', '.')]) }}</p>
 
     @if ($prodotti->isEmpty())
         <p class="m-muted">{{ $totale ? __('Nessun prodotto con questi filtri.') : __('Il magazzino è vuoto: scansionate un prodotto, aggiungetelo a mano o caricate il vostro Excel qui sotto.') }}</p>
@@ -98,7 +98,8 @@
         @if ($vetrina)
             <p class="m-small" style="margin-top:0">{!! __('Attiva. I prodotti «in vetrina» si vedono qui, con prezzo e foto: <a href=":primo" target="_blank" rel="noopener">:secondo</a>', ['primo' => e(route('vetrina.show', $t)), 'secondo' => e(route('vetrina.show', $t))]) !!}</p>
         @else
-            <p class="m-small m-muted" style="margin-top:0">{{ __('Per ora i vostri prodotti non si vedono da nessuna parte: chi cerca trova solo voi e i vostri contatti. La vetrina pubblica (anche su Google) è compresa in Premium, oppure si attiva a parte.') }}</p>
+            <p class="m-small m-muted" style="margin-top:0">{{ __('Per ora i vostri prodotti non si vedono da nessuna parte: chi cerca trova solo voi e i vostri contatti.') }}</p>
+            <p class="m-small">{!! __('La vetrina del magazzino (anche su Google) è compresa nei pacchetti <b>Premium</b> e <b>Business</b>: <a href=":primo">Pagamenti</a>. Per mettere solo qualche prodotto sul vostro sito, con foto e pagamento, usate <a href=":secondo">«Prodotti»</a>.', ['primo' => e(route('admin.credit.show', $t)), 'secondo' => e(route('admin.wizard.show', [$t, 'product']))]) !!}</p>
         @endif
         @if ($max)
             <form method="POST" action="{{ route('magazzino.vetrina', $t) }}">@csrf

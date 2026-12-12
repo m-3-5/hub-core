@@ -8,7 +8,7 @@ use App\Support\Magazzino;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Vetrina pubblica del negozio: solo i prodotti che il negozio ha messo «in vetrina» (servizio «Vetrina e Google»). */
+/** Vetrina pubblica del negozio: solo i prodotti che il negozio ha messo «in vetrina» (pacchetti Premium e Business, o accesa da Max). */
 class VetrinaController extends Controller
 {
     public function show(Request $request, Tenant $tenant): View
