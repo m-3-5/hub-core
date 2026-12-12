@@ -54,7 +54,8 @@
 
 <h2 id="magazzino">{{ __('🏷️ Magazzino digitale') }}</h2>
 <ol>
-    <li>{!! __('Tocca <strong>«Magazzino»</strong>, poi aggiungi i prodotti: a mano, col <strong>codice a barre</strong> o da un file del tuo gestionale.') !!}</li>
+    <li>{!! __('Tocca <strong>«Magazzino»</strong>, poi <strong>«Accendi a 1 €»</strong> (una volta sola, fino a 300 prodotti; ogni 500 in più 1 €).') !!}</li>
+    <li>{!! __('Aggiungi i prodotti: a mano, col <strong>codice a barre</strong> o da un file Excel o CSV del tuo gestionale.') !!}</li>
     <li>{{ __('Segna i pezzi che entrano ed escono: le scorte si aggiornano da sole.') }}</li>
     <li>{!! __('Lascia acceso <strong>«Si trova nella ricerca»</strong>: chi cerca nel tuo paese su <a href="https://piramide35.com/app/cerca" target="_blank" rel="noopener">piramide35.com</a> ti trova e può prenotare.') !!}</li>
     <li>{{ __('Le prenotazioni arrivano nell\'app: confermi, proponi un\'altra cosa o scrivi al cliente.') }}</li>

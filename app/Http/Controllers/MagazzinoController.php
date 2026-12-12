@@ -7,6 +7,7 @@ use App\Models\ProdottoMagazzino;
 use App\Models\Tenant;
 use App\Support\ListinoFile;
 use App\Support\Magazzino;
+use App\Support\PayPerUse;
 use App\Support\XlsxScrittore;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -60,6 +61,8 @@ class MagazzinoController extends Controller
             'categorie' => (clone $base)->whereNotNull('categoria')->distinct()->orderBy('categoria')->limit(40)->pluck('categoria'),
             'limite' => Magazzino::limite($tenant),
             'vetrina' => Magazzino::vetrinaAttiva($tenant),
+            'attivo' => Magazzino::attivo($tenant),
+            'prezzi' => ['accendi' => Magazzino::prezzo($tenant, 'attiva'), 'piu' => Magazzino::prezzo($tenant, 'piu'), 'vetrina' => Magazzino::prezzo($tenant, 'vetrina')],
             'cercati' => DB::table('prodotti_cercati')->where('tenant_id', $tenant->id)->where('created_at', '>=', $da)->count(),
             'piuCercati' => DB::table('prodotti_cercati')->join('prodotti_ricerca', 'prodotti_ricerca.id', '=', 'prodotti_cercati.prodotto_id')
                 ->where('prodotti_cercati.tenant_id', $tenant->id)->where('prodotti_cercati.created_at', '>=', $da)
@@ -85,8 +88,11 @@ class MagazzinoController extends Controller
     public function salva(Request $request, Tenant $tenant): RedirectResponse
     {
         $this->consenti($request, $tenant);
+        if (! Magazzino::accendi($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
         if (ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->count() >= Magazzino::limite($tenant)) {
-            return back()->withInput()->withErrors(['nome' => __('Avete raggiunto i :n prodotti che potete caricare. Con il pacchetto Premium o Business arrivate a :max.', ['n' => number_format(Magazzino::limite($tenant), 0, ',', '.'), 'max' => number_format(Magazzino::LIMITE_PREMIUM, 0, ',', '.')])]);
+            return back()->withInput()->withErrors(['nome' => __('Avete raggiunto i :n prodotti che potete caricare. Altri :blocco prodotti costano :prezzo, una volta sola: tasto «＋ :blocco prodotti» nel magazzino.', ['n' => number_format(Magazzino::limite($tenant), 0, ',', '.'), 'blocco' => Magazzino::BLOCCO, 'prezzo' => PayPerUse::euro(Magazzino::prezzo($tenant, 'piu'))])]);
         }
         $d = $this->dati($request, $tenant);
         $quantita = $d['quantita'] ?? null;
@@ -146,7 +152,7 @@ class MagazzinoController extends Controller
     {
         $this->consenti($request, $tenant, $prodotto);
         if ($quale === 'in_vetrina' && ! $prodotto->in_vetrina && ! Magazzino::vetrinaAttiva($tenant)) {
-            return back()->withErrors(['vetrina' => __('La vetrina pubblica non è ancora attiva: è compresa nei pacchetti Premium e Business, oppure chiedetela a Max.')]);
+            return back()->withErrors(['vetrina' => __('La vetrina pubblica non è ancora attiva: accendetela dal magazzino (:prezzo una volta sola).', ['prezzo' => PayPerUse::euro(Magazzino::prezzo($tenant, 'vetrina'))])]);
         }
         $prodotto->update([$quale => ! $prodotto->{$quale}]);
 
@@ -249,9 +255,50 @@ class MagazzinoController extends Controller
         if ($mappa['nome'] === null) {
             return redirect()->route('magazzino.index', $tenant)->withErrors(['file' => __('Scegliete quale colonna è il nome del prodotto.')]);
         }
+        if (! Magazzino::accendi($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
         $e = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa, $this->chi($request));
 
         return redirect()->route('magazzino.index', $tenant)->with('ok', Magazzino::esito($e));
+    }
+
+    /** Il titolare accende il magazzino: 1 € una volta sola, fino a 300 prodotti. */
+    public function accendi(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if (! Magazzino::accendi($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
+
+        return back()->with('ok', __('Magazzino acceso: potete caricare fino a :n prodotti.', ['n' => number_format(Magazzino::limite($tenant->fresh()), 0, ',', '.')]));
+    }
+
+    /** 500 prodotti in più: 1 € una volta sola. */
+    public function posti(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if (! Magazzino::accendi($tenant) || ! Magazzino::aggiungiPosti($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
+
+        return back()->with('ok', __('Fatto: ora potete caricare fino a :n prodotti.', ['n' => number_format(Magazzino::limite($tenant->fresh()), 0, ',', '.')]));
+    }
+
+    /** Il titolare accende la vetrina pubblica: 1 € una volta sola. */
+    public function compraVetrina(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if (! Magazzino::compraVetrina($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
+
+        return back()->with('ok', __('Vetrina accesa: ora scegliete i prodotti «in vetrina».'));
+    }
+
+    private function creditoFinito(Tenant $tenant): RedirectResponse
+    {
+        return redirect()->route('admin.credit.show', $tenant)->withErrors(['credito' => __('Credito finito: ricaricate da 5 € e poi tornate al magazzino.')]);
     }
 
     /** Solo Max: accende o spegne la vetrina pubblica a chi non ha un pacchetto che la comprende. */

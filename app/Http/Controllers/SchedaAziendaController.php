@@ -134,6 +134,9 @@ class SchedaAziendaController extends Controller
         if ($mappa['nome'] === null) {
             return redirect()->to(self::link($tenant))->withErrors(['file' => __('Scegli quale colonna è il nome del prodotto.')]);
         }
+        if (! \App\Support\Magazzino::accendi($tenant)) {
+            return redirect()->to(self::link($tenant))->withErrors(['file' => __('Per caricare i prodotti serve 1 € di credito: scrivi a Max e te lo sistemiamo.')]);
+        }
         $e = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa, 'File dalla scheda');
 
         return redirect()->to(self::link($tenant))->with('ok', \App\Support\Magazzino::esito($e));

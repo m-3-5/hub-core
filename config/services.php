@@ -108,6 +108,8 @@ return [
             'bill_after_days' => (int) env('HUB_PPU_BILL_AFTER_DAYS', 30),
             // Sito con l'IA: prezzo fisso, una volta sola alla prima pubblicazione (le modifiche non costano).
             'site_cents' => (int) env('HUB_PPU_SITE_CENTS', 100),
+            // Magazzino digitale (Max 12/12/2026): accensione (300 prodotti), ogni +500 prodotti e la vetrina, 1 € l'uno una volta sola.
+            'magazzino_cents' => (int) env('HUB_PPU_MAGAZZINO_CENTS', 100),
             // [da quante pubblicazioni pagate nel mese => centesimi]
             'steps' => [1 => 100, 6 => 80, 21 => 50],
             // Credito prepagato: 15 € in regalo la prima volta (li finanzia Hub Core), ricariche da 5 € in su,

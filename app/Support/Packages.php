@@ -157,6 +157,9 @@ class Packages
         if (str_starts_with($kind, 'addon_')) {
             return $plan['addons'] ? 0 : null;
         }
+        if (str_starts_with($kind, 'mag_')) {
+            return ! empty($plan['vetrina']) ? 0 : null; // Premium e Business: magazzino e vetrina inclusi
+        }
         if (str_starts_with($kind, 'lang_')) {
             return self::langsLeft($tenant) > 0 ? 0 : null;
         }

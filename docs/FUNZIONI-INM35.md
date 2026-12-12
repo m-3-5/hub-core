@@ -30,7 +30,7 @@ Sono richieste di Max, salvate in memoria.
 | Promo | «Crea promo» | `PromoController`, `Admin/WizardController` (route `admin.wizard.show`, kind `promo`) | Foto (l'IA propone i testi) o grafica disegnata dall'IA. Pagina pubblica `/p/{tenant}/{slug}`. Video e pacchetto immagini |
 | Prodotti | «Prodotti» | `packages/hub-payments`, wizard kind `product` | Prezzo obbligatorio, etichetta «In promo» fino a una data, «Mostralo sul tuo sito» |
 | Servizi | «Servizi» | `packages/hub-payments`, wizard kind `service` | Come i prodotti, più la durata |
-| Magazzino digitale | «Magazzino» (`/magazzino/{tenant}`), guida `/magazzino-guida` | `MagazzinoController`, `PrenotazioneController`, `AiutoMagazzino` | Scorte, codice a barre, import da file. «Si trova nella ricerca» (campo `trovabile`): lo trova la ricerca nel paese su piramide35.com, che prenota. Nella home, nel menu («Magazzino») e nel piede. **Limiti e vetrina (12/12/2026, `App\Support\Magazzino`):** 500 prodotti per tutti; con i pacchetti Premium e Business (chiavi `magazzino` e `vetrina` dei piani) o col vecchio livello Premium 5.000 prodotti e vetrina pubblica `/vetrina/{tenant}` inclusa; agli altri la vetrina la accende Max. Niente più «piano» né «Vetrina e Google 199 €» nei testi. La vetrina del magazzino non è la vetrina del sito (Prodotti e Servizi) |
+| Magazzino digitale | «Magazzino» (`/magazzino/{tenant}`), guida `/magazzino-guida` | `MagazzinoController`, `PrenotazioneController`, `AiutoMagazzino` | Scorte, codice a barre, import da file. «Si trova nella ricerca» (campo `trovabile`): lo trova la ricerca nel paese su piramide35.com, che prenota. Nella home, nel menu («Magazzino») e nel piede. **Prezzi (Max 12/12/2026, `App\Support\Magazzino`, voci `mag_attiva`, `mag_piu`, `mag_vetrina` a `magazzino_cents` = 1 €):** si accende con 1 € una volta (tasto «Accendi a 1 €», oppure da solo al primo prodotto o file caricato, anche dalla scheda): fino a 300 prodotti; «＋ 500 prodotti» 1 € una volta (il tasto compare oltre l'80%); vetrina pubblica `/vetrina/{tenant}` 1 € una volta (o la accende Max). Modifiche, carico/scarico, Excel/CSV e prenotazioni gratis. Pacchetti Premium e Business (chiavi `magazzino` e `vetrina` dei piani) e vecchio livello Premium: 5.000 prodotti e vetrina inclusi. Chi aveva prodotti prima del 13/12/2026 (`VECCHI_FINO_AL`) resta acceso gratis con 500. Credito spento o staff: acceso con 500, come prima. La vetrina del magazzino non è la vetrina del sito (Prodotti e Servizi) |
 | Preventivi | «Preventivi» | `hub-payments` QuoteController | Importo libero con link di pagamento |
 | Sito con l'IA | «Sito web», `/crea-sito` | `packages/hub-sitebuilder` (SiteBuilderController, SiteContent, show.blade.php) | Vedi la sezione sotto |
 | Annunci | «Annunci» (attività); `/annunci/nuovo` (privati) | `ClassifiedAdController`, `PrivateAdController`, `ClassifiedReviewController` | Gratis. I privati confermano con un link via email; li controlla Max; durano 3 mesi, avviso 7 giorni prima con «Rinnova» |
@@ -101,8 +101,8 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 | SEO, «Fatti trovare dall'IA», «Indicizza» | — | inclusi | inclusi |
 | Lingue del sito | — | 2 | tutte |
 | «Lo facciamo noi» e assistenza prioritaria | — | — | sì |
-| Magazzino: prodotti caricabili | 500 | 5.000 | 5.000 |
-| Vetrina pubblica del magazzino (`/vetrina/{tenant}`) | — | inclusa | inclusa |
+| Magazzino: prodotti caricabili | 300 (+500 a 1 €) | 5.000 | 5.000 |
+| Vetrina pubblica del magazzino (`/vetrina/{tenant}`) | 1 € una volta | inclusa | inclusa |
 
 - **Pagamento:** solo con soldi ricaricati (`PayPerUse::rechargedCents`, `Packages::buy`), mai col regalo o coi buoni dei giochi, per 1, 3, 6 o 12 mesi, con sconto del 0, 10, 15 o 20% (prezzo arrotondato ai 10 centesimi).
 - **Tetto mensile:** il «mese» dura 30 giorni dall'acquisto (`periodStart`). Oltre il tetto si paga `over_cents` (0,50 €).

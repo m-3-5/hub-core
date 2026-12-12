@@ -191,6 +191,9 @@ Route::controller(\App\Http\Controllers\MagazzinoController::class)->prefix('mag
     Route::post('/importa', 'importa')->middleware('throttle:10,10')->name('importa');
     Route::post('/importa/conferma', 'confermaImporta')->middleware('throttle:10,10')->name('importa.conferma');
     Route::post('/vetrina', 'attivaVetrina')->middleware('auth')->name('vetrina');
+    Route::post('/accendi', 'accendi')->middleware('throttle:10,1')->name('accendi');
+    Route::post('/posti', 'posti')->middleware('throttle:10,1')->name('posti');
+    Route::post('/vetrina/compra', 'compraVetrina')->middleware('throttle:10,1')->name('vetrina.compra');
     Route::get('/{prodotto}', 'modifica')->whereNumber('prodotto')->name('modifica');
     Route::put('/{prodotto}', 'aggiorna')->whereNumber('prodotto')->middleware('throttle:60,1')->name('aggiorna');
     Route::post('/{prodotto}/muovi', 'muovi')->whereNumber('prodotto')->middleware('throttle:120,1')->name('muovi');

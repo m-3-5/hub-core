@@ -163,7 +163,7 @@ class MagazzinoTest extends TestCase
 
         $this->actingAs($u)->get('/magazzino/'.$t->slug)->assertOk()
             ->assertSee('che potete caricare')->assertDontSee('del vostro piano')
-            ->assertSee('compresa nei pacchetti')->assertDontSee('si attiva a parte');
+            ->assertSee('Accendi la vetrina')->assertDontSee('si attiva a parte');
 
         foreach (['base' => [false, 500], 'premium' => [true, 5000], 'business' => [true, 5000]] as $plan => [$vetrina, $limite]) {
             $settings = $t->settings ?? [];
@@ -205,7 +205,7 @@ class MagazzinoTest extends TestCase
         $this->assertSame(498, $e['nuovi']);
         $this->assertSame(22, $e['oltre']);
         $this->assertSame(500, ProdottoMagazzino::where('tenant_id', $t->id)->count());
-        $this->assertStringContainsString('Premium', Magazzino::esito($e));
+        $this->assertStringContainsString('altri 500 prodotti costano 1 €', Magazzino::esito($e));
     }
 
     public function test_esporta_excel_e_csv_e_modelli_per_settore(): void
