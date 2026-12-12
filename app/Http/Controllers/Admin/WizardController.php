@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant;
 use App\Services\GeminiPromoGenerator;
+use App\Support\PayPerUse;
+use App\Support\PublishCost;
 use App\Support\TenantPromoQuota;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -57,7 +59,9 @@ class WizardController extends Controller
             'kind' => $kind,
             'meta' => $meta,
             'color' => $tenant->primary_color ?: '#e91e8c',
-            'overQuota' => $kind === 'promo' && ! TenantPromoQuota::hasIncludedSlot($tenant),
+            // Col credito il costo si dice nel riepilogo (PublishCost); il vecchio avviso resta per gli abbonati.
+            'cost' => $cost = PublishCost::for($tenant, $kind),
+            'overQuota' => ! $cost && ! PayPerUse::enabled() && $kind === 'promo' && ! TenantPromoQuota::hasIncludedSlot($tenant),
             'defaultEnd' => now()->addMonth()->toDateString(),
             'today' => now()->toDateString(),
             // Ospite: l'ultimo passo è la registrazione (email) per poter pubblicare.

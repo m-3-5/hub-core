@@ -62,6 +62,11 @@ Funzioni in arrivo (`active => false`): Vendi (negozio completo), Agenda, Affitt
 - chi ha il sito ha 3 promo, 3 prodotti e 3 servizi inclusi (`included_with_site`);
 - si paga una volta per ogni oggetto: modificare non costa.
 
+**Il credito si vede sempre (report di test 12/12/2026):**
+- in alto nella **home dell'app** il riquadro «Il tuo credito: X €» (`AppController::credit`), con quante promo, prodotti e servizi restano gratis col sito, oppure «Ricarica per continuare a pubblicare» sotto 1 €; porta a «Pagamenti»;
+- nel **riepilogo della creazione guidata** (promo, prodotti, servizi) il costo prima di pubblicare (`App\Support\PublishCost`): «Gratis: incluso col sito (ne hai ancora N)», «Costa 1 €, dal tuo credito · dopo: X €» oppure «Credito finito» con il tasto per ricaricare;
+- niente riquadri per abbonati, staff, ospiti o con il credito spento.
+
 **Ordine in `charge()`:**
 1. credito **spendibile** (`spendableCents`);
 2. carta salvata: solo se `card_enabled`, che è **spenta** di base (`HUB_PPU_CARD=false`);

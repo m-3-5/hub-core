@@ -47,6 +47,18 @@
     @include('app.partials.site-hero', ['siteUrl' => $siteUrl, 'hasSite' => $hasSite, 'launchEur' => $launchEur])
 @endif
 
+@if ($credit)
+<section class="ah-sec" id="credito">
+    <div class="ah-todo">
+        <a class="ah-todo__i" href="{{ route('admin.credit.show', $tenant) }}" style="--c: {{ $credit['low'] ? '#dc2626' : '#16a34a' }}">
+            <span class="ah-ic">@include('layouts.partials.icon', ['name' => 'card', 'size' => 21])</span>
+            <span><b>{{ __('Il tuo credito: :credito', ['credito' => \App\Support\PayPerUse::euro($credit['cents'])]) }}</b><small>{{ $credit['sub'] }}</small></span>
+            <span class="ah-go">@include('layouts.partials.icon', ['name' => 'arrow', 'size' => 18])</span>
+        </a>
+    </div>
+</section>
+@endif
+
 @if (! empty($todo))
 <section class="ah-sec">
     <h2 class="ah-h">{{ __('Da fare adesso') }}</h2>

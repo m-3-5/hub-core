@@ -3067,5 +3067,22 @@
     "Da quel momento nel tuo sito compaiono da sole le <strong>promo</strong> (anche in un riquadro che si apre in home), i <strong>servizi</strong> e i <strong>prodotti</strong>, e i post di Facebook con #novita, #evento, #blog, #lavori.": "From then on your website shows by itself your <strong>promos</strong> (also in a pop-up on the home page), <strong>services</strong> and <strong>products</strong>, and Facebook posts with #novita, #evento, #blog, #lavori.",
     "Pubblichi come sempre, dall'app o da Facebook: il sito si aggiorna in pochi secondi. Se cancelli una promo o scade, sparisce anche dal sito.": "Publish as usual, from the app or from Facebook: the website updates within seconds. If you delete a promo or it expires, it disappears from the website too.",
     "I costi sono gli stessi dell'app: promo, prodotti e servizi a pagamento, novità, eventi, articoli e lavori gratis.": "Costs are the same as in the app: promos, products and services are paid, news, events, articles and projects are free.",
-    "<b>Hai già un sito? Lo colleghiamo</b>": "<b>Already have a website? We connect it</b>"
+    "<b>Hai già un sito? Lo colleghiamo</b>": "<b>Already have a website? We connect it</b>",
+    "Gratis: è incluso nel tuo pacchetto": "Free: included in your package",
+    "Gratis: incluso col sito (è l'ultimo)": "Free: included with the website (it's the last one)",
+    "Gratis: incluso col sito (ne hai ancora :n)": "Free: included with the website (:n left)",
+    "Credito: :credito": "Credit: :credito",
+    "Costa :prezzo, dal tuo credito": "Costs :prezzo, from your credit",
+    "Credito: :credito · dopo: :dopo": "Credit: :credito · after: :dopo",
+    "Credito finito: ricarica e va online da solo": "Out of credit: top up and it goes online by itself",
+    "Il tuo credito: :credito": "Your credit: :credito",
+    "Ricarica per continuare a pubblicare": "Top up to keep publishing",
+    "Pacchetto :nome attivo · storico e ricarica": ":nome package active · history and top-up",
+    ":n promo": ":n promos",
+    ":n prodotti": ":n products",
+    ":n servizi": ":n services",
+    "Ancora gratis col sito: :elenco": "Still free with the website: :elenco",
+    "Annunci gratis, il resto 1 € l'uno · storico e ricarica": "Ads free, everything else €1 each · history and top-up",
+    "Nel riepilogo leggi quanto costa (gratis se è incluso col sito, altrimenti 1 € dal credito) e premi <strong>«Pubblica»</strong>.": "In the summary you see what it costs (free if included with the website, otherwise €1 from your credit), then tap <strong>“Publish”</strong>.",
+    "👀 Il tuo credito lo vedi <strong>in alto nella home</strong>, con quante promo, prodotti e servizi hai ancora gratis col sito. Toccalo per lo storico e la ricarica.": "👀 You see your credit <strong>at the top of the home screen</strong>, with how many promos, products and services are still free with your website. Tap it for the history and to top up."
 }

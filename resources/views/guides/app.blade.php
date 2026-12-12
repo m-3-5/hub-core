@@ -37,7 +37,7 @@
     <li>{!! __('Nell\'app tocca <strong>«Crea promo»</strong>.') !!}</li>
     <li>{!! __('Scegli: <strong>📷 Carica una foto</strong> (l\'IA ti propone titolo e testo) oppure <strong>✨ Crea tu la grafica</strong> (la disegna l\'IA).') !!}</li>
     <li>{!! __('Controlla <strong>titolo</strong>, <strong>descrizione</strong> e la <strong>scadenza</strong>.') !!}</li>
-    <li>{!! __('Nel riepilogo premi <strong>«Pubblica»</strong>: 1 €, scalato dal credito.') !!}</li>
+    <li>{!! __('Nel riepilogo leggi quanto costa (gratis se è incluso col sito, altrimenti 1 € dal credito) e premi <strong>«Pubblica»</strong>.') !!}</li>
 </ol>
 <details class="box"><summary>{!! __('<b>Scopri di più</b>') !!}</summary>
     <p>{{ __('La promo ha la sua pagina da mandare su WhatsApp e compare nelle «Offerte» del tuo sito. Dalla pagina della promo puoi creare anche un video e le immagini per i social. Modificarla dopo non costa. Puoi salvarla come bozza e pubblicarla più tardi.') }}</p>
@@ -118,6 +118,7 @@
 <h2 id="credito">{{ __('💶 Credito e ricariche') }}</h2>
 <ul>
     <li>{!! __('🎁 La prima volta: <strong>15 € di credito in regalo</strong>, una volta per titolare. Ogni cosa a 1 € si scala da lì.') !!}</li>
+    <li>{!! __('👀 Il tuo credito lo vedi <strong>in alto nella home</strong>, con quante promo, prodotti e servizi hai ancora gratis col sito. Toccalo per lo storico e la ricarica.') !!}</li>
     <li>{!! __('💳 <strong>Ricarica</strong> da 5 € in «Pagamenti»: con la carta (pagina sicura di Stripe), con bonifico o in contanti.') !!}</li>
     <li>{!! __('🎮 <strong>Buoni dei giochi</strong> di <a href="https://piramide35.com" target="_blank" rel="noopener">piramide35.com</a>: scrivi il codice in «Pagamenti» → «Hai un codice buono?». I primi :primo li usi subito, il resto dopo la prima ricarica da 5 €.', ['primo' => e(\App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents()))]) !!}</li>
     <li>{{ __('⏳ Credito finito? Puoi andare avanti fino a 5 € e saldi con la prossima ricarica (non se hai credito dei giochi da sbloccare).') }}</li>

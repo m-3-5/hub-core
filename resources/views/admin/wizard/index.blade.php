@@ -180,6 +180,14 @@
             @if ($kind !== 'promo')
                 <label class="toggle"><input type="checkbox" name="published_to_site" value="1" id="in-visible" checked> {{ __('Mostralo sul tuo sito e su inm35.it') }}</label>
             @endif
+            @if ($cost)
+                <div class="banner{{ $cost['ok'] ? '' : ' bad' }}" id="sum-cost" style="display:flex;gap:12px;align-items:center;text-align:left">
+                    <span aria-hidden="true" style="font-size:1.6rem">{{ $cost['cents'] === 0 ? '🎁' : '💳' }}</span>
+                    <span><b style="display:block">{{ $cost['title'] }}</b><small>{{ $cost['sub'] }}</small>
+                        @unless ($cost['ok'])<br><a href="{{ route('admin.credit.show', $tenant) }}" style="color:inherit;font-weight:700">{{ __('Ricarica il credito') }}</a>@endunless
+                    </span>
+                </div>
+            @endif
             <p class="hint" id="sum-note"></p>
         </section>
 
