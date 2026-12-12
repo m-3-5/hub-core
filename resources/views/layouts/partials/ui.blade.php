@@ -10,6 +10,7 @@
 {{-- Rotellina con scritta («Salvo…», «Ricerca in corso…») su moduli, filtri e chiamate: si attiva da sola --}}
 @include('layouts.partials.pwa')
 @include('layouts.partials.natale')
+@include('layouts.partials.torna-piramide')
 <script src="{{ asset('js/hub-busy.js') }}?v={{ @filemtime(public_path('js/hub-busy.js')) }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
