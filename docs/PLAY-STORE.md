@@ -2,6 +2,25 @@
 
 Solo verifica: niente pubblicato, niente account creati, niente deploy.
 
+## ⚠️ Piano rivisto il 12/12/2026: UNA sola app (decisione di Max)
+
+Max non vuole due app. Su Google Play ci sarà **una sola app** per piramide35.com e inm35.it:
+
+- **Parte da `https://piramide35.com/app`**, che avrà 3 porte: «Il mio paese», «Servizi M 3.5» e «Il mio hub» (che porta a `inm35.it/app`).
+- **inm35.it è la seconda origine fidata** della stessa TWA: in Bubblewrap va in `additionalTrustedOrigins`. Così anche le pagine di inm35.it si aprono a tutto schermo, senza barra dell'indirizzo.
+- **`/.well-known/assetlinks.json` va su TUTTI E DUE i domini** (piramide35.com e inm35.it), con lo stesso nome pacchetto e la stessa impronta SHA-256 della chiave di Play App Signing.
+- **Le regole sui pagamenti valgono per tutta l'app**, quindi anche per piramide35.com: lì vanno nascosti, dentro l'app, i pagamenti di cose digitali.
+- **Nome dell'app e nome pacchetto li decide Max.** Il pacchetto non si cambia più dopo la creazione in Play Console, quindi niente esempi come `it.inm35.app` finché Max non sceglie.
+- **Niente in Play Console senza Max.**
+
+**Cosa cambia nel codice di inm35.it.** Il riconoscimento dell'app (commit 4d50e59) si accende con `?app=android`. Ora l'app parte da piramide35.com, quindi:
+
+- `startUrl` di Bubblewrap = `https://piramide35.com/app?app=android`;
+- piramide35.com (repo piramide-app), quando è dentro l'app, deve aggiungere `?app=android` ai link verso inm35.it, a cominciare da «Il mio hub» → `https://inm35.it/app?app=android`. Senza questo, inm35.it non sa di essere nell'app e mostra le ricariche;
+- piramide-app deve avere un riconoscimento simile (cookie di sessione e nascondere i pagamenti digitali, se ne ha).
+
+Le righe qui sotto che parlano di «TWA che apre inm35.it» vanno lette con questo piano.
+
 ## Com'è oggi l'app
 
 inm35.it è già una **PWA** (app installabile dal browser):
@@ -18,8 +37,8 @@ inm35.it è già una **PWA** (app installabile dal browser):
 
 | # | Requisito | C'è già? | Cosa manca | Chi |
 |---|-----------|----------|------------|-----|
-| 1 | **Pacchetto Android + firma** | No | Progetto TWA con Bubblewrap (nome pacchetto es. `it.inm35.app`), file `.aab` firmato. Usare **Play App Signing**: Google tiene la chiave di firma, noi solo la chiave di caricamento (keystore + password **fuori dal repo**, in un posto sicuro). | Codice (io) + Max sceglie dove tenere il keystore |
-| 2 | **Digital Asset Links** (`/.well-known/assetlinks.json`) | No | File con nome pacchetto e impronta SHA-256 **della chiave di Play App Signing** (si copia da Play Console → Integrità app). Senza, la TWA mostra la barra dell'indirizzo. Controllare che Plesk/nginx serva `/.well-known/` (c'è già per Let's Encrypt). | Codice, dopo che Max ha creato l'app in Play Console |
+| 1 | **Pacchetto Android + firma** | No | Progetto TWA con Bubblewrap (nome pacchetto: **lo decide Max**, vedi il piano del 12/12), file `.aab` firmato. Usare **Play App Signing**: Google tiene la chiave di firma, noi solo la chiave di caricamento (keystore + password **fuori dal repo**, in un posto sicuro). | Codice (io) + Max sceglie dove tenere il keystore |
+| 2 | **Digital Asset Links** (`/.well-known/assetlinks.json`) | No | **Su tutti e due i domini** (piramide35.com e inm35.it). File con nome pacchetto e impronta SHA-256 **della chiave di Play App Signing** (si copia da Play Console → Integrità app). Senza, la TWA mostra la barra dell'indirizzo. Controllare che Plesk/nginx serva `/.well-known/` (c'è già per Let's Encrypt). | Codice, dopo che Max ha creato l'app in Play Console |
 | 3 | **Target API recente** | — | Oggi le app nuove devono puntare ad **Android 16 (API 36)**. Bubblewrap aggiornato lo fa da solo: va solo usata l'ultima versione. | Codice |
 | 4 | **Icona 512×512 + grafica in evidenza 1024×500** | Icona sì (`public/pwa/icon-512.png`) | Grafica 1024×500 (logo + frase corta, niente testo piccolo). Icona Play: 512×512 PNG 32 bit, max 1 MB — controllare che quella attuale vada bene. | Max sceglie la grafica (io posso prepararla) |
 | 5 | **Screenshot** | No | Almeno 2 (meglio 4–8) dal telefono: home app, crea sito, promo, annunci, chat. Formato 9:16. | Max dal telefono, o io da browser con dati finti |
@@ -42,7 +61,7 @@ inm35.it è già una **PWA** (app installabile dal browser):
 Tre strade, dalla più semplice:
 
 1. **Nell'app Android niente ricariche e niente pacchetti** (si vedono saldo e movimenti, ma non i tasti «Ricarica» / «Compra pacchetto» né link per farlo). Si ricarica dal sito nel browser. In codice: riconoscere la TWA (es. `?app=android` nello `start_url` o l'header `Referer: android-app://…`) e nascondere quei tasti. **Consigliata per partire.**
-   **Come funziona nell'app (fatto 09/12):** la TWA deve aprire `https://inm35.it/?app=android` (lo `startUrl` di Bubblewrap). `RicordaAppAndroid` salva il cookie di sessione `inm35_app=android` e un piccolo script lo toglie se la stessa persona apre il sito nel Chrome normale (il cookie è condiviso con Chrome). Nell'app:
+   **Come funziona nell'app (fatto 09/12):** la TWA parte da `https://piramide35.com/app?app=android` (lo `startUrl` di Bubblewrap) e i link di piramide35.com verso inm35.it portano `?app=android` (vedi il piano del 12/12). `RicordaAppAndroid` salva il cookie di sessione `inm35_app=android` e un piccolo script lo toglie se la stessa persona apre il sito nel Chrome normale (il cookie è condiviso con Chrome). Nell'app:
    - nella pagina Pagamenti (`/carta`) spariscono ricarica, pacchetti, «Salva la carta», bonifico e rinnovo del pacchetto; nella pagina Abbonamento non ci sono più i tasti per attivarlo;
    - ogni rimando a una pagina `*.stripe.com` viene fermato con «Non disponibile nell'app». Fanno eccezione le vendite di cose vere (`classifieds.buy`, l'elenco in `AndroidApp::ALLOWED_PAYMENT_ROUTES`);
    - restano saldo, movimenti e **buoni dei giochi** (credito vinto, non comprato: si può usare). Nessun testo dice di andare a ricaricare sul sito, perché Google non lo permette fuori dai programmi EEA;
@@ -69,7 +88,7 @@ Copia locale con lo stesso codice di inm35.it (commit `0309430`, controllato: `/
 
 1. **Max:** completare la verifica dell'account Play Console che c'è già (Organizzazione, limitato dal 24/10/2024): documenti e, se lo chiede, numero D-U-N-S.
 2. ~~Max: scegliere la strada per i pagamenti~~ → scelta la 1, fatta nel codice il 09/12.
-3. **Codice:** TWA con Bubblewrap (`startUrl` = `/?app=android`), `assetlinks.json`, pagina pubblica `/elimina-account`, pagina «Regole d'uso», riga «App Android» nella privacy. («Segnala» e «Blocca»: fatti.)
+3. **Codice:** UNA TWA con Bubblewrap (`startUrl` = `https://piramide35.com/app?app=android`, `additionalTrustedOrigins` = inm35.it), `assetlinks.json` su tutti e due i domini, `?app=android` nei link di piramide35.com verso inm35.it, pagina pubblica `/elimina-account`, pagina «Regole d'uso», riga «App Android» nella privacy. («Segnala» e «Blocca»: fatti.)
 4. **Max + io:** screenshot, grafica 1024×500, Data safety e questionario dei contenuti.
 5. **Max:** test interno con 3–5 persone, poi invio in produzione.
 
