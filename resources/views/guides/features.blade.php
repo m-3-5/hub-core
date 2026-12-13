@@ -48,7 +48,7 @@
 </div>
 
 <h2>{{ __('In arrivo') }}</h2>
-<p class="small">{{ __('🛒 Negozio online completo · 📅 Agenda e prenotazioni · 🏠 Affitti per B&B · 🎁 Gift card · 💳 Card clienti') }}</p>
+<p class="small">{{ __('🏛️ Ente digitale (Comune, Pro Loco, associazioni)') }} · {{ __('🛒 Negozio online completo · 📅 Agenda e prenotazioni · 🏠 Affitti per B&B · 🎁 Gift card · 💳 Card clienti') }}</p>
 
 <h2>{{ __('Hai bisogno di aiuto?') }}</h2>
 <p>{!! __('Ti rispondiamo noi, con l\'aiuto della nostra intelligenza artificiale: scrivi nella chat qui in basso a destra o a <a href="mailto::primo">:secondo</a>.', ['primo' => e(config('company.email')), 'secondo' => e(config('company.email'))]) !!}</p>
