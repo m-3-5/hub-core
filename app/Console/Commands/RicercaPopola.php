@@ -13,13 +13,14 @@ use Illuminate\Console\Command;
  */
 class RicercaPopola extends Command
 {
-    protected $signature = 'ricerca:popola {comuni* : nomi dei paesi} {--dintorni : anche le attività nel raggio di 15 km}';
+    protected $signature = 'ricerca:popola {comuni* : nomi dei paesi (gli spazi si scrivono _ : Francavilla_in_Sinni)} {--dintorni : anche le attività nel raggio di 15 km}';
 
     protected $description = 'Profili nascosti dalle attività della mappa libera di uno o più paesi (gratis)';
 
     public function handle(): int
     {
         foreach ($this->argument('comuni') as $comune) {
+            $comune = trim(str_replace('_', ' ', $comune));   // nel pannello Artisan di Plesk le virgolette non funzionano
             $punti = RicercaWeb::puntiDelPaese($comune, 60);
             if (! $punti) {
                 $this->warn("{$comune}: la mappa non ha risposto o non ha attività con nome.");

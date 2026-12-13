@@ -147,8 +147,9 @@ class RicercaWebTest extends TestCase
         Http::fake(['osm.test/*' => Http::response(['elements' => [
             ['type' => 'node', 'id' => 31, 'lat' => 40.1441, 'lon' => 16.2873, 'tags' => ['name' => 'Farmacia Mele', 'amenity' => 'pharmacy', 'email' => 'info@farmaciamele.it', 'phone' => '0973 1']],
         ]])]);
+        $this->artisan('ricerca:popola', ['comuni' => ['San_Giorgio_Lucano']])->assertSuccessful()->expectsOutputToContain('San Giorgio Lucano:');
         $this->artisan('ricerca:popola', ['comuni' => ['Senise']])->assertSuccessful();
-        $a = AttivitaTrovata::where('nome', 'Farmacia Mele')->first();
+        $a = AttivitaTrovata::where('nome', 'Farmacia Mele')->where('comune', 'Senise')->first();
         $this->assertSame(['info@farmaciamele.it', 'salute', 'pharmacy'], [$a->email, $a->tipo, $a->categoria_chiave]);
 
         $r = $this->chiama('cerca', ['q' => 'tachipirina 1000', 'comune' => 'Senise'])->assertOk()
