@@ -91,7 +91,7 @@ class RicercaWeb
         return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->where('stato', '!=', 'non_esiste')->whereNull('tenant_id')
             ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
             ->filter(function (AttivitaTrovata $a) use ($radici, $principale) {
-                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave)));
+                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.$a->paroleProdotti()));
 
                 return str_contains($t, $principale) || count(array_filter($radici, fn ($r) => str_contains($t, $r))) >= 2;
             })->take(5)

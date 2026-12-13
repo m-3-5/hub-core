@@ -10,12 +10,12 @@ class AttivitaTrovata extends Model
 {
     protected $table = 'attivita_trovate';
 
-    protected $fillable = ['chiave', 'nome', 'comune', 'categoria', 'tipo', 'categoria_chiave', 'indirizzo', 'telefono', 'email', 'sito', 'social', 'fonti', 'cose_cercate', 'lat', 'lon',
+    protected $fillable = ['chiave', 'nome', 'comune', 'categoria', 'tipo', 'categoria_chiave', 'indirizzo', 'telefono', 'email', 'sito', 'social', 'fonti', 'cose_cercate', 'prodotti', 'lat', 'lon',
         'volte_trovata', 'feedback_si', 'feedback_no', 'stato', 'tenant_id'];
 
     protected function casts(): array
     {
-        return ['social' => 'array', 'fonti' => 'array', 'cose_cercate' => 'array'];
+        return ['social' => 'array', 'fonti' => 'array', 'cose_cercate' => 'array', 'prodotti' => 'array'];
     }
 
     public static function chiave(string $nome, string $comune): string
@@ -52,6 +52,39 @@ class AttivitaTrovata extends Model
         $a->save();
 
         return $a;
+    }
+
+    /**
+     * Fase B: un cliente dice di aver trovato qui quello che cercava. La cosa entra nel magazzino leggero «da confermare»
+     * (se c'è già, si conta un'altra conferma). Max la conferma dalla scheda «Attività trovate».
+     */
+    public function aggiungiProdotto(string $cosa): void
+    {
+        $cosa = Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($cosa))), 120, '');
+        if ($cosa === '') {
+            return;
+        }
+        $prodotti = (array) $this->prodotti;
+        $chiave = Str::lower(Str::ascii($cosa));
+        foreach ($prodotti as $i => $p) {
+            if (Str::lower(Str::ascii((string) ($p['cosa'] ?? ''))) === $chiave) {
+                $prodotti[$i]['conferme'] = (int) ($p['conferme'] ?? 1) + 1;
+                $prodotti[$i]['ultima'] = now()->toDateString();
+                $this->prodotti = $prodotti;
+                $this->save();
+
+                return;
+            }
+        }
+        $prodotti[] = ['cosa' => $cosa, 'stato' => 'da_confermare', 'conferme' => 1, 'ultima' => now()->toDateString()];
+        $this->prodotti = array_slice($prodotti, -100);
+        $this->save();
+    }
+
+    /** Le parole dei prodotti detti dai clienti (servono alla ricerca: chi ha avuto la tachipirina qui la ritrova). */
+    public function paroleProdotti(): string
+    {
+        return implode(' ', array_column((array) $this->prodotti, 'cosa'));
     }
 
     /** Da dove viene: «mappa» se l'ha vista OpenStreetMap, altrimenti «web». */

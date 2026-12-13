@@ -36,6 +36,7 @@ Route::prefix('annunci-condivisi')->name('api.shared-ads.')
         Route::post('contatto', 'contact')->name('contact');
         Route::post('azienda', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'azienda'])->name('company');
         Route::post('cerca', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'cerca'])->name('search');
+        Route::post('feedback', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'feedback'])->name('search.feedback');
         Route::post('avvisami', [\App\Http\Controllers\Api\RicercaLocaleController::class, 'avvisami'])->name('search.notify');
         // Prenotazioni dalla ricerca nel paese (proposta d'acquisto + chat)
         Route::post('prenota', [\App\Http\Controllers\Api\PrenotazioniApiController::class, 'prenota'])->name('booking.store');

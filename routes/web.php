@@ -320,6 +320,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Attività trovate dalla ricerca (mappa e web): offline, non pubbliche, verificate da Max
         Route::get('/attivita-trovate', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'index'])->name('attivita-trovate.index');
         Route::get('/attivita-trovate/excel', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'csv'])->name('attivita-trovate.csv');
+        Route::post('/attivita-trovate/{attivita}/prodotto', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'prodotto'])->name('attivita-trovate.prodotto');
         Route::post('/attivita-trovate/{attivita}/stato', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'stato'])->name('attivita-trovate.stato');
         Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
         Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');

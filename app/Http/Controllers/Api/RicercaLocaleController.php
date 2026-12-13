@@ -102,6 +102,47 @@ class RicercaLocaleController extends Controller
     }
 
     /**
+     * POST /api/annunci-condivisi/feedback (firmata), Fase B: dopo la ricerca il cliente dice «L'hai trovata?» e «Aveva quello che cercavi?».
+     * Solo per le attività uscite in quella ricerca (ultimi 7 giorni), una risposta per domanda.
+     * Sì → feedback_si e, se l'aveva, la cosa cercata entra nel magazzino leggero «da confermare».
+     * No → feedback_no; con 3 no e nessun sì l'attività non esce più nelle ricerche (Max la può rimettere).
+     */
+    public function feedback(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'richiesta_id' => ['required', 'integer', 'min:1'],
+            'attivita_id' => ['required', 'integer', 'min:1'],
+            'trovata' => ['nullable', 'boolean'],
+            'aveva' => ['nullable', 'boolean'],
+        ]);
+        $richiesta = RichiestaRicerca::whereKey($d['richiesta_id'])->where('created_at', '>=', now()->subDays(7))->first();
+        if (! $richiesta || ! in_array((int) $d['attivita_id'], array_map('intval', (array) $richiesta->trovate), true)) {
+            return response()->json(['ok' => false], 404);
+        }
+        $a = \App\Models\AttivitaTrovata::find($d['attivita_id']);
+        if (! $a) {
+            return response()->json(['ok' => false], 404);
+        }
+        $una = fn (string $domanda) => \Illuminate\Support\Facades\Cache::add("ricerca-feedback:{$richiesta->id}:{$a->id}:{$domanda}", 1, now()->addDays(8));
+
+        if (array_key_exists('trovata', $d) && $d['trovata'] !== null && $una('trovata')) {
+            if ($d['trovata']) {
+                $a->increment('feedback_si');
+            } else {
+                $a->increment('feedback_no');
+                if ($a->feedback_no >= 3 && $a->feedback_si === 0 && $a->stato === 'nascosta') {
+                    $a->update(['stato' => 'non_esiste']);
+                }
+            }
+        }
+        if (array_key_exists('aveva', $d) && $d['aveva'] !== null && $una('aveva') && $d['aveva']) {
+            $a->aggiungiProdotto($richiesta->testo);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
+    /**
      * POST /api/annunci-condivisi/azienda (firmata): chi vuole offrire da piramide35 è già un'azienda iscritta?
      * piramide35 manda solo l'email verificata di chi è entrato. Se sì, il link personale alla sua scheda (60 giorni).
      */

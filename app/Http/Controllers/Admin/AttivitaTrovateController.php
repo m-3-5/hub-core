@@ -38,6 +38,23 @@ class AttivitaTrovateController extends Controller
         return back()->with('success', $attivita->nome.': '.['nascosta' => 'da verificare', 'esiste' => 'verificata ✅', 'non_esiste' => 'non esiste più ❌ (non esce nelle ricerche)'][$attivita->stato]);
     }
 
+    /** Fase B: Max conferma (o toglie) una cosa che i clienti hanno detto di aver trovato lì. */
+    public function prodotto(Request $request, AttivitaTrovata $attivita): RedirectResponse
+    {
+        abort_unless($request->user()->isSuperAdmin(), 403);
+        $d = $request->validate(['i' => ['required', 'integer', 'min:0'], 'azione' => ['required', 'in:conferma,togli']]);
+        $prodotti = (array) $attivita->prodotti;
+        abort_unless(isset($prodotti[$d['i']]), 404);
+        if ($d['azione'] === 'togli') {
+            array_splice($prodotti, $d['i'], 1);
+        } else {
+            $prodotti[$d['i']]['stato'] = 'confermato';
+        }
+        $attivita->update(['prodotti' => array_values($prodotti)]);
+
+        return back()->with('success', $attivita->nome.': magazzino aggiornato.');
+    }
+
     /** Excel (CSV con ; e BOM, si apre bene in Excel italiano) del paese scelto. */
     public function csv(Request $request): StreamedResponse
     {
@@ -48,9 +65,10 @@ class AttivitaTrovateController extends Controller
         return response()->streamDownload(function () use ($righe) {
             $f = fopen('php://output', 'w');
             fwrite($f, "\xEF\xBB\xBF");
-            fputcsv($f, ['Paese', 'Tipo', 'Categoria', 'Nome', 'Indirizzo', 'Telefono', 'Email', 'Sito', 'Stato', 'Volte trovata', 'Cose cercate'], ';');
+            fputcsv($f, ['Paese', 'Tipo', 'Categoria', 'Nome', 'Indirizzo', 'Telefono', 'Email', 'Sito', 'Stato', 'Volte trovata', 'Cose cercate', 'Sì', 'No', 'Prodotti detti dai clienti'], ';');
             foreach ($righe as $a) {
-                fputcsv($f, [$a->comune, $a->tipo, $a->categoria, $a->nome, $a->indirizzo, $a->telefono, $a->email, $a->link(), $a->stato, $a->volte_trovata, implode(' | ', (array) $a->cose_cercate)], ';');
+                fputcsv($f, [$a->comune, $a->tipo, $a->categoria, $a->nome, $a->indirizzo, $a->telefono, $a->email, $a->link(), $a->stato, $a->volte_trovata, implode(' | ', (array) $a->cose_cercate), $a->feedback_si, $a->feedback_no,
+                    implode(' | ', array_map(fn ($p) => $p['cosa'].' ('.($p['stato'] === 'confermato' ? 'confermato' : 'da confermare').')', (array) $a->prodotti))], ';');
             }
             fclose($f);
         }, 'attivita-'.\Illuminate\Support\Str::slug($comune ?: 'tutte').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);

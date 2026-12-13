@@ -172,6 +172,44 @@ class RicercaWebTest extends TestCase
         $this->actingAs(\App\Models\User::factory()->create())->get(route('admin.attivita-trovate.index'))->assertForbidden();
     }
 
+        public function test_feedback_del_cliente_e_magazzino_da_confermare(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(self::mappa())]);
+        $this->artisan('ricerca:popola', ['comuni' => ['Senise']])->assertSuccessful();
+        $r = $this->chiama('cerca', ['q' => 'occhiali da sole polarizzati', 'comune' => 'Senise'])->assertOk();
+        $rid = $r->json('richiesta_id');
+        $aid = $r->json('trovate.0.id');
+        $a = AttivitaTrovata::find($aid);
+
+        $this->chiama('feedback', ['richiesta_id' => $rid, 'attivita_id' => $aid, 'trovata' => true])->assertOk();
+        $this->chiama('feedback', ['richiesta_id' => $rid, 'attivita_id' => $aid, 'trovata' => true])->assertOk();   // una volta sola
+        $this->chiama('feedback', ['richiesta_id' => $rid, 'attivita_id' => $aid, 'aveva' => true])->assertOk();
+        $a->refresh();
+        $this->assertSame(1, $a->feedback_si);
+        $this->assertSame('occhiali da sole polarizzati', $a->prodotti[0]['cosa']);
+        $this->assertSame('da_confermare', $a->prodotti[0]['stato']);
+
+        // Un'attività che non era in quella ricerca: rifiutata
+        $altra = AttivitaTrovata::registra(['nome' => 'Altro'], 'Senise', 'osm:node/9');
+        $this->chiama('feedback', ['richiesta_id' => $rid, 'attivita_id' => $altra->id, 'trovata' => true])->assertNotFound();
+
+        // Max conferma dalla sua scheda
+        $max = \App\Models\User::factory()->create(['is_super_admin' => true]);
+        $this->actingAs($max)->get(route('admin.attivita-trovate.index', ['comune' => 'Senise']))->assertSee('occhiali da sole polarizzati')->assertSee('da confermare');
+        $this->actingAs($max)->post(route('admin.attivita-trovate.prodotto', $a), ['i' => 0, 'azione' => 'conferma'])->assertRedirect();
+        $this->assertSame('confermato', $a->fresh()->prodotti[0]['stato']);
+    }
+
+    public function test_tre_no_e_nessun_si_la_toglie_dalle_ricerche(): void
+    {
+        $a = AttivitaTrovata::registra(['nome' => 'Bar Chiuso', 'categoria' => 'Bar'], 'Senise', 'osm:node/5');
+        foreach (range(1, 3) as $n) {
+            $rid = \App\Models\RichiestaRicerca::create(['testo' => 'bar', 'comune' => 'Senise', 'origine' => 'piramide35', 'trovate' => [$a->id]])->id;
+            $this->chiama('feedback', ['richiesta_id' => $rid, 'attivita_id' => $a->id, 'trovata' => false])->assertOk();
+        }
+        $this->assertSame('non_esiste', $a->fresh()->stato);
+    }
+
         public function test_tetto_al_giorno_poi_gemini_si_ferma(): void
     {
         Http::fake(['osm.test/*' => Http::response(['elements' => []]), 'gemini.test/*' => Http::response(self::gemini('[]'))]);

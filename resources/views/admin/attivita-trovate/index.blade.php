@@ -36,11 +36,25 @@
                         <span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:#eef;color:#446">offline · non pubblica</span>
                         <span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:{{ $sb }};color:{{ $sc }}">{{ $sl }}</span>
                         @if ($a->volte_trovata)<span style="font-size:.78rem;color:#777">trovata {{ $a->volte_trovata }} volte</span>@endif
+                        @if ($a->feedback_si || $a->feedback_no)<span style="font-size:.78rem;color:#777">👍 {{ $a->feedback_si }} · 👎 {{ $a->feedback_no }}</span>@endif
                     </div>
                     <div style="color:#555;font-size:.9rem">{{ implode(' · ', array_filter([$a->categoria, $a->indirizzo, $a->telefono, $a->email])) }}
                         @if ($a->link()) · <a href="{{ $a->link() }}" target="_blank" rel="noopener">sito/social</a>@endif
                         · <a href="{{ $a->mappa() }}" target="_blank" rel="noopener">mappa</a></div>
                     @if ($voce)<div style="color:#777;font-size:.85rem">📦 {{ $voce['macro'] }} → {{ implode(', ', array_keys($voce['reparti'])) }}</div>@endif
+                    @foreach ((array) $a->prodotti as $i => $p)
+                        <form method="POST" action="{{ route('admin.attivita-trovate.prodotto', $a) }}" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;margin-top:4px">@csrf
+                            <input type="hidden" name="i" value="{{ $i }}">
+                            <span>🛒 {{ $p['cosa'] }} <small style="color:#777">({{ $p['conferme'] ?? 1 }} {{ ($p['conferme'] ?? 1) == 1 ? 'cliente' : 'clienti' }})</small></span>
+                            @if (($p['stato'] ?? '') === 'confermato')
+                                <span style="color:#14653a;font-weight:700">confermato</span>
+                            @else
+                                <span style="color:#8a6d00">da confermare</span>
+                                <button name="azione" value="conferma" class="btn" type="submit" style="min-height:30px;padding:2px 10px">✅</button>
+                            @endif
+                            <button name="azione" value="togli" class="btn btn-secondary" type="submit" style="min-height:30px;padding:2px 10px">🗑️</button>
+                        </form>
+                    @endforeach
                     @if ($a->cose_cercate)<div style="color:#777;font-size:.85rem">🔎 {{ implode(' · ', array_slice((array) $a->cose_cercate, 0, 5)) }}</div>@endif
                     <form method="POST" action="{{ route('admin.attivita-trovate.stato', $a) }}" style="display:flex;gap:6px;margin-top:6px">@csrf
                         <button name="stato" value="esiste" class="btn" type="submit" style="min-height:36px;padding:4px 12px">✅ Esiste</button>
