@@ -17,11 +17,28 @@ class RicercaPopola extends Command
 
     protected $description = 'Profili nascosti dalle attività della mappa libera di uno o più paesi (gratis)';
 
+    private function pausa(int $secondi): void
+    {
+        if (! app()->runningUnitTests()) {
+            sleep($secondi);
+        }
+    }
+
     public function handle(): int
     {
+        $primo = true;
         foreach ($this->argument('comuni') as $comune) {
             $comune = trim(str_replace('_', ' ', $comune));   // nel pannello Artisan di Plesk le virgolette non funzionano
+            // La mappa libera è gratis ma rifiuta le domande troppo ravvicinate: pausa tra un paese e l'altro e un secondo tentativo
+            if (! $primo) {
+                $this->pausa(5);
+            }
+            $primo = false;
             $punti = RicercaWeb::puntiDelPaese($comune, 60);
+            if (! $punti) {
+                $this->pausa(20);
+                $punti = RicercaWeb::puntiDelPaese($comune, 60);
+            }
             if (! $punti) {
                 $this->warn("{$comune}: la mappa non ha risposto o non ha attività con nome.");
 
@@ -34,7 +51,12 @@ class RicercaPopola extends Command
             $this->info("{$comune}: ".count($punti).' attività sulla mappa, '.(AttivitaTrovata::count() - $prima).' profili nuovi.');
 
             if ($this->option('dintorni')) {
+                $this->pausa(5);
                 $vicini = RicercaWeb::puntiDeiDintorni($comune);
+                if (! $vicini) {
+                    $this->pausa(20);
+                    $vicini = RicercaWeb::puntiDeiDintorni($comune);
+                }
                 foreach ($vicini as $p) {
                     if (filled($p['citta'] ?? null)) {   // nei dintorni si salva solo chi ha il paese scritto sulla mappa
                         AttivitaTrovata::registra($p, (string) $p['citta'], $p['osm']);
