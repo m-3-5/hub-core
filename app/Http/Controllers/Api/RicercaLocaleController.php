@@ -34,6 +34,9 @@ class RicercaLocaleController extends Controller
             'origine' => ['nullable', 'regex:/^[a-z0-9_-]{1,40}$/i'],
             'lingua' => ['nullable', 'in:it,en,fr'],
             'salva' => ['nullable', 'boolean'],
+            'lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'lon' => ['nullable', 'numeric', 'between:-180,180'],
+            'km' => ['nullable', 'numeric', 'min:0.5', 'max:50'],
         ]);
         $testo = trim(strip_tags($d['q']));
         $comune = isset($d['comune']) ? trim((string) preg_replace('/\s*\(.*$/', '', $d['comune'])) ?: null : null;
@@ -44,10 +47,12 @@ class RicercaLocaleController extends Controller
 
         // Niente nell'app: la mappa libera e poi Gemini sul web (RicercaWeb). Le attività trovate sono profili nascosti, «da verificare».
         if (! $risultati['attivita'] && $comune) {
-            $risposta = array_merge($risposta, RicercaWeb::trova($testo, $comune));
+            $risposta = array_merge($risposta, RicercaWeb::trova($testo, $comune,
+                isset($d['lat'], $d['lon']) ? (float) $d['lat'] : null, isset($d['lat'], $d['lon']) ? (float) $d['lon'] : null, isset($d['km']) ? (float) $d['km'] : null));
         }
 
-        if (! ($d['salva'] ?? true)) {
+        // Grande città senza raggio: si chiede prima «cerco entro X km da te?». Ricerca non ancora fatta, niente da salvare.
+        if (! ($d['salva'] ?? true) || ! empty($risposta['zona_ampia'])) {
             return response()->json($risposta);
         }
 

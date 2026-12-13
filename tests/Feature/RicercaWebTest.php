@@ -31,6 +31,7 @@ class RicercaWebTest extends TestCase
             'hub.ricerca.gemini' => true,
             'hub.ricerca.gemini_al_giorno' => 2,
             'hub.ricerca.osm_url' => 'https://osm.test/api',
+            'hub.ricerca.popola_da_solo' => false,   // acceso solo nel suo test
             'services.gemini.api_key' => 'chiave-prova',
             'services.gemini.base_url' => 'https://gemini.test',
             'services.gemini.model' => 'gemini-2.5-flash',
@@ -208,6 +209,45 @@ class RicercaWebTest extends TestCase
             $this->chiama('feedback', ['richiesta_id' => $rid, 'attivita_id' => $a->id, 'trovata' => false])->assertOk();
         }
         $this->assertSame('non_esiste', $a->fresh()->stato);
+    }
+
+        public function test_la_prima_ricerca_riempie_il_paese_una_volta_sola(): void
+    {
+        config(['hub.ricerca.popola_da_solo' => true]);
+        Http::fake(['osm.test/*' => Http::response(self::mappa()), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+
+        $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Noepoli'])->assertOk();
+        // anche la farmacia, che non c'entra con gli occhiali, ora è un profilo nascosto di Noepoli
+        $this->assertSame(['Farmacia Centrale', 'Ottica Lucana'], AttivitaTrovata::where('comune', 'Noepoli')->orderBy('nome')->pluck('nome')->all());
+
+        $this->chiama('cerca', ['q' => 'farmacia', 'comune' => 'Noepoli'])->assertOk()->assertJsonPath('trovate.0.nome', 'Farmacia Centrale');
+        Http::assertSentCount(2);   // il paese e i dintorni, una volta sola: poi la copia salvata e i profili
+    }
+
+    public function test_grande_citta_prima_chiede_il_raggio_poi_cerca_solo_vicino(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(['elements' => [
+            ['type' => 'node', 'id' => 21, 'lat' => 41.9100, 'lon' => 12.5000, 'tags' => ['name' => 'Ottica Lontana', 'shop' => 'optician']],
+            ['type' => 'node', 'id' => 22, 'lat' => 41.9003, 'lon' => 12.5001, 'tags' => ['name' => 'Ottica Sotto Casa', 'shop' => 'optician', 'addr:city' => 'Roma']],
+        ]]), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+
+        // 1) senza raggio: nessuna chiamata, nessuna ricerca salvata, solo la domanda
+        $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Roma'])->assertOk()
+            ->assertJsonPath('zona_ampia.km', 2)->assertJsonPath('zona_ampia.max', 10)->assertJsonPath('richiesta_id', null);
+        Http::assertNothingSent();
+        $this->assertSame(0, RichiestaRicerca::count());
+
+        // 2) con posizione e 2 km: la mappa intorno alla persona, dalla più vicina, con la distanza
+        $r = $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Roma', 'lat' => 41.9001, 'lon' => 12.4999, 'km' => 2])->assertOk();
+        $r->assertJsonPath('raggio.km', 2)->assertJsonPath('raggio.da', 'te')
+            ->assertJsonPath('trovate.0.nome', 'Ottica Sotto Casa')->assertJsonPath('trovate.0.zona', 'vicino')->assertJsonPath('trovate.0.distanza', '50 m')
+            ->assertJsonPath('trovate.1.nome', 'Ottica Lontana');
+        Http::assertSent(fn (RichiestaHttp $q) => str_contains((string) $q['data'], 'around:2000,41.9,12.5'));
+        $this->assertNotNull($r->json('richiesta_id'));
+        $this->assertSame(2, AttivitaTrovata::where('comune', 'Roma')->count());   // solo quelle trovate, non la città intera
+
+        // 3) km oltre il massimo: si ferma a 10
+        $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Roma', 'km' => 40])->assertOk()->assertJsonPath('raggio.km', 10)->assertJsonPath('raggio.da', 'centro');
     }
 
         public function test_tetto_al_giorno_poi_gemini_si_ferma(): void

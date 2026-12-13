@@ -49,8 +49,12 @@ class RicercaWeb
         'lawyer' => 'avvocato', 'insurance' => 'assicurazione', 'estate_agent' => 'agenzia immobiliare case', 'travel_agency' => 'agenzia viaggi',
     ];
 
-    /** @return array{trovate: array<int, array>, google: ?string} */
-    public static function trova(string $testo, string $comune): array
+    /**
+     * @param  ?float  $lat  posizione di chi cerca (solo per le grandi città, arrotondata: non si salva)
+     * @param  ?float  $km  raggio scelto per le grandi città
+     * @return array{trovate: array<int, array>, google: ?string, zona_ampia?: array, raggio?: array}
+     */
+    public static function trova(string $testo, string $comune, ?float $lat = null, ?float $lon = null, ?float $km = null): array
     {
         $vuoto = ['trovate' => [], 'google' => null];
         $radici = RicercaLocale::radici($testo);
@@ -60,6 +64,18 @@ class RicercaWeb
 
         $nellApp = self::nomiInApp($comune);
         $fuori = fn (array $x) => ! in_array(Str::slug($x['nome']), $nellApp, true);
+
+        // Grandi città (Max 13/12/2026): niente città intera. Prima si chiede «cerco entro X km da te?», poi si cerca solo lì intorno.
+        if (self::grande($comune)) {
+            if ($km === null) {
+                return $vuoto + ['zona_ampia' => ['comune' => $comune, 'km' => (float) config('hub.ricerca.raggio_km', 2), 'max' => (float) config('hub.ricerca.raggio_max_km', 10)]];
+            }
+
+            return self::nelRaggio($testo, $radici, $comune, $lat, $lon, $km, $fuori);
+        }
+
+        // Paese normale: la prima ricerca lo riempie tutto dalla mappa, dopo la risposta (gratis, una volta ogni 15 giorni)
+        self::popolaDopo($comune);
 
         // 1° gradino (seconda parte): i profili nascosti già trovati nel paese con ricerche simili. Gratis.
         $noti = self::daiProfili($radici, $comune, $testo);
@@ -81,6 +97,91 @@ class RicercaWeb
         $web['trovate'] = self::salva(array_values(array_filter($web['trovate'], $fuori)), $comune, $testo, 'web');
 
         return $web;
+    }
+
+    /** È una grande città? (elenco in config hub.ricerca.grandi_citta) */
+    public static function grande(string $comune): bool
+    {
+        return in_array(mb_strtolower(trim($comune)), (array) config('hub.ricerca.grandi_citta', []), true);
+    }
+
+    /**
+     * Riempie il paese con tutte le attività della mappa, DOPO aver risposto: chi cerca non aspetta.
+     * Una volta ogni 15 giorni per paese; se la mappa non risponde si riprova alla ricerca dopo.
+     */
+    public static function popolaDopo(string $comune): void
+    {
+        $segno = 'ricerca-popolato:'.Str::slug($comune);
+        if (! config('hub.ricerca.popola_da_solo') || Cache::has($segno)) {
+            return;
+        }
+        Cache::put($segno, 'in corso', now()->addMinutes(10));   // due ricerche insieme non lo fanno partire due volte
+        dispatch(function () use ($comune, $segno) {
+            $punti = self::puntiDelPaese($comune, 40);
+            if (! $punti) {
+                Cache::forget($segno);
+
+                return;
+            }
+            foreach ($punti as $p) {
+                AttivitaTrovata::registra($p, $comune, $p['osm']);
+            }
+            Cache::put($segno, count($punti), now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))));
+        })->afterResponse();
+    }
+
+    /**
+     * Grande città: le attività entro $km dalla persona (o dal centro, se non ha dato la posizione), dalla più vicina.
+     * Si salvano solo quelle che corrispondono alla ricerca: niente città intera nel database.
+     */
+    private static function nelRaggio(string $testo, array $radici, string $comune, ?float $lat, ?float $lon, float $km, \Closure $fuori): array
+    {
+        $km = max(0.5, min((float) config('hub.ricerca.raggio_max_km', 10), $km));
+        $metri = (int) round($km * 1000);
+        $daTe = $lat !== null && $lon !== null;
+        $raggio = ['km' => $km, 'da' => $daTe ? 'te' : 'centro'];
+        $tipi = '[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"."][name]';
+
+        if ($daTe) {
+            // centro arrotondato a circa 500 m: chi cerca nella stessa zona usa la stessa copia salvata (e la posizione esatta non serve)
+            $lat = round($lat * 200) / 200;
+            $lon = round($lon * 200) / 200;
+            $chiave = 'ricerca-osm2-raggio:'.$lat.':'.$lon.':'.$metri;
+            $query = "[out:json][timeout:25];nwr(around:{$metri},{$lat},{$lon}){$tipi};out center tags 600;";
+        } else {
+            $nome = str_replace(['"', '\\'], '', trim($comune));
+            $chiave = 'ricerca-osm2-raggio:'.Str::slug($comune).':centro:'.$metri;
+            $query = '[out:json][timeout:25];node["place"~"^(city|town)$"]["name"="'.$nome.'"]->.c;nwr(around.c:'.$metri.')'.$tipi.';out center tags 600;';
+        }
+        $punti = self::dallaCartina($chiave, $comune, 20, $query);
+
+        if ($daTe) {
+            foreach ($punti as $i => $p) {
+                $punti[$i]['metri'] = isset($p['lat'], $p['lon']) ? self::metri($lat, $lon, (float) $p['lat'], (float) $p['lon']) : PHP_INT_MAX;
+            }
+            usort($punti, fn ($a, $b) => $a['metri'] <=> $b['metri']);
+        }
+
+        $vicine = array_values(array_filter(self::dallaMappa($radici, $punti), $fuori));
+        if ($vicine) {
+            return ['trovate' => self::salva($vicine, $comune, $testo, 'vicino'), 'google' => null, 'raggio' => $raggio];
+        }
+
+        $web = self::dalWeb($testo, $radici, $comune);
+        $web['trovate'] = self::salva(array_values(array_filter($web['trovate'], $fuori)), $comune, $testo, 'web');
+
+        return $web + ['raggio' => $raggio];
+    }
+
+    /** Distanza in metri tra due punti (formula dell'emisenoverso). */
+    private static function metri(float $lat1, float $lon1, float $lat2, float $lon2): int
+    {
+        $r = 6371000;
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLon = deg2rad($lon2 - $lon1);
+        $a = sin($dLat / 2) ** 2 + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLon / 2) ** 2;
+
+        return (int) round($r * 2 * atan2(sqrt($a), sqrt(1 - $a)));
     }
 
     /** @return array<int, array> i profili nascosti del paese (non smentiti) che corrispondono alla ricerca; si ricordano anche questa ricerca */
@@ -304,9 +405,18 @@ class RicercaWeb
     {
         return collect($trovate)->map(function (array $x) use ($comune, $testo, $zona) {
             // Nei dintorni vale il paese scritto sulla mappa, se c'è
-            $a = AttivitaTrovata::registra($x, $zona === 'dintorni' && filled($x['citta'] ?? null) ? (string) $x['citta'] : $comune, $x['fonte'], $testo);
+            $a = AttivitaTrovata::registra($x, in_array($zona, ['dintorni', 'vicino'], true) && filled($x['citta'] ?? null) ? (string) $x['citta'] : $comune, $x['fonte'], $testo);
 
-            return $a->stato === 'non_esiste' ? null : $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web', $zona, RicercaLocale::radici($testo));
+            if ($a->stato === 'non_esiste') {
+                return null;
+            }
+            $r = $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web', $zona, RicercaLocale::radici($testo));
+            $m = $x['metri'] ?? null;   // grandi città: quanto è lontana da chi cerca
+            if (is_int($m) && $m !== PHP_INT_MAX) {
+                $r['distanza'] = $m < 1000 ? (max(50, (int) round($m / 50) * 50)).' m' : number_format($m / 1000, 1, ',', '').' km';
+            }
+
+            return $r;
         })->filter()->values()->all();
     }
 }

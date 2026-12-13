@@ -28,6 +28,16 @@ return [
         'gemini' => (bool) env('HUB_RICERCA_GEMINI', true),
         'gemini_al_giorno' => (int) env('HUB_RICERCA_GEMINI_AL_GIORNO', 30),   // tetto: oltre, Gemini si ferma fino a domani
         'cache_giorni' => (int) env('HUB_RICERCA_CACHE_GIORNI', 15),          // la stessa ricerca nello stesso paese non si paga due volte
+        // 13/12/2026 (Max): la prima ricerca in un paese riempie da sola tutto il paese dalla mappa (gratis).
+        // Le grandi città no (troppe attività, risultati lontani): si cerca solo intorno a chi cerca, entro pochi km.
+        'popola_da_solo' => (bool) env('HUB_RICERCA_POPOLA', true),
+        'raggio_km' => 2,          // proposta per le grandi città
+        'raggio_max_km' => 10,     // il cliente può scrivere i km, mai oltre
+        'grandi_citta' => ['roma', 'rome', 'milano', 'milan', 'napoli', 'naples', 'torino', 'turin', 'palermo', 'genova', 'genoa', 'bologna',
+            'firenze', 'florence', 'bari', 'catania', 'verona', 'venezia', 'venice', 'messina', 'padova', 'trieste', 'parma', 'brescia', 'prato',
+            'taranto', 'modena', 'reggio calabria', 'reggio emilia', 'perugia', 'ravenna', 'livorno', 'cagliari', 'foggia', 'rimini', 'salerno',
+            'paris', 'parigi', 'london', 'londra', 'berlin', 'berlino', 'madrid', 'barcelona', 'barcellona', 'algeri', 'alger', 'algiers',
+            'new york', 'tunisi', 'tunis', 'casablanca', 'bruxelles', 'vienna', 'wien', 'lisbona', 'lisboa', 'amsterdam', 'monaco di baviera', 'münchen'],
     ],
 
     'annunci_condivisi' => [
