@@ -319,12 +319,12 @@ class RicercaWeb
             $r = Http::asForm()->timeout($attesa)->withHeaders(['User-Agent' => 'inm35-ricerca-paese/1.0 (+https://inm35.it)'])
                 ->post((string) config('hub.ricerca.osm_url'), ['data' => $query]);
             if (! $r->successful()) {
-                Log::info('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune]);
+                Log::warning('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune]);
 
                 return [];   // niente cache: si riprova alla prossima ricerca
             }
         } catch (Throwable $e) {
-            Log::info('Ricerca mappa non raggiungibile', ['comune' => $comune, 'message' => $e->getMessage()]);
+            Log::warning('Ricerca mappa non raggiungibile', ['comune' => $comune, 'message' => $e->getMessage()]);
 
             return [];
         }
@@ -404,18 +404,19 @@ class RicercaWeb
                     ['contents' => [['parts' => [['text' => $prompt]]]], 'tools' => [['google_search' => (object) []]], 'generationConfig' => ['temperature' => 0.1]],
                 );
                 if (! $r->successful()) {
-                    Log::info('Ricerca web Gemini: '.$r->status(), ['modello' => $modello]);
+                    Log::warning('Ricerca web Gemini: '.$r->status(), ['modello' => $modello, 'errore' => Str::limit($r->body(), 300)]);
 
                     continue;
                 }
                 $testoRisposta = (string) collect((array) $r->json('candidates.0.content.parts'))->pluck('text')->implode('');
                 $risultato = ['trovate' => self::leggiJson($testoRisposta), 'google' => $r->json('candidates.0.groundingMetadata.searchEntryPoint.renderedContent')];
-                Cache::put($chiave, $risultato, now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))));
+                // una risposta vuota si ricorda solo un giorno: magari domani Google trova qualcosa
+                Cache::put($chiave, $risultato, $risultato['trovate'] ? now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))) : now()->addDay());
 
                 return $risultato;
             }
         } catch (Throwable $e) {
-            Log::info('Ricerca web Gemini non riuscita', ['message' => $e->getMessage()]);
+            Log::warning('Ricerca web Gemini non riuscita', ['message' => $e->getMessage()]);
         }
 
         return $vuoto;

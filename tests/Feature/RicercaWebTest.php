@@ -278,6 +278,15 @@ class RicercaWebTest extends TestCase
         $this->chiama('cerca', ['q' => 'presa rotta', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Iannicelli Giuseppe - Materiale elettrico');
     }
 
+        public function test_ricerca_prova_mostra_i_passi(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(self::mappa()), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+        $this->artisan('ricerca:prova', ['testo' => 'occhiali_da_vista', 'comune' => 'Senise'])
+            ->expectsOutputToContain('Tipi di attività: optician')
+            ->expectsOutputToContain('Ottica Lucana')
+            ->assertSuccessful();
+    }
+
         public function test_tetto_al_giorno_poi_gemini_si_ferma(): void
     {
         Http::fake(['osm.test/*' => Http::response(['elements' => []]), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
