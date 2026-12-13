@@ -243,11 +243,39 @@ class RicercaWebTest extends TestCase
             ->assertJsonPath('trovate.0.nome', 'Ottica Sotto Casa')->assertJsonPath('trovate.0.zona', 'vicino')->assertJsonPath('trovate.0.distanza', '50 m')
             ->assertJsonPath('trovate.1.nome', 'Ottica Lontana');
         Http::assertSent(fn (RichiestaHttp $q) => str_contains((string) $q['data'], 'around:2000,41.9,12.5'));
+        Http::assertSent(fn (RichiestaHttp $q) => str_contains((string) $q['data'], '~"^(optician)$"'));   // a Roma si chiede solo il tipo che serve
         $this->assertNotNull($r->json('richiesta_id'));
         $this->assertSame(2, AttivitaTrovata::where('comune', 'Roma')->count());   // solo quelle trovate, non la città intera
 
         // 3) km oltre il massimo: si ferma a 10
         $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Roma', 'km' => 40])->assertOk()->assertJsonPath('raggio.km', 10)->assertJsonPath('raggio.da', 'centro');
+    }
+
+        public function test_parole_vicine_e_altre_lingue_come_google(): void
+    {
+        $tipi = fn (string $q) => \App\Support\RicercaWeb::categorie(\App\Support\RicercaLocale::radici($q));
+        $this->assertContains('electrician', $tipi('elettricista'));
+        $this->assertContains('electrical', $tipi('elettricista'));
+        $this->assertContains('electrician', $tipi('mi è saltata la corrente, salvavita'));
+        $this->assertContains('electrician', $tipi('Je cherche un électricien'));
+        $this->assertContains('pharmacy', $tipi('tachipirina'));
+        $this->assertContains('pharmacy', $tipi('pharmacie'));
+        $this->assertContains('plumber', $tipi('perdita del rubinetto'));
+        $this->assertContains('hairdresser', $tipi('barbiere'));
+        $this->assertSame(['optician'], $tipi('occhiali da vista'));
+    }
+
+    public function test_elettricista_trova_il_negozio_di_materiale_elettrico(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(['elements' => [
+            ['type' => 'node', 'id' => 41, 'tags' => ['name' => 'Iannicelli Giuseppe - Materiale elettrico', 'shop' => 'electrical']],
+            ['type' => 'node', 'id' => 42, 'tags' => ['name' => 'Bar Sport', 'amenity' => 'bar']],
+        ]]), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+
+        $this->chiama('cerca', ['q' => 'elettricista', 'comune' => 'Senise'])->assertOk()
+            ->assertJsonPath('trovate.0.nome', 'Iannicelli Giuseppe - Materiale elettrico')->assertJsonCount(1, 'trovate');
+        // la volta dopo lo trova anche chi scrive «presa rotta», dal profilo già salvato
+        $this->chiama('cerca', ['q' => 'presa rotta', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Iannicelli Giuseppe - Materiale elettrico');
     }
 
         public function test_tetto_al_giorno_poi_gemini_si_ferma(): void

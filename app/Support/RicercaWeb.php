@@ -64,6 +64,7 @@ class RicercaWeb
 
         $nellApp = self::nomiInApp($comune);
         $fuori = fn (array $x) => ! in_array(Str::slug($x['nome']), $nellApp, true);
+        $tipi = self::categorie($radici);
 
         // Grandi città (Max 13/12/2026): niente città intera. Prima si chiede «cerco entro X km da te?», poi si cerca solo lì intorno.
         if (self::grande($comune)) {
@@ -71,22 +72,22 @@ class RicercaWeb
                 return $vuoto + ['zona_ampia' => ['comune' => $comune, 'km' => (float) config('hub.ricerca.raggio_km', 2), 'max' => (float) config('hub.ricerca.raggio_max_km', 10)]];
             }
 
-            return self::nelRaggio($testo, $radici, $comune, $lat, $lon, $km, $fuori);
+            return self::nelRaggio($testo, $radici, $comune, $lat, $lon, $km, $fuori, $tipi);
         }
 
         // Paese normale: la prima ricerca lo riempie tutto dalla mappa, dopo la risposta (gratis, una volta ogni 15 giorni)
         self::popolaDopo($comune);
 
         // 1° gradino (seconda parte): i profili nascosti già trovati nel paese con ricerche simili. Gratis.
-        $noti = self::daiProfili($radici, $comune, $testo);
+        $noti = self::daiProfili($radici, $comune, $testo, $tipi);
         if ($noti) {
             return ['trovate' => $noti, 'google' => null];
         }
 
         // 2° gradino: la mappa libera, prima il paese poi i dintorni
-        $paese = array_values(array_filter(self::dallaMappa($radici, self::puntiDelPaese($comune)), $fuori));
+        $paese = array_values(array_filter(self::dallaMappa($radici, self::puntiDelPaese($comune), $tipi), $fuori));
         $nomiPaese = array_map(fn ($x) => Str::slug($x['nome']), self::puntiDelPaese($comune));
-        $dintorni = array_values(array_filter(self::dallaMappa($radici, self::puntiDeiDintorni($comune, false)),
+        $dintorni = array_values(array_filter(self::dallaMappa($radici, self::puntiDeiDintorni($comune, false), $tipi),
             fn ($x) => $fuori($x) && ! in_array(Str::slug($x['nome']), $nomiPaese, true)));
         if ($paese || $dintorni) {
             return ['trovate' => array_merge(self::salva($paese, $comune, $testo, 'paese'), self::salva($dintorni, $comune, $testo, 'dintorni')), 'google' => null];
@@ -97,6 +98,42 @@ class RicercaWeb
         $web['trovate'] = self::salva(array_values(array_filter($web['trovate'], $fuori)), $comune, $testo, 'web');
 
         return $web;
+    }
+
+    /** @var array<string, array<int, string>>|null le parole di ogni tipo di attività (mappa + magazzino generico + sinonimi), pronte */
+    private static ?array $voci = null;
+
+    /**
+     * I tipi di attività che una ricerca chiama in causa, «come fa Google» (Max 13/12/2026): anche le parole vicine e le altre lingue.
+     * «elettricista», «corrente saltata», «électricien» → electrician (e il negozio di materiale elettrico). Tengo i tipi col punteggio più alto.
+     *
+     * @return array<int, string> chiavi della mappa (es. ['electrician', 'electrical'])
+     */
+    public static function categorie(array $radici): array
+    {
+        self::$voci ??= collect(array_unique(array_merge(array_keys(self::PAROLE), array_keys((array) config('ricerca_sinonimi', [])), array_keys((array) config('catalogo_generico', [])))))
+            ->mapWithKeys(fn ($k) => [$k => array_values(array_unique(preg_split('/[^a-z0-9&]+/', Str::lower(Str::ascii(
+                (self::PAROLE[$k] ?? '').' '.config('ricerca_sinonimi.'.$k, '').' '.CatalogoGenerico::parole($k).' '.str_replace('_', ' ', $k))), -1, PREG_SPLIT_NO_EMPTY)))])
+            ->all();
+        $punti = [];
+        foreach (self::$voci as $chiave => $parole) {
+            $n = 0;
+            foreach ($radici as $r) {
+                // la parola deve somigliare davvero: stesso inizio e al massimo 3 lettere in più («pres» → presa, prese; non pressione, prestito)
+                if (strlen($r) >= 3 && collect($parole)->contains(fn ($p) => str_starts_with($p, $r) && strlen($p) - strlen($r) <= 3)) {
+                    $n++;
+                }
+            }
+            if ($n) {
+                $punti[$chiave] = $n;
+            }
+        }
+        if (! $punti) {
+            return [];
+        }
+        $max = max($punti);
+
+        return array_slice(array_keys(array_filter($punti, fn ($n) => $n === $max)), 0, 6);
     }
 
     /** È una grande città? (elenco in config hub.ricerca.grandi_citta) */
@@ -134,23 +171,25 @@ class RicercaWeb
      * Grande città: le attività entro $km dalla persona (o dal centro, se non ha dato la posizione), dalla più vicina.
      * Si salvano solo quelle che corrispondono alla ricerca: niente città intera nel database.
      */
-    private static function nelRaggio(string $testo, array $radici, string $comune, ?float $lat, ?float $lon, float $km, \Closure $fuori): array
+    private static function nelRaggio(string $testo, array $radici, string $comune, ?float $lat, ?float $lon, float $km, \Closure $fuori, array $tipiCercati = []): array
     {
         $km = max(0.5, min((float) config('hub.ricerca.raggio_max_km', 10), $km));
         $metri = (int) round($km * 1000);
         $daTe = $lat !== null && $lon !== null;
         $raggio = ['km' => $km, 'da' => $daTe ? 'te' : 'centro'];
-        $tipi = '[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"."][name]';
+        // Se si capisce che tipo di attività serve, alla mappa si chiede solo quello: risposta piccola e veloce anche a Roma
+        $soloQuelli = $tipiCercati ? '^('.implode('|', array_map(fn ($t) => preg_quote($t, '/'), $tipiCercati)).')$' : '.';
+        $tipi = '[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"'.$soloQuelli.'"][name]';
 
         if ($daTe) {
             // centro arrotondato a circa 500 m: chi cerca nella stessa zona usa la stessa copia salvata (e la posizione esatta non serve)
             $lat = round($lat * 200) / 200;
             $lon = round($lon * 200) / 200;
-            $chiave = 'ricerca-osm2-raggio:'.$lat.':'.$lon.':'.$metri;
+            $chiave = 'ricerca-osm2-raggio:'.$lat.':'.$lon.':'.$metri.':'.md5($soloQuelli);
             $query = "[out:json][timeout:25];nwr(around:{$metri},{$lat},{$lon}){$tipi};out center tags 600;";
         } else {
             $nome = str_replace(['"', '\\'], '', trim($comune));
-            $chiave = 'ricerca-osm2-raggio:'.Str::slug($comune).':centro:'.$metri;
+            $chiave = 'ricerca-osm2-raggio:'.Str::slug($comune).':centro:'.$metri.':'.md5($soloQuelli);
             $query = '[out:json][timeout:25];node["place"~"^(city|town)$"]["name"="'.$nome.'"]->.c;nwr(around.c:'.$metri.')'.$tipi.';out center tags 600;';
         }
         $punti = self::dallaCartina($chiave, $comune, 20, $query);
@@ -162,7 +201,7 @@ class RicercaWeb
             usort($punti, fn ($a, $b) => $a['metri'] <=> $b['metri']);
         }
 
-        $vicine = array_values(array_filter(self::dallaMappa($radici, $punti), $fuori));
+        $vicine = array_values(array_filter(self::dallaMappa($radici, $punti, $tipiCercati), $fuori));
         if ($vicine) {
             return ['trovate' => self::salva($vicine, $comune, $testo, 'vicino'), 'google' => null, 'raggio' => $raggio];
         }
@@ -185,13 +224,16 @@ class RicercaWeb
     }
 
     /** @return array<int, array> i profili nascosti del paese (non smentiti) che corrispondono alla ricerca; si ricordano anche questa ricerca */
-    private static function daiProfili(array $radici, string $comune, string $testo): array
+    private static function daiProfili(array $radici, string $comune, string $testo, array $tipi = []): array
     {
         $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
 
         return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->where('stato', '!=', 'non_esiste')->whereNull('tenant_id')
             ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
-            ->filter(function (AttivitaTrovata $a) use ($radici, $principale) {
+            ->filter(function (AttivitaTrovata $a) use ($radici, $principale, $tipi) {
+                if ($a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true)) {
+                    return true;
+                }
                 $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.$a->paroleProdotti()));
 
                 return str_contains($t, $principale) || count(array_filter($radici, fn ($r) => str_contains($t, $r))) >= 2;
@@ -216,13 +258,13 @@ class RicercaWeb
     }
 
     /** @return array<int, array> fino a 5 attività della mappa che corrispondono alla ricerca */
-    private static function dallaMappa(array $radici, array $punti): array
+    private static function dallaMappa(array $radici, array $punti, array $tipi = []): array
     {
         $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
         $trovate = [];
         foreach ($punti as $p) {
             $testo = Str::lower(Str::ascii($p['nome'].' '.$p['parole']));
-            if (str_contains($testo, $principale) || count(array_filter($radici, fn ($r) => str_contains($testo, $r))) >= 2) {
+            if (in_array($p['categoria_chiave'] ?? null, $tipi, true) || str_contains($testo, $principale) || count(array_filter($radici, fn ($r) => str_contains($testo, $r))) >= 2) {
                 $trovate[] = $p + ['fonte' => $p['osm']];
             }
             if (count($trovate) >= 5) {
@@ -346,7 +388,7 @@ class RicercaWeb
             return $vuoto;
         }
 
-        $prompt = "Una persona di {$comune} (Italia) cerca: «".Str::limit($testo, 200, '')."».\n"
+        $prompt = "Una persona di {$comune} cerca: «".Str::limit($testo, 200, '')."».\n"
             ."Cerca sul web (Google, siti, pagine Facebook e Instagram, elenchi) le attività VERE che si trovano a {$comune} o lavorano lì e che possono avere quello che cerca.\n"
             .'Rispondi SOLO con un array JSON (massimo 5 elementi), senza altro testo: '
             .'[{"nome": "...", "categoria": "es. Ottico", "indirizzo": "via e numero o null", "telefono": "o null", "email": "o null", "sito": "url o null", "social": ["url Facebook/Instagram"]}]'
