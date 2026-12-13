@@ -100,6 +100,9 @@ class RicercaWeb
         return $web;
     }
 
+    /** @var array<int, string> gli ultimi errori di mappa e Gemini (li mostra ricerca:prova) */
+    public static array $errori = [];
+
     /** @var array<string, array<int, string>>|null le parole di ogni tipo di attività (mappa + magazzino generico + sinonimi), pronte */
     private static ?array $voci = null;
 
@@ -320,11 +323,13 @@ class RicercaWeb
                 ->post((string) config('hub.ricerca.osm_url'), ['data' => $query]);
             if (! $r->successful()) {
                 Log::warning('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune]);
+                self::$errori[] = 'mappa '.$r->status().': '.Str::limit(strip_tags($r->body()), 200);
 
                 return [];   // niente cache: si riprova alla prossima ricerca
             }
         } catch (Throwable $e) {
             Log::warning('Ricerca mappa non raggiungibile', ['comune' => $comune, 'message' => $e->getMessage()]);
+            self::$errori[] = 'mappa: '.Str::limit($e->getMessage(), 200);
 
             return [];
         }
@@ -385,6 +390,8 @@ class RicercaWeb
         $oggi = 'ricerca-web-conta:'.now()->format('Y-m-d');
         Cache::add($oggi, 0, now()->endOfDay());
         if (Cache::increment($oggi) > max(0, (int) config('hub.ricerca.gemini_al_giorno', 30))) {
+            self::$errori[] = 'Gemini: tetto del giorno raggiunto';
+
             return $vuoto;
         }
 
@@ -405,10 +412,14 @@ class RicercaWeb
                 );
                 if (! $r->successful()) {
                     Log::warning('Ricerca web Gemini: '.$r->status(), ['modello' => $modello, 'errore' => Str::limit($r->body(), 300)]);
+                    self::$errori[] = "Gemini {$modello} ".$r->status().': '.Str::limit($r->body(), 250);
 
                     continue;
                 }
                 $testoRisposta = (string) collect((array) $r->json('candidates.0.content.parts'))->pluck('text')->implode('');
+                if (! self::leggiJson($testoRisposta)) {
+                    self::$errori[] = 'Gemini ha risposto senza attività: '.Str::limit($testoRisposta, 250);
+                }
                 $risultato = ['trovate' => self::leggiJson($testoRisposta), 'google' => $r->json('candidates.0.groundingMetadata.searchEntryPoint.renderedContent')];
                 // una risposta vuota si ricorda solo un giorno: magari domani Google trova qualcosa
                 Cache::put($chiave, $risultato, $risultato['trovate'] ? now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))) : now()->addDay());
@@ -417,6 +428,7 @@ class RicercaWeb
             }
         } catch (Throwable $e) {
             Log::warning('Ricerca web Gemini non riuscita', ['message' => $e->getMessage()]);
+            self::$errori[] = 'Gemini: '.Str::limit($e->getMessage(), 250);
         }
 
         return $vuoto;

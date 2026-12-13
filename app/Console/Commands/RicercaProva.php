@@ -31,7 +31,10 @@ class RicercaProva extends Command
 
         $r = RicercaWeb::trova($testo, $comune, null, null, RicercaWeb::grande($comune) ? 2.0 : null);
         if (! $r['trovate']) {
-            $this->warn('Nessun risultato. Se Gemini ha dato errore, è nel registro (Logs) come «Ricerca web Gemini».');
+            $this->warn('Nessun risultato.');
+        }
+        foreach (RicercaWeb::$errori as $e) {
+            $this->error('Errore: '.$e);
         }
         foreach ($r['trovate'] as $t) {
             $this->line('- ['.($t['zona'] ?? '?').'] '.$t['nome'].' · '.($t['categoria'] ?? '').' · '.($t['comune'] ?? ''));
