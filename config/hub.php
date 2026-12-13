@@ -21,6 +21,13 @@ return [
         'domande_aziende' => (bool) env('HUB_DOMANDE_AZIENDE', false),
         'domande_al_giorno' => (int) env('HUB_DOMANDE_AL_GIORNO', 5),
         'avvisa_max' => (bool) env('HUB_RICERCA_AVVISA_MAX', true),
+        // Ricerca fuori dall'app (13/12/2026, Max): se nell'app non c'è niente, 2° gradino la mappa libera (OpenStreetMap, gratis),
+        // 3° gradino Gemini con la ricerca web. Le attività trovate diventano profili nascosti (attivita_trovate).
+        'web' => (bool) env('HUB_RICERCA_WEB', true),
+        'osm_url' => env('HUB_RICERCA_OSM_URL', 'https://overpass-api.de/api/interpreter'),
+        'gemini' => (bool) env('HUB_RICERCA_GEMINI', true),
+        'gemini_al_giorno' => (int) env('HUB_RICERCA_GEMINI_AL_GIORNO', 30),   // tetto: oltre, Gemini si ferma fino a domani
+        'cache_giorni' => (int) env('HUB_RICERCA_CACHE_GIORNI', 15),          // la stessa ricerca nello stesso paese non si paga due volte
     ],
 
     'annunci_condivisi' => [

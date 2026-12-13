@@ -10,7 +10,12 @@ class RichiestaRicerca extends Model
 {
     protected $table = 'richieste_ricerca';
 
-    protected $fillable = ['testo', 'comune', 'email', 'origine', 'lingua', 'trovati', 'stato'];
+    protected $fillable = ['testo', 'comune', 'email', 'origine', 'lingua', 'trovati', 'trovate', 'stato'];
+
+    protected function casts(): array
+    {
+        return ['trovate' => 'array'];
+    }
 
     public function domande(): HasMany
     {

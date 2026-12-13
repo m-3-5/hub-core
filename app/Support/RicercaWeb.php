@@ -1,0 +1,243 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\AttivitaTrovata;
+use App\Models\Tenant;
+use App\Services\GeminiModelResolver;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Throwable;
+
+/**
+ * Ricerca fuori dall'app, quando nell'app non c'è niente (piano di Max del 13/12/2026, «tre gradini»):
+ *  1) i nostri dati (RicercaLocale, prima di arrivare qui);
+ *  2) la mappa libera OpenStreetMap: gratis, una sola chiamata per paese ogni 15 giorni, poi si cerca nella copia salvata;
+ *  3) Gemini con la ricerca web (Google), solo se la mappa non trova niente: risposta salvata 15 giorni e tetto al giorno.
+ * Ogni attività trovata diventa un profilo nascosto (AttivitaTrovata): mai pubblico, si arricchisce a ogni ricerca.
+ * Al cittadino esce «trovata sul web, da verificare» con nome, indirizzo, telefono e link: poi il feedback dice se è vera.
+ */
+class RicercaWeb
+{
+    /** Parole italiane per i tipi di attività della mappa (valori di shop/amenity/craft/healthcare/office/tourism/leisure). */
+    private const PAROLE = [
+        'optician' => 'ottico ottica occhiali lenti vista', 'pharmacy' => 'farmacia farmaci medicine', 'chemist' => 'profumeria detersivi',
+        'hairdresser' => 'parrucchiere parrucchiera capelli barbiere taglio', 'beauty' => 'estetista estetica unghie ceretta',
+        'bakery' => 'panificio forno pane panetteria', 'pastry' => 'pasticceria dolci torte', 'butcher' => 'macelleria carne macellaio',
+        'supermarket' => 'supermercato spesa alimentari', 'convenience' => 'alimentari minimarket spesa', 'greengrocer' => 'frutta verdura fruttivendolo',
+        'deli' => 'gastronomia salumi formaggi', 'wine' => 'enoteca vino vini', 'alcohol' => 'enoteca vino liquori', 'seafood' => 'pescheria pesce',
+        'hardware' => 'ferramenta attrezzi trapano viti utensili', 'doityourself' => 'ferramenta bricolage fai da te attrezzi', 'paint' => 'colori vernici',
+        'car_repair' => 'meccanico officina auto riparazione', 'car' => 'concessionaria auto', 'tyres' => 'gommista gomme pneumatici',
+        'car_parts' => 'ricambi auto', 'motorcycle' => 'moto motociclette', 'bicycle' => 'bici biciclette',
+        'clothes' => 'abbigliamento vestiti', 'shoes' => 'scarpe calzature', 'jewelry' => 'gioielleria gioielli orologi',
+        'electronics' => 'elettronica computer elettrodomestici', 'mobile_phone' => 'telefonia cellulare telefono smartphone riparazione',
+        'computer' => 'computer informatica pc', 'appliance' => 'elettrodomestici', 'furniture' => 'mobili arredamento', 'florist' => 'fiori fioraio fiorista',
+        'garden_centre' => 'vivaio piante giardino', 'pet' => 'animali cani gatti mangime', 'tobacco' => 'tabacchi sigarette', 'newsagent' => 'edicola giornali',
+        'books' => 'libreria libri', 'stationery' => 'cartoleria cancelleria', 'toys' => 'giocattoli', 'gift' => 'regali', 'cosmetics' => 'cosmetici profumeria',
+        'laundry' => 'lavanderia', 'dry_cleaning' => 'lavanderia tintoria', 'copyshop' => 'copisteria fotocopie stampa', 'photo' => 'fotografo foto',
+        'bar' => 'bar', 'cafe' => 'bar caffe colazione', 'pub' => 'pub birra', 'restaurant' => 'ristorante pranzo cena mangiare trattoria',
+        'fast_food' => 'panini pizza rosticceria asporto', 'ice_cream' => 'gelateria gelato', 'dentist' => 'dentista denti', 'doctors' => 'medico dottore ambulatorio',
+        'clinic' => 'clinica ambulatorio medico', 'veterinary' => 'veterinario animali', 'physiotherapist' => 'fisioterapista fisioterapia',
+        'bank' => 'banca bancomat', 'atm' => 'bancomat', 'post_office' => 'posta poste ufficio postale spedire', 'fuel' => 'distributore benzina carburante gasolio metano',
+        'hotel' => 'hotel albergo dormire alloggio', 'guest_house' => 'b&b bed breakfast affittacamere dormire alloggio', 'driving_school' => 'scuola guida patente',
+        'fitness_centre' => 'palestra fitness', 'sports_centre' => 'centro sportivo sport', 'plumber' => 'idraulico', 'electrician' => 'elettricista',
+        'carpenter' => 'falegname legno', 'builder' => 'impresa edile muratore', 'painter' => 'imbianchino pittore', 'accountant' => 'commercialista',
+        'lawyer' => 'avvocato', 'insurance' => 'assicurazione', 'estate_agent' => 'agenzia immobiliare case', 'travel_agency' => 'agenzia viaggi',
+    ];
+
+    /** @return array{trovate: array<int, array>, google: ?string} */
+    public static function trova(string $testo, string $comune): array
+    {
+        $vuoto = ['trovate' => [], 'google' => null];
+        $radici = RicercaLocale::radici($testo);
+        if (! config('hub.ricerca.web') || ! $radici || mb_strlen($comune) < 2) {
+            return $vuoto;
+        }
+
+        $nellApp = self::nomiInApp($comune);
+        $fuori = fn (array $x) => ! in_array(Str::slug($x['nome']), $nellApp, true);
+
+        // 2° gradino: la mappa libera
+        $mappa = array_values(array_filter(self::dallaMappa($radici, $comune), $fuori));
+        if ($mappa) {
+            return ['trovate' => self::salva($mappa, $comune, $testo), 'google' => null];
+        }
+
+        // 3° gradino: Gemini con la ricerca web
+        $web = self::dalWeb($testo, $radici, $comune);
+        $web['trovate'] = self::salva(array_values(array_filter($web['trovate'], $fuori)), $comune, $testo);
+
+        return $web;
+    }
+
+    /** @return array<int, string> nomi (slug) delle attività che sono già nell'app in quel paese: non si ripetono come «trovate fuori» */
+    private static function nomiInApp(string $comune): array
+    {
+        return Tenant::query()->where('type', '!=', 'privato')->whereRaw('LOWER(comune) LIKE ?', [mb_strtolower($comune).'%'])
+            ->limit(500)->pluck('name')->map(fn ($n) => Str::slug((string) $n))->all();
+    }
+
+    /** @return array<int, array> fino a 5 attività della mappa che corrispondono alla ricerca */
+    private static function dallaMappa(array $radici, string $comune): array
+    {
+        $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
+        $trovate = [];
+        foreach (self::puntiDelPaese($comune) as $p) {
+            $testo = Str::lower(Str::ascii($p['nome'].' '.$p['parole']));
+            if (str_contains($testo, $principale) || count(array_filter($radici, fn ($r) => str_contains($testo, $r))) >= 2) {
+                $trovate[] = $p + ['fonte' => $p['osm']];
+            }
+            if (count($trovate) >= 5) {
+                break;
+            }
+        }
+
+        return $trovate;
+    }
+
+    /**
+     * Tutte le attività con nome del paese sulla mappa, salvate per 15 giorni: una sola chiamata gentile per paese.
+     *
+     * @return array<int, array{nome: string, parole: string, categoria: ?string, indirizzo: ?string, telefono: ?string, sito: ?string, social: array, osm: string}>
+     */
+    public static function puntiDelPaese(string $comune): array
+    {
+        $chiave = 'ricerca-osm:'.Str::slug($comune);
+
+        $punti = Cache::get($chiave);
+        if (is_array($punti)) {
+            return $punti;
+        }
+
+        $nome = str_replace(['"', '\\'], '', trim($comune));
+        $query = '[out:json][timeout:25];area["name"="'.$nome.'"]["boundary"="administrative"]["admin_level"="8"]->.a;'
+            .'nwr(area.a)[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"."][name];out center tags 400;';
+        try {
+            $r = Http::asForm()->timeout(25)->withHeaders(['User-Agent' => 'inm35-ricerca-paese/1.0 (+https://inm35.it)'])
+                ->post((string) config('hub.ricerca.osm_url'), ['data' => $query]);
+            if (! $r->successful()) {
+                Log::info('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune]);
+
+                return [];   // niente cache: si riprova alla prossima ricerca
+            }
+        } catch (Throwable $e) {
+            Log::info('Ricerca mappa non raggiungibile', ['comune' => $comune, 'message' => $e->getMessage()]);
+
+            return [];
+        }
+
+        $punti = [];
+        foreach ((array) $r->json('elements') as $el) {
+            $t = (array) ($el['tags'] ?? []);
+            if (blank($t['name'] ?? null)) {
+                continue;
+            }
+            $tipi = array_filter([$t['shop'] ?? null, $t['amenity'] ?? null, $t['craft'] ?? null, $t['healthcare'] ?? null, $t['office'] ?? null, $t['tourism'] ?? null, $t['leisure'] ?? null, $t['cuisine'] ?? null]);
+            $parole = implode(' ', array_map(fn ($x) => (self::PAROLE[$x] ?? '').' '.str_replace('_', ' ', (string) $x), $tipi));
+            $prima = collect($tipi)->first(fn ($x) => isset(self::PAROLE[$x]));
+            $punti[] = [
+                'nome' => (string) $t['name'],
+                'parole' => $parole,
+                'categoria' => $prima ? Str::ucfirst(Str::before(self::PAROLE[$prima], ' ')) : null,
+                'indirizzo' => trim(($t['addr:street'] ?? '').' '.($t['addr:housenumber'] ?? '')) ?: null,
+                'telefono' => $t['phone'] ?? $t['contact:phone'] ?? null,
+                'sito' => $t['website'] ?? $t['contact:website'] ?? null,
+                'social' => array_values(array_filter([$t['contact:facebook'] ?? null, $t['contact:instagram'] ?? null])),
+                'osm' => 'osm:'.($el['type'] ?? 'node').'/'.($el['id'] ?? 0),
+            ];
+        }
+        Cache::put($chiave, $punti, now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))));
+
+        return $punti;
+    }
+
+    /**
+     * Gemini con la ricerca Google: attività vere del paese per quella richiesta. Risposta salvata per 15 giorni (stessa ricerca = 0 €)
+     * e tetto al giorno (oltre, niente Gemini fino a domani). Il riquadro «Ricerche Google» (obbligatorio per le regole di Google) torna in 'google'.
+     *
+     * @return array{trovate: array<int, array>, google: ?string}
+     */
+    private static function dalWeb(string $testo, array $radici, string $comune): array
+    {
+        $vuoto = ['trovate' => [], 'google' => null];
+        if (! config('hub.ricerca.gemini') || ! config('services.gemini.api_key')) {
+            return $vuoto;
+        }
+        $parole = $radici;
+        sort($parole);
+        $chiave = 'ricerca-web:'.Str::slug($comune).':'.md5(implode(' ', $parole));
+        $salvata = Cache::get($chiave);
+        if (is_array($salvata)) {
+            return $salvata;
+        }
+
+        $oggi = 'ricerca-web-conta:'.now()->format('Y-m-d');
+        Cache::add($oggi, 0, now()->endOfDay());
+        if (Cache::increment($oggi) > max(0, (int) config('hub.ricerca.gemini_al_giorno', 30))) {
+            return $vuoto;
+        }
+
+        $prompt = "Una persona di {$comune} (Italia) cerca: «".Str::limit($testo, 200, '')."».\n"
+            ."Cerca sul web (Google, siti, pagine Facebook e Instagram, elenchi) le attività VERE che si trovano a {$comune} o lavorano lì e che possono avere quello che cerca.\n"
+            .'Rispondi SOLO con un array JSON (massimo 5 elementi), senza altro testo: '
+            .'[{"nome": "...", "categoria": "es. Ottico", "indirizzo": "via e numero o null", "telefono": "o null", "sito": "url o null", "social": ["url Facebook/Instagram"]}]'
+            ."\nRegole: solo attività che hai trovato nei risultati della ricerca, mai inventate; niente catene nazionali senza un negozio a {$comune}; se non trovi niente rispondi [].";
+
+        try {
+            $modelli = app(GeminiModelResolver::class);
+            $modelli->ensureDiscovered();
+            foreach (array_slice($modelli->textModels(), 0, 2) as $modello) {
+                $r = Http::timeout(40)->post(
+                    rtrim((string) config('services.gemini.base_url'), '/')."/v1beta/models/{$modello}:generateContent?key=".config('services.gemini.api_key'),
+                    ['contents' => [['parts' => [['text' => $prompt]]]], 'tools' => [['google_search' => (object) []]], 'generationConfig' => ['temperature' => 0.1]],
+                );
+                if (! $r->successful()) {
+                    Log::info('Ricerca web Gemini: '.$r->status(), ['modello' => $modello]);
+
+                    continue;
+                }
+                $testoRisposta = (string) collect((array) $r->json('candidates.0.content.parts'))->pluck('text')->implode('');
+                $risultato = ['trovate' => self::leggiJson($testoRisposta), 'google' => $r->json('candidates.0.groundingMetadata.searchEntryPoint.renderedContent')];
+                Cache::put($chiave, $risultato, now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))));
+
+                return $risultato;
+            }
+        } catch (Throwable $e) {
+            Log::info('Ricerca web Gemini non riuscita', ['message' => $e->getMessage()]);
+        }
+
+        return $vuoto;
+    }
+
+    /** @return array<int, array> le attività scritte da Gemini, pulite (nome obbligatorio, link solo http/https) */
+    private static function leggiJson(string $testo): array
+    {
+        $inizio = strpos($testo, '[');
+        $fine = strrpos($testo, ']');
+        $dati = $inizio !== false && $fine !== false ? json_decode(substr($testo, $inizio, $fine - $inizio + 1), true) : null;
+        $url = fn ($u) => is_string($u) && preg_match('#^https?://#i', $u) ? Str::limit($u, 300, '') : null;
+
+        return collect(is_array($dati) ? $dati : [])->filter(fn ($x) => is_array($x) && filled($x['nome'] ?? null))->take(5)
+            ->map(fn ($x) => [
+                'nome' => Str::limit(strip_tags((string) $x['nome']), 160, ''),
+                'categoria' => filled($x['categoria'] ?? null) ? Str::limit(strip_tags((string) $x['categoria']), 120, '') : null,
+                'indirizzo' => filled($x['indirizzo'] ?? null) && $x['indirizzo'] !== 'null' ? Str::limit(strip_tags((string) $x['indirizzo']), 200, '') : null,
+                'telefono' => filled($x['telefono'] ?? null) && $x['telefono'] !== 'null' ? Str::limit(preg_replace('/[^0-9+ ]/', '', (string) $x['telefono']), 40, '') : null,
+                'sito' => $url($x['sito'] ?? null),
+                'social' => array_values(array_filter(array_map($url, (array) ($x['social'] ?? [])))),
+                'fonte' => 'web',
+            ])->values()->all();
+    }
+
+    /** @return array<int, array> i profili nascosti creati o arricchiti, come escono verso piramide35 */
+    private static function salva(array $trovate, string $comune, string $testo): array
+    {
+        return collect($trovate)->map(function (array $x) use ($comune, $testo) {
+            $a = AttivitaTrovata::registra($x, $comune, $x['fonte'], $testo);
+
+            return $a->stato === 'non_esiste' ? null : $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web');
+        })->filter()->values()->all();
+    }
+}

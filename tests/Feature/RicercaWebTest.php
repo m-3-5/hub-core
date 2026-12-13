@@ -1,0 +1,159 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Controllers\RegistrationController;
+use App\Models\AttivitaTrovata;
+use App\Models\RichiestaRicerca;
+use Illuminate\Http\Client\Request as RichiestaHttp;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+/**
+ * Ricerca fuori dall'app (piano di Max del 13/12/2026): se nell'app non c'è niente, la mappa libera (OpenStreetMap)
+ * e poi Gemini con la ricerca web. Le attività trovate diventano profili nascosti. Tetto al giorno e risposta salvata.
+ */
+class RicercaWebTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const SECRET = 'segreto-di-prova';
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config([
+            'hub.annunci_condivisi.secret' => self::SECRET,
+            'hub.ricerca.web' => true,
+            'hub.ricerca.gemini' => true,
+            'hub.ricerca.gemini_al_giorno' => 2,
+            'hub.ricerca.osm_url' => 'https://osm.test/api',
+            'services.gemini.api_key' => 'chiave-prova',
+            'services.gemini.base_url' => 'https://gemini.test',
+            'services.gemini.model' => 'gemini-2.5-flash',
+            'services.gemini.fallback_models' => [],
+        ]);
+        Cache::put('gemini.model_catalog', ['text_models' => ['gemini-2.5-flash'], 'image_models' => []], now()->addDay());
+        Notification::fake();
+    }
+
+    private function chiama(string $azione, array $body)
+    {
+        $json = json_encode($body);
+        $ts = (string) time();
+
+        return $this->call('POST', '/api/annunci-condivisi/'.$azione, [], [], [], [
+            'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json',
+            'HTTP_X_HUB_TIMESTAMP' => $ts, 'HTTP_X_HUB_SIGNATURE' => 'sha256='.hash_hmac('sha256', $ts.'.'.$json, self::SECRET),
+        ], $json);
+    }
+
+    private static function mappa(): array
+    {
+        return ['elements' => [
+            ['type' => 'node', 'id' => 11, 'tags' => ['name' => 'Ottica Lucana', 'shop' => 'optician', 'addr:street' => 'Via Roma', 'addr:housenumber' => '5', 'phone' => '+39 0973 111111']],
+            ['type' => 'node', 'id' => 12, 'tags' => ['name' => 'Farmacia Centrale', 'amenity' => 'pharmacy']],
+            ['type' => 'way', 'id' => 13, 'tags' => ['shop' => 'bakery']],   // senza nome: si ignora
+        ]];
+    }
+
+    private static function gemini(string $json): array
+    {
+        return ['candidates' => [[
+            'content' => ['parts' => [['text' => "Ecco:\n```json\n".$json."\n```"]]],
+            'groundingMetadata' => ['searchEntryPoint' => ['renderedContent' => '<div class="google">ricerche</div>']],
+        ]]];
+    }
+
+    public function test_dalla_mappa_libera_con_parole_italiane_e_profilo_nascosto(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(self::mappa()), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+
+        $r = $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Senise'])->assertOk()
+            ->assertJsonPath('trovato', false)
+            ->assertJsonCount(1, 'trovate')
+            ->assertJsonPath('trovate.0.nome', 'Ottica Lucana')->assertJsonPath('trovate.0.categoria', 'Ottico')
+            ->assertJsonPath('trovate.0.indirizzo', 'Via Roma 5')->assertJsonPath('trovate.0.fonte', 'mappa')->assertJsonPath('trovate.0.da_verificare', true);
+
+        $a = AttivitaTrovata::firstOrFail();
+        $this->assertSame('nascosta', $a->stato);
+        $this->assertSame(['osm:node/11'], $a->fonti);
+        $this->assertSame([$a->id], RichiestaRicerca::find($r->json('richiesta_id'))->trovate);
+        Http::assertNotSent(fn (RichiestaHttp $q) => str_contains($q->url(), 'gemini.test'));   // la mappa basta: Gemini non si paga
+
+        // Seconda ricerca nello stesso paese: la mappa è salvata (nessuna nuova chiamata), il profilo si arricchisce
+        $this->chiama('cerca', ['q' => 'ottico', 'comune' => 'Senise'])->assertJsonPath('trovate.0.nome', 'Ottica Lucana');
+        Http::assertSentCount(1);
+        $this->assertSame(2, $a->fresh()->volte_trovata);
+        $this->assertSame(['ottico', 'occhiali da vista'], $a->fresh()->cose_cercate);
+    }
+
+    public function test_se_la_mappa_non_ha_niente_gemini_cerca_sul_web_una_volta_sola(): void
+    {
+        Http::fake([
+            'osm.test/*' => Http::response(self::mappa()),
+            'gemini.test/*' => Http::response(self::gemini('[{"nome": "Idraulica Sinisgalli", "categoria": "Idraulico", "indirizzo": null, "telefono": "348 1234567", "sito": null, "social": ["https://facebook.com/idraulica", "javascript:alert(1)"]}]')),
+        ]);
+
+        $this->chiama('cerca', ['q' => 'idraulico per una perdita', 'comune' => 'Senise'])->assertOk()
+            ->assertJsonPath('trovate.0.nome', 'Idraulica Sinisgalli')->assertJsonPath('trovate.0.fonte', 'web')
+            ->assertJsonPath('trovate.0.link', 'https://facebook.com/idraulica')->assertJsonPath('trovate.0.telefono', '348 1234567')
+            ->assertJsonPath('google', '<div class="google">ricerche</div>');
+        Http::assertSent(fn (RichiestaHttp $q) => str_contains($q->url(), 'gemini.test') && isset($q['tools'][0]['google_search']));
+        $this->assertSame(['https://facebook.com/idraulica'], AttivitaTrovata::first()->social);   // link non http tolti
+
+        // La stessa ricerca (anche scritta diversa) non si paga due volte
+        $this->chiama('cerca', ['q' => 'perdita idraulico', 'comune' => 'Senise'])->assertJsonPath('trovate.0.nome', 'Idraulica Sinisgalli');
+        $this->assertSame(1, collect(Http::recorded())->filter(fn ($x) => str_contains($x[0]->url(), 'gemini.test'))->count());
+    }
+
+    public function test_tetto_al_giorno_poi_gemini_si_ferma(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(['elements' => []]), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+
+        foreach (['dentista', 'veterinario', 'falegname'] as $q) {
+            $this->chiama('cerca', ['q' => $q, 'comune' => 'Senise'])->assertOk()->assertJsonCount(0, 'trovate');
+        }
+        $this->assertSame(2, collect(Http::recorded())->filter(fn ($x) => str_contains($x[0]->url(), 'gemini.test'))->count());
+    }
+
+    public function test_chi_e_gia_nell_app_non_esce_tra_le_trovate_fuori_e_se_l_app_trova_niente_web(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(self::mappa()), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+        [$t] = RegistrationController::createAccount('azienda', 'Ottica Lucana', 'Ottica Lucana', 'ottica@example.com', null, null, 'test');
+        $t->update(['comune' => 'Senise']);
+
+        $this->chiama('cerca', ['q' => 'occhiali', 'comune' => 'Senise'])->assertOk()->assertJsonCount(0, 'trovate');
+        $this->assertSame(0, AttivitaTrovata::count());
+    }
+
+    public function test_spento_o_mappa_giu_nessun_errore(): void
+    {
+        Http::fake(['osm.test/*' => Http::response('errore', 504), 'gemini.test/*' => Http::response([], 429)]);
+        $this->chiama('cerca', ['q' => 'occhiali', 'comune' => 'Senise'])->assertOk()->assertJsonCount(0, 'trovate')->assertJsonPath('google', null);
+
+        config(['hub.ricerca.web' => false]);
+        Http::fake();
+        $this->chiama('cerca', ['q' => 'occhiali', 'comune' => 'Senise'])->assertOk()->assertJsonCount(0, 'trovate');
+    }
+
+    public function test_avvisami_attacca_l_email_alla_richiesta_recente(): void
+    {
+        Http::fake(['*' => Http::response(['elements' => []])]);
+        config(['hub.ricerca.web' => false]);
+        $id = $this->chiama('cerca', ['q' => 'veterinario', 'comune' => 'Senise'])->json('richiesta_id');
+
+        $this->chiama('avvisami', ['richiesta_id' => $id, 'email' => 'Anna@Example.com', 'lingua' => 'fr'])->assertOk()->assertJsonPath('ok', true);
+        $this->assertSame('anna@example.com', RichiestaRicerca::find($id)->email);
+        $this->assertSame('fr', RichiestaRicerca::find($id)->lingua);
+
+        // Un'altra email non sostituisce quella già data; richieste vecchie o inesistenti no
+        $this->chiama('avvisami', ['richiesta_id' => $id, 'email' => 'altro@example.com'])->assertStatus(422);
+        RichiestaRicerca::whereKey($id)->update(['created_at' => now()->subDays(2), 'email' => null]);
+        $this->chiama('avvisami', ['richiesta_id' => $id, 'email' => 'anna@example.com'])->assertNotFound();
+        $this->chiama('avvisami', ['richiesta_id' => 99999, 'email' => 'anna@example.com'])->assertNotFound();
+    }
+}

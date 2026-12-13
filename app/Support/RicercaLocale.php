@@ -29,6 +29,9 @@ class RicercaLocale
     /** Il prezzo (centesimi) della cosa trovata dall'ultima trovaIn, se ne ha uno. */
     private static ?int $ultimoPrezzo = null;
 
+    /** Se la cosa trovata è una promo: [true, scadenza Y-m-d o null]. */
+    private static ?array $ultimaPromo = null;
+
     /**
      * Radici delle parole utili (minuscole, senza accenti, senza l'ultima vocale: «trapani» e «trapano» → «trapan»).
      *
@@ -85,6 +88,9 @@ class RicercaLocale
                     'prezzo' => self::$ultimoPrezzo ? '€ '.number_format(self::$ultimoPrezzo / 100, 2, ',', '.') : null,
                     // Il prodotto del magazzino trovato: si può mettere nei desideri o prenotare
                     'prodotto_id' => self::$ultimoProdotto,
+                    // Promo attiva: piramide35 mette l'etichetta «Promo» con la scadenza
+                    'promo' => self::$ultimaPromo !== null,
+                    'scade' => self::$ultimaPromo[1] ?? null,
                 ];
             }
             if (count($attivita) >= 8) {
@@ -142,6 +148,7 @@ class RicercaLocale
     {
         self::$ultimoProdotto = null;
         self::$ultimoPrezzo = null;
+        self::$ultimaPromo = null;
         $servizio = DB::table('payable_services')->where('tenant_id', $t->id)->where('status', 'active')
             ->where(function ($q) use ($radici) {
                 foreach ($radici as $r) {
@@ -172,9 +179,11 @@ class RicercaLocale
                 foreach ($radici as $r) {
                     $q->orWhereRaw('LOWER(title) LIKE ?', ['%'.$r.'%'])->orWhereRaw('LOWER(description) LIKE ?', ['%'.$r.'%']);
                 }
-            })->value('title');
+            })->first(['title', 'ends_at']);
         if ($promo) {
-            return $promo;
+            self::$ultimaPromo = [true, $promo->ends_at?->format('Y-m-d')];
+
+            return $promo->title;
         }
 
         $scheda = Str::lower(Str::ascii($t->name.' '.$t->settore.' '.$t->cosa_facciamo.' '.$t->parole_imparate.' '.Mestieri::testoServizi($t)));

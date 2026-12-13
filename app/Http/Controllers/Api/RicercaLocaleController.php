@@ -10,6 +10,7 @@ use App\Notifications\RichiestaRicercaMaxNotification;
 use App\Support\CreditNotices;
 use App\Support\Impostazioni;
 use App\Support\RicercaLocale;
+use App\Support\RicercaWeb;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -39,7 +40,12 @@ class RicercaLocaleController extends Controller
 
         $risultati = RicercaLocale::cerca($testo, $comune, (bool) ($d['salva'] ?? true));
         $trovati = count($risultati['attivita']) + count($risultati['annunci']);
-        $risposta = $risultati + ['trovato' => $trovati > 0, 'chiesto_a' => 0, 'richiesta_id' => null];
+        $risposta = $risultati + ['trovato' => $trovati > 0, 'chiesto_a' => 0, 'richiesta_id' => null, 'trovate' => [], 'google' => null];
+
+        // Niente nell'app: la mappa libera e poi Gemini sul web (RicercaWeb). Le attività trovate sono profili nascosti, «da verificare».
+        if (! $risultati['attivita'] && $comune) {
+            $risposta = array_merge($risposta, RicercaWeb::trova($testo, $comune));
+        }
 
         if (! ($d['salva'] ?? true)) {
             return response()->json($risposta);
@@ -52,6 +58,7 @@ class RicercaLocaleController extends Controller
             'origine' => $d['origine'] ?? 'piramide35',
             'lingua' => $d['lingua'] ?? 'it',
             'trovati' => $trovati,
+            'trovate' => array_column($risposta['trovate'], 'id') ?: null,
             'stato' => $trovati ? 'trovata' : 'aperta',
         ]);
         $risposta['richiesta_id'] = $richiesta->id;
@@ -67,6 +74,31 @@ class RicercaLocaleController extends Controller
         $this->avvisaMax($richiesta, $trovati ? 'trovata' : 'non_trovata', $nomi);
 
         return response()->json($risposta);
+    }
+
+    /**
+     * POST /api/annunci-condivisi/avvisami (firmata): «🔔 Avvisami quando arriva» dopo una ricerca senza risultati su piramide35.
+     * Attacca l'email alla richiesta (solo se ancora vuota e fatta nelle ultime 24 ore): quando un'azienda risponde «ce l'ho»
+     * parte l'email di sempre al cittadino. piramide35 controlla che la ricerca sia stata fatta da quel telefono.
+     */
+    public function avvisami(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'richiesta_id' => ['required', 'integer', 'min:1'],
+            'email' => ['required', 'email', 'max:190'],
+            'lingua' => ['nullable', 'in:it,en,fr'],
+        ]);
+        $richiesta = RichiestaRicerca::whereKey($d['richiesta_id'])->where('created_at', '>=', now()->subDay())->first();
+        if (! $richiesta) {
+            return response()->json(['ok' => false], 404);
+        }
+        $email = Str::lower(trim($d['email']));
+        if ($richiesta->email && $richiesta->email !== $email) {
+            return response()->json(['ok' => false], 422);
+        }
+        $richiesta->update(['email' => $email] + (isset($d['lingua']) ? ['lingua' => $d['lingua']] : []));
+
+        return response()->json(['ok' => true]);
     }
 
     /**
