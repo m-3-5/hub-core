@@ -13,9 +13,11 @@ use Throwable;
 
 /**
  * Ricerca fuori dall'app, quando nell'app non c'è niente (piano di Max del 13/12/2026, «tre gradini»):
- *  1) i nostri dati (RicercaLocale, prima di arrivare qui);
- *  2) la mappa libera OpenStreetMap: gratis, una sola chiamata per paese ogni 15 giorni, poi si cerca nella copia salvata;
- *  3) Gemini con la ricerca web (Google), solo se la mappa non trova niente: risposta salvata 15 giorni e tetto al giorno.
+ *  1) i nostri dati: le attività dell'app (RicercaLocale, prima di arrivare qui) e poi i profili nascosti già trovati nel paese;
+ *  2) la mappa libera OpenStreetMap: prima il paese, poi i dintorni (15 km); gratis, una chiamata ogni 15 giorni, poi la copia salvata;
+ *  3) Gemini con la ricerca web (Google), solo se non c'è ancora niente: risposta salvata 15 giorni e tetto al giorno.
+ * Niente negozi online, catene o marketplace (Max: in app portiamo chi NON vende già online).
+ * Ogni risultato ha la sua «zona» (paese, dintorni, web): su piramide35 escono in riquadri da aprire.
  * Ogni attività trovata diventa un profilo nascosto (AttivitaTrovata): mai pubblico, si arricchisce a ogni ricerca.
  * Al cittadino esce «trovata sul web, da verificare» con nome, indirizzo, telefono e link: poi il feedback dice se è vera.
  */
@@ -59,17 +61,50 @@ class RicercaWeb
         $nellApp = self::nomiInApp($comune);
         $fuori = fn (array $x) => ! in_array(Str::slug($x['nome']), $nellApp, true);
 
-        // 2° gradino: la mappa libera
-        $mappa = array_values(array_filter(self::dallaMappa($radici, $comune), $fuori));
-        if ($mappa) {
-            return ['trovate' => self::salva($mappa, $comune, $testo), 'google' => null];
+        // 1° gradino (seconda parte): i profili nascosti già trovati nel paese con ricerche simili. Gratis.
+        $noti = self::daiProfili($radici, $comune, $testo);
+        if ($noti) {
+            return ['trovate' => $noti, 'google' => null];
+        }
+
+        // 2° gradino: la mappa libera, prima il paese poi i dintorni
+        $paese = array_values(array_filter(self::dallaMappa($radici, self::puntiDelPaese($comune)), $fuori));
+        $nomiPaese = array_map(fn ($x) => Str::slug($x['nome']), self::puntiDelPaese($comune));
+        $dintorni = array_values(array_filter(self::dallaMappa($radici, self::puntiDeiDintorni($comune, false)),
+            fn ($x) => $fuori($x) && ! in_array(Str::slug($x['nome']), $nomiPaese, true)));
+        if ($paese || $dintorni) {
+            return ['trovate' => array_merge(self::salva($paese, $comune, $testo, 'paese'), self::salva($dintorni, $comune, $testo, 'dintorni')), 'google' => null];
         }
 
         // 3° gradino: Gemini con la ricerca web
         $web = self::dalWeb($testo, $radici, $comune);
-        $web['trovate'] = self::salva(array_values(array_filter($web['trovate'], $fuori)), $comune, $testo);
+        $web['trovate'] = self::salva(array_values(array_filter($web['trovate'], $fuori)), $comune, $testo, 'web');
 
         return $web;
+    }
+
+    /** @return array<int, array> i profili nascosti del paese (non smentiti) che corrispondono alla ricerca; si ricordano anche questa ricerca */
+    private static function daiProfili(array $radici, string $comune, string $testo): array
+    {
+        $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
+
+        return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->where('stato', '!=', 'non_esiste')->whereNull('tenant_id')
+            ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
+            ->filter(function (AttivitaTrovata $a) use ($radici, $principale) {
+                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria)));
+
+                return str_contains($t, $principale) || count(array_filter($radici, fn ($r) => str_contains($t, $r))) >= 2;
+            })->take(5)
+            ->map(fn (AttivitaTrovata $a) => AttivitaTrovata::registra(['nome' => $a->nome], $a->comune, 'ricerca', $testo)->perRisposta($a->fonte(), 'paese'))
+            ->values()->all();
+    }
+
+    /** Le parole della mappa per una categoria scritta in italiano («Ottico» → «ottico ottica occhiali…»). */
+    private static function paroleDi(?string $categoria): string
+    {
+        $c = Str::lower(Str::ascii((string) $categoria));
+
+        return $c === '' ? '' : (string) collect(self::PAROLE)->first(fn ($p) => str_starts_with($p, $c));
     }
 
     /** @return array<int, string> nomi (slug) delle attività che sono già nell'app in quel paese: non si ripetono come «trovate fuori» */
@@ -80,11 +115,11 @@ class RicercaWeb
     }
 
     /** @return array<int, array> fino a 5 attività della mappa che corrispondono alla ricerca */
-    private static function dallaMappa(array $radici, string $comune): array
+    private static function dallaMappa(array $radici, array $punti): array
     {
         $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
         $trovate = [];
-        foreach (self::puntiDelPaese($comune) as $p) {
+        foreach ($punti as $p) {
             $testo = Str::lower(Str::ascii($p['nome'].' '.$p['parole']));
             if (str_contains($testo, $principale) || count(array_filter($radici, fn ($r) => str_contains($testo, $r))) >= 2) {
                 $trovate[] = $p + ['fonte' => $p['osm']];
@@ -102,20 +137,43 @@ class RicercaWeb
      *
      * @return array<int, array{nome: string, parole: string, categoria: ?string, indirizzo: ?string, telefono: ?string, sito: ?string, social: array, osm: string}>
      */
-    public static function puntiDelPaese(string $comune): array
+    public static function puntiDelPaese(string $comune, int $attesa = 8): array
     {
-        $chiave = 'ricerca-osm:'.Str::slug($comune);
+        $nome = str_replace(['"', '\\'], '', trim($comune));
 
+        return self::dallaCartina('ricerca-osm:'.Str::slug($comune), $comune, $attesa, '[out:json][timeout:25];area["name"="'.$nome.'"]["boundary"="administrative"]["admin_level"="8"]->.a;'
+            .'nwr(area.a)[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"."][name];out center tags 400;');
+    }
+
+    /**
+     * Le attività nel raggio di 15 km dal centro del paese (i paesi vicini), salvate per 15 giorni.
+     * È una chiamata lenta: durante una ricerca si usa solo se è già salvata, altrimenti si carica DOPO aver risposto (pronta per la volta dopo).
+     */
+    public static function puntiDeiDintorni(string $comune, bool $aspetta = true): array
+    {
+        $nome = str_replace(['"', '\\'], '', trim($comune));
+        $chiave = 'ricerca-osm-dintorni:'.Str::slug($comune);
+        if (! $aspetta && ! Cache::has($chiave)) {
+            dispatch(fn () => self::puntiDeiDintorni($comune))->afterResponse();
+
+            return [];
+        }
+
+        return self::dallaCartina($chiave, $comune, 60, '[out:json][timeout:40];area["name"="'.$nome.'"]["boundary"="administrative"]["admin_level"="8"]->.a;'
+            .'node(area.a)["place"~"^(city|town|village)$"]["name"="'.$nome.'"]->.c;'
+            .'nwr(around.c:15000)[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"."][name];out center tags 1000;');
+    }
+
+    /** Una chiamata alla mappa libera, salvata per 15 giorni (se fallisce non si salva: si riprova alla prossima ricerca). */
+    private static function dallaCartina(string $chiave, string $comune, int $attesa, string $query): array
+    {
         $punti = Cache::get($chiave);
         if (is_array($punti)) {
             return $punti;
         }
 
-        $nome = str_replace(['"', '\\'], '', trim($comune));
-        $query = '[out:json][timeout:25];area["name"="'.$nome.'"]["boundary"="administrative"]["admin_level"="8"]->.a;'
-            .'nwr(area.a)[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"."][name];out center tags 400;';
         try {
-            $r = Http::asForm()->timeout(25)->withHeaders(['User-Agent' => 'inm35-ricerca-paese/1.0 (+https://inm35.it)'])
+            $r = Http::asForm()->timeout($attesa)->withHeaders(['User-Agent' => 'inm35-ricerca-paese/1.0 (+https://inm35.it)'])
                 ->post((string) config('hub.ricerca.osm_url'), ['data' => $query]);
             if (! $r->successful()) {
                 Log::info('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune]);
@@ -146,6 +204,7 @@ class RicercaWeb
                 'sito' => $t['website'] ?? $t['contact:website'] ?? null,
                 'social' => array_values(array_filter([$t['contact:facebook'] ?? null, $t['contact:instagram'] ?? null])),
                 'osm' => 'osm:'.($el['type'] ?? 'node').'/'.($el['id'] ?? 0),
+                'citta' => $t['addr:city'] ?? null,
             ];
         }
         Cache::put($chiave, $punti, now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))));
@@ -183,7 +242,8 @@ class RicercaWeb
             ."Cerca sul web (Google, siti, pagine Facebook e Instagram, elenchi) le attività VERE che si trovano a {$comune} o lavorano lì e che possono avere quello che cerca.\n"
             .'Rispondi SOLO con un array JSON (massimo 5 elementi), senza altro testo: '
             .'[{"nome": "...", "categoria": "es. Ottico", "indirizzo": "via e numero o null", "telefono": "o null", "sito": "url o null", "social": ["url Facebook/Instagram"]}]'
-            ."\nRegole: solo attività che hai trovato nei risultati della ricerca, mai inventate; niente catene nazionali senza un negozio a {$comune}; se non trovi niente rispondi [].";
+            ."\nRegole: solo attività con un negozio, uno studio o una sede vera a {$comune} o vicino, trovate nei risultati della ricerca, mai inventate. "
+            .'Escludi negozi solo online, e-commerce, marketplace (Amazon, eBay, Subito…), grandi catene e franchising nazionali. Se non trovi niente rispondi [].';
 
         try {
             $modelli = app(GeminiModelResolver::class);
@@ -232,12 +292,13 @@ class RicercaWeb
     }
 
     /** @return array<int, array> i profili nascosti creati o arricchiti, come escono verso piramide35 */
-    private static function salva(array $trovate, string $comune, string $testo): array
+    private static function salva(array $trovate, string $comune, string $testo, string $zona): array
     {
-        return collect($trovate)->map(function (array $x) use ($comune, $testo) {
-            $a = AttivitaTrovata::registra($x, $comune, $x['fonte'], $testo);
+        return collect($trovate)->map(function (array $x) use ($comune, $testo, $zona) {
+            // Nei dintorni vale il paese scritto sulla mappa, se c'è
+            $a = AttivitaTrovata::registra($x, $zona === 'dintorni' && filled($x['citta'] ?? null) ? (string) $x['citta'] : $comune, $x['fonte'], $testo);
 
-            return $a->stato === 'non_esiste' ? null : $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web');
+            return $a->stato === 'non_esiste' ? null : $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web', $zona);
         })->filter()->values()->all();
     }
 }

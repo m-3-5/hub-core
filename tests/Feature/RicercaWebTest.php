@@ -76,7 +76,8 @@ class RicercaWebTest extends TestCase
             ->assertJsonPath('trovato', false)
             ->assertJsonCount(1, 'trovate')
             ->assertJsonPath('trovate.0.nome', 'Ottica Lucana')->assertJsonPath('trovate.0.categoria', 'Ottico')
-            ->assertJsonPath('trovate.0.indirizzo', 'Via Roma 5')->assertJsonPath('trovate.0.fonte', 'mappa')->assertJsonPath('trovate.0.da_verificare', true);
+            ->assertJsonPath('trovate.0.indirizzo', 'Via Roma 5')->assertJsonPath('trovate.0.fonte', 'mappa')->assertJsonPath('trovate.0.da_verificare', true)
+            ->assertJsonPath('trovate.0.zona', 'paese');
 
         $a = AttivitaTrovata::firstOrFail();
         $this->assertSame('nascosta', $a->stato);
@@ -84,9 +85,10 @@ class RicercaWebTest extends TestCase
         $this->assertSame([$a->id], RichiestaRicerca::find($r->json('richiesta_id'))->trovate);
         Http::assertNotSent(fn (RichiestaHttp $q) => str_contains($q->url(), 'gemini.test'));   // la mappa basta: Gemini non si paga
 
-        // Seconda ricerca nello stesso paese: la mappa è salvata (nessuna nuova chiamata), il profilo si arricchisce
+        // Seconda ricerca: la trova tra i profili nascosti (nessuna chiamata nuova), il profilo si arricchisce.
+        // Dopo la prima risposta si sono caricati anche i dintorni: 2 chiamate alla mappa in tutto.
         $this->chiama('cerca', ['q' => 'ottico', 'comune' => 'Senise'])->assertJsonPath('trovate.0.nome', 'Ottica Lucana');
-        Http::assertSentCount(1);
+        Http::assertSentCount(2);
         $this->assertSame(2, $a->fresh()->volte_trovata);
         $this->assertSame(['ottico', 'occhiali da vista'], $a->fresh()->cose_cercate);
     }
@@ -102,12 +104,42 @@ class RicercaWebTest extends TestCase
             ->assertJsonPath('trovate.0.nome', 'Idraulica Sinisgalli')->assertJsonPath('trovate.0.fonte', 'web')
             ->assertJsonPath('trovate.0.link', 'https://facebook.com/idraulica')->assertJsonPath('trovate.0.telefono', '348 1234567')
             ->assertJsonPath('google', '<div class="google">ricerche</div>');
-        Http::assertSent(fn (RichiestaHttp $q) => str_contains($q->url(), 'gemini.test') && isset($q['tools'][0]['google_search']));
+        Http::assertSent(fn (RichiestaHttp $q) => str_contains($q->url(), 'gemini.test') && isset($q['tools'][0]['google_search'])
+            && str_contains($q['contents'][0]['parts'][0]['text'], 'Escludi negozi solo online'));
         $this->assertSame(['https://facebook.com/idraulica'], AttivitaTrovata::first()->social);   // link non http tolti
 
         // La stessa ricerca (anche scritta diversa) non si paga due volte
         $this->chiama('cerca', ['q' => 'perdita idraulico', 'comune' => 'Senise'])->assertJsonPath('trovate.0.nome', 'Idraulica Sinisgalli');
         $this->assertSame(1, collect(Http::recorded())->filter(fn ($x) => str_contains($x[0]->url(), 'gemini.test'))->count());
+    }
+
+    public function test_i_dintorni_dopo_il_paese_e_i_profili_nascosti_si_ritrovano(): void
+    {
+        $vicini = ['elements' => [['type' => 'node', 'id' => 21, 'tags' => ['name' => 'Ottica del Sinni', 'shop' => 'optician', 'addr:city' => 'Francavilla in Sinni']]]];
+        Http::fakeSequence('osm.test/*')->push(['elements' => []])->push($vicini);
+        Http::fake(['gemini.test/*' => Http::response(self::gemini('[]'))]);
+
+        // Prima volta: nel paese niente, i dintorni non sono ancora pronti (si caricano dopo la risposta)
+        $this->chiama('cerca', ['q' => 'occhiali', 'comune' => 'Senise'])->assertOk()->assertJsonCount(0, 'trovate');
+        // Seconda volta (altra parola, così non sono profili già noti): i dintorni sono pronti
+        $this->chiama('cerca', ['q' => 'ottica', 'comune' => 'Senise'])->assertOk()
+            ->assertJsonPath('trovate.0.nome', 'Ottica del Sinni')->assertJsonPath('trovate.0.zona', 'dintorni')->assertJsonPath('trovate.0.comune', 'Francavilla in Sinni');
+    }
+
+    public function test_popola_un_paese_dalla_mappa_e_la_ricerca_li_trova_senza_chiamate(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(self::mappa())]);
+        $this->artisan('ricerca:popola', ['comuni' => ['Senise']])->assertSuccessful()->expectsOutputToContain('2 profili nuovi');
+        $this->assertSame(0, AttivitaTrovata::where('nome', 'Ottica Lucana')->value('volte_trovata'));
+
+        Http::fake(['*' => Http::response([], 500)]);
+        $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Ottica Lucana');
+        $this->chiama('cerca', ['q' => 'una farmacia di turno', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Farmacia Centrale');
+        Http::assertNothingSent();
+
+        // Smentita da Max o dai feedback: non esce più
+        AttivitaTrovata::where('nome', 'Farmacia Centrale')->update(['stato' => 'non_esiste']);
+        $this->chiama('cerca', ['q' => 'farmacia', 'comune' => 'Senise'])->assertJsonCount(0, 'trovate');
     }
 
     public function test_tetto_al_giorno_poi_gemini_si_ferma(): void
