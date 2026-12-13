@@ -378,4 +378,13 @@ class LingueTest extends TestCase
         $this->postJson(route('max.chat'), ['message' => 'Quanto costa?', 'lingua' => 'it'])
             ->assertOk()->assertJsonPath('actions.0.label', '💶 Vedi i prezzi');
     }
+
+    public function test_tasto_torna_a_piramide_nella_lingua_giusta(): void
+    {
+        foreach (['it' => 'piramide35.com\\/app', 'en' => 'piramide35.com\\/en\\/app', 'fr' => 'piramide35.com\\/fr\\/app'] as $codice => $link) {
+            $this->get('/app?lingua='.$codice.'&da=piramide')->assertOk()
+                ->assertSee('inm35_da_piramide', false)
+                ->assertSee($link, false);
+        }
+    }
 }

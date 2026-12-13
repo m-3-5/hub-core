@@ -191,8 +191,20 @@ return [
         'vendita_diretta' => ['Vendita diretta prodotti', 'vendita diretta, km zero, prodotti azienda agricola'],
         'animali' => ['Allevamento e mangimi', 'mangime, allevamento, animali'],
     ]],
-    'ente' => ['🏛️', 'Enti e associazioni', [
+    'ente' => ['🏛️', 'Ente pubblico e associazioni', [
         'comune' => ['Comune e uffici comunali', 'comune, anagrafe, carta identità, certificato, ufficio tecnico, tributi'],
+        // Per il cittadino (proposta a Max del 4/12/2026)
+        'uffici_orari' => ['Uffici, orari e telefoni', 'orari comune, anagrafe aperta, biblioteca, isola ecologica, telefono ufficio'],
+        'pratiche' => ['Servizi e pratiche (cosa portare)', 'carta di identità, residenza, bonus, mensa scolastica, trasporto scolastico, modulo, pratica'],
+        'rifiuti' => ['Raccolta rifiuti e calendario', 'raccolta differenziata, calendario rifiuti, ritiro ingombranti, isola ecologica, spazzatura'],
+        'numeri_utili' => ['Numeri utili ed emergenze', 'guardia medica, farmacia di turno, vigili, polizia locale, protezione civile'],
+        'segnalazioni' => ['Segnalazioni (buche, lampioni, rifiuti)', 'buca strada, lampione spento, rifiuti abbandonati, segnalare guasto'],
+        'avvisi' => ['Avvisi ai cittadini', 'acqua sospesa, strada chiusa, allerta meteo, avviso comune'],
+        // Per le aziende
+        'bandi' => ['Bandi e contributi per le attività', 'bando, contributo, finanziamento, agevolazioni imprese'],
+        'spazi' => ['Sale e spazi comunali in uso', 'sala comunale, affitto sala, spazio per eventi, stand'],
+        'mercati' => ['Mercati e fiere (posteggi e iscrizioni)', 'mercato settimanale, fiera, posteggio, ambulanti, iscrizione fiera'],
+        'lavoro_ente' => ['Lavoro: cantieri, tirocini e selezioni', 'cantiere di servizio, tirocinio, concorso, selezione, lavoro comune'],
         'pro_loco' => ['Pro Loco ed eventi', 'pro loco, eventi, sagra, manifestazioni'],
         'associazione' => ['Associazioni e volontariato', 'associazione, volontariato, volontari'],
         'sport' => ['Sport e palestre', 'palestra, calcio, sport, corsi sportivi'],
