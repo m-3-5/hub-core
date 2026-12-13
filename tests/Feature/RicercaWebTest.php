@@ -142,7 +142,36 @@ class RicercaWebTest extends TestCase
         $this->chiama('cerca', ['q' => 'farmacia', 'comune' => 'Senise'])->assertJsonCount(0, 'trovate');
     }
 
-    public function test_tetto_al_giorno_poi_gemini_si_ferma(): void
+    public function test_un_farmaco_trova_la_farmacia_con_reparto_mappa_e_email_salvata(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(['elements' => [
+            ['type' => 'node', 'id' => 31, 'lat' => 40.1441, 'lon' => 16.2873, 'tags' => ['name' => 'Farmacia Mele', 'amenity' => 'pharmacy', 'email' => 'info@farmaciamele.it', 'phone' => '0973 1']],
+        ]])]);
+        $this->artisan('ricerca:popola', ['comuni' => ['Senise']])->assertSuccessful();
+        $a = AttivitaTrovata::where('nome', 'Farmacia Mele')->first();
+        $this->assertSame(['info@farmaciamele.it', 'salute', 'pharmacy'], [$a->email, $a->tipo, $a->categoria_chiave]);
+
+        $r = $this->chiama('cerca', ['q' => 'tachipirina 1000', 'comune' => 'Senise'])->assertOk()
+            ->assertJsonPath('trovate.0.nome', 'Farmacia Mele')->assertJsonPath('trovate.0.reparto', 'Farmaci da banco');
+        $this->assertStringContainsString('destination=40.1441', $r->json('trovate.0.mappa'));
+        $this->assertStringNotContainsString('farmaciamele', $r->getContent());   // l'email non esce mai
+    }
+
+    public function test_scheda_di_max_per_paese_e_tipo_con_excel_e_stato(): void
+    {
+        $max = \App\Models\User::factory()->create(['is_super_admin' => true]);
+        $a = AttivitaTrovata::registra(['nome' => 'Ferramenta Rossi', 'tipo' => 'negozio', 'categoria' => 'Ferramenta', 'categoria_chiave' => 'hardware', 'email' => 'f@r.it'], 'Senise', 'osm:node/1');
+
+        $this->actingAs($max)->get(route('admin.attivita-trovate.index', ['comune' => 'Senise']))->assertOk()
+            ->assertSee('Ferramenta Rossi')->assertSee('offline · non pubblica')->assertSee('Casa e fai da te')->assertSee('Negozi');
+        $this->actingAs($max)->get(route('admin.attivita-trovate.csv', ['comune' => 'Senise']))->assertOk();
+        $this->actingAs($max)->post(route('admin.attivita-trovate.stato', $a), ['stato' => 'non_esiste'])->assertRedirect();
+        $this->assertSame('non_esiste', $a->fresh()->stato);
+
+        $this->actingAs(\App\Models\User::factory()->create())->get(route('admin.attivita-trovate.index'))->assertForbidden();
+    }
+
+        public function test_tetto_al_giorno_poi_gemini_si_ferma(): void
     {
         Http::fake(['osm.test/*' => Http::response(['elements' => []]), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
 

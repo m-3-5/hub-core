@@ -10,7 +10,7 @@ class AttivitaTrovata extends Model
 {
     protected $table = 'attivita_trovate';
 
-    protected $fillable = ['chiave', 'nome', 'comune', 'categoria', 'indirizzo', 'telefono', 'sito', 'social', 'fonti', 'cose_cercate',
+    protected $fillable = ['chiave', 'nome', 'comune', 'categoria', 'tipo', 'categoria_chiave', 'indirizzo', 'telefono', 'email', 'sito', 'social', 'fonti', 'cose_cercate', 'lat', 'lon',
         'volte_trovata', 'feedback_si', 'feedback_no', 'stato', 'tenant_id'];
 
     protected function casts(): array
@@ -31,10 +31,16 @@ class AttivitaTrovata extends Model
     public static function registra(array $d, string $comune, string $fonte, string $cercato = ''): self
     {
         $a = self::firstOrNew(['chiave' => self::chiave($d['nome'], $comune)], ['nome' => Str::limit($d['nome'], 160, ''), 'comune' => Str::limit($comune, 80, '')]);
-        foreach (['categoria' => 120, 'indirizzo' => 200, 'telefono' => 40, 'sito' => 300] as $campo => $max) {
+        foreach (['categoria' => 120, 'tipo' => 20, 'categoria_chiave' => 60, 'indirizzo' => 200, 'telefono' => 40, 'sito' => 300] as $campo => $max) {
             if (blank($a->{$campo}) && filled($d[$campo] ?? null)) {
                 $a->{$campo} = Str::limit((string) $d[$campo], $max, '');
             }
+        }
+        if (blank($a->email) && filter_var($d['email'] ?? null, FILTER_VALIDATE_EMAIL)) {
+            $a->email = Str::lower(Str::limit((string) $d['email'], 190, ''));
+        }
+        if ($a->lat === null && is_numeric($d['lat'] ?? null) && is_numeric($d['lon'] ?? null)) {
+            [$a->lat, $a->lon] = [round((float) $d['lat'], 7), round((float) $d['lon'], 7)];
         }
         $a->social = array_values(array_unique(array_merge((array) $a->social, array_slice((array) ($d['social'] ?? []), 0, 4))));
         $a->fonti = array_values(array_unique(array_merge((array) $a->fonti, [$fonte])));
@@ -60,10 +66,22 @@ class AttivitaTrovata extends Model
         return $this->sito ?: (((array) $this->social)[0] ?? null);
     }
 
-    /** Come esce verso piramide35: solo i dati pubblici trovati, con «da verificare». */
-    public function perRisposta(string $fonte, string $zona = 'paese'): array
+    /** «Portami lì»: indicazioni stradali sulla mappa (posizione esatta se c'è, altrimenti nome, via e paese). */
+    public function mappa(): string
+    {
+        $dove = $this->lat !== null ? $this->lat.','.$this->lon : implode(', ', array_filter([$this->nome, $this->indirizzo, $this->comune]));
+
+        return 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($dove);
+    }
+
+    /**
+     * Come esce verso piramide35: solo i dati pubblici (mai l'email). Il cliente non sa che è un profilo nascosto:
+     * «reparto» dice cosa ha probabilmente (dal magazzino generico), «mappa» porta lì.
+     */
+    public function perRisposta(string $fonte, string $zona = 'paese', array $radici = []): array
     {
         return ['id' => $this->id, 'zona' => $zona, 'nome' => $this->nome, 'categoria' => $this->categoria, 'comune' => $this->comune, 'indirizzo' => $this->indirizzo,
-            'telefono' => $this->telefono, 'link' => $this->link(), 'fonte' => $fonte, 'da_verificare' => $this->stato !== 'esiste'];
+            'telefono' => $this->telefono, 'link' => $this->link(), 'mappa' => $this->mappa(), 'fonte' => $fonte, 'da_verificare' => $this->stato !== 'esiste',
+            'reparto' => \App\Support\CatalogoGenerico::reparto($this->categoria_chiave, $radici)];
     }
 }

@@ -91,11 +91,11 @@ class RicercaWeb
         return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->where('stato', '!=', 'non_esiste')->whereNull('tenant_id')
             ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
             ->filter(function (AttivitaTrovata $a) use ($radici, $principale) {
-                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria)));
+                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave)));
 
                 return str_contains($t, $principale) || count(array_filter($radici, fn ($r) => str_contains($t, $r))) >= 2;
             })->take(5)
-            ->map(fn (AttivitaTrovata $a) => AttivitaTrovata::registra(['nome' => $a->nome], $a->comune, 'ricerca', $testo)->perRisposta($a->fonte(), 'paese'))
+            ->map(fn (AttivitaTrovata $a) => AttivitaTrovata::registra(['nome' => $a->nome], $a->comune, 'ricerca', $testo)->perRisposta($a->fonte(), 'paese', $radici))
             ->values()->all();
     }
 
@@ -141,7 +141,7 @@ class RicercaWeb
     {
         $nome = str_replace(['"', '\\'], '', trim($comune));
 
-        return self::dallaCartina('ricerca-osm:'.Str::slug($comune), $comune, $attesa, '[out:json][timeout:25];area["name"="'.$nome.'"]["boundary"="administrative"]["admin_level"="8"]->.a;'
+        return self::dallaCartina('ricerca-osm2:'.Str::slug($comune), $comune, $attesa, '[out:json][timeout:25];area["name"="'.$nome.'"]["boundary"="administrative"]["admin_level"="8"]->.a;'
             .'nwr(area.a)[~"^(shop|amenity|craft|office|healthcare|tourism|leisure)$"~"."][name];out center tags 400;');
     }
 
@@ -152,7 +152,7 @@ class RicercaWeb
     public static function puntiDeiDintorni(string $comune, bool $aspetta = true): array
     {
         $nome = str_replace(['"', '\\'], '', trim($comune));
-        $chiave = 'ricerca-osm-dintorni:'.Str::slug($comune);
+        $chiave = 'ricerca-osm2-dintorni:'.Str::slug($comune);
         if (! $aspetta && ! Cache::has($chiave)) {
             dispatch(fn () => self::puntiDeiDintorni($comune))->afterResponse();
 
@@ -193,8 +193,10 @@ class RicercaWeb
                 continue;
             }
             $tipi = array_filter([$t['shop'] ?? null, $t['amenity'] ?? null, $t['craft'] ?? null, $t['healthcare'] ?? null, $t['office'] ?? null, $t['tourism'] ?? null, $t['leisure'] ?? null, $t['cuisine'] ?? null]);
-            $parole = implode(' ', array_map(fn ($x) => (self::PAROLE[$x] ?? '').' '.str_replace('_', ' ', (string) $x), $tipi));
+            $parole = implode(' ', array_map(fn ($x) => (self::PAROLE[$x] ?? '').' '.CatalogoGenerico::parole($x).' '.str_replace('_', ' ', (string) $x), $tipi));
             $prima = collect($tipi)->first(fn ($x) => isset(self::PAROLE[$x]));
+            $gruppo = collect(['shop', 'amenity', 'craft', 'healthcare', 'office', 'tourism', 'leisure'])->first(fn ($k) => filled($t[$k] ?? null));
+            $chiaveCat = $prima ?? (filled($gruppo) ? (string) $t[$gruppo] : null);
             $punti[] = [
                 'nome' => (string) $t['name'],
                 'parole' => $parole,
@@ -205,6 +207,11 @@ class RicercaWeb
                 'social' => array_values(array_filter([$t['contact:facebook'] ?? null, $t['contact:instagram'] ?? null])),
                 'osm' => 'osm:'.($el['type'] ?? 'node').'/'.($el['id'] ?? 0),
                 'citta' => $t['addr:city'] ?? null,
+                'email' => $t['email'] ?? $t['contact:email'] ?? null,
+                'tipo' => CatalogoGenerico::tipo($chiaveCat, $gruppo),
+                'categoria_chiave' => $chiaveCat,
+                'lat' => $el['lat'] ?? $el['center']['lat'] ?? null,
+                'lon' => $el['lon'] ?? $el['center']['lon'] ?? null,
             ];
         }
         Cache::put($chiave, $punti, now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))));
@@ -241,7 +248,7 @@ class RicercaWeb
         $prompt = "Una persona di {$comune} (Italia) cerca: «".Str::limit($testo, 200, '')."».\n"
             ."Cerca sul web (Google, siti, pagine Facebook e Instagram, elenchi) le attività VERE che si trovano a {$comune} o lavorano lì e che possono avere quello che cerca.\n"
             .'Rispondi SOLO con un array JSON (massimo 5 elementi), senza altro testo: '
-            .'[{"nome": "...", "categoria": "es. Ottico", "indirizzo": "via e numero o null", "telefono": "o null", "sito": "url o null", "social": ["url Facebook/Instagram"]}]'
+            .'[{"nome": "...", "categoria": "es. Ottico", "indirizzo": "via e numero o null", "telefono": "o null", "email": "o null", "sito": "url o null", "social": ["url Facebook/Instagram"]}]'
             ."\nRegole: solo attività con un negozio, uno studio o una sede vera a {$comune} o vicino, trovate nei risultati della ricerca, mai inventate. "
             .'Escludi negozi solo online, e-commerce, marketplace (Amazon, eBay, Subito…), grandi catene e franchising nazionali. Se non trovi niente rispondi [].';
 
@@ -286,6 +293,7 @@ class RicercaWeb
                 'indirizzo' => filled($x['indirizzo'] ?? null) && $x['indirizzo'] !== 'null' ? Str::limit(strip_tags((string) $x['indirizzo']), 200, '') : null,
                 'telefono' => filled($x['telefono'] ?? null) && $x['telefono'] !== 'null' ? Str::limit(preg_replace('/[^0-9+ ]/', '', (string) $x['telefono']), 40, '') : null,
                 'sito' => $url($x['sito'] ?? null),
+                'email' => filter_var($x['email'] ?? null, FILTER_VALIDATE_EMAIL) ?: null,
                 'social' => array_values(array_filter(array_map($url, (array) ($x['social'] ?? [])))),
                 'fonte' => 'web',
             ])->values()->all();
@@ -298,7 +306,7 @@ class RicercaWeb
             // Nei dintorni vale il paese scritto sulla mappa, se c'è
             $a = AttivitaTrovata::registra($x, $zona === 'dintorni' && filled($x['citta'] ?? null) ? (string) $x['citta'] : $comune, $x['fonte'], $testo);
 
-            return $a->stato === 'non_esiste' ? null : $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web', $zona);
+            return $a->stato === 'non_esiste' ? null : $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web', $zona, RicercaLocale::radici($testo));
         })->filter()->values()->all();
     }
 }

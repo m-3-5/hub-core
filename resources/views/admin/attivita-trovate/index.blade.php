@@ -1,0 +1,56 @@
+@extends('layouts.admin')
+
+@section('title', 'Attività trovate')
+
+@section('content')
+@php
+    $statoLab = ['nascosta' => ['da verificare', '#f4f4f8', '#555'], 'esiste' => ['verificata', '#e8f8ef', '#14653a'], 'non_esiste' => ['non esiste', '#fde8e8', '#8a1c1c']];
+@endphp
+<div class="card" style="max-width:860px;margin:0 auto">
+    <h1 style="margin:0 0 6px">🧭 Attività trovate</h1>
+    <p style="color:#666;margin:0 0 14px">Le attività che la ricerca nel paese ha trovato sulla mappa libera e sul web. Sono <strong>offline</strong>: non pubbliche e non iscritte,
+        ma escono nelle ricerche dei cittadini. Il magazzino generico (macro e reparti) viene dal loro tipo. Email e telefono servono per l'invito futuro: da qui non parte nessuna email.</p>
+    @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
+
+    <form method="GET" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        <select name="comune" style="min-height:44px;padding:8px 10px;border:1px solid #d9d9e3;border-radius:12px;font:inherit" onchange="this.form.submit()">
+            @foreach ($comuni as $nome => $n)<option value="{{ $nome }}" @selected($nome === $comune)>{{ $nome }} ({{ $n }})</option>@endforeach
+        </select>
+        <input name="q" value="{{ $q }}" placeholder="Cerca nome o categoria" style="flex:1;min-width:160px;min-height:44px;padding:8px 10px;border:1px solid #d9d9e3;border-radius:12px;font:inherit">
+        <button class="btn" type="submit" style="min-height:44px">Cerca</button>
+        <a class="btn btn-secondary" style="min-height:44px;display:inline-grid;place-items:center" href="{{ route('admin.attivita-trovate.csv', ['comune' => $comune, 'q' => $q ?: null]) }}">⬇️ Excel</a>
+    </form>
+
+    @forelse (\App\Support\CatalogoGenerico::TIPI as $tipo => $titolo)
+        @continue(! $gruppi->has($tipo))
+        <details open style="border:1px solid #e5e5ee;border-radius:16px;padding:10px 14px;margin-bottom:12px">
+            <summary style="cursor:pointer;font-weight:800;min-height:32px">{{ $titolo }} ({{ $gruppi[$tipo]->count() }})</summary>
+            @foreach ($gruppi[$tipo] as $a)
+                @php
+                    $voce = \App\Support\CatalogoGenerico::voce($a->categoria_chiave);
+                    [$sl, $sb, $sc] = $statoLab[$a->stato] ?? [$a->stato, '#f4f4f8', '#555'];
+                @endphp
+                <div style="padding:10px 0;border-top:1px solid #f0f0f4">
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                        <strong>{{ $a->nome }}</strong>
+                        <span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:#eef;color:#446">offline · non pubblica</span>
+                        <span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:{{ $sb }};color:{{ $sc }}">{{ $sl }}</span>
+                        @if ($a->volte_trovata)<span style="font-size:.78rem;color:#777">trovata {{ $a->volte_trovata }} volte</span>@endif
+                    </div>
+                    <div style="color:#555;font-size:.9rem">{{ implode(' · ', array_filter([$a->categoria, $a->indirizzo, $a->telefono, $a->email])) }}
+                        @if ($a->link()) · <a href="{{ $a->link() }}" target="_blank" rel="noopener">sito/social</a>@endif
+                        · <a href="{{ $a->mappa() }}" target="_blank" rel="noopener">mappa</a></div>
+                    @if ($voce)<div style="color:#777;font-size:.85rem">📦 {{ $voce['macro'] }} → {{ implode(', ', array_keys($voce['reparti'])) }}</div>@endif
+                    @if ($a->cose_cercate)<div style="color:#777;font-size:.85rem">🔎 {{ implode(' · ', array_slice((array) $a->cose_cercate, 0, 5)) }}</div>@endif
+                    <form method="POST" action="{{ route('admin.attivita-trovate.stato', $a) }}" style="display:flex;gap:6px;margin-top:6px">@csrf
+                        <button name="stato" value="esiste" class="btn" type="submit" style="min-height:36px;padding:4px 12px">✅ Esiste</button>
+                        <button name="stato" value="non_esiste" class="btn btn-secondary" type="submit" style="min-height:36px;padding:4px 12px">❌ Non esiste</button>
+                    </form>
+                </div>
+            @endforeach
+        </details>
+    @empty
+    @endforelse
+    @if ($gruppi->isEmpty())<p style="color:#777">Nessuna attività per questo paese. Si riempie da sola con le ricerche, oppure con <code>php artisan ricerca:popola {{ $comune ?: 'Senise' }}</code>.</p>@endif
+</div>
+@endsection

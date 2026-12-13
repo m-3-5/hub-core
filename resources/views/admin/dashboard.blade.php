@@ -28,6 +28,7 @@
             @if ($chatDaGuardare > 0)<span class="tb">{{ $chatDaGuardare }}</span>@endif
         </a>
         <a class="tile" href="{{ route('admin.schede-ricerca.index') }}"><span class="ti">📍</span>Schede per la ricerca</a>
+        <a class="tile" href="{{ route('admin.attivita-trovate.index') }}"><span class="ti">🧭</span>Attività trovate</a>
         <a class="tile" href="{{ route('admin.prenotazioni.index') }}"><span class="ti">🛒</span>Prenotazioni e chat@php $prAttesa = \App\Models\Prenotazione::where('stato', 'in_attesa')->count(); @endphp @if ($prAttesa) ({{ $prAttesa }})@endif</a>
         <a class="tile" href="{{ route('pricing.show') }}" target="_blank"><span class="ti">🏷️</span>Listino prezzi</a>
     </div>
