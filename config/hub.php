@@ -25,6 +25,8 @@ return [
         // 3° gradino Gemini con la ricerca web. Le attività trovate diventano profili nascosti (attivita_trovate).
         'web' => (bool) env('HUB_RICERCA_WEB', true),
         'osm_url' => env('HUB_RICERCA_OSM_URL', 'https://overpass-api.de/api/interpreter'),
+        // server di riserva della stessa mappa libera: se il primo è pieno (502/504/429) si prova il successivo
+        'osm_riserva' => array_filter(explode(',', (string) env('HUB_RICERCA_OSM_RISERVA', 'https://overpass.kumi.systems/api/interpreter,https://overpass.private.coffee/api/interpreter'))),
         'gemini' => (bool) env('HUB_RICERCA_GEMINI', true),
         'gemini_al_giorno' => (int) env('HUB_RICERCA_GEMINI_AL_GIORNO', 30),   // tetto: oltre, Gemini si ferma fino a domani
         'cache_giorni' => (int) env('HUB_RICERCA_CACHE_GIORNI', 15),          // la stessa ricerca nello stesso paese non si paga due volte

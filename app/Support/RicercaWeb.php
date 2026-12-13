@@ -318,20 +318,25 @@ class RicercaWeb
             return $punti;
         }
 
-        try {
-            $r = Http::asForm()->timeout($attesa)->withHeaders(['User-Agent' => 'inm35-ricerca-paese/1.0 (+https://inm35.it)'])
-                ->post((string) config('hub.ricerca.osm_url'), ['data' => $query]);
-            if (! $r->successful()) {
-                Log::warning('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune]);
-                self::$errori[] = 'mappa '.$r->status().': '.Str::limit(strip_tags($r->body()), 200);
-
-                return [];   // niente cache: si riprova alla prossima ricerca
+        // il server principale e, se è pieno o non risponde, quelli di riserva (stessa mappa, stessi dati)
+        $r = null;
+        foreach (array_values(array_unique(array_filter(array_merge([(string) config('hub.ricerca.osm_url')], (array) config('hub.ricerca.osm_riserva', []))))) as $url) {
+            try {
+                $r = Http::asForm()->timeout($attesa)->withHeaders(['User-Agent' => 'inm35-ricerca-paese/1.0 (+https://inm35.it)'])
+                    ->post($url, ['data' => $query]);
+                if ($r->successful()) {
+                    break;
+                }
+                Log::warning('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune, 'server' => $url]);
+                self::$errori[] = 'mappa '.parse_url($url, PHP_URL_HOST).' '.$r->status().': '.Str::limit(trim(strip_tags($r->body())), 120);
+            } catch (Throwable $e) {
+                Log::warning('Ricerca mappa non raggiungibile', ['comune' => $comune, 'server' => $url, 'message' => $e->getMessage()]);
+                self::$errori[] = 'mappa '.parse_url($url, PHP_URL_HOST).': '.Str::limit($e->getMessage(), 120);
             }
-        } catch (Throwable $e) {
-            Log::warning('Ricerca mappa non raggiungibile', ['comune' => $comune, 'message' => $e->getMessage()]);
-            self::$errori[] = 'mappa: '.Str::limit($e->getMessage(), 200);
-
-            return [];
+            $r = null;
+        }
+        if (! $r) {
+            return [];   // niente cache: si riprova alla prossima ricerca
         }
 
         $punti = [];

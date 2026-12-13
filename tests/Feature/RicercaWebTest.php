@@ -31,6 +31,7 @@ class RicercaWebTest extends TestCase
             'hub.ricerca.gemini' => true,
             'hub.ricerca.gemini_al_giorno' => 2,
             'hub.ricerca.osm_url' => 'https://osm.test/api',
+            'hub.ricerca.osm_riserva' => [],
             'hub.ricerca.popola_da_solo' => false,   // acceso solo nel suo test
             'services.gemini.api_key' => 'chiave-prova',
             'services.gemini.base_url' => 'https://gemini.test',
@@ -285,6 +286,13 @@ class RicercaWebTest extends TestCase
             ->expectsOutputToContain('Tipi di attività: optician')
             ->expectsOutputToContain('Ottica Lucana')
             ->assertSuccessful();
+    }
+
+        public function test_se_la_mappa_e_piena_prova_il_server_di_riserva(): void
+    {
+        config(['hub.ricerca.osm_riserva' => ['https://riserva.test/api']]);
+        Http::fake(['osm.test/*' => Http::response('pieno', 502), 'riserva.test/*' => Http::response(self::mappa()), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+        $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Ottica Lucana');
     }
 
         public function test_tetto_al_giorno_poi_gemini_si_ferma(): void

@@ -25,8 +25,10 @@ class RicercaProva extends Command
         $this->line('Parole: '.implode(', ', $radici));
         $this->line('Tipi di attività: '.(implode(', ', RicercaWeb::categorie($radici)) ?: 'nessuno'));
         $this->line('Grande città: '.(RicercaWeb::grande($comune) ? 'sì' : 'no'));
-        $this->line('Attività del paese sulla mappa: '.count(RicercaWeb::puntiDelPaese($comune, 40)));
-        $this->line('Attività nei dintorni (15 km): '.count(RicercaWeb::puntiDeiDintorni($comune)));
+        if (! RicercaWeb::grande($comune)) {   // una grande città intera non si scarica: si cerca solo nel raggio
+            $this->line('Attività del paese sulla mappa: '.count(RicercaWeb::puntiDelPaese($comune, 40)));
+            $this->line('Attività nei dintorni (15 km): '.count(RicercaWeb::puntiDeiDintorni($comune)));
+        }
         $this->line('Gemini: '.(config('hub.ricerca.gemini') && config('services.gemini.api_key') ? 'acceso' : 'SPENTO o senza chiave'));
 
         $r = RicercaWeb::trova($testo, $comune, null, null, RicercaWeb::grande($comune) ? 2.0 : null);
