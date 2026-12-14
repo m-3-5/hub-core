@@ -362,4 +362,17 @@ class RicercaWebTest extends TestCase
         $this->chiama('avvisami', ['richiesta_id' => $id, 'email' => 'anna@example.com'])->assertNotFound();
         $this->chiama('avvisami', ['richiesta_id' => 99999, 'email' => 'anna@example.com'])->assertNotFound();
     }
+
+    /** Tag lunghi dell'elettricista (Max 14/12/2026): le frasi della gente lo trovano, le parole comuni non lo tirano dentro. */
+    public function test_tag_lunghi_dell_elettricista_senza_parole_comuni(): void
+    {
+        $tipi = fn (string $q) => \App\Support\RicercaWeb::categorie(\App\Support\RicercaLocale::radici($q));
+        foreach (['mi è saltata la luce', 'salvavita', 'cambiare presa', 'cancello automatico', 'wallbox', 'pannelli solari', 'videocitofono', 'citofono rotto'] as $q) {
+            $this->assertSame(['electrician'], $tipi($q), $q);
+        }
+        foreach (['auto', 'casa', 'cucina', 'telefono', 'giardino', 'condizionatore'] as $q) {
+            $this->assertNotContains('electrician', $tipi($q), $q);
+        }
+        $this->assertContains('gardener', $tipi('giardino'));
+    }
 }

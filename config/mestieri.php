@@ -7,19 +7,23 @@
  * Mestieri non in elenco: l'IA (Gemini, già usato da inm35.it) propone una lista che resta «da approvare» per Max.
  */
 return [
+    // Elettricista: lista lunga approvata da Max il 14/12/2026 (docs/tag/elettricista.md nel repo piramide-app): IT + FR + EN.
     'elettricista' => ['⚡', 'Elettricista', [
-        'impianto_nuovo' => ['Impianto elettrico nuovo', 'impianto elettrico, casa nuova, ristrutturazione, cablaggio'],
-        'rifacimento' => ['Rifacimento o adeguamento impianto', 'rifare impianto, a norma, adeguamento, vecchio impianto'],
-        'guasti' => ['Guasti e riparazioni', 'saltata la luce, salvavita, corto circuito, guasto elettrico, presa non funziona, blackout'],
-        'quadro' => ['Quadro elettrico e salvavita', 'quadro elettrico, salvavita, differenziale, interruttore'],
-        'certificazione' => ['Certificazione di conformità (Di.Co.)', 'certificato impianto, dichiarazione conformità, dico, agibilità'],
-        'illuminazione' => ['Illuminazione e lampade', 'luci, lampadari, faretti, led, illuminazione giardino'],
-        'citofoni' => ['Citofoni e videocitofoni', 'citofono, videocitofono, apriporta'],
-        'antenne' => ['Antenne TV e satellitari', 'antenna, parabola, segnale tv, digitale terrestre'],
-        'fotovoltaico' => ['Fotovoltaico e accumulo', 'pannelli solari, fotovoltaico, batteria accumulo, autoconsumo'],
-        'ricarica' => ['Colonnine di ricarica auto', 'wallbox, colonnina, ricarica auto elettrica'],
-        'domotica' => ['Domotica', 'casa intelligente, tapparelle elettriche, comando da telefono'],
-        'allarmi' => ['Allarmi e videosorveglianza', 'antifurto, telecamere, videosorveglianza, allarme'],
+        'guasti' => ['Guasti e riparazioni', 'elettricista urgente, pronto intervento, elettricista 24 ore, saltata la luce, saltata la corrente, salta il salvavita, non c\'è corrente, blackout, corto circuito, cortocircuito, presa bruciata, puzza di bruciato, interruttore non funziona, luce che sfarfalla, scintille, guasto elettrico, elettricista sabato, elettricista domenica, dispersione elettrica, ricerca guasti, scossa, électricien urgence, dépannage électrique, plus de courant, disjoncteur saute, court-circuit, emergency electrician, power outage, breaker tripping, short circuit'],
+        'prese' => ['Prese, interruttori e piccoli lavori', 'cambiare presa, aggiungere presa, spostare presa, montare lampadario, installare lampadario, cambiare interruttore, prese usb, presa lavatrice, presa forno, presa cucina, punto luce, deviatore, invertitore, piccoli lavori elettrici, presa schuko, placche, frutti bticino, presa tv, presa telefono, presa di rete, changer prise, installer lustre, interrupteur, petits travaux électriques, replace socket, light fixture, light switch'],
+        'quadro' => ['Quadro elettrico e salvavita', 'quadro elettrico, salvavita, differenziale, sostituire salvavita, magnetotermico, centralino, aumento potenza contatore, potenza contatore, scaricatore sovratensioni, tableau électrique, disjoncteur différentiel, puissance compteur, fuse box, consumer unit, rcd, circuit breaker'],
+        'impianto_nuovo' => ['Impianto elettrico nuovo', 'impianto elettrico, impianto elettrico nuovo, costo impianto elettrico, cablaggio, impianto sottotraccia, canaline, impianto elettrico negozio, impianto elettrico ufficio, impianto capannone, impianto industriale, progetto impianto elettrico, installation électrique, electrical installation'],
+        'rifacimento' => ['Rifacimento o adeguamento impianto', 'rifare impianto elettrico, ristrutturazione impianto, impianto a norma, adeguamento impianto, impianto elettrico vecchio, rénovation électrique, mise aux normes électrique, rewiring, rewire'],
+        'certificazione' => ['Certificazione di conformità (Di.Co.)', 'certificato impianto elettrico, dichiarazione di conformità, dico, certificazione impianto, agibilità, verifica impianto elettrico, messa a terra, dichiarazione di rispondenza, verifica periodica, dpr 462, collaudo impianto, certificat de conformité électrique, diagnostic électricité, mise à la terre, electrical certificate, electrical inspection, earthing'],
+        'illuminazione' => ['Illuminazione', 'illuminazione led, faretti, lampadari, faretti incasso, strisce led, illuminazione esterna, luci esterne, luci con sensore, illuminazione negozio, luci scale, lampioncini, illuminazione vetrina, luci emergenza, plafoniere, éclairage led, spots encastrés, éclairage extérieur, led lighting, downlights, outdoor lights'],
+        'fotovoltaico' => ['Fotovoltaico e accumulo', 'fotovoltaico, pannelli solari, impianto fotovoltaico, batteria accumulo, accumulo, manutenzione fotovoltaico, pulizia pannelli, inverter, bonus fotovoltaico, comunità energetica, fotovoltaico balcone, monitoraggio fotovoltaico, revamping, panneaux solaires, photovoltaïque, batterie stockage, onduleur, solar panels, solar installation, battery storage'],
+        'ricarica' => ['Colonnine di ricarica auto', 'colonnina ricarica, wallbox, installare wallbox, ricarica auto elettrica, colonnina condominio, bonus colonnine, presa auto elettrica, borne de recharge, recharge voiture électrique, ev charger, charging point'],
+        'domotica' => ['Domotica e casa intelligente', 'domotica, tapparelle elettriche, motorizzare tapparelle, tende da sole motorizzate, casa intelligente, alexa, comando da telefono, termostato smart, knx, prese smart, domotique, volets roulants électriques, maison connectée, smart home, home automation, electric shutters'],
+        'citofoni' => ['Citofoni e videocitofoni', 'citofono, videocitofono, citofono non funziona, cambiare citofono, videocitofono wifi, apriporta, pulsantiera, campanello, interphone, visiophone, sonnette, intercom, video doorbell, doorbell'],
+        'allarmi' => ['Allarmi e telecamere', 'antifurto, telecamere, videosorveglianza, allarme, telecamere wifi, sensori porte finestre, antifurto negozio, nebbiogeno, tvcc, controllo accessi, alarme, caméra de surveillance, vidéosurveillance, burglar alarm, cctv, security cameras'],
+        'antenne' => ['Antenne TV, parabole e rete', 'antenna tv, antennista, parabola, non si vedono i canali, risintonizzare, antenna centralizzata, installazione sky, cavo antenna, fibra in casa, cablaggio rete, wifi in tutta la casa, antenne télé, antenniste, tv aerial, satellite dish'],
+        'cancelli' => ['Cancelli e serrande automatiche', 'cancello automatico, motore cancello, cancello non si apre, telecomando cancello, basculante motorizzata, serranda elettrica, fotocellule, barriera automatica, portail automatique, motorisation portail, automatic gate, gate motor'],
+        'collegamenti' => ['Collegamento elettrodomestici e clima', 'piano cottura induzione, linea induzione, collegamento condizionatore, linea dedicata, scaldabagno elettrico, collegamento pompa di calore, stufa elettrica, raccordement plaque induction, induction hob wiring, dedicated circuit'],
     ]],
     'idraulico' => ['🔧', 'Idraulico', [
         'perdite' => ['Perdite e riparazioni urgenti', 'perdita acqua, tubo rotto, infiltrazione, allagamento'],

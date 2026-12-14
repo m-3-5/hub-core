@@ -22,7 +22,7 @@ class RicercaLocale
         'di', 'da', 'del', 'della', 'dei', 'per', 'che', 'chi', 'con', 'in', 'a', 'al', 'alla', 'e', 'o', 'qualcuno', 'qualcosa', 'dove', 'posso', 'comprare',
         'trovare', 'avere', 'fare', 'fa', 'fate', 'buongiorno', 'ciao', 'salve', 'grazie', 'senise', 'paese', 'zona', 'vicino', 'non', 'sono', 'ho', 'c', 'ce',
         'looking', 'for', 'need', 'the', 'an', 'je', 'cherche', 'besoin', 'de', 'des', 'du', 'une',
-        'stasera', 'oggi', 'domani', 'subito', 'urgente', 'bravo', 'brava', 'buon', 'buono', 'buona', 'qui', 'qua', 'mio', 'mia', 'nel', 'nella', 'sul', 'sulla',
+        'stasera', 'oggi', 'domani', 'subito', 'urgente', 'bravo', 'brava', 'buon', 'buono', 'buona', 'qui', 'qua', 'mio', 'mia', 'nel', 'nella', 'sul', 'sulla', 'rotto', 'rotta', 'rotti', 'rotte', 'funziona', 'funzionano', 'aggiustare', 'riparare',
         'trouver', 'acheter', 'pour', 'avec', 'les', 'pres', 'moi', 'chez', 'est', 'ici', 'where', 'can', 'find', 'buy', 'near', 'me', 'my', 'and'];
 
     /** Il prodotto del magazzino trovato dall'ultima trovaIn (per contare le ricerche). */

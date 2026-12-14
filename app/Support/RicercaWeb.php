@@ -116,7 +116,7 @@ class RicercaWeb
     {
         self::$voci ??= collect(array_unique(array_merge(array_keys(self::PAROLE), array_keys((array) config('ricerca_sinonimi', [])), array_keys((array) config('catalogo_generico', [])))))
             ->mapWithKeys(fn ($k) => [$k => array_values(array_unique(preg_split('/[^a-z0-9&]+/', Str::lower(Str::ascii(
-                (self::PAROLE[$k] ?? '').' '.config('ricerca_sinonimi.'.$k, '').' '.CatalogoGenerico::parole($k).' '.str_replace('_', ' ', $k))), -1, PREG_SPLIT_NO_EMPTY)))])
+                (self::PAROLE[$k] ?? '').' '.config('ricerca_sinonimi.'.$k, '').' '.self::senzaGeneriche(CatalogoGenerico::parole($k)).' '.str_replace('_', ' ', $k))), -1, PREG_SPLIT_NO_EMPTY)))])
             ->all();
         $punti = [];
         foreach (self::$voci as $chiave => $parole) {
@@ -153,6 +153,19 @@ class RicercaWeb
             // l'inizio della parola («elettricista» → elettric): prende anche elettrico, elettrici, elettricità
             return strlen($prima) >= 6 ? substr($prima, 0, max(6, strlen($prima) - 4)) : null;
         })->filter()->unique()->values()->all();
+    }
+
+    /**
+     * Parole troppo comuni nelle lunghe liste di servizi (14/12/2026): «ricarica auto» non deve far uscire l'elettricista
+     * a chi cerca «auto», né «comando da telefono» a chi cerca «telefono». Valgono solo se scritte apposta nei sinonimi del tipo.
+     */
+    private const GENERICHE = ['casa', 'case', 'cucina', 'auto', 'negozio', 'negozi', 'telefono', 'finestre', 'finestra', 'porte', 'porta', 'ufficio',
+        'condominio', 'garage', 'balcone', 'rete', 'giardino', 'condizionatore', 'nuovo', 'nuova', 'vecchio', 'costo', 'prezzo', 'lavori', 'piccoli',
+        'maison', 'voiture', 'cuisine', 'house', 'home', 'car', 'phone', 'garden', 'shop'];
+
+    private static function senzaGeneriche(string $parole): string
+    {
+        return implode(' ', array_diff(preg_split('/\s+/', $parole, -1, PREG_SPLIT_NO_EMPTY) ?: [], self::GENERICHE));
     }
 
     /** È una grande città? (elenco in config hub.ricerca.grandi_citta) */

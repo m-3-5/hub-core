@@ -9,7 +9,7 @@
  */
 return [
     // Artigiani e servizi in casa
-    'electrician' => 'elettricista elettricisti impianto impianti elettrico elettrici elettricita corrente luce luci salvavita quadro presa prese spina cavi cavo blackout cortocircuito interruttore lampadario citofono domotica fotovoltaico electricien electricite electrician electrical wiring',
+    'electrician' => 'elettricista elettricisti impianto impianti elettrico elettrici elettricita corrente luce luci salvavita quadro presa prese spina cavi cavo blackout cortocircuito interruttore lampadario citofono domotica fotovoltaico electricien electricite electrician electrical wiring ditta elettrica impianti elettrici installatore elettrotecnico impiantista wallbox antennista',
     'electrical' => 'elettrico materiale elettricista elettrici lampadine lampadina cavi cavo prese presa interruttori prolunga illuminazione led lampade lampadario electricien electricite luminaire ampoule electrical lighting',
     'plumber' => 'idraulico idraulici perdita perdite tubo tubi rubinetto rubinetti scarico intasato lavandino water wc bagno caldaia scaldabagno acqua termoidraulica plombier plomberie fuite plumber plumbing leak',
     'hvac' => 'climatizzatore condizionatore aria condizionata caldaia riscaldamento pompa calore climatisation chauffage boiler heating',
@@ -18,7 +18,7 @@ return [
     'painter' => 'imbianchino pittore pitturare tinteggiare pareti cartongesso peintre painter decorator',
     'locksmith' => 'fabbro chiavi serratura serrature duplicato chiavi porta blindata serrurier locksmith keys',
     'roofer' => 'tetto tetti grondaie impermeabilizzazione couvreur roofer',
-    'gardener' => 'giardiniere giardinaggio potatura prato siepe jardinier gardener',
+    'gardener' => 'giardiniere giardinaggio giardino giardini potatura potare prato siepe jardinier jardin gardener garden',
     'cleaning' => 'pulizie impresa pulizie colf menage nettoyage cleaning cleaner',
     'tailor' => 'sarta sarto riparazioni abiti orlo cucito couturier couture retouche tailor',
     'shoemaker' => 'calzolaio risuolatura scarpe riparazione cordonnier shoemaker cobbler',
