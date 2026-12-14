@@ -367,9 +367,12 @@ class RicercaWebTest extends TestCase
     public function test_tag_lunghi_dell_elettricista_senza_parole_comuni(): void
     {
         $tipi = fn (string $q) => \App\Support\RicercaWeb::categorie(\App\Support\RicercaLocale::radici($q));
-        foreach (['mi è saltata la luce', 'salvavita', 'cambiare presa', 'cancello automatico', 'wallbox', 'pannelli solari', 'videocitofono', 'citofono rotto'] as $q) {
+        foreach (['mi è saltata la luce', 'salvavita', 'cambiare presa', 'wallbox', 'pannelli solari', 'videocitofono', 'citofono rotto'] as $q) {
             $this->assertSame(['electrician'], $tipi($q), $q);
         }
+        // il cancello automatico lo fa anche il fabbro (dal 14/12/2026 contano anche i tipi dei mestieri, es. metal_construction)
+        $this->assertContains('electrician', $tipi('cancello automatico'));
+        $this->assertContains('metal_construction', $tipi('cancello automatico'));
         foreach (['auto', 'casa', 'cucina', 'telefono', 'giardino', 'condizionatore'] as $q) {
             $this->assertNotContains('electrician', $tipi($q), $q);
         }
@@ -387,6 +390,41 @@ class RicercaWebTest extends TestCase
         }
         $this->assertNotContains('electrician', $tipi('pane'));
         $this->assertNotContains('hardware', $tipi('idraulico'));
+    }
+
+    /** Tag lunghi di tutti i settori (14/12/2026): un campione di frasi per tipo, in italiano, francese e inglese. */
+    public function test_tag_lunghi_di_tutti_i_settori(): void
+    {
+        $tipi = fn (string $q) => \App\Support\RicercaWeb::categorie(\App\Support\RicercaLocale::radici($q));
+        foreach ([
+            'occhiali rotti' => 'optician', 'sento poco' => 'hearing_aids', 'carrozzina' => 'medical_supply', 'tisana per dormire' => 'herbalist',
+            'devitalizzazione' => 'dentist', 'toothache' => 'dentist', 'sciatica' => 'physiotherapist', 'sterilizzazione gatta' => 'veterinary',
+            'torta di compleanno' => 'pastry', 'pescheria' => 'seafood', 'poissonnerie' => 'seafood', 'burrata' => 'cheese', 'orecchiette' => 'pasta',
+            'damigiana' => 'wine', 'gelato artigianale' => 'ice_cream', 'birra alla spina' => 'pub', 'discoteca' => 'nightclub', 'kebab' => 'fast_food',
+            'pentole' => 'houseware', 'materasso' => 'bed', 'zanzariere' => 'curtain', 'friggitrice ad aria' => 'appliance', 'corona funebre' => 'florist',
+            'piantine dell orto' => 'garden_centre', 'lettiera' => 'pet', 'marca da bollo' => 'tobacco', 'svapo' => 'e-cigarette', 'figurine' => 'newsagent',
+            'libri scolastici' => 'books', 'quaderni' => 'stationery', 'giochi da tavolo' => 'toys', 'bomboniere' => 'gift', 'fototessera' => 'photo',
+            'stampa tesi' => 'copyshop', 'lavanderia self service' => 'laundry', 'lavaggio a secco' => 'dry_cleaning', 'orlo pantaloni' => 'tailor',
+            'tacco rotto' => 'shoemaker', 'pompe funebri' => 'funeral_directors', 'schermo rotto' => 'mobile_phone', 'écran cassé' => 'mobile_phone',
+            'cambio operatore' => 'telecommunication', 'tv non si accende' => 'electronics_repair', 'cartucce stampante' => 'computer', 'abito da cerimonia' => 'clothes',
+            'scarpe da cerimonia' => 'shoes', 'fedi nuziali' => 'jewelry', 'trolley' => 'bag', 'passeggino' => 'baby_goods', 'idropittura' => 'paint',
+            'materiali edili' => 'trade', 'gasolio' => 'fuel', 'lavaggio interni auto' => 'car_wash', 'noleggio furgone' => 'car_rental', 'meccanico moto' => 'motorcycle_repair',
+            'monopattino elettrico' => 'bicycle', 'canna da pesca' => 'fishing', 'chitarra' => 'musical_instrument', 'pilates' => 'fitness_centre', 'gym' => 'fitness_centre',
+            'campo da padel' => 'sports_centre', 'acquagym' => 'swimming_pool', 'balli latini' => 'dance', 'lezioni di canto' => 'music_school', 'corso di inglese' => 'language_school',
+            'ripetizioni' => 'school', 'asilo nido' => 'kindergarten', 'ombrellone' => 'beach_resort', 'tatuaggio' => 'tattoo', 'sala ricevimenti' => 'events_venue',
+            'raccomandata' => 'post_office', 'bancomat' => 'atm', 'constatazione amichevole' => 'insurance', 'casa in affitto' => 'estate_agent', 'regime forfettario' => 'accountant',
+            'sfratto' => 'lawyer', 'rogito' => 'notary', 'viaggio di nozze' => 'travel_agency', 'foglio rosa' => 'driving_school', 'auto école' => 'driving_school',
+            'bolletta luce' => 'energy_supplier', 'dove dormire' => 'guest_house', 'ostello' => 'hostel', 'campeggio' => 'camp_site', 'restauro mobili' => 'carpenter',
+            'ringhiera' => 'metal_construction', 'chiuso fuori casa' => 'locksmith', 'tetto che perde' => 'roofer', 'potatura ulivi' => 'gardener',
+            'nido di vespe' => 'cleaning', 'trasloco' => 'moving_company', 'transfer aeroporto' => 'taxi', 'uova fresche' => 'farm', 'marmista' => 'stonemason',
+        ] as $q => $tipo) {
+            $this->assertContains($tipo, $tipi($q), $q);
+        }
+        // parole comuni non tirano dentro tipi sbagliati
+        $this->assertNotContains('electrician', $tipi('pane'));
+        $this->assertNotContains('newsagent', $tipi('cambiare presa'));
+        $this->assertNotContains('bakery', $tipi('auto senza patente'));
+        $this->assertSame(['dentist'], $tipi('dente rotto'));
     }
 
     /** Sistema misto (Max 14/12/2026): un file per comune, niente database; la ricerca apre il file del paese e salva solo chi trova. */
