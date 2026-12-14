@@ -10,7 +10,7 @@
 return [
     // Artigiani e servizi in casa
     'electrician' => 'elettricista elettricisti impianto impianti elettrico elettrici elettricita corrente luce luci salvavita quadro presa prese spina cavi cavo blackout cortocircuito interruttore lampadario citofono domotica fotovoltaico electricien electricite electrician electrical wiring',
-    'electrical' => 'materiale elettrico elettricista elettrici lampadine lampadina cavi cavo prese presa interruttori prolunga illuminazione led lampade lampadario electricien electricite luminaire ampoule electrical lighting',
+    'electrical' => 'elettrico materiale elettricista elettrici lampadine lampadina cavi cavo prese presa interruttori prolunga illuminazione led lampade lampadario electricien electricite luminaire ampoule electrical lighting',
     'plumber' => 'idraulico idraulici perdita perdite tubo tubi rubinetto rubinetti scarico intasato lavandino water wc bagno caldaia scaldabagno acqua termoidraulica plombier plomberie fuite plumber plumbing leak',
     'hvac' => 'climatizzatore condizionatore aria condizionata caldaia riscaldamento pompa calore climatisation chauffage boiler heating',
     'carpenter' => 'falegname falegnameria legno mobili su misura porte finestre infissi menuisier menuiserie carpenter joiner',

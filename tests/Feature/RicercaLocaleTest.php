@@ -157,7 +157,18 @@ class RicercaLocaleTest extends TestCase
         $this->assertNotNull($altro);
     }
 
-    public function test_domande_spente_o_firma_sbagliata(): void
+    public function test_parole_vicine_trovano_chi_fa_impianti_elettrici(): void
+    {
+        $this->azienda('M 3.5 S.R.L.', 'm35@example.com', ['comune' => 'Senise', 'settore' => 'Servizi digitali e impianti elettrici', 'cosa_facciamo' => 'siti web, impianti elettrici, fotovoltaico']);
+        $this->azienda('Pizzeria', 'pizza@example.com', ['comune' => 'Senise', 'settore' => 'Ristorante']);
+
+        foreach (['elettricista', 'mi è saltato il salvavita', 'Je cherche un électricien'] as $q) {
+            $r = $this->cerca(['q' => $q, 'comune' => 'Senise'])->assertOk();
+            $this->assertSame(['M 3.5 S.R.L.'], array_column($r->json('attivita'), 'nome'), $q);
+        }
+    }
+
+        public function test_domande_spente_o_firma_sbagliata(): void
     {
         config(['hub.ricerca.domande_aziende' => false]);
         $this->azienda('Ferramenta Rossi', 'rossi@example.com', ['comune' => 'Senise', 'settore' => 'Ferramenta', 'riceve_domande' => true]);

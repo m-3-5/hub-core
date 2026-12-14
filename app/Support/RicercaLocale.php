@@ -190,7 +190,20 @@ class RicercaLocale
 
         $scheda = Str::lower(Str::ascii($t->name.' '.$t->settore.' '.$t->cosa_facciamo.' '.$t->parole_imparate.' '.Mestieri::testoServizi($t)));
         if (! self::contiene($scheda, $radici)) {
-            return null;
+            // Chi ha spuntato i servizi o ha un magazzino suo decide da solo cosa ha: niente parole vicine
+            if ($t->mestiere || DB::table('prodotti_ricerca')->where('tenant_id', $t->id)->exists()) {
+                return null;
+            }
+            // «come Google»: «salvavita» o «corrente saltata» trovano chi nella scheda scrive «impianti elettrici» o «elettricista»
+            // solo se è la parola principale a dire il mestiere e almeno metà delle parole va nella stessa direzione:
+            // «saldatrice elettrica» o «trapano elettrico speciale» restano attrezzi, non un elettricista
+            $perParola = array_map(fn ($r) => RicercaWeb::categorie([$r]), $radici);
+            $tipi = array_values(array_filter(RicercaWeb::categorie([collect($radici)->sortByDesc(fn ($r) => strlen($r))->first()]),
+                fn ($t) => count(array_filter($perParola, fn ($c) => in_array($t, $c, true))) >= (int) ceil(count($radici) / 2)));
+            $forti = RicercaWeb::radiciDeiTipi($tipi);
+            if (! $forti || ! collect($forti)->contains(fn ($r) => str_contains($scheda, $r))) {
+                return null;
+            }
         }
 
         // Il servizio spuntato che corrisponde, se c'è (es. «Guasti e riparazioni»)

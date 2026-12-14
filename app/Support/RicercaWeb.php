@@ -139,6 +139,22 @@ class RicercaWeb
         return array_slice(array_keys(array_filter($punti, fn ($n) => $n === $max)), 0, 6);
     }
 
+    /**
+     * Le radici «forti» dei tipi trovati (la prima parola dei sinonimi: «elettricista» → elettricist, «elettrico» → elettric):
+     * servono a trovare le attività iscritte che nella scheda scrivono «impianti elettrici» quando qualcuno cerca «salvavita».
+     *
+     * @return array<int, string>
+     */
+    public static function radiciDeiTipi(array $tipi): array
+    {
+        return collect($tipi)->map(function ($t) {
+            $prima = Str::lower(Str::ascii(Str::before(trim((string) config('ricerca_sinonimi.'.$t, '')), ' ')));
+
+            // l'inizio della parola («elettricista» → elettric): prende anche elettrico, elettrici, elettricità
+            return strlen($prima) >= 6 ? substr($prima, 0, max(6, strlen($prima) - 4)) : null;
+        })->filter()->unique()->values()->all();
+    }
+
     /** È una grande città? (elenco in config hub.ricerca.grandi_citta) */
     public static function grande(string $comune): bool
     {
