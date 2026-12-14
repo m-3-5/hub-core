@@ -32,6 +32,13 @@ class GoogleLoginController extends Controller
     {
         abort_unless(self::configured(), 404);
 
+        // Da www.inm35.it (o un altro indirizzo) Google risponde «redirect_uri_mismatch»: l'indirizzo di ritorno autorizzato
+        // è solo quello di APP_URL. Si passa prima lì, così anche la sessione con lo "state" resta sullo stesso indirizzo.
+        $host = parse_url((string) config('app.url'), PHP_URL_HOST);
+        if ($host && strcasecmp($request->getHost(), $host) !== 0) {
+            return redirect()->away(rtrim((string) config('app.url'), '/').$request->getRequestUri());
+        }
+
         $request->session()->put('google_oauth_state', $state = Str::random(40));
         // Da dove arriva (es. «Crea il tuo sito» da piramide35.com): serve se deve ancora registrarsi.
         $request->session()->put('google_oauth_intent', [
