@@ -26,6 +26,7 @@
     @if ($ricerche->isNotEmpty())
         <details style="border:1px solid #e5e5ee;border-radius:16px;padding:12px 14px;margin-bottom:14px">
             <summary style="cursor:pointer;font-weight:700;min-height:32px">🔎 Ultime ricerche dei cittadini ({{ $ricerche->count() }})</summary>
+            <p style="margin:6px 0"><a href="{{ route('admin.classifica-ricerche.index') }}">📊 Parole più cercate →</a></p>
             @foreach ($ricerche as $r)
                 <div style="padding:8px 0;border-top:1px solid #f0f0f4;font-size:.92rem">
                     <strong>«{{ $r->testo }}»</strong> · {{ $r->comune ?: '—' }} · {{ $r->created_at->timezone(config('app.timezone'))->format('d/m H:i') }}

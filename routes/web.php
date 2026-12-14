@@ -322,6 +322,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/attivita-trovate/excel', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'csv'])->name('attivita-trovate.csv');
         Route::post('/attivita-trovate/{attivita}/prodotto', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'prodotto'])->name('attivita-trovate.prodotto');
         Route::post('/attivita-trovate/{attivita}/stato', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'stato'])->name('attivita-trovate.stato');
+        Route::get('/classifica-ricerche', \App\Http\Controllers\Admin\ClassificaRicercheController::class)->name('classifica-ricerche.index');
         Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
         Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');
         Route::post('/schede-ricerca/mestieri/{chiave}/{azione}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'mestiere'])->whereIn('azione', ['approva', 'scarta'])->name('schede-ricerca.mestiere');
