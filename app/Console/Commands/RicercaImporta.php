@@ -2,68 +2,51 @@
 
 namespace App\Console\Commands;
 
-use App\Models\AttivitaTrovata;
-use App\Support\RicercaWeb;
+use App\Support\MappaLocale;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 /**
- * Fase 4 del piano di Max (14/12/2026): le attività di una regione dal file gratuito di OpenStreetMap, senza chiedere
- * alla mappa a ogni ricerca (i server gratuiti erano giù). Il file lo prepara scripts/osm/estrai_attivita.py sul PC:
- * una riga per attività, {"comune": "...", "el": {tag della mappa}}, compresso (.jsonl.gz). Pochi KB per regione.
- * Ogni attività diventa (o arricchisce) un profilo nascosto «Probabilmente ha»: mai pubblico finché non si verifica.
- * Si può rilanciare quando si aggiorna il file: i dati nuovi riempiono solo i campi vuoti, niente doppioni.
+ * Fase 4, sistema misto (Max 14/12/2026): i file delle regioni (database/data/osm/*.jsonl.gz, preparati sul PC da
+ * scripts/osm/estrai_attivita.py dal file gratuito di OpenStreetMap) diventano un file piccolo per comune in storage/app/osm.
+ * Niente database: la ricerca apre solo il file del paese cercato, e nel database entra solo chi viene trovato.
+ *
+ *  - ricerca:importa                 → le regioni nuove o cambiate (lo fa da solo lo scheduler dopo ogni deploy)
+ *  - ricerca:importa {file} --tutto  → quella regione, anche se non è cambiata
  */
 class RicercaImporta extends Command
 {
-    protected $signature = 'ricerca:importa {file : es. database/data/osm/basilicata.jsonl.gz} {--prova : conta soltanto, non salva}';
+    public const CARTELLA = 'database/data/osm';
 
-    protected $description = 'Carica le attività di una regione dal file della mappa libera (profili nascosti per la ricerca)';
+    protected $signature = 'ricerca:importa {file? : es. database/data/osm/basilicata.jsonl.gz} {--tutto : rifai anche le regioni non cambiate}';
+
+    protected $description = 'Divide i file delle regioni della mappa libera in un file per comune (per la ricerca, senza database)';
 
     public function handle(): int
     {
         $file = (string) $this->argument('file');
-        $percorso = is_file($file) ? $file : base_path($file);
-        if (! is_file($percorso)) {
-            $this->error('File non trovato: '.$file);
+        if ($file !== '') {
+            $percorso = is_file($file) ? $file : base_path($file);
+            if (! is_file($percorso)) {
+                $this->error('File non trovato: '.$file);
 
-            return self::FAILURE;
+                return self::FAILURE;
+            }
+            $file = [$percorso];
+        } else {
+            $file = glob(base_path(self::CARTELLA.'/*.jsonl.gz')) ?: [];
         }
 
-        $f = gzopen($percorso, 'r');
-        $righe = $salvate = 0;
-        $comuni = [];
-        $blocco = [];
-        $salva = function (array $blocco) use (&$salvate) {
-            DB::transaction(function () use ($blocco, &$salvate) {
-                foreach ($blocco as [$p, $comune]) {
-                    AttivitaTrovata::registra($p, $comune, $p['osm']);
-                    $salvate++;
-                }
-            });
-        };
-        while (($riga = gzgets($f)) !== false) {
-            $r = json_decode($riga, true);
-            if (! is_array($r) || blank($r['comune'] ?? null) || ! ($p = RicercaWeb::puntoDa((array) ($r['el'] ?? [])))) {
+        foreach ($file as $percorso) {
+            $chiave = 'osm-regione:'.basename($percorso);
+            $impronta = md5_file($percorso);
+            if (! $this->option('tutto') && Cache::get($chiave) === $impronta && is_dir(MappaLocale::cartella())) {
                 continue;
             }
-            $righe++;
-            $comuni[$r['comune']] = true;
-            if ($this->option('prova')) {
-                continue;
-            }
-            $blocco[] = [$p, (string) $r['comune']];
-            if (count($blocco) >= 200) {
-                $salva($blocco);
-                $blocco = [];
-            }
+            $r = MappaLocale::caricaRegione($percorso);
+            Cache::forever($chiave, $impronta);
+            $this->info(basename($percorso).": {$r['attivita']} attività in {$r['comuni']} comuni.");
         }
-        gzclose($f);
-        if ($blocco) {
-            $salva($blocco);
-        }
-
-        $this->info("Attività nel file: {$righe} in ".count($comuni).' comuni'.($this->option('prova') ? ' (prova: niente salvato).' : ", salvate: {$salvate}."));
 
         return self::SUCCESS;
     }

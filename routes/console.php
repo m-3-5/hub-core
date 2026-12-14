@@ -42,6 +42,8 @@ Schedule::command('ricerca:abbina')->hourly()->withoutOverlapping();
 Schedule::command('annunci:avvisa-scadenza')->dailyAt('09:15')->withoutOverlapping();
 // A Max: un solo riassunto delle ricerche del giorno (al posto di un'email per ricerca). Niente ricerche = niente email.
 Schedule::command('ricerca:riassunto')->dailyAt('20:00')->withoutOverlapping();
+// Fase 4, sistema misto: le regioni nuove o cambiate (database/data/osm) diventano un file per comune, poco dopo ogni deploy.
+Schedule::command('ricerca:importa')->everyTenMinutes()->withoutOverlapping();
 
 // Privacy: chat tra chi compra e chi vende ferme da 12 mesi (tranne le segnalazioni aperte).
 Schedule::command('hub:pulisci-chat')->dailyAt('04:10')->withoutOverlapping();

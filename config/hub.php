@@ -32,6 +32,8 @@ return [
         'osm_riserva' => array_filter(explode(',', (string) env('HUB_RICERCA_OSM_RISERVA', 'https://overpass.private.coffee/api/interpreter,https://overpass.kumi.systems/api/interpreter'))),
         'gemini' => (bool) env('HUB_RICERCA_GEMINI', true),
         'gemini_al_giorno' => (int) env('HUB_RICERCA_GEMINI_AL_GIORNO', 30),   // tetto: oltre, Gemini si ferma fino a domani
+        // Sistema misto (Max 14/12/2026): un file per comune con le attività della mappa (ricerca:importa). Nei test: una cartella vuota.
+        'mappa_cartella' => env('HUB_RICERCA_MAPPA_CARTELLA', 'storage/app/osm'),
         'cache_giorni' => (int) env('HUB_RICERCA_CACHE_GIORNI', 15),          // la stessa ricerca nello stesso paese non si paga due volte
         // 13/12/2026 (Max): la prima ricerca in un paese riempie da sola tutto il paese dalla mappa (gratis).
         // Le grandi città no (troppe attività, risultati lontani): si cerca solo intorno a chi cerca, entro pochi km.

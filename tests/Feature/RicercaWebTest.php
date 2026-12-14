@@ -389,29 +389,37 @@ class RicercaWebTest extends TestCase
         $this->assertNotContains('hardware', $tipi('idraulico'));
     }
 
-    /** Fase 4 (14/12/2026): le attività della regione dal file della mappa, senza chiamare la mappa; poi la ricerca le trova. */
-    public function test_importa_la_regione_dal_file_e_la_ricerca_le_trova(): void
+    /** Sistema misto (Max 14/12/2026): un file per comune, niente database; la ricerca apre il file del paese e salva solo chi trova. */
+    public function test_regione_in_file_per_comune_e_la_ricerca_le_trova_senza_rete(): void
     {
-        Http::fake();
-        $file = tempnam(sys_get_temp_dir(), 'osm').'.jsonl.gz';
+        Http::fake(['*' => Http::response('giù', 504)]);   // la mappa in rete è giù: non serve
+        $dir = sys_get_temp_dir().'/osm-test-'.uniqid();
+        config(['hub.ricerca.mappa_cartella' => $dir]);
+        $file = $dir.'-basilicata.jsonl.gz';
         $righe = [
-            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 501, 'lat' => 40.14, 'lon' => 16.28, 'tags' => ['name' => 'Ferramenta Avvitasvita', 'shop' => 'hardware', 'phone' => '+39 0973 000000']]],
-            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 502, 'lat' => 40.14, 'lon' => 16.28, 'tags' => ['name' => 'Farmacia Dott. Mele', 'amenity' => 'pharmacy']]],
-            ['comune' => 'Matera', 'el' => ['type' => 'way', 'id' => 503, 'lat' => 40.66, 'lon' => 16.6, 'tags' => ['name' => 'Panificio Sassi', 'shop' => 'bakery']]],
-            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 504, 'tags' => ['shop' => 'bakery']]],   // senza nome: scartata
+            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 501, 'lat' => 40.145, 'lon' => 16.288, 'tags' => ['name' => 'Ferramenta Avvitasvita', 'shop' => 'hardware', 'phone' => '+39 0973 000000']]],
+            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 502, 'lat' => 40.146, 'lon' => 16.289, 'tags' => ['name' => 'Farmacia Dott. Mele', 'amenity' => 'pharmacy']]],
+            ['comune' => 'Francavilla in Sinni', 'el' => ['type' => 'node', 'id' => 503, 'lat' => 40.08, 'lon' => 16.2, 'tags' => ['name' => 'Panificio Sinni', 'shop' => 'bakery']]],
+            ['comune' => 'Matera', 'el' => ['type' => 'way', 'id' => 504, 'lat' => 40.66, 'lon' => 16.6, 'tags' => ['name' => 'Panificio Sassi', 'shop' => 'bakery']]],
+            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 505, 'tags' => ['shop' => 'bakery']]],   // senza nome: scartata
         ];
         file_put_contents($file, gzencode(implode("\n", array_map('json_encode', $righe))."\n"));
 
-        $this->artisan('ricerca:importa', ['file' => $file, '--prova' => true])->expectsOutputToContain('3 in 2 comuni')->assertSuccessful();
-        $this->assertSame(0, AttivitaTrovata::count());
-        $this->artisan('ricerca:importa', ['file' => $file])->assertSuccessful();
-        $this->artisan('ricerca:importa', ['file' => $file])->assertSuccessful();   // di nuovo: niente doppioni
-        $this->assertSame(3, AttivitaTrovata::count());
-        $f = AttivitaTrovata::where('nome', 'Ferramenta Avvitasvita')->first();
-        $this->assertSame(['Senise', 'hardware', '+39 0973 000000'], [$f->comune, $f->categoria_chiave, $f->telefono]);
+        $this->artisan('ricerca:importa', ['file' => $file])->expectsOutputToContain('4 attività in 3 comuni')->assertSuccessful();
+        $this->assertSame(0, AttivitaTrovata::count());   // niente database
+        $this->assertFileExists($dir.'/'.\Illuminate\Support\Str::slug(basename($file, '.jsonl.gz')).'/senise.json.gz');
+        $this->assertCount(2, \App\Support\MappaLocale::punti('Senise'));
+        $this->assertNull(\App\Support\MappaLocale::punti('Roma'));
 
         $this->chiama('cerca', ['q' => 'tasselli', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Ferramenta Avvitasvita');
-        $this->chiama('cerca', ['q' => 'tachipirina', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Farmacia Dott. Mele');
+        $this->assertSame(1, AttivitaTrovata::count());   // nel database entra solo chi è stato trovato
+        $this->assertSame('+39 0973 000000', AttivitaTrovata::first()->telefono);
+        // nei dintorni (entro 15 km): il panificio di Francavilla, non quello di Matera
+        $this->chiama('cerca', ['q' => 'focaccia', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Panificio Sinni')
+            ->assertJsonMissing(['nome' => 'Panificio Sassi']);
+        $this->assertSame('Francavilla in Sinni', AttivitaTrovata::where('nome', 'Panificio Sinni')->first()->comune);
+
+        \Illuminate\Support\Facades\File::deleteDirectory($dir);
         @unlink($file);
     }
 }

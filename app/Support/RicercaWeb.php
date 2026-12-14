@@ -181,7 +181,8 @@ class RicercaWeb
     public static function popolaDopo(string $comune): void
     {
         $segno = 'ricerca-popolato:'.Str::slug($comune);
-        if (! config('hub.ricerca.popola_da_solo') || Cache::has($segno)) {
+        // Sistema misto: se il paese sta nei file per comune non si copia nel database (entra solo chi viene trovato)
+        if (! config('hub.ricerca.popola_da_solo') || Cache::has($segno) || MappaLocale::ha($comune)) {
             return;
         }
         Cache::put($segno, 'in corso', now()->addMinutes(10));   // due ricerche insieme non lo fanno partire due volte
@@ -224,9 +225,11 @@ class RicercaWeb
             $chiave = 'ricerca-osm2-raggio:'.Str::slug($comune).':centro:'.$metri.':'.md5($soloQuelli);
             $query = '[out:json][timeout:25];node["place"~"^(city|town)$"]["name"="'.$nome.'"]->.c;nwr(around.c:'.$metri.')'.$tipi.';out center tags 600;';
         }
-        $punti = self::dallaCartina($chiave, $comune, 20, $query);
+        // Sistema misto: se la città sta nei file per comune, si legge da lì (con i metri dalla persona o dal centro)
+        $locali = MappaLocale::intorno($comune, $km, $daTe ? $lat : null, $daTe ? $lon : null);
+        $punti = $locali ?? self::dallaCartina($chiave, $comune, 20, $query);
 
-        if ($daTe) {
+        if ($daTe && $locali === null) {
             foreach ($punti as $i => $p) {
                 $punti[$i]['metri'] = isset($p['lat'], $p['lon']) ? self::metri($lat, $lon, (float) $p['lat'], (float) $p['lon']) : PHP_INT_MAX;
             }
@@ -314,6 +317,9 @@ class RicercaWeb
      */
     public static function puntiDelPaese(string $comune, int $attesa = 8): array
     {
+        if (($locali = MappaLocale::punti($comune)) !== null) {
+            return $locali;   // dal file del comune: niente rete
+        }
         $nome = str_replace(['"', '\\'], '', trim($comune));
 
         return self::dallaCartina('ricerca-osm2:'.Str::slug($comune), $comune, $attesa, '[out:json][timeout:25];area["name"="'.$nome.'"]["boundary"="administrative"]["admin_level"="8"]->.a;'
@@ -326,6 +332,9 @@ class RicercaWeb
      */
     public static function puntiDeiDintorni(string $comune, bool $aspetta = true): array
     {
+        if (($locali = MappaLocale::intorno($comune, 15, ancheIlPaese: false)) !== null) {
+            return $locali;
+        }
         $nome = str_replace(['"', '\\'], '', trim($comune));
         $chiave = 'ricerca-osm2-dintorni:'.Str::slug($comune);
         if (! $aspetta && ! Cache::has($chiave)) {
