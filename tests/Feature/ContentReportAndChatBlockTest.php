@@ -20,6 +20,7 @@ class ContentReportAndChatBlockTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['hub.ricerca.controlli_subito' => true]);   // qui si prova l'email subito (di serie va nel riassunto)
         Notification::fake();
     }
 

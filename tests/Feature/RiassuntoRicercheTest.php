@@ -65,4 +65,18 @@ class RiassuntoRicercheTest extends TestCase
         \App\Http\Controllers\Api\RicercaLocaleController::avvisaMax($this->ricerca('pane', 'Senise', 1), 'trovata', ['Forno']);
         Notification::assertSentOnDemandTimes(\App\Notifications\RichiestaRicercaMaxNotification::class, 1);
     }
+
+    public function test_annunci_da_controllare_e_segnalazioni_vanno_nel_riassunto_non_subito(): void
+    {
+        [$t] = \App\Http\Controllers\RegistrationController::createAccount('privato', 'Luca', 'Luca', 'luca@example.com', null, null, 'test');
+        \App\Models\ClassifiedAd::create(['tenant_id' => $t->id, 'slug' => 'bici', 'category' => 'altro', 'title' => 'Bici da corsa', 'zone' => 'Senise', 'description' => 'Come nuova', 'status' => 'review']);
+        \App\Models\ContentReport::create(['kind' => 'annuncio', 'item_id' => 1, 'title' => 'Truffa', 'url' => 'https://x.test', 'reason' => 'spam']);
+
+        $this->artisan('ricerca:riassunto')->assertSuccessful();
+        Notification::assertSentTo(new AnonymousNotifiable, RiassuntoRicercheMaxNotification::class, function ($n, $canali, $chi) {
+            $testo = implode("\n", $n->toMail($chi)->introLines);
+
+            return str_contains($testo, 'Annunci da controllare') && str_contains($testo, '«Bici da corsa» · Senise') && str_contains($testo, '«Truffa»');
+        });
+    }
 }

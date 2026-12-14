@@ -40,10 +40,15 @@ class RiassuntoRicerche extends Command
             'trovate_elenco' => self::raggruppa($ricerche->where('trovati', '>', 0)),
             'dopo' => $dopo->map(fn ($r) => '«'.$r->testo.'» · '.($r->comune ?: '?'))->all(),
             'si' => $si->map(fn ($d) => ($d->tenant?->name ?? '?').': «'.($d->richiesta?->testo ?? '?').'» · '.($d->richiesta?->comune ?: '?'))->all(),
+            // Fase 7: le cose da controllare che prima arrivavano una per una
+            'da_controllare' => \App\Models\ClassifiedAd::query()->where('status', 'review')->latest('id')->limit(50)->get(['title', 'zone'])
+                ->map(fn ($a) => '«'.$a->title.'»'.($a->zone ? ' · '.$a->zone : ''))->all(),
+            'segnalati' => \App\Models\ContentReport::query()->whereNull('closed_at')->latest('id')->limit(50)->get(['kind', 'title', 'reason'])
+                ->map(fn ($c) => $c->kind.': «'.$c->title.'» · '.$c->reason)->all(),
         ];
 
-        if (! $riassunto['totale'] && ! $riassunto['dopo'] && ! $riassunto['si']) {
-            $this->info('Nessuna ricerca nelle ultime 24 ore: nessuna email.');
+        if (! $riassunto['totale'] && ! $riassunto['dopo'] && ! $riassunto['si'] && ! $riassunto['da_controllare'] && ! $riassunto['segnalati']) {
+            $this->info('Nessuna ricerca e niente da controllare: nessuna email.');
 
             return self::SUCCESS;
         }

@@ -75,7 +75,8 @@ class CruscottoRicercheTest extends TestCase
         RichiestaRicerca::create(['testo' => 'viti', 'comune' => 'Senise', 'trovati' => 1, 'stato' => 'trovata', 'aziende' => [$trovata->id]]);
         RichiestaRicerca::create(['testo' => 'chiodi', 'comune' => 'Senise', 'trovati' => 1, 'stato' => 'trovata', 'aziende' => [$trovata->id]]);
 
-        // Spenta di serie: nessuna email
+        // Spenta: nessuna email
+        config(['hub.ricerca.settimana_aziende' => false]);
         $this->artisan('ricerca:settimana')->assertSuccessful();
         Notification::assertNothingSent();
 

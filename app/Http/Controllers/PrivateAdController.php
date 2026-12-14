@@ -196,6 +196,10 @@ class PrivateAdController extends Controller
 
     public static function notifyMax(ClassifiedAd $ad): void
     {
+        // Fase 7: di serie va nel riassunto della sera (ricerca:riassunto), non in un'email a parte
+        if (! config('hub.ricerca.controlli_subito')) {
+            return;
+        }
         try {
             if ($max = CreditNotices::maxEmail()) {
                 Notification::route('mail', $max)->notify(new ClassifiedToReviewNotification($ad->loadMissing('tenant')));
