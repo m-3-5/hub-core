@@ -23,7 +23,12 @@ class RicercaLocale
         'trovare', 'avere', 'fare', 'fa', 'fate', 'buongiorno', 'ciao', 'salve', 'grazie', 'senise', 'paese', 'zona', 'vicino', 'non', 'sono', 'ho', 'c', 'ce',
         'looking', 'for', 'need', 'the', 'an', 'je', 'cherche', 'besoin', 'de', 'des', 'du', 'une',
         'stasera', 'oggi', 'domani', 'subito', 'urgente', 'bravo', 'brava', 'buon', 'buono', 'buona', 'qui', 'qua', 'mio', 'mia', 'nel', 'nella', 'sul', 'sulla', 'rotto', 'rotta', 'rotti', 'rotte', 'funziona', 'funzionano', 'aggiustare', 'riparare',
-        'trouver', 'acheter', 'pour', 'avec', 'les', 'pres', 'moi', 'chez', 'est', 'ici', 'where', 'can', 'find', 'buy', 'near', 'me', 'my', 'and'];
+        'trouver', 'acheter', 'pour', 'avec', 'les', 'pres', 'moi', 'chez', 'est', 'ici', 'where', 'can', 'find', 'buy', 'near', 'me', 'my', 'and',
+        // Fase 9: spagnolo e tedesco
+        'necesito', 'busco', 'buscamos', 'quiero', 'donde', 'puedo', 'comprar', 'encontrar', 'hay', 'alguien', 'algo', 'el', 'los', 'las', 'para', 'por', 'en',
+        'cerca', 'hoy', 'esta', 'noche', 'que', 'quien', 'hola', 'gracias', 'y', 'ich', 'suche', 'brauche', 'brauchen', 'wo', 'kann', 'kaufen', 'finden', 'gibt',
+        'es', 'ein', 'eine', 'einen', 'der', 'das', 'den', 'dem', 'fur', 'fuer', 'mit', 'im', 'bei', 'nahe', 'mir', 'mein', 'meine', 'heute', 'abend', 'dringend',
+        'hallo', 'danke', 'und', 'jemand', 'etwas', 'ist'];
 
     /** Il prodotto del magazzino trovato dall'ultima trovaIn (per contare le ricerche). */
     private static ?int $ultimoProdotto = null;

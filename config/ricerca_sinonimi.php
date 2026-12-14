@@ -7,7 +7,7 @@
  * (l'app vale anche in Francia, Algeria e altrove). Le cerca RicercaWeb::categorie: basta l'inizio della parola («elettric» → elettricista).
  * Più parole uguali in due tipi = escono tutti e due (elettricista e negozio di materiale elettrico).
  */
-return [
+$sinonimi = [
     // Artigiani e servizi in casa
     'electrician' => 'elettricista elettricisti impianto impianti elettrico elettrici elettricita corrente luce luci salvavita quadro presa prese spina cavi cavo blackout cortocircuito interruttore lampadario citofono domotica fotovoltaico electricien electricite electrician electrical wiring ditta elettrica impianti elettrici installatore elettrotecnico impiantista wallbox antennista',
     'electrical' => 'elettrico materiale elettricista elettrici lampadine lampadina cavi cavo prese presa interruttori prolunga illuminazione led lampade lampadario electricien electricite luminaire ampoule electrical lighting',
@@ -172,3 +172,12 @@ return [
     'heating_engineer' => 'termoidraulico caldaie riscaldamento chauffagiste heating engineer',
     'window_construction' => 'serramenti infissi serramentista finestre menuiserie windows',
 ];
+
+// Fase 9: spagnolo e tedesco in coda (resources/ricerca/sinonimi-es-de.php)
+foreach (require resource_path('ricerca/sinonimi-es-de.php') as $tipo => $parole) {
+    if (isset($sinonimi[$tipo])) {
+        $sinonimi[$tipo] .= ' '.$parole;
+    }
+}
+
+return $sinonimi;
