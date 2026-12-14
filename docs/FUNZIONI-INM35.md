@@ -134,6 +134,17 @@ Sono tutti nelle guide (`/guida/app#sito`) e nei prezzi.
 
 **Fattura elettronica:** la ricevuta è non fiscale. Max è stato avvisato.
 
+## Sito fatto da noi: 50 € + IVA (Max 14/12/2026)
+
+Regole di Max che valgono **solo** per questo pagamento (`App\Support\SitoFattoDaNoi`, config `services.sito_noi`, stato in `settings.sito_noi`):
+1. Sito su inm35.it fatto da noi: **50 € + IVA una volta, poi 50 € + IVA ogni anno** (rinnovo a fine anno). Si paga 61 € IVA 22% compresa (`HUB_SITO_NOI_CENTS`, `HUB_SITO_NOI_IVA`).
+2. Col **primo** pagamento: **50 € di credito in regalo** (`PayPerUse::topUp` metodo `regalo`, non conta come ricarica per i pacchetti), in più dei 15 € di benvenuto. Coi rinnovi niente regalo.
+3. **Primi 3 mesi: tutti i servizi gratis**, sito compreso (`PayPerUse::exempt` → `SitoFattoDaNoi::gratis`, vale anche per il magazzino).
+4. **Dopo i 3 mesi** il sito resta online e si rinnova a 50 € + IVA a fine anno; i servizi si pagano col credito come per tutti.
+5. Pagina di Stripe senza metodi forzati: **carta, Klarna, Scalapay** (quelli attivi sul conto). Le cose da 1 € restano col credito.
+
+Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/{tenant}/sito-fatto-da-noi`), FAQ «E se il sito me lo fate voi?» in `/prezzi#sito-fatto-da-noi`, riga in `/crea-sito`, guida app, Max IA. Pagamento confermato dal ritorno e dal webhook (`metadata.sito_noi`), una volta sola per sessione. Email: a Max (`SitoNoiPagatoNotification`, c'è un sito da fare + fattura), al cliente (benvenuto/rinnovato). `hub:sito-noi-rinnovi` ogni giorno alle 9:30: promemoria a 30 e 7 giorni e alla scadenza (anche a Max); il sito non si spegne da solo. Max può segnare bonifico/contanti dalla stessa pagina.
+
 ## Facebook
 
 - **App Meta:** «Hub Core», pubblicata. Webhook sul campo `feed` all'indirizzo `/api/facebook/webhook` (`routes/api.php`), Graph API v27.0.

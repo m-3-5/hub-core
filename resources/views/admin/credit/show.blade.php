@@ -140,6 +140,13 @@
         </details>
     @endif
 
+    @if ($tenant->type !== 'privato')
+        @php($sitoNoi = \App\Support\SitoFattoDaNoi::preso($tenant))
+        <a href="{{ route('admin.sito-noi.show', $tenant) }}" class="cr-card" style="background:#ecfeff;color:#0f766e;text-decoration:none">
+            <span>🛠️ {{ $sitoNoi ? __('Sito fatto da noi: rinnovo :data', ['data' => \App\Support\SitoFattoDaNoi::scade($tenant)?->timezone(config('app.timezone'))->format('d/m/Y')]) : __('Il sito te lo facciamo noi: :prezzo + IVA, con :regalo in regalo', ['prezzo' => $eur(\App\Support\SitoFattoDaNoi::nettoCents()), 'regalo' => $eur(\App\Support\SitoFattoDaNoi::regaloCents())]) }}</span><span aria-hidden="true">›</span>
+        </a>
+    @endif
+
     <h2 style="font-size:1rem;margin:0 0 8px">{{ __('Ricarica il credito') }}</h2>
     <div class="cr-top">
         @foreach ([5, 10, 20] as $amount)

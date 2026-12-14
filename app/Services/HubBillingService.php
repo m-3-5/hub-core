@@ -256,6 +256,58 @@ class HubBillingService
     }
 
     /**
+     * «Sito fatto da noi»: 50 € + IVA (primo anno o rinnovo). Nessun metodo forzato: Stripe mostra tutti quelli attivi
+     * (carta, Klarna, Scalapay…).
+     *
+     * @return array{id: string, url: string}
+     */
+    public function createSitoNoiSession(Tenant $tenant, int $amountCents, bool $rinnovo, string $successUrl, string $cancelUrl): array
+    {
+        $customerId = $tenant->stripe_customer_id ?? $this->createCustomer($tenant)['id'];
+
+        if (! $tenant->stripe_customer_id) {
+            $tenant->forceFill(['stripe_customer_id' => $customerId])->save();
+        }
+
+        return $this->post('/v1/checkout/sessions', [
+            'mode' => 'payment',
+            'customer' => $customerId,
+            'line_items[0][quantity]' => 1,
+            'line_items[0][price_data][currency]' => 'eur',
+            'line_items[0][price_data][unit_amount]' => $amountCents,
+            'line_items[0][price_data][product_data][name]' => ($rinnovo ? 'Rinnovo annuale sito fatto da noi' : 'Sito fatto da noi (primo anno)').' — '.$tenant->name.' (IVA inclusa)',
+            'success_url' => $successUrl.(str_contains($successUrl, '?') ? '&' : '?').'session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => $cancelUrl,
+            'client_reference_id' => (string) $tenant->id,
+            'metadata[tenant_id]' => (string) $tenant->id,
+            'metadata[sito_noi]' => '1',
+            'payment_intent_data[metadata][tenant_id]' => (string) $tenant->id,
+            'payment_intent_data[metadata][sito_noi]' => '1',
+        ]);
+    }
+
+    /**
+     * Controlla con Stripe che il «sito fatto da noi» sia pagato davvero.
+     *
+     * @return array{tenant_id: string, amount: int, session: string}|null
+     */
+    public function finishSitoNoi(string $sessionId): ?array
+    {
+        $session = $this->get('/v1/checkout/sessions/'.rawurlencode($sessionId));
+
+        if (($session['mode'] ?? null) !== 'payment' || ($session['payment_status'] ?? null) !== 'paid'
+            || ($session['metadata']['sito_noi'] ?? null) !== '1' || (int) ($session['amount_total'] ?? 0) <= 0) {
+            return null;
+        }
+
+        return [
+            'tenant_id' => (string) ($session['metadata']['tenant_id'] ?? ''),
+            'amount' => (int) $session['amount_total'],
+            'session' => (string) $session['id'],
+        ];
+    }
+
+    /**
      * Controlla con Stripe che la ricarica sia pagata davvero.
      *
      * @return array{tenant_id: string, amount: int, session: string}|null

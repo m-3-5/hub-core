@@ -15,6 +15,8 @@ Schedule::command('hub:charge-pending-module-charges')->daily();
 Schedule::command('hub:bill-usage')->dailyAt('09:00')->withoutOverlapping();
 // Premium: rinnovo mensile dal credito (Max 28/11/2026).
 Schedule::command('hub:renew-premium')->dailyAt('08:30')->withoutOverlapping();
+// Sito fatto da noi: avvisi di rinnovo annuale (30 e 7 giorni prima, poi alla scadenza)
+Schedule::command('hub:sito-noi-rinnovi')->dailyAt('09:30');
 
 // Finita la prima settimana gratuita: una email che chiede l'euro dell'offerta di lancio.
 Schedule::command('hub:launch-offer-reminders')->dailyAt('10:00');

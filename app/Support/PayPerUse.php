@@ -38,6 +38,7 @@ class PayPerUse
     {
         return ! self::enabled()
             || $tenant->hasActiveSubscription()
+            || SitoFattoDaNoi::gratis($tenant)
             || (bool) auth()->user()?->isSuperAdmin();
     }
 

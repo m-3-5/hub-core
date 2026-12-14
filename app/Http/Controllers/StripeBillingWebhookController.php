@@ -57,6 +57,13 @@ class StripeBillingWebhookController extends Controller
             return;
         }
 
+        // «Sito fatto da noi» pagato (50 € + IVA, primo anno o rinnovo).
+        if (($session['metadata']['sito_noi'] ?? null) === '1') {
+            \App\Support\SitoFattoDaNoi::fromStripe((string) ($session['id'] ?? ''));
+
+            return;
+        }
+
         // Ricarica del credito pagata (se il cliente chiude la pagina prima del ritorno).
         if (($session['metadata']['ppu_topup'] ?? null) === '1') {
             \App\Support\CreditTopUp::fromStripe((string) ($session['id'] ?? ''));

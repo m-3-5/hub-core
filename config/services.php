@@ -164,6 +164,16 @@ return [
         ],
     ],
 
+    // «Sito fatto da noi» su inm35.it (Max 14/12/2026): 50 € + IVA una volta, poi 50 € + IVA ogni anno.
+    // Al primo pagamento: 50 € di credito in regalo (in più dei 15 di benvenuto) e 3 mesi con tutti i servizi gratis.
+    // Si paga sulla pagina di Stripe con tutti i metodi attivi (anche Klarna e Scalapay a rate).
+    'sito_noi' => [
+        'cents' => (int) env('HUB_SITO_NOI_CENTS', 5000),
+        'iva' => (int) env('HUB_SITO_NOI_IVA', 22),
+        'regalo_cents' => (int) env('HUB_SITO_NOI_REGALO_CENTS', 5000),
+        'mesi_gratis' => (int) env('HUB_SITO_NOI_MESI_GRATIS', 3),
+    ],
+
     // Buoni credito vinti ai giochi di piramide35.com: M35G-{centesimi}-{AAMMGG}-{6 casuali}-{firma HMAC}.
     // Il segreto è lo stesso nel .env dei due siti (lo scrive Max). Senza segreto i buoni sono spenti.
     'game_vouchers' => [

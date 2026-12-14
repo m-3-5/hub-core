@@ -131,6 +131,7 @@
             <summary>{{ __('Scopri di più') }}</summary>
             <p>{{ __('Alla prima volta ti regaliamo 15 € di credito: sito, lingue, opzioni, promo, prodotti e servizi a 1 € si scalano da lì. Finito il credito ricarichi da 5 € (carta, bonifico o contanti) o usi il credito vinto ai giochi di piramide35.com. A ogni acquisto ti arriva la ricevuta per email.') }}</p>
             <p>{{ __('Il sito ha un indirizzo su inm35.it. Vuoi un dominio tuo e più pagine? Te lo facciamo noi su misura.') }}</p>
+            <p>{!! __('Non hai tempo? <a href=":url">Te lo facciamo noi</a>: :prezzo + IVA, con :regalo di credito in regalo e :mesi mesi di servizi gratis.', ['url' => route('pricing.show').'#sito-fatto-da-noi', 'prezzo' => e(\App\Support\PayPerUse::euro(\App\Support\SitoFattoDaNoi::nettoCents())), 'regalo' => e(\App\Support\PayPerUse::euro(\App\Support\SitoFattoDaNoi::regaloCents())), 'mesi' => \App\Support\SitoFattoDaNoi::mesiGratis()]) !!}</p>
         </details>
     </div>
 

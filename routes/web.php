@@ -292,6 +292,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/tenants/{tenant}/premium', [\App\Http\Controllers\Admin\CreditController::class, 'premium'])->name('credit.premium')->middleware('throttle:10,1');
         Route::post('/tenants/{tenant}/premium/rinnovo', [\App\Http\Controllers\Admin\CreditController::class, 'premiumRenewal'])->name('credit.premium.renewal');
 
+        // Sito fatto da noi: 50 € + IVA, poi 50 € + IVA ogni anno (Max 14/12/2026)
+        Route::get('/tenants/{tenant}/sito-fatto-da-noi', [\App\Http\Controllers\Admin\SitoFattoDaNoiController::class, 'show'])->name('sito-noi.show');
+        Route::post('/tenants/{tenant}/sito-fatto-da-noi', [\App\Http\Controllers\Admin\SitoFattoDaNoiController::class, 'checkout'])->name('sito-noi.checkout')->middleware('throttle:10,1');
+        Route::get('/tenants/{tenant}/sito-fatto-da-noi/fatto', [\App\Http\Controllers\Admin\SitoFattoDaNoiController::class, 'return'])->name('sito-noi.return');
+        Route::post('/tenants/{tenant}/sito-fatto-da-noi/manuale', [\App\Http\Controllers\Admin\SitoFattoDaNoiController::class, 'manual'])->name('sito-noi.manual');
+
         Route::get('/tenants/{tenant}/billing', [BillingController::class, 'show'])->name('billing.show');
         Route::post('/tenants/{tenant}/billing/checkout', [BillingController::class, 'checkout'])->name('billing.checkout');
         Route::post('/tenants/{tenant}/billing/launch', [BillingController::class, 'launchCheckout'])->name('billing.launch');
