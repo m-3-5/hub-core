@@ -290,8 +290,8 @@ class RicercaWebTest extends TestCase
 
         public function test_se_la_mappa_e_piena_prova_il_server_di_riserva(): void
     {
-        config(['hub.ricerca.osm_riserva' => ['https://riserva.test/api']]);
-        Http::fake(['osm.test/*' => Http::response('pieno', 502), 'riserva.test/*' => Http::response(self::mappa()), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+        config(['hub.ricerca.osm_riserva' => ['https://vuota.test/api', 'https://riserva.test/api']]);
+        Http::fake(['osm.test/*' => Http::response('pieno', 502), 'vuota.test/*' => Http::response('<html>pagina vuota</html>', 200), 'riserva.test/*' => Http::response(self::mappa()), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
         $this->chiama('cerca', ['q' => 'occhiali da vista', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Ottica Lucana');
     }
 

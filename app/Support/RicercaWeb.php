@@ -340,7 +340,8 @@ class RicercaWeb
             try {
                 $r = Http::asForm()->timeout($attesa)->withHeaders(['User-Agent' => 'inm35-ricerca-paese/1.0 (+https://inm35.it)'])
                     ->post($url, ['data' => $query]);
-                if ($r->successful()) {
+                // «200» non basta: alcuni server rispondono con una pagina vuota o di errore
+                if ($r->successful() && is_array($r->json('elements'))) {
                     break;
                 }
                 Log::warning('Ricerca mappa: risposta '.$r->status(), ['comune' => $comune, 'server' => $url]);
