@@ -115,4 +115,12 @@ class GoogleLoginTest extends TestCase
         $this->post(route('google.signup.store'), ['type' => 'azienda', 'company_name' => 'X'])->assertRedirect(route('registration.create'));
         $this->assertSame(0, Tenant::count());
     }
+
+    public function test_da_www_passa_prima_all_indirizzo_principale(): void
+    {
+        config(['app.url' => 'https://inm35.it']);
+
+        $this->get('https://www.inm35.it/accedi/google?per=sito&ref=facebook-x')
+            ->assertRedirect('https://inm35.it/accedi/google?per=sito&ref=facebook-x');
+    }
 }
