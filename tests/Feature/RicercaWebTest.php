@@ -388,4 +388,30 @@ class RicercaWebTest extends TestCase
         $this->assertNotContains('electrician', $tipi('pane'));
         $this->assertNotContains('hardware', $tipi('idraulico'));
     }
+
+    /** Fase 4 (14/12/2026): le attività della regione dal file della mappa, senza chiamare la mappa; poi la ricerca le trova. */
+    public function test_importa_la_regione_dal_file_e_la_ricerca_le_trova(): void
+    {
+        Http::fake();
+        $file = tempnam(sys_get_temp_dir(), 'osm').'.jsonl.gz';
+        $righe = [
+            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 501, 'lat' => 40.14, 'lon' => 16.28, 'tags' => ['name' => 'Ferramenta Avvitasvita', 'shop' => 'hardware', 'phone' => '+39 0973 000000']]],
+            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 502, 'lat' => 40.14, 'lon' => 16.28, 'tags' => ['name' => 'Farmacia Dott. Mele', 'amenity' => 'pharmacy']]],
+            ['comune' => 'Matera', 'el' => ['type' => 'way', 'id' => 503, 'lat' => 40.66, 'lon' => 16.6, 'tags' => ['name' => 'Panificio Sassi', 'shop' => 'bakery']]],
+            ['comune' => 'Senise', 'el' => ['type' => 'node', 'id' => 504, 'tags' => ['shop' => 'bakery']]],   // senza nome: scartata
+        ];
+        file_put_contents($file, gzencode(implode("\n", array_map('json_encode', $righe))."\n"));
+
+        $this->artisan('ricerca:importa', ['file' => $file, '--prova' => true])->expectsOutputToContain('3 in 2 comuni')->assertSuccessful();
+        $this->assertSame(0, AttivitaTrovata::count());
+        $this->artisan('ricerca:importa', ['file' => $file])->assertSuccessful();
+        $this->artisan('ricerca:importa', ['file' => $file])->assertSuccessful();   // di nuovo: niente doppioni
+        $this->assertSame(3, AttivitaTrovata::count());
+        $f = AttivitaTrovata::where('nome', 'Ferramenta Avvitasvita')->first();
+        $this->assertSame(['Senise', 'hardware', '+39 0973 000000'], [$f->comune, $f->categoria_chiave, $f->telefono]);
+
+        $this->chiama('cerca', ['q' => 'tasselli', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Ferramenta Avvitasvita');
+        $this->chiama('cerca', ['q' => 'tachipirina', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Farmacia Dott. Mele');
+        @unlink($file);
+    }
 }

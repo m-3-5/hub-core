@@ -369,37 +369,45 @@ class RicercaWeb
             return [];   // niente cache: si riprova alla prossima ricerca
         }
 
-        $punti = [];
-        foreach ((array) $r->json('elements') as $el) {
-            $t = (array) ($el['tags'] ?? []);
-            if (blank($t['name'] ?? null)) {
-                continue;
-            }
-            $tipi = array_filter([$t['shop'] ?? null, $t['amenity'] ?? null, $t['craft'] ?? null, $t['healthcare'] ?? null, $t['office'] ?? null, $t['tourism'] ?? null, $t['leisure'] ?? null, $t['cuisine'] ?? null]);
-            $parole = implode(' ', array_map(fn ($x) => (self::PAROLE[$x] ?? '').' '.CatalogoGenerico::parole($x).' '.str_replace('_', ' ', (string) $x), $tipi));
-            $prima = collect($tipi)->first(fn ($x) => isset(self::PAROLE[$x]));
-            $gruppo = collect(['shop', 'amenity', 'craft', 'healthcare', 'office', 'tourism', 'leisure'])->first(fn ($k) => filled($t[$k] ?? null));
-            $chiaveCat = $prima ?? (filled($gruppo) ? (string) $t[$gruppo] : null);
-            $punti[] = [
-                'nome' => (string) $t['name'],
-                'parole' => $parole,
-                'categoria' => $prima ? Str::ucfirst(Str::before(self::PAROLE[$prima], ' ')) : null,
-                'indirizzo' => trim(($t['addr:street'] ?? '').' '.($t['addr:housenumber'] ?? '')) ?: null,
-                'telefono' => $t['phone'] ?? $t['contact:phone'] ?? null,
-                'sito' => $t['website'] ?? $t['contact:website'] ?? null,
-                'social' => array_values(array_filter([$t['contact:facebook'] ?? null, $t['contact:instagram'] ?? null])),
-                'osm' => 'osm:'.($el['type'] ?? 'node').'/'.($el['id'] ?? 0),
-                'citta' => $t['addr:city'] ?? null,
-                'email' => $t['email'] ?? $t['contact:email'] ?? null,
-                'tipo' => CatalogoGenerico::tipo($chiaveCat, $gruppo),
-                'categoria_chiave' => $chiaveCat,
-                'lat' => $el['lat'] ?? $el['center']['lat'] ?? null,
-                'lon' => $el['lon'] ?? $el['center']['lon'] ?? null,
-            ];
-        }
+        $punti = array_values(array_filter(array_map(fn ($el) => self::puntoDa((array) $el), (array) $r->json('elements'))));
         Cache::put($chiave, $punti, now()->addDays(max(1, (int) config('hub.ricerca.cache_giorni', 15))));
 
         return $punti;
+    }
+
+    /**
+     * Un elemento della mappa libera (come lo dà Overpass, o il file della regione: ricerca:importa) → attività per la ricerca.
+     *
+     * @param  array{type?: string, id?: int, lat?: float, lon?: float, center?: array, tags?: array}  $el
+     */
+    public static function puntoDa(array $el): ?array
+    {
+        $t = (array) ($el['tags'] ?? []);
+        if (blank($t['name'] ?? null)) {
+            return null;
+        }
+        $tipi = array_filter([$t['shop'] ?? null, $t['amenity'] ?? null, $t['craft'] ?? null, $t['healthcare'] ?? null, $t['office'] ?? null, $t['tourism'] ?? null, $t['leisure'] ?? null, $t['cuisine'] ?? null]);
+        $parole = implode(' ', array_map(fn ($x) => (self::PAROLE[$x] ?? '').' '.CatalogoGenerico::parole($x).' '.str_replace('_', ' ', (string) $x), $tipi));
+        $prima = collect($tipi)->first(fn ($x) => isset(self::PAROLE[$x]));
+        $gruppo = collect(['shop', 'amenity', 'craft', 'healthcare', 'office', 'tourism', 'leisure'])->first(fn ($k) => filled($t[$k] ?? null));
+        $chiaveCat = $prima ?? (filled($gruppo) ? (string) $t[$gruppo] : null);
+
+        return [
+            'nome' => (string) $t['name'],
+            'parole' => $parole,
+            'categoria' => $prima ? Str::ucfirst(Str::before(self::PAROLE[$prima], ' ')) : null,
+            'indirizzo' => trim(($t['addr:street'] ?? '').' '.($t['addr:housenumber'] ?? '')) ?: null,
+            'telefono' => $t['phone'] ?? $t['contact:phone'] ?? null,
+            'sito' => $t['website'] ?? $t['contact:website'] ?? null,
+            'social' => array_values(array_filter([$t['contact:facebook'] ?? null, $t['contact:instagram'] ?? null])),
+            'osm' => 'osm:'.($el['type'] ?? 'node').'/'.($el['id'] ?? 0),
+            'citta' => $t['addr:city'] ?? null,
+            'email' => $t['email'] ?? $t['contact:email'] ?? null,
+            'tipo' => CatalogoGenerico::tipo($chiaveCat, $gruppo),
+            'categoria_chiave' => $chiaveCat,
+            'lat' => $el['lat'] ?? $el['center']['lat'] ?? null,
+            'lon' => $el['lon'] ?? $el['center']['lon'] ?? null,
+        ];
     }
 
     /**
