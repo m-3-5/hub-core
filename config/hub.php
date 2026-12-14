@@ -24,6 +24,8 @@ return [
         // avvisa_max spegne anche il riassunto; avvisa_max_subito riaccende le email una per una (solo per prove).
         'avvisa_max' => (bool) env('HUB_RICERCA_AVVISA_MAX', true),
         'avvisa_max_subito' => (bool) env('HUB_RICERCA_AVVISA_MAX_SUBITO', false),
+        // Fase 7: il lunedì alle aziende trovate «Questa settimana ti hanno trovato X volte» (ricerca:settimana). Spenta finché Max non dice sì.
+        'settimana_aziende' => (bool) env('HUB_SETTIMANA_AZIENDE', false),
         // Ricerca fuori dall'app (13/12/2026, Max): se nell'app non c'è niente, 2° gradino la mappa libera (OpenStreetMap, gratis),
         // 3° gradino Gemini con la ricerca web. Le attività trovate diventano profili nascosti (attivita_trovate).
         'web' => (bool) env('HUB_RICERCA_WEB', true),
