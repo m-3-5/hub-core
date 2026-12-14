@@ -40,6 +40,8 @@ Schedule::command('piramide:sync')->dailyAt('05:15')->withoutOverlapping();
 // Ricerca nel comune: le ricerche senza risposta si riprovano ogni ora; se ora c'è, avviso a chi cercava e a Max.
 Schedule::command('ricerca:abbina')->hourly()->withoutOverlapping();
 Schedule::command('annunci:avvisa-scadenza')->dailyAt('09:15')->withoutOverlapping();
+// A Max: un solo riassunto delle ricerche del giorno (al posto di un'email per ricerca). Niente ricerche = niente email.
+Schedule::command('ricerca:riassunto')->dailyAt('20:00')->withoutOverlapping();
 
 // Privacy: chat tra chi compra e chi vende ferme da 12 mesi (tranne le segnalazioni aperte).
 Schedule::command('hub:pulisci-chat')->dailyAt('04:10')->withoutOverlapping();

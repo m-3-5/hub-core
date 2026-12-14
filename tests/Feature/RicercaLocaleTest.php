@@ -85,7 +85,7 @@ class RicercaLocaleTest extends TestCase
             ->assertJsonCount(1, 'annunci')->assertJsonPath('annunci.0.titolo', 'Trapano Bosch usato')
             ->assertJsonMissingPath('attivita.0.cosa_facciamo');
         $this->assertSame('trovata', RichiestaRicerca::find($r->json('richiesta_id'))->stato);
-        Notification::assertSentTo(new AnonymousNotifiable, RichiestaRicercaMaxNotification::class);
+        Notification::assertNotSentTo(new AnonymousNotifiable, RichiestaRicercaMaxNotification::class);   // va nel riassunto della sera
 
         $this->cerca(['q' => 'caldaia rotta', 'comune' => 'Senise'])->assertJsonPath('attivita.0.nome', 'Acqua Srl')->assertJsonPath('attivita.0.cosa', 'Riparazione caldaie');
         $this->cerca(['q' => 'vorrei comprare dei trapani nuovi', 'comune' => 'Senise', 'salva' => false])->assertJsonPath('attivita.0.nome', 'Ferramenta Rossi');

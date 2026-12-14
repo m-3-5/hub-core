@@ -204,7 +204,8 @@ class RicercaLocaleController extends Controller
     /** @param  array<int, string>  $nomi */
     public static function avvisaMax(RichiestaRicerca $richiesta, string $evento, array $nomi): void
     {
-        if (! config('hub.ricerca.avvisa_max', true)) {
+        // Da 14/12/2026 le ricerche vanno nel riassunto della sera (ricerca:riassunto): una per una solo se acceso apposta
+        if (! config('hub.ricerca.avvisa_max', true) || ! config('hub.ricerca.avvisa_max_subito', false)) {
             return;
         }
         try {

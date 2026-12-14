@@ -20,7 +20,10 @@ return [
     'ricerca' => [
         'domande_aziende' => (bool) env('HUB_DOMANDE_AZIENDE', false),
         'domande_al_giorno' => (int) env('HUB_DOMANDE_AL_GIORNO', 5),
+        // A Max (14/12/2026): niente più un'email per ogni ricerca. Un solo riassunto al giorno (ricerca:riassunto, ore 20:00).
+        // avvisa_max spegne anche il riassunto; avvisa_max_subito riaccende le email una per una (solo per prove).
         'avvisa_max' => (bool) env('HUB_RICERCA_AVVISA_MAX', true),
+        'avvisa_max_subito' => (bool) env('HUB_RICERCA_AVVISA_MAX_SUBITO', false),
         // Ricerca fuori dall'app (13/12/2026, Max): se nell'app non c'è niente, 2° gradino la mappa libera (OpenStreetMap, gratis),
         // 3° gradino Gemini con la ricerca web. Le attività trovate diventano profili nascosti (attivita_trovate).
         'web' => (bool) env('HUB_RICERCA_WEB', true),
