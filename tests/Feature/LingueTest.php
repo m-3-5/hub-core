@@ -381,7 +381,8 @@ class LingueTest extends TestCase
 
     public function test_tasto_torna_a_piramide_nella_lingua_giusta(): void
     {
-        foreach (['it' => 'piramide35.com\\/app', 'en' => 'piramide35.com\\/en\\/app', 'fr' => 'piramide35.com\\/fr\\/app'] as $codice => $link) {
+        // Fase 8: il tasto passa dal ponte (/vai-a-piramide), così chi è dentro arriva già dentro anche su piramide35
+        foreach (['it' => 'vai-a-piramide?vai=%2Fapp', 'en' => 'vai-a-piramide?vai=%2Fen%2Fapp', 'fr' => 'vai-a-piramide?vai=%2Ffr%2Fapp'] as $codice => $link) {
             $this->get('/app?lingua='.$codice.'&da=piramide')->assertOk()
                 ->assertSee('inm35_da_piramide', false)
                 ->assertSee($link, false);

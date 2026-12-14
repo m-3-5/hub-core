@@ -157,6 +157,10 @@ Route::post('/chat/{token}/blocca', [\App\Http\Controllers\ChatController::class
 Route::get('/segnala', [\App\Http\Controllers\ContentReportController::class, 'create'])->name('content-report.create');
 Route::post('/segnala', [\App\Http\Controllers\ContentReportController::class, 'store'])->middleware('throttle:5,10')->name('content-report.store');
 
+// Fase 8: un solo accesso con piramide35.com (biglietto firmato di 2 minuti, una volta sola).
+Route::get('/da-piramide', [\App\Http\Controllers\PontePiramideController::class, 'daPiramide'])->middleware('throttle:20,1')->name('ponte.da-piramide');
+Route::get('/vai-a-piramide', [\App\Http\Controllers\PontePiramideController::class, 'versoPiramide'])->middleware('throttle:30,1')->name('ponte.verso-piramide');
+
 // Entra con un link via email, senza password (privati: annunci, buoni dei giochi).
 Route::get('/entra', [\App\Http\Controllers\EmailLoginController::class, 'show'])->name('email-login.show');
 Route::post('/entra', [\App\Http\Controllers\EmailLoginController::class, 'send'])->middleware('throttle:5,10')->name('email-login.send');

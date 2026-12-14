@@ -4,7 +4,8 @@
 @php
     $piramideBase = config('hub.annunci_condivisi.piramide_url', 'https://piramide35.com');
     $piramideLingua = app()->getLocale();
-    $piramideApp = $piramideBase.(in_array($piramideLingua, ['en', 'fr'], true) ? '/'.$piramideLingua : '').'/app';
+    // Fase 8: passa dal ponte, così chi è dentro su inm35.it arriva già dentro anche su piramide35
+    $piramideApp = route('ponte.verso-piramide', ['vai' => (in_array($piramideLingua, ['en', 'fr'], true) ? '/'.$piramideLingua : '').'/app']);
     $piramideHost = parse_url($piramideBase, PHP_URL_HOST) ?: 'piramide35.com';
 @endphp
 <style>
