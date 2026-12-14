@@ -247,6 +247,6 @@ class RicercaLocaleTest extends TestCase
         $this->cerca(['q' => 'saldatrice elettrica', 'comune' => 'Senise'])->assertJsonPath('chiesto_a', 0);
 
         $this->post(route('admin.schede-ricerca.domande'), ['accese' => '1']);
-        $this->cerca(['q' => 'trapano elettrico speciale', 'comune' => 'Senise'])->assertJsonPath('chiesto_a', 1);
+        $this->cerca(['q' => 'saldatrice elettrica speciale', 'comune' => 'Senise'])->assertJsonPath('chiesto_a', 1);
     }
 }

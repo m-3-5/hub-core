@@ -160,6 +160,27 @@ class RicercaWebTest extends TestCase
         $this->assertStringNotContainsString('farmaciamele', $r->getContent());   // l'email non esce mai
     }
 
+    public function test_ogni_mestiere_nascosto_ha_il_magazzino_di_base_e_si_trova(): void
+    {
+        Http::fake(['osm.test/*' => Http::response(['elements' => []]), 'gemini.test/*' => Http::response(self::gemini('[]'))]);
+        AttivitaTrovata::registra(['nome' => 'Rossi Impianti', 'tipo' => 'servizio', 'categoria' => 'Elettricista', 'categoria_chiave' => 'electrician'], 'Senise', 'osm:node/71');
+        AttivitaTrovata::registra(['nome' => 'Idro Sud', 'tipo' => 'servizio', 'categoria' => 'Idraulico', 'categoria_chiave' => 'plumber'], 'Senise', 'osm:node/72');
+        AttivitaTrovata::registra(['nome' => 'Gelateria Neve', 'tipo' => 'cibo', 'categoria' => 'Gelateria', 'categoria_chiave' => 'ice_cream'], 'Senise', 'osm:node/73');
+
+        // il magazzino di base non occupa spazio: viene dal tipo (config), non si copia per ogni attività
+        $v = \App\Support\CatalogoGenerico::voce('electrician');
+        $this->assertSame('Elettricista', $v['macro']);
+        $this->assertArrayHasKey('Guasti e riparazioni', $v['reparti']);
+        $this->assertNull(AttivitaTrovata::where('nome', 'Rossi Impianti')->first()->prodotti);
+
+        $this->chiama('cerca', ['q' => 'mi è saltato il salvavita', 'comune' => 'Senise'])->assertOk()
+            ->assertJsonPath('trovate.0.nome', 'Rossi Impianti')->assertJsonPath('trovate.0.reparto', 'Guasti e riparazioni');
+        $this->chiama('cerca', ['q' => 'water intasato', 'comune' => 'Senise'])->assertOk()
+            ->assertJsonPath('trovate.0.nome', 'Idro Sud')->assertJsonPath('trovate.0.reparto', 'Scarichi e disostruzioni');
+        $this->chiama('cerca', ['q' => 'granita', 'comune' => 'Senise'])->assertOk()->assertJsonPath('trovate.0.nome', 'Gelateria Neve');
+        $this->chiama('cerca', ['q' => 'salvavita', 'comune' => 'Senise'])->assertOk()->assertJsonMissing(['nome' => 'Gelateria Neve']);
+    }
+
     public function test_scheda_di_max_per_paese_e_tipo_con_excel_e_stato(): void
     {
         $max = \App\Models\User::factory()->create(['is_super_admin' => true]);

@@ -253,7 +253,7 @@ class RicercaWeb
                 if ($a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true)) {
                     return true;
                 }
-                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.$a->paroleProdotti()));
+                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.config('ricerca_sinonimi.'.$a->categoria_chiave, '').' '.$a->paroleProdotti()));
 
                 return str_contains($t, $principale) || count(array_filter($radici, fn ($r) => str_contains($t, $r))) >= 2;
             })->take(5)
