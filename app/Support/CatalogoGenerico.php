@@ -52,7 +52,8 @@ class CatalogoGenerico
             $voce ??= ['tipo' => 'servizio', 'macro' => $m[1], 'reparti' => []];
             foreach ($m[2] as $k => [$nome, $parole]) {
                 if ($soli === null || in_array($k, $soli, true)) {
-                    $voce['reparti'][$nome] ??= $parole;
+                    // stesso nome nel magazzino e nel mestiere (Dentista, Medico, Veterinario): le parole si sommano
+                    $voce['reparti'][$nome] = isset($voce['reparti'][$nome]) ? $voce['reparti'][$nome].' '.$parole : $parole;
                 }
             }
         }

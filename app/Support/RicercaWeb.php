@@ -47,6 +47,21 @@ class RicercaWeb
         'fitness_centre' => 'palestra fitness', 'sports_centre' => 'centro sportivo sport', 'plumber' => 'idraulico', 'electrician' => 'elettricista',
         'carpenter' => 'falegname legno', 'builder' => 'impresa edile muratore', 'painter' => 'imbianchino pittore', 'accountant' => 'commercialista',
         'lawyer' => 'avvocato', 'insurance' => 'assicurazione', 'estate_agent' => 'agenzia immobiliare case', 'travel_agency' => 'agenzia viaggi',
+        // Tutti i settori (14/12/2026): il nome che esce sulla scheda (la prima parola) per i tipi più frequenti nelle regioni
+        'herbalist' => 'erboristeria erbe tisane', 'medical_supply' => 'sanitaria ortopedia', 'hearing_aids' => 'apparecchi acustici udito', 'psychotherapist' => 'psicologo psicoterapeuta',
+        'cheese' => 'caseificio formaggi mozzarella', 'dairy' => 'latteria latte', 'pasta' => 'pastificio pasta fresca', 'winery' => 'cantina vino', 'coffee' => 'torrefazione caffe',
+        'confectionery' => 'dolciumi caramelle cioccolato', 'nightclub' => 'discoteca', 'houseware' => 'casalinghi pentole', 'variety_store' => 'emporio bazar',
+        'perfumery' => 'profumeria profumi', 'kitchen' => 'cucine', 'bed' => 'materassi letti', 'interior_decoration' => 'arredo casa', 'curtain' => 'tende',
+        'e-cigarette' => 'svapo sigaretta elettronica', 'kiosk' => 'chiosco edicola', 'telecommunication' => 'telefonia internet fibra', 'electronics_repair' => 'riparazioni elettroniche tv',
+        'watches' => 'orologi orologiaio', 'bag' => 'borse valigie', 'leather' => 'pelletteria', 'baby_goods' => 'prima infanzia passeggini', 'boutique' => 'boutique abbigliamento',
+        'trade' => 'materiali edili edilizia', 'car_rental' => 'noleggio auto furgoni', 'motorcycle_repair' => 'officina moto', 'car_wash' => 'autolavaggio lavaggio auto',
+        'sports' => 'articoli sportivi sport', 'fishing' => 'pesca articoli da pesca', 'musical_instrument' => 'strumenti musicali', 'swimming_pool' => 'piscina nuoto',
+        'dance' => 'scuola di danza ballo', 'music_school' => 'scuola di musica', 'language_school' => 'scuola di lingue', 'kindergarten' => 'asilo nido', 'school' => 'scuola ripetizioni',
+        'beach_resort' => 'lido stabilimento balneare spiaggia', 'tattoo' => 'tatuaggi tatuatore', 'bookmaker' => 'scommesse', 'events_venue' => 'sala ricevimenti', 'cinema' => 'cinema film',
+        'museum' => 'museo mostra', 'hostel' => 'ostello', 'camp_site' => 'campeggio', 'caravan_site' => 'area camper', 'tax_advisor' => 'consulente fiscale', 'notary' => 'notaio',
+        'funeral_directors' => 'onoranze funebri', 'energy_supplier' => 'luce gas', 'tailor' => 'sartoria sarta', 'shoemaker' => 'calzolaio', 'locksmith' => 'fabbro chiavi serrature',
+        'metal_construction' => 'fabbro carpenteria metallica', 'gardener' => 'giardiniere giardinaggio', 'cleaning' => 'pulizie impresa di pulizie', 'moving_company' => 'traslochi',
+        'taxi' => 'taxi ncc', 'roofer' => 'tetti coperture', 'it' => 'informatica computer', 'farm' => 'azienda agricola',
     ];
 
     /**
@@ -114,7 +129,7 @@ class RicercaWeb
      */
     public static function categorie(array $radici): array
     {
-        self::$voci ??= collect(array_unique(array_merge(array_keys(self::PAROLE), array_keys((array) config('ricerca_sinonimi', [])), array_keys((array) config('catalogo_generico', [])))))
+        self::$voci ??= collect(array_unique(array_merge(array_keys(self::PAROLE), array_keys((array) config('ricerca_sinonimi', [])), array_keys((array) config('catalogo_generico', [])), array_keys(CatalogoGenerico::MESTIERI))))
             ->mapWithKeys(fn ($k) => [$k => array_values(array_unique(preg_split('/[^a-z0-9&]+/', Str::lower(Str::ascii(
                 (self::PAROLE[$k] ?? '').' '.config('ricerca_sinonimi.'.$k, '').' '.self::senzaGeneriche(CatalogoGenerico::parole($k)).' '.str_replace('_', ' ', $k))), -1, PREG_SPLIT_NO_EMPTY)))])
             ->all();
@@ -161,7 +176,13 @@ class RicercaWeb
      */
     private const GENERICHE = ['casa', 'case', 'cucina', 'auto', 'negozio', 'negozi', 'telefono', 'finestre', 'finestra', 'porte', 'porta', 'ufficio',
         'condominio', 'garage', 'balcone', 'rete', 'giardino', 'condizionatore', 'idraulico', 'idraulica', 'materiale', 'nuovo', 'nuova', 'vecchio', 'costo', 'prezzo', 'lavori', 'piccoli',
-        'maison', 'voiture', 'cuisine', 'house', 'home', 'car', 'phone', 'garden', 'shop'];
+        'maison', 'voiture', 'cuisine', 'house', 'home', 'car', 'phone', 'garden', 'shop',
+        // tutti i settori (14/12/2026): parole che stanno in troppi tipi e da sole non dicono quale («corso», «riparazione», «senza»…)
+        'servizi', 'servizio', 'corso', 'corsi', 'lezioni', 'riparazione', 'riparazioni', 'assistenza', 'accessori', 'articoli', 'prodotti', 'vendita', 'senza', 'dopo', 'sotto',
+        'sopra', 'tutto', 'tutti', 'molto', 'come', 'fatto', 'fatta', 'offerta', 'offerte', 'online', 'usato', 'usati', 'usate', 'aperto', 'aperta', 'domicilio', 'consegna',
+        'service', 'services', 'repair', 'reparation', 'magasin', 'store', 'cours', 'lessons', 'nuove', 'nuovi', 'misura', 'urgente', 'pronto', 'intervento', 'interno', 'esterno',
+        'prezzi', 'costi', 'preventivo', 'gratis', 'gratuita', 'giorno', 'notte', 'mano', 'tipo', 'stagione',
+        'recupero', 'anziani'];
 
     private static function senzaGeneriche(string $parole): string
     {
