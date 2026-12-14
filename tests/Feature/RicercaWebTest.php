@@ -375,4 +375,17 @@ class RicercaWebTest extends TestCase
         }
         $this->assertContains('gardener', $tipi('giardino'));
     }
+
+    /** Tag lunghi di altri 9 settori (Max 14/12/2026): ogni frase porta al tipo giusto. */
+    public function test_tag_lunghi_dei_nove_settori(): void
+    {
+        $tipi = fn (string $q) => \App\Support\RicercaWeb::categorie(\App\Support\RicercaLocale::radici($q));
+        foreach (['lavandino otturato' => 'plumber', 'idraulico' => 'plumber', 'gommista' => 'tyres', 'cambio olio' => 'car_repair', 'carro attrezzi' => 'car_repair',
+            'balayage' => 'hairdresser', 'barbiere' => 'hairdresser', 'semipermanente' => 'beauty', 'extension ciglia' => 'beauty', 'farmacia di turno' => 'pharmacy',
+            'tasselli' => 'hardware', 'salsiccia' => 'butcher', 'focaccia' => 'bakery', 'aperitivo' => 'bar', 'muffa' => 'painter', 'stucco veneziano' => 'painter'] as $q => $tipo) {
+            $this->assertContains($tipo, $tipi($q), $q);
+        }
+        $this->assertNotContains('electrician', $tipi('pane'));
+        $this->assertNotContains('hardware', $tipi('idraulico'));
+    }
 }

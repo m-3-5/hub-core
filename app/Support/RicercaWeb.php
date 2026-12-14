@@ -160,7 +160,7 @@ class RicercaWeb
      * a chi cerca «auto», né «comando da telefono» a chi cerca «telefono». Valgono solo se scritte apposta nei sinonimi del tipo.
      */
     private const GENERICHE = ['casa', 'case', 'cucina', 'auto', 'negozio', 'negozi', 'telefono', 'finestre', 'finestra', 'porte', 'porta', 'ufficio',
-        'condominio', 'garage', 'balcone', 'rete', 'giardino', 'condizionatore', 'nuovo', 'nuova', 'vecchio', 'costo', 'prezzo', 'lavori', 'piccoli',
+        'condominio', 'garage', 'balcone', 'rete', 'giardino', 'condizionatore', 'idraulico', 'idraulica', 'materiale', 'nuovo', 'nuova', 'vecchio', 'costo', 'prezzo', 'lavori', 'piccoli',
         'maison', 'voiture', 'cuisine', 'house', 'home', 'car', 'phone', 'garden', 'shop'];
 
     private static function senzaGeneriche(string $parole): string

@@ -75,15 +75,17 @@ class CatalogoGenerico
     /** Il reparto che contiene la cosa cercata («tachipirina» → «Farmaci da banco»), se c'è. */
     public static function reparto(?string $chiave, array $radici): ?string
     {
+        // Con le liste lunghe (14/12/2026) una parola può stare in più reparti: vince quello con più parole della ricerca, a pari il primo
+        $meglio = null;
+        $punti = 0;
         foreach ((array) (self::voce($chiave)['reparti'] ?? []) as $nome => $parole) {
-            foreach ($radici as $r) {
-                if (strlen($r) >= 3 && str_contains($parole, $r)) {
-                    return $nome;
-                }
+            $n = count(array_filter($radici, fn ($r) => strlen($r) >= 3 && str_contains($parole, $r)));
+            if ($n > $punti) {
+                [$meglio, $punti] = [$nome, $n];
             }
         }
 
-        return null;
+        return $meglio;
     }
 
     /** negozio | servizio | cibo | salute | altro: dal catalogo, altrimenti dal tipo della mappa (shop = negozio, craft/office = servizio…). */

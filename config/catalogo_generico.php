@@ -11,7 +11,10 @@ return [
         'Farmaci da banco' => 'farmaco farmaci medicina medicine pastiglie compresse sciroppo tachipirina paracetamolo aspirina oki moment brufen ibuprofene nurofen voltaren antinfiammatorio antidolorifico mal di testa febbre raffreddore tosse aulin',
         'Farmaci con ricetta' => 'ricetta antibiotico augmentin cortisone insulina pressione',
         'Igiene e cura' => 'cerotti garze disinfettante termometro mascherine pannolini latte in polvere',
-        'Integratori e cosmesi' => 'integratori vitamine creme solari dermocosmesi',
+        'Integratori e cosmesi' => 'integratori vitamine creme solari dermocosmesi creme viso',
+        'Servizi' => 'farmacia di turno misurazione pressione test glicemia tampone vaccino antinfluenzale elettrocardiogramma holter cup prenotazioni prelievo galenici preparazioni ricetta elettronica',
+        'Bambini e sanitari' => 'omogeneizzati tiralatte ciuccio test gravidanza calze elastiche aerosol misuratore pressione',
+        'Farmacia (FR/EN)' => 'pharmacie pharmacie de garde doliprane pharmacy chemist painkillers',
     ]],
     'optician' => ['tipo' => 'negozio', 'macro' => 'Salute', 'reparti' => [
         'Occhiali' => 'occhiali vista occhiali da sole montature',
