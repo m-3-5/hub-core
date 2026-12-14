@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\RichiestaDomanda;
 use App\Models\RichiestaRicerca;
+use App\Models\Tenant;
 use App\Notifications\DomandaAziendaNotification;
 use App\Notifications\RichiestaRicercaMaxNotification;
 use App\Support\CreditNotices;
@@ -13,6 +14,7 @@ use App\Support\RicercaLocale;
 use App\Support\RicercaWeb;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
@@ -64,6 +66,7 @@ class RicercaLocaleController extends Controller
             'lingua' => $d['lingua'] ?? 'it',
             'trovati' => $trovati,
             'trovate' => array_column($risposta['trovate'], 'id') ?: null,
+            'aziende' => array_values(array_unique(array_column($risultati['attivita'], 'id'))) ?: null,
             'stato' => $trovati ? 'trovata' : 'aperta',
         ]);
         $risposta['richiesta_id'] = $richiesta->id;
@@ -159,7 +162,75 @@ class RicercaLocaleController extends Controller
 
         return response()->json($tenant
             ? ['trovata' => true, 'nome' => $tenant->name, 'link' => \App\Http\Controllers\SchedaAziendaController::link($tenant)]
+                + self::numeriAzienda($tenant)
             : ['trovata' => false, 'registrati' => route('registration.create', ['ref' => 'piramide35'])]);
+    }
+
+    /**
+     * Fase 6: la dashboard dell'azienda o dell'ente su piramide35 («La mia area»).
+     * Quante volte è uscita nelle ricerche, le ultime domande «ce l'hai?» (con i tasti Sì/No), le prenotazioni da guardare.
+     *
+     * @return array<string, mixed>
+     */
+    public static function numeriAzienda(Tenant $tenant): array
+    {
+        $trovataDal = fn (int $giorni) => RichiestaRicerca::query()->whereJsonContains('aziende', $tenant->id)
+            ->where('created_at', '>=', now()->subDays($giorni))->count();
+
+        return [
+            'tipo' => $tenant->type === 'ente' ? 'ente' : 'azienda',
+            'comune' => $tenant->comune,
+            'settore' => $tenant->settore,
+            'gestisci' => route('app.home', $tenant),
+            'numeri' => [
+                'trovata_7' => $trovataDal(7),
+                'trovata_30' => $trovataDal(30),
+                'prodotti_30' => DB::table('prodotti_cercati')->where('tenant_id', $tenant->id)->where('created_at', '>=', now()->subDays(30))->count(),
+                'domande_30' => RichiestaDomanda::where('tenant_id', $tenant->id)->where('created_at', '>=', now()->subDays(30))->count(),
+                'prenotazioni_attesa' => \App\Models\Prenotazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')->count(),
+            ],
+            'domande' => RichiestaDomanda::with('richiesta')->where('tenant_id', $tenant->id)->latest('id')->limit(8)->get()
+                ->filter(fn (RichiestaDomanda $d) => $d->richiesta !== null)
+                ->map(fn (RichiestaDomanda $d) => [
+                    'testo' => $d->richiesta->testo,
+                    'comune' => $d->richiesta->comune,
+                    'quando' => $d->created_at?->toIso8601String(),
+                    'risposta' => $d->risposta,
+                    'si' => $d->risposta ? null : $d->link('si'),
+                    'no' => $d->risposta ? null : $d->link('no'),
+                ])->values()->all(),
+        ];
+    }
+
+    /**
+     * POST /api/annunci-condivisi/cruscotto (firmata), fase 6: la dashboard di Max su piramide35.
+     * Ricerche di oggi e della settimana, cosa non si trova (= tag nuovi da proporre), aziende e annunci nuovi, i «sì».
+     */
+    public function cruscotto(): JsonResponse
+    {
+        $max = CreditNotices::maxEmail();
+        $diMax = fn ($q) => $max ? $q->where(fn ($w) => $w->whereNull('email')->orWhereRaw('LOWER(email) != ?', [Str::lower($max)])) : $q;
+        $settimana = RichiestaRicerca::query()->where('created_at', '>=', now()->subDays(7))->tap($diMax)->get(['id', 'testo', 'comune', 'trovati', 'created_at']);
+        $oggi = $settimana->where('created_at', '>=', now()->subDay());
+        $gruppi = fn ($ricerche) => $ricerche->groupBy(fn ($r) => Str::lower(trim($r->testo)).'|'.Str::lower((string) $r->comune))
+            ->map(fn ($g) => ['testo' => $g->first()->testo, 'comune' => $g->first()->comune, 'volte' => $g->count()])
+            ->sortByDesc('volte')->values();
+
+        return response()->json([
+            'oggi' => ['totale' => $oggi->count(), 'trovate' => $oggi->where('trovati', '>', 0)->count(), 'elenco' => $gruppi($oggi)->take(30)->all()],
+            'settimana' => ['totale' => $settimana->count(), 'trovate' => $settimana->where('trovati', '>', 0)->count()],
+            // Cercate e non trovate nella settimana: le più chieste sono i tag nuovi da proporre
+            'non_trovate' => $gruppi($settimana->where('trovati', 0))->take(30)->all(),
+            'aziende_nuove' => Tenant::query()->where('type', '!=', 'privato')->where('created_at', '>=', now()->subDays(7))
+                ->latest('id')->limit(20)->get(['id', 'name', 'type', 'comune', 'settore', 'created_at'])
+                ->map(fn (Tenant $t) => ['nome' => $t->name, 'tipo' => $t->type, 'comune' => $t->comune, 'settore' => $t->settore, 'quando' => $t->created_at?->toIso8601String()])->all(),
+            'annunci_nuovi' => \App\Models\ClassifiedAd::query()->where('created_at', '>=', now()->subDays(7))->latest('id')->limit(20)
+                ->get(['id', 'title', 'zone', 'status', 'created_at'])
+                ->map(fn ($a) => ['titolo' => $a->title, 'zona' => $a->zone, 'stato' => $a->status, 'quando' => $a->created_at?->toIso8601String()])->all(),
+            'si' => RichiestaDomanda::with('richiesta', 'tenant')->where('risposta', 'si')->where('risposto_il', '>=', now()->subDays(7))->latest('id')->limit(20)->get()
+                ->map(fn ($d) => ['azienda' => $d->tenant?->name, 'testo' => $d->richiesta?->testo, 'comune' => $d->richiesta?->comune])->all(),
+            'prenotazioni_7' => \App\Models\Prenotazione::where('created_at', '>=', now()->subDays(7))->count(),
+        ]);
     }
 
     /** @return array<int, string> nomi delle aziende a cui è partita la domanda */
