@@ -145,6 +145,12 @@ Regole di Max che valgono **solo** per questo pagamento (`App\Support\SitoFattoD
 
 Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/{tenant}/sito-fatto-da-noi`), FAQ «E se il sito me lo fate voi?» in `/prezzi#sito-fatto-da-noi`, riga in `/crea-sito`, guida app, Max IA. Pagamento confermato dal ritorno e dal webhook (`metadata.sito_noi`), una volta sola per sessione. Email: a Max (`SitoNoiPagatoNotification`, c'è un sito da fare + fattura), al cliente (benvenuto/rinnovato). `hub:sito-noi-rinnovi` ogni giorno alle 9:30: promemoria a 30 e 7 giorni e alla scadenza (anche a Max); il sito non si spegne da solo. Max può segnare bonifico/contanti dalla stessa pagina.
 
+## Invito amico: 5 € a chi invita (Max 14/12/2026)
+- Ogni attività ha un codice di 6 caratteri e un link `/crea-sito?invito=CODICE` (`App\Support\Invito`). In «Pagamenti» c'è il riquadro «Invita un amico» con «Manda su WhatsApp» e «Copia il link».
+- Chi apre il link viene ricordato (sessione + cookie 30 giorni, middleware `RicordaInvito`); l'attività che nasce in quella visita salva `settings.invito.da` (evento `created` di `Tenant`; non per le schede create da Max).
+- Il premio (`invite_cents`, 500) arriva **una volta sola** a chi ha invitato quando l'amico ha **pagato il sito** (voce `site` a pagamento) **e** ha fatto **una ricarica vera** (`hasRealTopUp`: non il benvenuto, non i buoni dei giochi, non i «regali»). Controllo dopo il pagamento del sito e dopo ogni ricarica (`Invito::forsePremia`).
+- Niente premio se è lo stesso titolare: stesso account, stessa email o stesso telefono. Il premio è un «regalo»: non conta come ricarica per i pacchetti. Ricevuta per email come le altre.
+
 ## Facebook
 
 - **App Meta:** «Hub Core», pubblicata. Webhook sul campo `feed` all'indirizzo `/api/facebook/webhook` (`routes/api.php`), Graph API v27.0.

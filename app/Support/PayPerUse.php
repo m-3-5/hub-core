@@ -158,6 +158,16 @@ class PayPerUse
             return true;
         }
 
+        $ok = self::chargeNow($tenant, $kind, $itemId, $title);
+        if ($ok && $kind === self::SITE) {
+            Invito::forsePremia($tenant); // l'amico invitato ha pagato il sito: forse tocca il premio a chi l'ha invitato
+        }
+
+        return $ok;
+    }
+
+    private static function chargeNow(Tenant $tenant, string $kind, int $itemId, string $title): bool
+    {
         return DB::transaction(function () use ($tenant, $kind, $itemId, $title) {
             // una pubblicazione alla volta per attività: prezzi a scalare e inclusi restano giusti
             Tenant::whereKey($tenant->id)->lockForUpdate()->first();
@@ -412,6 +422,7 @@ class PayPerUse
 
         if ($entry) {
             CreditNotices::receipt($tenant->fresh(), $entry);
+            Invito::forsePremia($tenant);
         }
 
         return $entry;

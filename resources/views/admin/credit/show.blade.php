@@ -29,6 +29,12 @@
     .cr-more { background: #f6f7fb; border-radius: 16px; padding: 12px 14px; margin-bottom: 18px; }
     .cr-more summary { cursor: pointer; font-weight: 700; }
     .cr-more p { margin: 10px 0; }
+    .cr-invito { background: #fdf4ff; border: 1px solid #f5d0fe; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
+    .cr-invito h2 { font-size: 1.05rem; margin: 0 0 6px; }
+    .cr-invito p { margin: 0 0 10px; }
+    .cr-invito input { width: 100%; min-height: 48px; border: 2px solid #e2e3ea; border-radius: 12px; padding: 8px 12px; font-size: .95rem; margin-bottom: 8px; box-sizing: border-box; }
+    .cr-invito-tasti { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cr-invito-tasti .btn { min-height: 48px; width: 100%; display: flex; align-items: center; justify-content: center; }
     @media (max-width: 420px) { .cr-prices { grid-template-columns: repeat(2, 1fr); } }
 </style>
 
@@ -211,6 +217,21 @@
     </div>
 
     <p style="margin:0 0 18px">@include('layouts.partials.costs-link')</p>
+
+    @php($invitoLink = \App\Support\Invito::link($tenant))
+    @php($invitoConto = \App\Support\Invito::conteggio($tenant))
+    <div class="cr-invito" id="invita">
+        <h2>{{ __('🎁 Invita un amico: :n a te', ['n' => $eur(\App\Support\Invito::premioCents())]) }}</h2>
+        <p>{{ __('Manda il tuo link a un\'attività che conosci. Quando si fa il sito e fa la prima ricarica, ricevi :n di credito.', ['n' => $eur(\App\Support\Invito::premioCents())]) }}</p>
+        <input type="text" readonly value="{{ $invitoLink }}" aria-label="{{ __('Il tuo link d\'invito') }}" onclick="this.select()">
+        <div class="cr-invito-tasti">
+            <a class="btn" href="https://wa.me/?text={{ rawurlencode(\App\Support\Invito::testoWhatsApp($tenant)) }}" target="_blank" rel="noopener">{{ __('Manda su WhatsApp') }}</a>
+            <button type="button" class="btn btn-secondary" onclick="navigator.clipboard.writeText('{{ $invitoLink }}').then(() => { this.textContent = '{{ __('Copiato ✓') }}'; })">{{ __('Copia il link') }}</button>
+        </div>
+        @if ($invitoConto['invitati'] > 0)
+            <p class="cr-note" style="margin:8px 0 0">{{ __('Amici arrivati dal tuo link: :a · premi ricevuti: :b', ['a' => $invitoConto['invitati'], 'b' => $invitoConto['premiati']]) }}</p>
+        @endif
+    </div>
 
     @if ($entries->isNotEmpty())
         <h2 style="font-size:1rem;margin:0 0 6px">{{ __('Movimenti') }}</h2>

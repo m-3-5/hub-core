@@ -46,6 +46,12 @@ class Tenant extends Model
         'guest_email_token_expires_at',
     ];
 
+    protected static function booted(): void
+    {
+        // Arrivata da un link d'invito? Segniamo chi l'ha invitata (App\Support\Invito).
+        static::created(fn (Tenant $tenant) => \App\Support\Invito::collega($tenant));
+    }
+
     protected function casts(): array
     {
         return [

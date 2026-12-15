@@ -108,6 +108,8 @@ return [
             'bill_after_days' => (int) env('HUB_PPU_BILL_AFTER_DAYS', 30),
             // Sito con l'IA: prezzo fisso, una volta sola alla prima pubblicazione (le modifiche non costano).
             'site_cents' => (int) env('HUB_PPU_SITE_CENTS', 100),
+            // Invito amico: a chi invita, quando l'amico ha pagato il sito e fatto una ricarica vera (Max 14/12/2026).
+            'invite_cents' => (int) env('HUB_PPU_INVITE_CENTS', 500),
             // Magazzino digitale (Max 12/12/2026): accensione (300 prodotti), ogni +500 prodotti e la vetrina, 1 € l'uno una volta sola.
             'magazzino_cents' => (int) env('HUB_PPU_MAGAZZINO_CENTS', 100),
             // [da quante pubblicazioni pagate nel mese => centesimi]
