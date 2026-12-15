@@ -45,7 +45,9 @@ class RicercaLocaleController extends Controller
 
         $risultati = RicercaLocale::cerca($testo, $comune, (bool) ($d['salva'] ?? true));
         $trovati = count($risultati['attivita']) + count($risultati['annunci']);
-        $risposta = $risultati + ['trovato' => $trovati > 0, 'chiesto_a' => 0, 'richiesta_id' => null, 'trovate' => [], 'google' => null];
+        $risposta = $risultati + ['trovato' => $trovati > 0, 'chiesto_a' => 0, 'richiesta_id' => null, 'trovate' => [], 'google' => null,
+            // «aperto ora», «di turno», «orari»: i risultati sono in ordine «prima chi è aperto» e ognuno ha aperto/orario
+            'aperto_ora' => \App\Support\Orari::vuoleAperto($testo)];
 
         // Niente nell'app: la mappa libera e poi Gemini sul web (RicercaWeb). Le attività trovate sono profili nascosti, «da verificare».
         if (! $risultati['attivita'] && $comune) {
