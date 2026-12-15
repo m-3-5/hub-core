@@ -31,6 +31,8 @@ class RiassuntoRicercheMaxNotification extends Notification
             ->greeting('Le ricerche di oggi')
             ->line('Ultime 24 ore: **'.$r['totale'].'** ricerche, **'.$r['trovate'].'** trovate, **'.$no.'** senza risultato. Le tue prove (con la tua email) non contano.');
 
+        $this->elenco($m, '🔎 Annunci da controllare', $r['da_controllare'] ?? []);
+        $this->elenco($m, '🚩 Contenuti segnalati ancora aperti', $r['segnalati'] ?? []);
         $this->elenco($m, 'Senza risultato (occasioni: aziende da cercare o tag da aggiungere)', $r['non_trovate']);
         $this->elenco($m, 'Trovate', $r['trovate_elenco']);
         $this->elenco($m, 'Trovate dopo (prima non c\'erano)', $r['dopo']);

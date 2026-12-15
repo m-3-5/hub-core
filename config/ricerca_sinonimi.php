@@ -7,11 +7,11 @@
  * (l'app vale anche in Francia, Algeria e altrove). Le cerca RicercaWeb::categorie: basta l'inizio della parola («elettric» → elettricista).
  * Più parole uguali in due tipi = escono tutti e due (elettricista e negozio di materiale elettrico).
  */
-return [
+$sinonimi = [
     // Artigiani e servizi in casa
-    'electrician' => 'elettricista elettricisti impianto impianti elettrico elettrici elettricita corrente luce luci salvavita quadro presa prese spina cavi cavo blackout cortocircuito interruttore lampadario citofono domotica fotovoltaico electricien electricite electrician electrical wiring ditta elettrica impianti elettrici installatore elettrotecnico impiantista wallbox antennista',
+    'electrician' => 'elettricista elettricisti impianto impianti elettrico elettrici elettricita corrente luce luci salvavita quadro presa prese spina cavi cavo blackout cortocircuito interruttore lampadario citofono domotica fotovoltaico electricien electricite electrician electrical wiring ditta elettrica impianti elettrici installatore elettrotecnico impiantista wallbox antennista irve ceiling fan',
     'electrical' => 'elettrico materiale elettricista elettrici lampadine lampadina cavi cavo prese presa interruttori prolunga illuminazione led lampade lampadario electricien electricite luminaire ampoule electrical lighting',
-    'plumber' => 'idraulico idraulici perdita perdite tubo tubi rubinetto rubinetti scarico intasato lavandino water wc bagno caldaia scaldabagno acqua termoidraulica plombier plomberie fuite plumber plumbing leak',
+    'plumber' => 'idraulico idraulici perdita perdite tubo tubi rubinetto rubinetti scarico intasato lavandino water wc bagno caldaia scaldabagno acqua termoidraulica plombier plomberie fuite plumber plumbing leak robinet debouchage clogged toilet chauffagiste',
     'hvac' => 'climatizzatore condizionatore aria condizionata caldaia riscaldamento pompa calore climatisation chauffage boiler heating',
     'carpenter' => 'falegname falegnameria legno mobili su misura porte finestre infissi menuisier menuiserie carpenter joiner',
     'builder' => 'impresa edile muratore muratori ristrutturazione ristrutturare lavori casa cantiere costruzioni macon maconnerie batiment builder construction renovation',
@@ -23,15 +23,15 @@ return [
     'tailor' => 'sarta sarto riparazioni abiti orlo cucito couturier couture retouche tailor',
     'shoemaker' => 'calzolaio risuolatura scarpe riparazione cordonnier shoemaker cobbler',
     // Auto e moto
-    'car_repair' => 'meccanico meccanici officina auto macchina riparazione tagliando freni frizione batteria carrozzeria carrozziere elettrauto revisione garage garagiste mecanicien voiture mechanic',
-    'tyres' => 'gommista gomme pneumatici ruote cerchi equilibratura pneus garagiste tyres tires',
+    'car_repair' => 'meccanico meccanici officina auto macchina riparazione tagliando freni frizione batteria carrozzeria carrozziere elettrauto revisione garage garagiste mecanicien voiture mechanic cambio automatico diagnosi diagnostic diagnostique inspection car inspection',
+    'tyres' => 'gommista gomme pneumatici ruote cerchi equilibratura pneus garagiste tyres tires gomme invernali gomme termiche cambio gomme catene da neve',
     'car' => 'concessionaria auto nuove usate automobili concessionnaire voiture dealer',
-    'car_parts' => 'ricambi auto pezzi di ricambio accessori auto pieces detachees spare parts',
-    'fuel' => 'benzina gasolio diesel distributore carburante metano gpl rifornimento station essence carburant petrol gas station',
+    'car_parts' => 'ricambi auto pezzi di ricambio accessori auto pieces detachees spare parts ricambi usati autodemolizione sfasciacarrozze',
+    'fuel' => 'benzina gasolio diesel distributore carburante metano gpl rifornimento station essence carburant petrol gas station benzinaio benzinai distributore gpl distributore metano',
     'car_wash' => 'autolavaggio lavaggio auto lavage voiture car wash',
     // Salute
-    'pharmacy' => 'farmacia farmacie farmacista farmaco farmaci medicina medicine pharmacie pharmacien medicament pharmacy drugstore',
-    'dentist' => 'dentista dentisti denti dente apparecchio carie otturazione impianto dentale dentiste dentist teeth',
+    'pharmacy' => 'farmacia farmacie farmacista farmaco farmaci medicina medicine pharmacie pharmacien medicament pharmacy drugstore parafarmacia farmacia notturna',
+    'dentist' => 'dentista dentisti denti dente apparecchio carie otturazione impianto dentale dentiste dentist teeth apparecchio invisibile allineatori impianti dentali implantologia faccette sbiancamento ortodonzia protesi dentiera',
     'doctors' => 'medico medici dottore ambulatorio visita pediatra ginecologo cardiologo dermatologo medecin docteur doctor clinic',
     'clinic' => 'clinica poliambulatorio analisi laboratorio esami sangue radiografia ecografia clinique laboratoire',
     'veterinary' => 'veterinario veterinari cane gatto animale vaccino veterinaire vet',
@@ -39,9 +39,9 @@ return [
     'optician' => 'ottico ottica occhiali vista lenti lenti a contatto montature opticien lunettes optician glasses',
     'hearing_aids' => 'apparecchi acustici udito audioprotesista audition hearing aid',
     // Cibo e bevande
-    'restaurant' => 'ristorante ristoranti trattoria osteria pranzo cena mangiare menu cucina tipica restaurant manger diner dejeuner',
-    'fast_food' => 'pizza pizzeria panini panino rosticceria kebab hamburger asporto domicilio friggitoria snack sandwich takeaway',
-    'pizzeria' => 'pizza pizzeria pizze forno a legna asporto domicilio',
+    'restaurant' => 'ristorante ristoranti trattoria osteria pranzo cena mangiare menu cucina tipica restaurant manger diner dejeuner ristorante di pesce pesce carne brace griglia agriturismo menu fisso senza glutine celiaci giro pizza',
+    'fast_food' => 'pizza pizzeria panini panino rosticceria kebab hamburger asporto domicilio friggitoria snack sandwich takeaway giro pizza senza glutine',
+    'pizzeria' => 'pizza pizzeria pizze forno a legna asporto domicilio giro pizza pizza al metro senza glutine celiaci',
     'cafe' => 'bar caffe cappuccino colazione cornetto aperitivo cafe coffee',
     'bar' => 'bar aperitivo cocktail caffe birra cafe pub',
     'ice_cream' => 'gelato gelateria gelati glace glacier ice cream',
@@ -49,15 +49,15 @@ return [
     'pastry' => 'pasticceria dolci torte torta cornetti pasticcini patisserie gateau cake pastry',
     'butcher' => 'macelleria carne macellaio salsiccia boucherie viande butcher meat halal',
     'seafood' => 'pescheria pesce frutti di mare poissonnerie poisson fish',
-    'supermarket' => 'supermercato spesa alimentari market supermarche courses epicerie supermarket grocery',
-    'convenience' => 'alimentari minimarket market spesa salumeria epicerie superette grocery',
+    'supermarket' => 'supermercato spesa alimentari market supermarche courses epicerie supermarket grocery supermercati discount ipermercato volantino',
+    'convenience' => 'alimentari minimarket market spesa salumeria epicerie superette grocery groceries diabetici',
     'greengrocer' => 'frutta verdura fruttivendolo ortofrutta fruits legumes primeur greengrocer vegetables',
-    'deli' => 'gastronomia salumi formaggi salumeria prodotti tipici traiteur fromagerie deli',
+    'deli' => 'gastronomia salumi formaggi salumeria prodotti tipici traiteur fromagerie deli peperone crusco peperoni cruschi cruschi',
     'wine' => 'vino vini enoteca cantina vin cave wine',
     'alcohol' => 'liquori alcolici enoteca birra spirits',
     // Negozi
-    'hardware' => 'ferramenta attrezzi utensili trapano viti chiodi colla quincaillerie bricolage outils hardware tools',
-    'doityourself' => 'fai da te bricolage ferramenta brico',
+    'hardware' => 'ferramenta attrezzi utensili trapano viti chiodi colla quincaillerie bricolage outils hardware tools pellet bancale pellet ferramenta per mobili mobili cerniere maniglie scuri persiane',
+    'doityourself' => 'fai da te bricolage ferramenta brico pellet stufe',
     'paint' => 'colori colorificio vernici pittura peinture paint',
     'clothes' => 'abbigliamento vestiti maglia maglie pantaloni giacca camicia moda vetements habits clothes fashion',
     'shoes' => 'scarpe calzature scarpa stivali sandali chaussures shoes',
@@ -85,8 +85,8 @@ return [
     'laundry' => 'lavanderia lavare stirare laverie pressing laundry',
     'dry_cleaning' => 'tintoria lavanderia lavaggio a secco pressing dry cleaning',
     // Bellezza
-    'hairdresser' => 'parrucchiere parrucchiera capelli taglio piega tinta barbiere barba coiffeur coiffure barbier hairdresser barber',
-    'beauty' => 'estetista estetica centro estetico unghie manicure pedicure ceretta trucco sopracciglia esthetique estheticienne beaute beauty salon nails',
+    'hairdresser' => 'parrucchiere parrucchiera capelli taglio piega tinta barbiere barba coiffeur coiffure barbier hairdresser barber poux cheveux boucles',
+    'beauty' => 'estetista estetica centro estetico unghie manicure pedicure ceretta trucco sopracciglia esthetique estheticienne beaute beauty salon nails depilazione sourcils ongles eyebrows',
     // Servizi
     'bank' => 'banca bancomat conto prestito mutuo banque bank',
     'atm' => 'bancomat prelievo distributeur atm cash',
@@ -132,7 +132,7 @@ return [
     'fashion_accessories' => 'accessori moda cappelli sciarpe bigiotteria accessoires',
     'baby_goods' => 'prima infanzia passeggini neonato puericultura puericulture baby seggiolino seggiolini',
     'boutique' => 'boutique abbigliamento firmato',
-    'trade' => 'materiali edili edilizia cemento materiaux building materials',
+    'trade' => 'materiali edili edilizia cemento materiaux building materials pellet legna',
     'tiles' => 'piastrelle pavimenti rivestimenti carrelage tiles',
     'car_rental' => 'noleggio auto noleggio furgoni autonoleggio location voiture car rental',
     'motorcycle_repair' => 'officina moto meccanico moto garage moto motorcycle repair',
@@ -153,9 +153,9 @@ return [
     'bookmaker' => 'scommesse sala scommesse paris sportifs betting',
     'events_venue' => 'sala ricevimenti sala feste location eventi salle des fetes venue',
     'photographer' => 'fotografo fotografa fotografi servizio fotografico photographe photographer',
-    'tax_advisor' => 'consulente fiscale caf fiscale conseiller fiscal tax advisor',
+    'tax_advisor' => 'consulente fiscale caf fiscale conseiller fiscal tax advisor patronato isee spid 730 caf vicino',
     'energy_supplier' => 'luce gas bolletta fornitore energia fournisseur energie energy',
-    'employment_agency' => 'agenzia lavoro lavoro interinale interim recruitment',
+    'employment_agency' => 'agenzia lavoro lavoro interinale interim recruitment lavoro part time offerte di lavoro cerco lavoro',
     'hostel' => 'ostello ostelli auberge jeunesse hostel',
     'camp_site' => 'campeggio camping tenda campsite',
     'caravan_site' => 'area camper sosta camper camping-car motorhome',
@@ -164,11 +164,29 @@ return [
     'moving_company' => 'traslochi trasloco sgomberi demenagement removals',
     'taxi' => 'taxi ncc autista transfer chauffeur cab',
     'courier' => 'corriere spedizioni pacchi coursier courier',
-    'farm' => 'azienda agricola fattoria masseria ferme farm olio nuovo frantoio',
+    'farm' => 'azienda agricola fattoria masseria ferme farm olio nuovo frantoio peperone crusco peperoni cruschi peperone di senise',
     'it' => 'informatica informatico tecnico computer informatique',
     'massage' => 'massaggi massaggio massaggiatore massage',
     'tiler' => 'piastrellista pavimentista carreleur tiler',
     'stonemason' => 'scalpellino marmista marmo lapidi pietra marbrier stonemason',
     'heating_engineer' => 'termoidraulico caldaie riscaldamento chauffagiste heating engineer',
     'window_construction' => 'serramenti infissi serramentista finestre menuiserie windows',
+    // Senise, dati Google (15/12/2026): riscaldamento d'inverno, patronati, ospedale
+    'firewood' => 'legna legna da ardere legna al quintale quintale legna secca pellet bancale pellet bancali sacchi pellet carbonella ceppi bois de chauffage firewood',
+    'fireplace' => 'stufe stufa stufa a pellet termostufa camini camino termocamino canna fumaria poele cheminee stove fireplace',
+    'agrarian' => 'consorzio agrario agraria mangimi sementi concimi pellet legna quintale attrezzi agricoli',
+    'gas' => 'gpl bombole gas bombola gas bombola gpl gas in bombola',
+    'sawmill' => 'segheria legname legna quintale',
+    'chimney_sweeper' => 'spazzacamino pulizia canna fumaria ramoneur chimney sweep',
+    'union' => 'patronato patronati sindacato caf pensione pensioni isee naspi disoccupazione invalidita inps assegno unico',
+    'hospital' => 'ospedale pronto soccorso guardia medica hopital hospital',
 ];
+
+// Fase 9: spagnolo e tedesco in coda (resources/ricerca/sinonimi-es-de.php)
+foreach (require resource_path('ricerca/sinonimi-es-de.php') as $tipo => $parole) {
+    if (isset($sinonimi[$tipo])) {
+        $sinonimi[$tipo] .= ' '.$parole;
+    }
+}
+
+return $sinonimi;

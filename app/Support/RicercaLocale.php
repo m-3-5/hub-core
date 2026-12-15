@@ -23,7 +23,15 @@ class RicercaLocale
         'trovare', 'avere', 'fare', 'fa', 'fate', 'buongiorno', 'ciao', 'salve', 'grazie', 'senise', 'paese', 'zona', 'vicino', 'non', 'sono', 'ho', 'c', 'ce',
         'looking', 'for', 'need', 'the', 'an', 'je', 'cherche', 'besoin', 'de', 'des', 'du', 'une',
         'stasera', 'oggi', 'domani', 'subito', 'urgente', 'bravo', 'brava', 'buon', 'buono', 'buona', 'qui', 'qua', 'mio', 'mia', 'nel', 'nella', 'sul', 'sulla', 'rotto', 'rotta', 'rotti', 'rotte', 'funziona', 'funzionano', 'aggiustare', 'riparare',
-        'trouver', 'acheter', 'pour', 'avec', 'les', 'pres', 'moi', 'chez', 'est', 'ici', 'where', 'can', 'find', 'buy', 'near', 'me', 'my', 'and'];
+        'trouver', 'acheter', 'pour', 'avec', 'les', 'pres', 'moi', 'chez', 'est', 'ici', 'where', 'can', 'find', 'buy', 'near', 'me', 'my', 'and',
+        // Fase 9: spagnolo e tedesco
+        'necesito', 'busco', 'buscamos', 'quiero', 'donde', 'puedo', 'comprar', 'encontrar', 'hay', 'alguien', 'algo', 'el', 'los', 'las', 'para', 'por', 'en',
+        'cerca', 'hoy', 'esta', 'noche', 'que', 'quien', 'hola', 'gracias', 'y', 'ich', 'suche', 'brauche', 'brauchen', 'wo', 'kann', 'kaufen', 'finden', 'gibt',
+        'es', 'ein', 'eine', 'einen', 'der', 'das', 'den', 'dem', 'fur', 'fuer', 'mit', 'im', 'bei', 'nahe', 'mir', 'mein', 'meine', 'heute', 'abend', 'dringend',
+        'hallo', 'danke', 'und', 'jemand', 'etwas', 'ist',
+        // Senise, dati Google (15/12/2026): «a domicilio», «prezzo», «in offerta» dicono come, non cosa
+        'domicilio', 'consegna', 'pagamento', 'prezzo', 'prezzi', 'costo', 'offerta', 'migliore', 'economico', 'economica',
+        'domenica', 'festivi', 'festivo', 'usato', 'usati', 'usate', 'home', 'service', 'services'];
 
     /** Il prodotto del magazzino trovato dall'ultima trovaIn (per contare le ricerche). */
     private static ?int $ultimoProdotto = null;
@@ -44,7 +52,8 @@ class RicercaLocale
         $parole = preg_split('/[^a-z0-9]+/', Str::lower(Str::ascii($testo)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $radici = [];
         foreach ($parole as $p) {
-            if (strlen($p) < 3 || in_array($p, self::VUOTE, true)) {
+            // «aperto», «adesso», «di turno», «orari» non dicono cosa si cerca: diventano l'ordine «prima chi è aperto» (Orari)
+            if (strlen($p) < 3 || in_array($p, self::VUOTE, true) || in_array($p, Orari::PAROLE_APERTO, true)) {
                 continue;
             }
             $radici[] = strlen($p) > 4 ? preg_replace('/[aeiou]$/', '', $p) : $p;
@@ -67,6 +76,7 @@ class RicercaLocale
         }
 
         $attivita = [];
+        $aperto = Orari::vuoleAperto($testo);
         foreach (self::aziendeDel($comune) as $t) {
             if ($cosa = self::trovaIn($t, $radici)) {
                 if ($registra && self::$ultimoProdotto) {
@@ -93,11 +103,17 @@ class RicercaLocale
                     // Promo attiva: piramide35 mette l'etichetta «Promo» con la scadenza
                     'promo' => self::$ultimaPromo !== null,
                     'scade' => self::$ultimaPromo[1] ?? null,
-                ];
+                    // «Aperto ora · chiude alle 20:00» dagli orari del sito; senza orari «Orari non indicati» (motivo per completare la scheda)
+                ] + Orari::stato(Orari::daTenant($t));
             }
             if (count($attivita) >= 8) {
                 break;
             }
+        }
+
+        // «farmacia di turno», «gommista aperto ora»: prima chi è aperto adesso, poi chi non ha orari, poi chi è chiuso
+        if ($aperto) {
+            $attivita = Orari::ordina($attivita);
         }
 
         $annunci = ClassifiedAd::published()->with('tenant')->latest('published_at')

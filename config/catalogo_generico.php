@@ -17,7 +17,7 @@ return [
         'Farmaci da banco' => 'farmaco farmaci medicina medicine pastiglie compresse sciroppo tachipirina paracetamolo aspirina oki moment brufen ibuprofene nurofen voltaren antinfiammatorio antidolorifico mal di testa febbre raffreddore tosse aulin',
         'Farmaci con ricetta' => 'ricetta antibiotico augmentin cortisone insulina pressione',
         'Igiene e cura' => 'cerotti garze disinfettante termometro mascherine pannolini latte in polvere',
-        'Integratori e cosmesi' => 'integratori vitamine creme solari dermocosmesi creme viso',
+        'Integratori e cosmesi' => 'integratori vitamine creme solari dermocosmesi creme viso, magnesio, fermenti lattici, vitamina b12, vitamina d, collirio, cicatrizzante',
         'Servizi' => 'farmacia di turno misurazione pressione test glicemia tampone vaccino antinfluenzale elettrocardiogramma holter cup prenotazioni prelievo galenici preparazioni ricetta elettronica',
         'Bambini e sanitari' => 'omogeneizzati tiralatte ciuccio test gravidanza calze elastiche aerosol misuratore pressione',
         'Farmacia (FR/EN)' => 'pharmacie pharmacie de garde doliprane pharmacy chemist painkillers',
@@ -36,7 +36,7 @@ return [
     'herbalist' => ['tipo' => 'negozio', 'macro' => 'Salute', 'reparti' => [
         'Erboristeria' => 'erboristeria, erbe, tisane, tisana per dormire, infusi, fiori di bach, oli essenziali, prodotti naturali, rimedi naturali, integratori naturali, propoli, pappa reale, cosmetici naturali, herboristerie, plantes medicinales, infusions, herbal shop, herbal tea, essential oils, natural remedies',
     ]],
-    'dentist' => ['tipo' => 'salute', 'macro' => 'Salute', 'reparti' => ['Dentista' => 'denti pulizia carie apparecchio impianto mal di denti']],
+    'dentist' => ['tipo' => 'salute', 'macro' => 'Salute', 'reparti' => ['Dentista' => 'denti pulizia carie apparecchio impianto mal di denti, apparecchio invisibile, allineatori, impianti dentali, faccette, sbiancamento, dentiera, prezzi dentista']],
     'doctors' => ['tipo' => 'salute', 'macro' => 'Salute', 'reparti' => ['Medico' => 'visita ricetta certificato']],
     'veterinary' => ['tipo' => 'salute', 'macro' => 'Animali', 'reparti' => ['Veterinario' => 'vaccino cane gatto visita veterinaria']],
 
@@ -91,7 +91,7 @@ return [
     'ice_cream' => ['tipo' => 'cibo', 'macro' => 'Mangiare fuori', 'reparti' => [
         'Gelati' => 'gelato gelati granita coppa cono semifreddo torta gelato, gelato artigianale, gelato senza lattosio, gelato vegano, gelato senza zucchero, brioche col gelato, tartufo, affogato, frappè, frullato, crepes, gelato da asporto, vaschetta gelato, glace, glacier, sorbet, ice cream, gelato shop, sorbet',
     ]],
-    'pizza' => ['tipo' => 'cibo', 'macro' => 'Mangiare fuori', 'reparti' => ['Pizzeria' => 'pizza pizze calzone asporto domicilio forno a legna']],
+    'pizza' => ['tipo' => 'cibo', 'macro' => 'Mangiare fuori', 'reparti' => ['Pizzeria' => 'pizza pizze calzone asporto domicilio forno a legna, giro pizza, pizza al metro, pizza senza glutine, pizza per celiaci']],
     'restaurant' => ['tipo' => 'cibo', 'macro' => 'Mangiare fuori', 'reparti' => ['Cucina' => 'pranzo cena pizza primi secondi asporto, pesce, carne alla brace, grigliata, menu del giorno, prenotare un tavolo, tavolo per due, cena romantica, vegetariano, celiaco, ristorante sul mare, terrazza']],
     'fast_food' => ['tipo' => 'cibo', 'macro' => 'Mangiare fuori', 'reparti' => ['Asporto' => 'panini pizza patatine kebab asporto, hamburger, piadina, arancini, crocchè, friggitoria, pollo fritto, hot dog, poke, sushi da asporto, burger, frites, chips, fries, wrap']],
     'cafe' => ['tipo' => 'cibo', 'macro' => 'Mangiare fuori', 'reparti' => ['Bar' => 'caffe cappuccino cornetto colazione aperitivo, spremuta, cornetto caldo, tavola calda, tramezzini, toast, sala slot, wifi, brunch, petit dejeuner, croissant, breakfast']],
@@ -250,4 +250,21 @@ return [
     'hostel' => ['tipo' => 'servizio', 'macro' => 'Dormire', 'reparti' => ['Ostello' => 'ostello, posto letto, dormitorio, economico, auberge de jeunesse, hostel, dormitory']],
     'camp_site' => ['tipo' => 'servizio', 'macro' => 'Dormire', 'reparti' => ['Campeggio' => 'campeggio, tenda, piazzola, bungalow, villaggio turistico, camper, roulotte, camping, emplacement, campsite, tent pitch']],
     'caravan_site' => ['tipo' => 'servizio', 'macro' => 'Dormire', 'reparti' => ['Area camper' => 'area camper, sosta camper, camper service, scarico camper, aire de camping-car, motorhome, caravan park']],
+    // ── Senise, dati Google (15/12/2026): riscaldamento d'inverno, patronati, ospedale ─────────
+    'firewood' => ['tipo' => 'negozio', 'macro' => 'Casa e riscaldamento', 'reparti' => [
+        'Legna e pellet' => 'legna da ardere, legna al quintale, legna secca, legna di quercia, legna di faggio, ceppi, tronchetti, pellet, bancale pellet, sacchi pellet, pellet in offerta, pellet consegna a domicilio, pagamento alla consegna, carbonella, bricchetti, bois de chauffage, granules, firewood, wood pellets',
+    ]],
+    'fireplace' => ['tipo' => 'negozio', 'macro' => 'Casa e riscaldamento', 'reparti' => [
+        'Stufe e camini' => 'stufa a pellet, stufa a legna, termostufa, termocamino, camino, inserto camino, canna fumaria, pulizia stufa, manutenzione stufa a pellet, pellet, poele a granules, cheminee, pellet stove, fireplace',
+    ]],
+    'agrarian' => ['tipo' => 'negozio', 'macro' => 'Casa e riscaldamento', 'reparti' => [
+        'Agraria' => 'consorzio agrario, mangimi, sementi, concimi, piantine, attrezzi agricoli, motosega, decespugliatore, pellet, legna, abbigliamento da lavoro, produits agricoles, farm supplies',
+    ]],
+    'gas' => ['tipo' => 'negozio', 'macro' => 'Casa e riscaldamento', 'reparti' => ['Gas in bombola' => 'bombola gpl, bombole gas, gas in bombola, consegna bombole, gas per cucina, bouteille de gaz, gas cylinder']],
+    'sawmill' => ['tipo' => 'servizio', 'macro' => 'Casa e riscaldamento', 'reparti' => ['Segheria' => 'segheria, legname, travi, tavole, legna da ardere, scierie, sawmill']],
+    'chimney_sweeper' => ['tipo' => 'servizio', 'macro' => 'Casa e riscaldamento', 'reparti' => ['Canne fumarie' => 'spazzacamino, pulizia canna fumaria, pulizia camino, pulizia stufa, ramoneur, chimney sweep']],
+    'union' => ['tipo' => 'servizio', 'macro' => 'Servizi utili', 'reparti' => [
+        'Patronato e CAF' => 'patronato, caf, isee, 730, spid, pensione, domanda pensione, naspi, disoccupazione, assegno unico, invalidità, accompagnamento, inps, red, successione, colf e badanti, sindacato, syndicat, trade union',
+    ]],
+    'hospital' => ['tipo' => 'salute', 'macro' => 'Salute', 'reparti' => ['Ospedale' => 'ospedale, pronto soccorso, guardia medica, cup, prenotazione visite, analisi, radiologia, hopital, urgences, hospital, emergency']],
 ];

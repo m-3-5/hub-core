@@ -44,6 +44,8 @@ Schedule::command('ricerca:abbina')->hourly()->withoutOverlapping();
 Schedule::command('annunci:avvisa-scadenza')->dailyAt('09:15')->withoutOverlapping();
 // A Max: un solo riassunto delle ricerche del giorno (al posto di un'email per ricerca). Niente ricerche = niente email.
 Schedule::command('ricerca:riassunto')->dailyAt('20:00')->withoutOverlapping();
+// Fase 7: lunedì alle 9:30 alle aziende trovate in settimana (parte solo con HUB_SETTIMANA_AZIENDE=true)
+Schedule::command('ricerca:settimana')->weeklyOn(1, '09:30')->when(fn () => (bool) config('hub.ricerca.settimana_aziende'))->withoutOverlapping();
 // Fase 4, sistema misto: le regioni nuove o cambiate (database/data/osm) diventano un file per comune, poco dopo ogni deploy.
 Schedule::command('ricerca:importa')->everyTenMinutes()->withoutOverlapping();
 

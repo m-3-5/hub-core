@@ -67,4 +67,28 @@ class CruscottoRicercheTest extends TestCase
             ->assertJsonPath('non_trovate.0.testo', 'idraulico')->assertJsonPath('non_trovate.0.volte', 2)
             ->assertJsonCount(2, 'non_trovate');
     }
+
+    public function test_email_settimanale_solo_a_chi_e_stato_trovato_e_solo_se_accesa(): void
+    {
+        [$trovata] = RegistrationController::createAccount('azienda', 'Ferramenta Rossi', 'Ferramenta Rossi', 'rossi@example.com', null, null, 'test');
+        RegistrationController::createAccount('azienda', 'Mai cercata', 'Mai cercata', 'mai@example.com', null, null, 'test');
+        RichiestaRicerca::create(['testo' => 'viti', 'comune' => 'Senise', 'trovati' => 1, 'stato' => 'trovata', 'aziende' => [$trovata->id]]);
+        RichiestaRicerca::create(['testo' => 'chiodi', 'comune' => 'Senise', 'trovati' => 1, 'stato' => 'trovata', 'aziende' => [$trovata->id]]);
+
+        // Spenta: nessuna email
+        config(['hub.ricerca.settimana_aziende' => false]);
+        $this->artisan('ricerca:settimana')->assertSuccessful();
+        Notification::assertNothingSent();
+
+        config(['hub.ricerca.settimana_aziende' => true]);
+        $this->artisan('ricerca:settimana --prova')->assertSuccessful();
+        Notification::assertNothingSent();
+
+        $this->artisan('ricerca:settimana')->assertSuccessful();
+        $rossi = \App\Models\User::where('email', 'rossi@example.com')->first();
+        Notification::assertSentTo($rossi, \App\Notifications\SettimanaAziendaNotification::class, function ($n, $c, $to) {
+            return str_contains($n->toMail($to)->subject, '2 volte');
+        });
+        Notification::assertNotSentTo(\App\Models\User::where('email', 'mai@example.com')->first(), \App\Notifications\SettimanaAziendaNotification::class);
+    }
 }

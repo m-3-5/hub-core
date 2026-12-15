@@ -130,6 +130,10 @@ class GoogleLoginController extends Controller
         }
 
         if ($user) {
+            // Fase 8: email confermata da Google = può passare anche a piramide35.com senza rientrare
+            if (! $user->email_verified_at) {
+                $user->forceFill(['email_verified_at' => now()])->save();
+            }
             Auth::login($user, remember: true);
             $request->session()->regenerate();
 
@@ -187,6 +191,9 @@ class GoogleLoginController extends Controller
         }
 
         $request->session()->forget('google_signup');
+        if (! $user->email_verified_at) {
+            $user->forceFill(['email_verified_at' => now()])->save();
+        }
         Auth::login($user, remember: true);
         $request->session()->regenerate();
 

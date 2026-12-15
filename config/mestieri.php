@@ -117,8 +117,8 @@ return [
     'salute' => ['🩺', 'Medico, dentista e salute', [
         'dentista' => ['Dentista', 'dentista, mal di denti, carie, otturazione, dentista urgente, dente rotto, dente che fa male, ascesso, gengive gonfie, devitalizzazione, estrazione dente, dente del giudizio, corona, faccette, sbiancamento denti, dentista bambini, dentiste, mal aux dents, carie, dentist, toothache, tooth extraction, root canal'],
         'igiene' => ['Igiene dentale', 'pulizia denti, igiene orale, igienista dentale, pulizia dei denti, tartaro, ablazione tartaro, alito cattivo, gengive che sanguinano, détartrage, hygiéniste, teeth cleaning, scale and polish'],
-        'ortodonzia' => ['Ortodonzia', 'apparecchio denti, allineatori, ortodontista, apparecchio fisso, apparecchio trasparente, invisalign, denti storti, apparecchio bambini, orthodontiste, appareil dentaire, orthodontist, braces, clear aligners'],
-        'impianti' => ['Implantologia e protesi', 'impianto dentale, protesi, dentiera, implantologia, impianti dentali, protesi dentale, dentiera, ponte, carico immediato, implant dentaire, prothèse dentaire, dentier, dental implant, dentures'],
+        'ortodonzia' => ['Ortodonzia', 'apparecchio denti, allineatori, ortodontista, apparecchio fisso, apparecchio trasparente, invisalign, apparecchio invisibile, allineatori trasparenti, denti storti, apparecchio bambini, orthodontiste, appareil dentaire, orthodontist, braces, clear aligners'],
+        'impianti' => ['Implantologia e protesi', 'impianto dentale, protesi, dentiera, implantologia, impianti dentali, protesi dentale, dentiera, ponte, carico immediato, impianti dentali prezzi, faccette dentali, implant dentaire, prothèse dentaire, dentier, dental implant, dentures'],
         'medico' => ['Visite mediche', 'medico, visita, certificato medico, medico di base, medico di famiglia, guardia medica, pediatra, ginecologo, cardiologo, dermatologo, oculista, ortopedico, otorino, urologo, neurologo, endocrinologo, nutrizionista, dietologo, visita specialistica, visita privata, certificato sportivo, certificato medico sportivo, medico del lavoro, médecin, médecin généraliste, pédiatre, gynécologue, dermatologue, doctor, gp, paediatrician, specialist'],
         'fisioterapia' => ['Fisioterapia', 'fisioterapista, riabilitazione, mal di schiena, fisioterapista, fisioterapia, osteopata, chiropratico, massoterapista, mal di schiena, cervicale, sciatica, ernia del disco, distorsione caviglia, tendinite, spalla bloccata, riabilitazione ginocchio, tecar, laser terapia, onde d\'urto, kinésithérapeute, ostéopathe, mal de dos, physiotherapist, osteopath, back pain, sports injury'],
         'analisi' => ['Analisi e prelievi', 'analisi del sangue, prelievo, laboratorio, laboratorio analisi, esami del sangue, analisi urine, prelievo a domicilio, tampone, test intolleranze, ecografia, radiografia, risonanza magnetica, tac, mammografia, elettrocardiogramma, laboratoire d\'analyses, prise de sang, échographie, radiographie, blood test, scan, x-ray, ultrasound'],
@@ -149,7 +149,7 @@ return [
     ]],
     'ristorazione' => ['🍕', 'Ristorante, pizzeria e bar', [
         'ristorante' => ['Ristorante', 'mangiare, pranzo, cena, ristorante, ristorante, dove mangiare, menù fisso, pranzo di lavoro, menù degustazione, restaurant'],
-        'pizzeria' => ['Pizzeria', 'pizza, pizzeria, pizza, pizzeria, pizza a domicilio, pizza da asporto, pizza al taglio, pizza senza glutine'],
+        'pizzeria' => ['Pizzeria', 'pizza, pizzeria, pizza, pizzeria, pizza a domicilio, pizza da asporto, pizza al taglio, pizza senza glutine, pizza per celiaci, forno a legna, giro pizza, pizza al metro'],
         'asporto' => ['Asporto e domicilio', 'pizza a domicilio, cibo da asporto, consegna cibo, cibo da asporto, consegna a domicilio, rosticceria, panini, kebab, sushi, à emporter, livraison, takeaway, delivery'],
         'bar' => ['Bar e colazioni', 'caffè, colazione, bar, aperitivo, bar, colazione, caffè, aperitivo, cornetti, cocktail, café, coffee'],
         'eventi' => ['Pranzi e cene per eventi', 'battesimo, comunione, compleanno, matrimonio, festa, sala ricevimenti, comunione, battesimo, festa compleanno, cena di gruppo'],
@@ -215,7 +215,7 @@ return [
         'associazione' => ['Associazioni e volontariato', 'associazione, volontariato, volontari'],
         'sport' => ['Sport e palestre', 'palestra, calcio, sport, corsi sportivi'],
         'scuola' => ['Scuole e corsi', 'scuola, corsi, doposcuola, ripetizioni'],
-        'patronato' => ['Patronati e CAF', 'caf, patronato, 730, isee, pensione'],
+        'patronato' => ['Patronati e CAF', 'caf, patronato, 730, isee, pensione, spid, naspi, disoccupazione, assegno unico, invalidità, domanda inps'],
         'parrocchia' => ['Parrocchia', 'chiesa, parrocchia, messa'],
     ]],
 ];

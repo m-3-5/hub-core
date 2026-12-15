@@ -56,7 +56,8 @@ class ContentReportController extends Controller
                 'reporter_email' => $data['email'] ?? null,
             ]);
 
-            foreach (BuyerChat::maxRecipients() as $email) {
+            // Fase 7: di serie va nel riassunto della sera (ricerca:riassunto), non in un'email a parte
+            foreach (config('hub.ricerca.controlli_subito') ? BuyerChat::maxRecipients() : [] as $email) {
                 try {
                     Notification::route('mail', $email)->notify(new ContentReportNotification($report));
                 } catch (Throwable $e) {

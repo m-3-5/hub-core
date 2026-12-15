@@ -62,6 +62,10 @@ class RicercaWeb
         'funeral_directors' => 'onoranze funebri', 'energy_supplier' => 'luce gas', 'tailor' => 'sartoria sarta', 'shoemaker' => 'calzolaio', 'locksmith' => 'fabbro chiavi serrature',
         'metal_construction' => 'fabbro carpenteria metallica', 'gardener' => 'giardiniere giardinaggio', 'cleaning' => 'pulizie impresa di pulizie', 'moving_company' => 'traslochi',
         'taxi' => 'taxi ncc', 'roofer' => 'tetti coperture', 'it' => 'informatica computer', 'farm' => 'azienda agricola',
+        // Senise, dati Google (15/12/2026): riscaldamento, patronati, ospedale
+        'firewood' => 'legna pellet legna da ardere', 'fireplace' => 'stufe camini pellet', 'agrarian' => 'agraria consorzio agrario mangimi pellet',
+        'gas' => 'bombole gas gpl', 'sawmill' => 'segheria legname legna', 'chimney_sweeper' => 'spazzacamino canna fumaria',
+        'union' => 'patronato sindacato caf', 'hospital' => 'ospedale pronto soccorso',
     ];
 
     /**
@@ -77,6 +81,7 @@ class RicercaWeb
             return $vuoto;
         }
 
+        $aperto = Orari::vuoleAperto($testo);   // «aperto ora», «di turno», «orari»: prima chi è aperto adesso
         $nellApp = self::nomiInApp($comune);
         $fuori = fn (array $x) => ! in_array(Str::slug($x['nome']), $nellApp, true);
         $tipi = self::categorie($radici);
@@ -87,23 +92,24 @@ class RicercaWeb
                 return $vuoto + ['zona_ampia' => ['comune' => $comune, 'km' => (float) config('hub.ricerca.raggio_km', 2), 'max' => (float) config('hub.ricerca.raggio_max_km', 10)]];
             }
 
-            return self::nelRaggio($testo, $radici, $comune, $lat, $lon, $km, $fuori, $tipi);
+            return self::nelRaggio($testo, $radici, $comune, $lat, $lon, $km, $fuori, $tipi, $aperto);
         }
 
         // Paese normale: la prima ricerca lo riempie tutto dalla mappa, dopo la risposta (gratis, una volta ogni 15 giorni)
         self::popolaDopo($comune);
 
         // 1° gradino (seconda parte): i profili nascosti già trovati nel paese con ricerche simili. Gratis.
-        $noti = self::daiProfili($radici, $comune, $testo, $tipi);
+        $da = $lat !== null && $lon !== null ? [$lat, $lon] : null;   // «vicino a me»: se il telefono dà la posizione, il più vicino prima
+        $noti = self::daiProfili($radici, $comune, $testo, $tipi, $aperto, $da);
         if ($noti) {
             return ['trovate' => $noti, 'google' => null];
         }
 
         // 2° gradino: la mappa libera, prima il paese poi i dintorni
-        $paese = array_values(array_filter(self::dallaMappa($radici, self::puntiDelPaese($comune), $tipi), $fuori));
+        $paese = self::dallaMappa($radici, array_filter(self::puntiDelPaese($comune), $fuori), $tipi, $aperto, $da);
         $nomiPaese = array_map(fn ($x) => Str::slug($x['nome']), self::puntiDelPaese($comune));
-        $dintorni = array_values(array_filter(self::dallaMappa($radici, self::puntiDeiDintorni($comune, false), $tipi),
-            fn ($x) => $fuori($x) && ! in_array(Str::slug($x['nome']), $nomiPaese, true)));
+        $dintorni = self::dallaMappa($radici, array_filter(self::puntiDeiDintorni($comune, false),
+            fn ($x) => $fuori($x) && ! in_array(Str::slug($x['nome']), $nomiPaese, true)), $tipi, $aperto, $da);
         if ($paese || $dintorni) {
             return ['trovate' => array_merge(self::salva($paese, $comune, $testo, 'paese'), self::salva($dintorni, $comune, $testo, 'dintorni')), 'google' => null];
         }
@@ -140,6 +146,11 @@ class RicercaWeb
                 // la parola deve somigliare davvero: stesso inizio e al massimo 3 lettere in più («pres» → presa, prese; non pressione, prestito)
                 if (strlen($r) >= 3 && collect($parole)->contains(fn ($p) => str_starts_with($p, $r) && strlen($p) - strlen($r) <= 3)) {
                     $n++;
+                    // mezzo punto in più a chi ha proprio quella parola (Senise 15/12/2026): «caf» è il CAF, non il caffè;
+                    // «cambio automatico» è del meccanico, non dell'elettricista che ha «cambiare» e «cancello automatico»
+                    if (collect($parole)->contains(fn ($p) => $p === $r || (strlen($r) >= 4 && strlen($p) === strlen($r) + 1 && str_starts_with($p, $r) && in_array(substr($p, -1), ['a', 'e', 'i', 'o', 'u'], true)))) {
+                        $n += 0.5;
+                    }
                 }
             }
             if ($n) {
@@ -225,7 +236,7 @@ class RicercaWeb
      * Grande città: le attività entro $km dalla persona (o dal centro, se non ha dato la posizione), dalla più vicina.
      * Si salvano solo quelle che corrispondono alla ricerca: niente città intera nel database.
      */
-    private static function nelRaggio(string $testo, array $radici, string $comune, ?float $lat, ?float $lon, float $km, \Closure $fuori, array $tipiCercati = []): array
+    private static function nelRaggio(string $testo, array $radici, string $comune, ?float $lat, ?float $lon, float $km, \Closure $fuori, array $tipiCercati = [], bool $aperto = false): array
     {
         $km = max(0.5, min((float) config('hub.ricerca.raggio_max_km', 10), $km));
         $metri = (int) round($km * 1000);
@@ -257,7 +268,8 @@ class RicercaWeb
             usort($punti, fn ($a, $b) => $a['metri'] <=> $b['metri']);
         }
 
-        $vicine = array_values(array_filter(self::dallaMappa($radici, $punti, $tipiCercati), $fuori));
+        // già in ordine di distanza: si cerca tra tutte, così chi è aperto passa davanti senza perdere i più vicini
+        $vicine = self::dallaMappa($radici, array_filter($punti, $fuori), $tipiCercati, $aperto);
         if ($vicine) {
             return ['trovate' => self::salva($vicine, $comune, $testo, 'vicino'), 'google' => null, 'raggio' => $raggio];
         }
@@ -280,9 +292,12 @@ class RicercaWeb
     }
 
     /** @return array<int, array> i profili nascosti del paese (non smentiti) che corrispondono alla ricerca; si ricordano anche questa ricerca */
-    private static function daiProfili(array $radici, string $comune, string $testo, array $tipi = []): array
+    private static function daiProfili(array $radici, string $comune, string $testo, array $tipi = [], bool $aperto = false, ?array $da = null): array
     {
         $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
+        // i profili non hanno gli orari: si prendono dalla mappa del paese (file del comune), cercando lo stesso nome
+        $orari = collect(MappaLocale::punti($comune) ?? [])->filter(fn ($p) => filled($p['orari'] ?? null))
+            ->mapWithKeys(fn ($p) => [Str::slug($p['nome']) => $p['orari']])->all();
 
         return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->where('stato', '!=', 'non_esiste')->whereNull('tenant_id')
             ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
@@ -293,9 +308,19 @@ class RicercaWeb
                 $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.config('ricerca_sinonimi.'.$a->categoria_chiave, '').' '.$a->paroleProdotti()));
 
                 return str_contains($t, $principale) || count(array_filter($radici, fn ($r) => str_contains($t, $r))) >= 2;
-            })->take(5)
-            ->map(fn (AttivitaTrovata $a) => AttivitaTrovata::registra(['nome' => $a->nome], $a->comune, 'ricerca', $testo)->perRisposta($a->fonte(), 'paese', $radici))
+            })->take($aperto || $da !== null ? 40 : 5)
+            ->map(fn (AttivitaTrovata $a) => ['a' => $a] + Orari::stato(Orari::daOsm($orari[Str::slug($a->nome)] ?? null))
+                + ($da !== null && $a->lat !== null && $a->lon !== null ? ['metri' => MappaLocale::metri($da[0], $da[1], (float) $a->lat, (float) $a->lon)] : []))
+            ->pipe(fn ($c) => collect($aperto || $da !== null ? Orari::ordina($c->all(), $aperto) : $c->all()))->take(5)
+            ->map(fn (array $x) => AttivitaTrovata::registra(['nome' => $x['a']->nome], $x['a']->comune, 'ricerca', $testo)->perRisposta($x['a']->fonte(), 'paese', $radici)
+                + ['aperto' => $x['aperto'], 'orario' => $x['orario']] + self::distanza($x['metri'] ?? null))
             ->values()->all();
+    }
+
+    /** @return array{distanza?: string} «350 m», «2,4 km» */
+    private static function distanza(mixed $m): array
+    {
+        return is_int($m) && $m !== PHP_INT_MAX ? ['distanza' => $m < 1000 ? (max(50, (int) round($m / 50) * 50)).' m' : number_format($m / 1000, 1, ',', '').' km'] : [];
     }
 
     /** Le parole della mappa per una categoria scritta in italiano («Ottico» → «ottico ottica occhiali…»). */
@@ -313,22 +338,33 @@ class RicercaWeb
             ->limit(500)->pluck('name')->map(fn ($n) => Str::slug((string) $n))->all();
     }
 
-    /** @return array<int, array> fino a 5 attività della mappa che corrispondono alla ricerca */
-    private static function dallaMappa(array $radici, array $punti, array $tipi = []): array
+    /**
+     * Fino a 5 attività della mappa che corrispondono alla ricerca.
+     * Con $aperto («aperto ora», «di turno») o la posizione di chi cerca ($da) si guardano tutte e si mettono in ordine:
+     * prima chi è aperto adesso, poi chi non ha orari, poi chi è chiuso; a parità, la più vicina.
+     *
+     * @return array<int, array>
+     */
+    private static function dallaMappa(array $radici, array $punti, array $tipi = [], bool $aperto = false, ?array $da = null): array
     {
         $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
+        $ordina = $aperto || $da !== null || collect($punti)->contains(fn ($p) => isset($p['metri']));
         $trovate = [];
         foreach ($punti as $p) {
             $testo = Str::lower(Str::ascii($p['nome'].' '.$p['parole']));
             if (in_array($p['categoria_chiave'] ?? null, $tipi, true) || str_contains($testo, $principale) || count(array_filter($radici, fn ($r) => str_contains($testo, $r))) >= 2) {
-                $trovate[] = $p + ['fonte' => $p['osm']];
+                $p += ['fonte' => $p['osm']] + Orari::stato(Orari::daOsm($p['orari'] ?? null));
+                if ($da !== null && isset($p['lat'], $p['lon'])) {   // i metri da chi cerca, non dal centro del paese
+                    $p['metri'] = MappaLocale::metri($da[0], $da[1], (float) $p['lat'], (float) $p['lon']);
+                }
+                $trovate[] = $p;
             }
-            if (count($trovate) >= 5) {
+            if (! $ordina && count($trovate) >= 5) {
                 break;
             }
         }
 
-        return $trovate;
+        return array_slice($ordina ? Orari::ordina($trovate, $aperto) : $trovate, 0, 5);
     }
 
     /**
@@ -437,6 +473,7 @@ class RicercaWeb
             'categoria_chiave' => $chiaveCat,
             'lat' => $el['lat'] ?? $el['center']['lat'] ?? null,
             'lon' => $el['lon'] ?? $el['center']['lon'] ?? null,
+            'orari' => isset($t['opening_hours']) ? Str::limit((string) $t['opening_hours'], 255, '') : null,   // per «Aperto ora»
         ];
     }
 
@@ -538,13 +575,11 @@ class RicercaWeb
             if ($a->stato === 'non_esiste') {
                 return null;
             }
-            $r = $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web', $zona, RicercaLocale::radici($testo));
-            $m = $x['metri'] ?? null;   // grandi città: quanto è lontana da chi cerca
-            if (is_int($m) && $m !== PHP_INT_MAX) {
-                $r['distanza'] = $m < 1000 ? (max(50, (int) round($m / 50) * 50)).' m' : number_format($m / 1000, 1, ',', '').' km';
-            }
+            // «Aperto ora · chiude alle 20:00», «Chiuso ora · apre alle 16:00» o «Orari non indicati» (Gemini non dà gli orari)
+            $stato = array_key_exists('aperto', $x) ? ['aperto' => $x['aperto'], 'orario' => $x['orario']] : Orari::stato(Orari::daOsm($x['orari'] ?? null));
 
-            return $r;
+            // quanto è lontana da chi cerca (grandi città, dintorni, o il telefono ha dato la posizione)
+            return $a->perRisposta(str_starts_with($x['fonte'], 'osm:') ? 'mappa' : 'web', $zona, RicercaLocale::radici($testo)) + $stato + self::distanza($x['metri'] ?? null);
         })->filter()->values()->all();
     }
 }

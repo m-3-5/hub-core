@@ -27,6 +27,7 @@ class PrivateAdsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['hub.ricerca.controlli_subito' => true]);   // qui si prova l'email subito (di serie va nel riassunto)
         config(['mail.leads_monitor_email' => 'max@example.com']);
         Notification::fake();
         Storage::fake('public');
