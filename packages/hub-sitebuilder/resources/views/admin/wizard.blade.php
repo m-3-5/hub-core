@@ -194,8 +194,10 @@
                     $langEur = \App\Support\PayPerUse::euro($langCents);
                 @endphp
                 <p>{!! __('<b>🌍 Il tuo sito in altre lingue</b> · :primo per lingua, una volta sola. Lo traduce l\'IA e si aggiorna da solo quando cambi i testi.', ['primo' => e($langEur)]) !!}</p>
+                @php $siteLang = $Tr::LANGS[$Tr::base($site)]; @endphp
+                <p style="margin:6px 0 0;font-size:.9rem">{{ __('Il tuo sito è scritto in: :primo', ['primo' => $siteLang[1].' '.$siteLang[0]]) }} · <a href="{{ route('admin.traduzioni.index', $tenant) }}">{{ __('Traduci promo, servizi e articoli') }}</a></p>
                 <div class="lang-grid">
-                    @foreach ($Tr::LANGS as $code => [$native, $flag, $itName])
+                    @foreach (array_intersect_key($Tr::LANGS, array_flip($Tr::others($site))) as $code => [$native, $flag, $itName])
                         @if (in_array($code, $activeLangs, true))
                             <a class="lang on" href="{{ route('site.public.lang', [$tenant, $code]) }}" target="_blank" rel="noopener"><span>{{ $flag }}</span><b>{{ app()->getLocale() === 'it' ? ucfirst($itName) : $native }}</b><small>{{ __('✓ Online · Vedi') }}</small></a>
                         @else
@@ -203,7 +205,7 @@
                         @endif
                     @endforeach
                 </div>
-                @if (count($activeLangs) < count($Tr::LANGS))
+                @if (count($activeLangs) < count($Tr::others($site)))
                     <button type="submit" class="btn main" style="width:100%;margin-top:12px" form="f-langs" id="b-langs" disabled data-cents="{{ $langCents }}">{{ __('Scegli una o più lingue') }}</button>
                     <p style="margin:8px 0 0;font-size:.85rem">{{ __('Si scala dal tuo credito (la prima volta 15 € in regalo).') }}</p>
                 @endif
@@ -282,6 +284,16 @@
             <p class="sub">{{ __('Poche parole, come le diresti a un amico. Al resto pensa l\'IA.') }}</p>
             <textarea class="field" id="in-describe" maxlength="600" style="min-height:140px" placeholder="{{ __('Es. Parrucchiera per donna a Rossano: tagli, colore, sposa. Prezzi onesti, su appuntamento.') }}"></textarea>
             <input class="field city" id="in-city" type="text" maxlength="80" placeholder="{{ __('Città (facoltativo)') }}" autocomplete="address-level2">
+            @unless ($published)
+                {{-- Lingua del sito (Max 16/12/2026): di base quella in cui usi inm35.it; le altre lingue si aggiungono dopo --}}
+                @php $baseLang = \M35\HubSitebuilder\Services\SiteTranslations::forNewSite(old('lingua', $site?->answers['lingua'] ?? null)); @endphp
+                <label class="sub" for="in-lingua" style="display:block;margin:10px 0 4px">{{ __('In che lingua è il tuo sito?') }}</label>
+                <select class="field" id="in-lingua" name="lingua" style="min-height:48px">
+                    @foreach (\M35\HubSitebuilder\Services\SiteTranslations::LANGS as $code => [$native, $flag])
+                        <option value="{{ $code }}" @selected($code === $baseLang)>{{ $flag }} {{ $native }}</option>
+                    @endforeach
+                </select>
+            @endunless
             <div class="err" id="err-describe"></div>
             <button type="button" class="btn main ai-btn" id="b-ai">{{ __('✨ Scrivi il sito con l\'IA') }}</button>
             <div style="text-align:center"><button type="button" class="linkish" data-goto="tagline">{{ __('Preferisco scrivere io') }}</button></div>
@@ -623,7 +635,7 @@
             const res = await fetch(SUGGEST, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
-                body: JSON.stringify({ description, city: $('in-city').value.trim() }),
+                body: JSON.stringify({ description, city: $('in-city').value.trim(), lingua: $('in-lingua')?.value }),
             });
             const data = await res.json().catch(() => ({}));
             if (!data.ok) { err('describe', data.message || TXT.aiDown); return; }

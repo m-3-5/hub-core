@@ -297,6 +297,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Carta: paghi quello che pubblichi, addebito dopo un mese
         Route::get('/tenants/{tenant}/carta', [\App\Http\Controllers\Admin\CreditController::class, 'show'])->name('credit.show');
+        // «Traduci» promo, servizi/prodotti e articoli (Max 16/12/2026)
+        Route::get('/tenants/{tenant}/traduzioni', [\App\Http\Controllers\Admin\TraduzioniController::class, 'index'])->name('traduzioni.index');
+        Route::post('/tenants/{tenant}/traduzioni/traduci', [\App\Http\Controllers\Admin\TraduzioniController::class, 'traduci'])->middleware('throttle:20,1')->name('traduzioni.traduci');
+        Route::post('/tenants/{tenant}/traduzioni/chiedi', [\App\Http\Controllers\Admin\TraduzioniController::class, 'chiedi'])->middleware('throttle:20,10')->name('traduzioni.chiedi');
+        Route::post('/tenants/{tenant}/traduzioni/evadi', [\App\Http\Controllers\Admin\TraduzioniController::class, 'evadi'])->name('traduzioni.evadi');
         Route::post('/tenants/{tenant}/carta/aggiungi', [\App\Http\Controllers\Admin\CreditController::class, 'checkout'])->name('credit.checkout')->middleware('throttle:10,1');
         Route::get('/tenants/{tenant}/carta/fatto', [\App\Http\Controllers\Admin\CreditController::class, 'return'])->name('credit.return');
         Route::post('/tenants/{tenant}/carta/pubblica', [\App\Http\Controllers\Admin\CreditController::class, 'publishPending'])->name('credit.publish');

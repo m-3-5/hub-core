@@ -25,6 +25,8 @@
 
         $uiMore = [];
         $uiMore[] = [__('Profilo'), 'user', route('admin.profile.edit', $uiTenant), request()->routeIs('admin.profile.*')];
+        // «Traduci» promo, servizi, prodotti e articoli (Max 16/12/2026)
+        $uiMore[] = [__('Traduci'), 'globe', route('admin.traduzioni.index', $uiTenant), request()->routeIs('admin.traduzioni.*')];
         if (\App\Services\FacebookPages::enabled()) $uiMore[] = ['Facebook', 'globe', route('admin.facebook.show', $uiTenant), request()->routeIs('admin.facebook.*')];
         // Niente più «Abbonamento» (Max 28/11/2026): c'è solo «Pagamenti» (credito e Premium). I vecchi abbonati vanno alla loro pagina.
         if (\App\Support\PayPerUse::enabled() && ! $uiTenant->hasActiveSubscription()) $uiMore[] = [__('Pagamenti'), 'card', route('admin.credit.show', $uiTenant), request()->routeIs('admin.credit.*')];

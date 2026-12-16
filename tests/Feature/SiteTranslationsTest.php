@@ -156,4 +156,44 @@ class SiteTranslationsTest extends TestCase
             ->assertSee('I nostri annunci')->assertSee('Bilocale al lago')->assertSee('href="#annunci"', false)
             ->assertDontSee('Garage in bozza');
     }
+
+    /** Max 16/12/2026: chi crea il sito dalla Francia lo ha in francese; l'italiano si aggiunge col tasto (1 € come le altre lingue). */
+    public function test_sito_nato_in_francese_con_l_italiano_aggiunto(): void
+    {
+        [$tenant, $user, $site] = $this->siteOnline();
+        $answers = $site->answers;
+        $answers['lingua'] = 'fr';
+        $answers['tagline'] = 'Tout pour la maison, près de chez vous';
+        $site->forceFill(['answers' => $answers])->save();
+
+        $this->assertSame('fr', SiteTranslations::base($site->fresh()));
+        $this->assertNotContains('fr', SiteTranslations::others($site->fresh()));
+        $this->assertContains('it', SiteTranslations::others($site->fresh()));
+
+        // senza /xx il sito si apre in francese, con le scritte fisse in francese
+        $this->get(route('site.public.show', $tenant))->assertOk()->assertSee('<html lang="fr">', false)->assertSee('Tout pour la maison')->assertSee('Contact');
+        $this->get('/site/'.$tenant->slug.'/it')->assertNotFound();
+
+        $this->fakeGemini(['tagline' => 'Tutto per la casa, vicino a te', 'cta_label' => 'Chiamaci', 'about' => 'Siamo una ferramenta.',
+            'services' => [['name' => 'Utensili', 'line' => 'Per ogni lavoro'], ['name' => 'Vernici', 'line' => '']], 'strengths' => [], 'faq' => [['q' => 'Consegnate?', 'a' => 'Sì.']], 'closing' => '', 'hours' => '']);
+        $this->actingAs($user)->from(route('admin.sitebuilder.show', $tenant))
+            ->post(route('admin.sitebuilder.languages', $tenant), ['langs' => ['it']])->assertSessionHas('success');
+        $this->assertSame(['it'], SiteTranslations::active($site->fresh()));
+        Http::assertSent(fn ($r) => str_contains((string) $r->body(), 'lingua di partenza: francese'));
+
+        $this->get('/site/'.$tenant->slug.'/it')->assertOk()->assertSee('<html lang="it">', false)->assertSee('Tutto per la casa, vicino a te');
+        // non si può «aggiungere» la lingua in cui il sito è già scritto
+        $this->post(route('admin.sitebuilder.languages', $tenant), ['langs' => ['fr']])->assertSessionHasErrors('langs.0');
+    }
+
+    public function test_un_sito_nuovo_nasce_nella_lingua_del_titolare(): void
+    {
+        app()->setLocale('fr');
+        $this->assertSame('fr', SiteTranslations::forNewSite());
+        $this->assertSame('es', SiteTranslations::forNewSite('es'));
+        app()->setLocale('it');
+        $this->assertSame('it', SiteTranslations::forNewSite('xx'));
+        // i vecchi siti senza lingua restano in italiano
+        $this->assertSame('it', SiteTranslations::base(['tagline' => 'Ciao']));
+    }
 }

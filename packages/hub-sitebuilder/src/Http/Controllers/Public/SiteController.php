@@ -45,14 +45,16 @@ class SiteController extends Controller
 
         abort_unless($site && ($site->isLive() || ($preview && ($site->isPublished() || $site->isPreview()))), 404);
 
-        // Altre lingue: solo quelle pagate e già tradotte.
-        $lang = $lang ?: 'it';
-        abort_unless($lang === 'it' || in_array($lang, SiteTranslations::active($site), true), 404);
+        // Altre lingue: solo quelle pagate e già tradotte. Senza /xx: la lingua del sito.
+        $base = SiteTranslations::base($site);
+        $lang = $lang ?: $base;
+        abort_unless($lang === $base || in_array($lang, SiteTranslations::active($site), true), 404);
 
         return view('hub-sitebuilder::public.show', [
             'tenant' => $tenant,
             'site' => $site,
             'lang' => $lang,
+            'base' => $base,
             'langs' => SiteTranslations::active($site),
             'localAnswers' => SiteTranslations::localized($site->answers ?? [], $lang),
         ]);

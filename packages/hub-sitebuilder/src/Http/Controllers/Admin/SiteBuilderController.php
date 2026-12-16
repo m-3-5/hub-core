@@ -59,6 +59,13 @@ class SiteBuilderController extends Controller
         }
 
         $answers = SiteContent::answers($validated);
+        // La lingua del sito: si sceglie finché non è online (poi si aggiungono altre lingue); di base quella del titolare.
+        if (! $tenant->generatedSite?->published_at) {
+            $answers['lingua'] = SiteTranslations::forNewSite($request->input('lingua') ?: ($tenant->generatedSite?->answers['lingua'] ?? null));
+        }
+        if (($answers['cta_label'] ?? '') === 'Contattaci' && SiteTranslations::base($answers) !== 'it') {
+            $answers['cta_label'] = SiteTranslations::ui(SiteTranslations::base($answers), 'Contatti');
+        }
         $newFiles = [];
         $images = [];
         $oldMedia = $tenant->generatedSite?->answers['media'] ?? [];
@@ -180,7 +187,8 @@ class SiteBuilderController extends Controller
         }
 
         $data = $validator->validated();
-        $copy = $writer->write($tenant, strip_tags($data['description']), isset($data['city']) ? strip_tags($data['city']) : null);
+        $lang = $tenant->generatedSite?->published_at ? SiteTranslations::base($tenant->generatedSite) : SiteTranslations::forNewSite($request->input('lingua'));
+        $copy = $writer->write($tenant, strip_tags($data['description']), isset($data['city']) ? strip_tags($data['city']) : null, $lang);
 
         if (! $copy) {
             return response()->json(['ok' => false, 'message' => __('L\'IA non risponde in questo momento: scrivi tu i testi, oppure riprova tra un minuto.')]);
@@ -198,7 +206,7 @@ class SiteBuilderController extends Controller
 
         $validated = $request->validate([
             'langs' => ['required', 'array', 'min:1'],
-            'langs.*' => ['string', 'in:'.implode(',', array_keys(SiteTranslations::LANGS))],
+            'langs.*' => ['string', 'in:'.implode(',', SiteTranslations::others($site))],
         ], ['langs.required' => 'Scegli almeno una lingua.']);
 
         $new = array_values(array_diff(array_unique($validated['langs']), SiteTranslations::active($site)));

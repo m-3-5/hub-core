@@ -17,6 +17,9 @@ return [
     // con la firma X-Hub-Signature = sha256=HMAC(timestamp.corpo, ANNUNCI_CONDIVISI_SEGRETO). La chiave la scrive Max nei due .env.
     // Ricerca nel comune («c'è questo a Senise?»): domande alle aziende che l'hanno chiesto quando non si trova niente,
     // e una copia di ogni ricerca a Max. Le domande alle aziende si accendono con HUB_DOMANDE_AZIENDE=true (Max).
+    // Traduzioni chieste gratis dai clienti («chiedi a Max»): di notte le fa l'IA (traduzioni:richieste). false = le fa solo Max a mano.
+    'traduzioni_notte' => (bool) env('HUB_TRADUZIONI_NOTTE', true),
+
     'ricerca' => [
         'domande_aziende' => (bool) env('HUB_DOMANDE_AZIENDE', false),
         'domande_al_giorno' => (int) env('HUB_DOMANDE_AL_GIORNO', 5),

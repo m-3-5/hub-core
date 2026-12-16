@@ -66,7 +66,7 @@ class HubSitebuilderServiceProvider extends ServiceProvider
             ->name('site.public.privacy');
         Route::middleware('web')
             ->get('/site/{tenant}/{lang}', [SiteController::class, 'show'])
-            ->where('lang', 'en|de|fr|es')
+            ->where('lang', implode('|', array_keys(\M35\HubSitebuilder\Services\SiteTranslations::LANGS)))
             ->name('site.public.lang');
 
         // Modifica con il link segreto arrivato per email (nessun account).

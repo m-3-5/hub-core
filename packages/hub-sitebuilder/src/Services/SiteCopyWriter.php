@@ -19,7 +19,7 @@ class SiteCopyWriter
     /**
      * @return array{tagline: string, services: array<int, string>, about: string, cta_label: string, extras: array<string, mixed>}|null  null se l'IA non risponde
      */
-    public function write(Tenant $tenant, string $description, ?string $city = null): ?array
+    public function write(Tenant $tenant, string $description, ?string $city = null, string $lang = 'it'): ?array
     {
         if (! $this->gemini->isConfigured()) {
             return null;
@@ -31,9 +31,12 @@ class SiteCopyWriter
             : '';
         $where = $city ? "Città/zona: {$city}." : '';
         $styles = implode(', ', array_keys(BrandFonts::PRESETS));
+        // Lingua del sito (Max 16/12/2026): dalla Francia il sito nasce in francese
+        $lingua = SiteTranslations::LANGS[$lang][2] ?? 'italiano';
+        $paese = $lang === 'it' ? ', in Italia' : '';
 
         $prompt = <<<PROMPT
-Scrivi i testi del sito vetrina di: {$kind}, in Italia. {$person}
+Scrivi i testi del sito vetrina di: {$kind}{$paese}. I testi vanno scritti in {$lingua}. {$person}
 Nome: "{$tenant->name}". {$where}
 Cosa fa, con le parole del titolare: "{$description}"
 
@@ -46,7 +49,7 @@ Rispondi SOLO con un JSON con queste chiavi:
 - "closing": frase finale che invita a contattare, max 90 caratteri.
 - "cta_label": testo del pulsante principale, max 25 caratteri (es. "Chiamaci", "Prenota ora", "Richiedi un preventivo").
 - "style": lo stile grafico più adatto tra: {$styles}.
-Regole: italiano semplice; niente link, email, numeri di telefono, indirizzi; non inventare anni di attività, premi, numeri, recensioni o certificazioni.
+Regole: {$lingua} semplice, come lo scrive un madrelingua; niente link, email, numeri di telefono, indirizzi; non inventare anni di attività, premi, numeri, recensioni o certificazioni.
 PROMPT;
 
         // Gemini a volte risponde a metà o senza JSON valido: si riprova da soli una volta, prima di arrendersi.
@@ -79,7 +82,7 @@ PROMPT;
             'tagline' => $tagline,
             'services' => array_column($details, 'name'),
             'about' => self::clean($data['about'] ?? '', 1000),
-            'cta_label' => self::clean($data['cta_label'] ?? '', 60) ?: 'Contattaci',
+            'cta_label' => self::clean($data['cta_label'] ?? '', 60) ?: SiteTranslations::ui($lang, 'Contatti'),
             // Testi in più per una pagina ricca: puliti allo stesso modo anche al salvataggio.
             'extras' => SiteContent::extras([
                 'service_details' => $details,

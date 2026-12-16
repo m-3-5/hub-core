@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ $lang ?? 'it' }}">
+<html lang="{{ $lang ?? ($base ?? 'it') }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     @php
-        $lang = $lang ?? 'it';
+        $base = $base ?? \M35\HubSitebuilder\Services\SiteTranslations::base($site ?? null);
+        $lang = $lang ?? $base;
         $langs = $langs ?? [];
         $t = fn (string $it) => \M35\HubSitebuilder\Services\SiteTranslations::ui($lang, $it);
         $answers = $localAnswers ?? ($site->answers ?? []);
@@ -89,7 +90,15 @@
         // Annunci pubblicati (case, auto, oggetti, lavoro…): anche loro entrano da soli.
         $ads = \App\Models\ClassifiedAd::query()->where('tenant_id', $tenant->id)->published()->latest('published_at')->take(6)->get();
         // Novità, eventi e articoli pubblicati su Facebook con #novita, #evento, #blog.
-        $news = collect($answers['news'] ?? [])->take(6)->map(function ($n) use ($disk) {
+        // Articoli, servizi e prodotti tradotti col tasto «Traduci» (App\Support\TraduzioniContenuti), nelle altre lingue del sito
+        $tradotto = fn (string $tipo, string $id) => $lang !== $base ? \App\Support\TraduzioniContenuti::per($tenant->id, $tipo, $id, $lang) : null;
+        // solo in memoria: niente si salva
+        $promos->each(fn ($p) => ($tr = $tradotto('promo', (string) $p->id)) ? $p->forceFill(array_intersect_key($tr, array_flip(['title', 'description', 'cta_label']))) : null);
+        $shop->each(fn ($x) => ($tr = $tradotto('servizio', (string) $x->id)) ? $x->forceFill(array_intersect_key($tr, array_flip(['title', 'description']))) : null);
+        $news = collect($answers['news'] ?? [])->take(6)->map(function ($n) use ($disk, $tradotto) {
+            if (! empty($n['id']) && ($tr = $tradotto('articolo', (string) $n['id']))) {
+                $n = array_merge($n, array_intersect_key($tr, ['title' => 1, 'text' => 1]));
+            }
             $n['image_url'] = ! empty($n['image']) && $disk->exists($n['image']) ? $disk->url($n['image']) : null;
             $n['when'] = ! empty($n['event_at']) ? \Illuminate\Support\Carbon::parse($n['event_at'])->timezone(config('app.timezone')) : null;
 
@@ -104,8 +113,8 @@
         $mapsUrl = $tenant->address ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($tenant->address) : null;
         $initial = mb_strtoupper(mb_substr(trim($tenant->name), 0, 1));
         $lead = $about ? \Illuminate\Support\Str::limit(\Illuminate\Support\Str::before($about.' ', '. ').'.', 140) : null;
-        $siteUrl = $lang === 'it' ? route('site.public.show', $tenant) : route('site.public.lang', [$tenant, $lang]);
-        $langUrl = fn (string $l) => $l === 'it' ? route('site.public.show', $tenant) : route('site.public.lang', [$tenant, $l]);
+        $siteUrl = $lang === $base ? route('site.public.show', $tenant) : route('site.public.lang', [$tenant, $lang]);
+        $langUrl = fn (string $l) => $l === $base ? route('site.public.show', $tenant) : route('site.public.lang', [$tenant, $l]);
         // Descrizione per Google: frase intera, tagliata su una parola (mai «sbrighi pa...»).
         $description = trim($tagline.($about ? ' — '.$about : ''));
         if (mb_strlen($description) > 158) {
@@ -117,7 +126,7 @@
     @endphp
     @php
         // Opzioni a 1 €: SEO (titolo, descrizione, parole, testi delle foto) e «Fatti trovare dall'IA».
-        $seo = $lang === 'it' ? \M35\HubSitebuilder\Services\SiteAddons::data($site, 'seo') : [];
+        $seo = $lang === $base ? \M35\HubSitebuilder\Services\SiteAddons::data($site, 'seo') : [];
         $aiOn = \M35\HubSitebuilder\Services\SiteAddons::active($site, 'ai');
         $alts = $seo['alts'] ?? [];
         $alt = fn (int $i) => $alts[$i] ?? ($tenant->name.($i ? ' — '.$t('foto').' '.($i + 1) : ''));
@@ -129,14 +138,14 @@
     @if ($aiOn)<link rel="alternate" type="text/plain" title="llms.txt" href="{{ route('site.public.llms', $tenant) }}">@endif
     <link rel="canonical" href="{{ $siteUrl }}">
     @if (count($langs))
-        <link rel="alternate" hreflang="it" href="{{ $langUrl('it') }}">
+        <link rel="alternate" hreflang="{{ $base }}" href="{{ $langUrl($base) }}">
         @foreach ($langs as $l)<link rel="alternate" hreflang="{{ $l }}" href="{{ $langUrl($l) }}">@endforeach
-        <link rel="alternate" hreflang="x-default" href="{{ $langUrl('it') }}">
+        <link rel="alternate" hreflang="x-default" href="{{ $langUrl($base) }}">
     @endif
     <meta property="og:title" content="{{ $tenant->name }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="{{ $lang === 'it' ? 'it_IT' : (\M35\HubSitebuilder\Services\SiteTranslations::LANGS[$lang][3] ?? 'it_IT') }}">
+    <meta property="og:locale" content="{{ \M35\HubSitebuilder\Services\SiteTranslations::LANGS[$lang][3] ?? 'it_IT' }}">
     <meta property="og:url" content="{{ $siteUrl }}">
     <meta property="og:image" content="{{ $shareImage }}">
     <meta property="og:image:alt" content="{{ $tenant->name }}">
@@ -453,7 +462,7 @@
             @if ($hasContacts)<a href="#contatti">{{ $t('Contatti') }}</a>@endif
         </nav>
         @if (count($langs))
-            <div class="langs" aria-label="{{ $t('Lingua') }}">@foreach (['it', ...$langs] as $l)<a href="{{ $langUrl($l) }}" hreflang="{{ $l }}" lang="{{ $l }}" @if ($l === $lang) aria-current="true" @endif>{{ strtoupper($l) }}</a>@endforeach</div>
+            <div class="langs" aria-label="{{ $t('Lingua') }}">@foreach ([$base, ...$langs] as $l)<a href="{{ $langUrl($l) }}" hreflang="{{ $l }}" lang="{{ $l }}" @if ($l === $lang) aria-current="true" @endif>{{ strtoupper($l) }}</a>@endforeach</div>
         @endif
         @if ($hasContacts)<a class="btn" href="{{ $ctaUrl }}">{{ \Illuminate\Support\Str::limit($ctaLabel, 22) }}</a>@endif
     </div>

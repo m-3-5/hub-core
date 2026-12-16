@@ -16,6 +16,11 @@ class PromoPublicController extends Controller
     {
         abort_unless($promo->tenant_id === $tenant->id, 404);
         abort_unless($promo->status === 'published', 404);
+        // Promo tradotta col tasto «Traduci» nella lingua del visitatore (solo in memoria)
+        if (app()->getLocale() !== \App\Support\TraduzioniContenuti::linguaDi($tenant)
+            && ($tr = \App\Support\TraduzioniContenuti::per($tenant->id, 'promo', (string) $promo->id, app()->getLocale()))) {
+            $promo->forceFill(array_intersect_key($tr, array_flip(['title', 'description', 'cta_label'])));
+        }
 
         return view($promo->templateView(), [
             'tenant' => $tenant,

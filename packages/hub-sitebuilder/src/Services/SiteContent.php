@@ -532,7 +532,7 @@ class SiteContent
 
         // Le lingue pagate restano sempre (si ritraducono a parte se i testi cambiano).
         // Così come le novità e i lavori arrivati da Facebook (#novita, #evento, #blog, #lavori) e i loghi dei marchi («Completa il tuo sito»).
-        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at', 'blocked_at', 'brand_logos'] as $key) {
+        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at', 'blocked_at', 'brand_logos', 'lingua'] as $key) {
             if (isset($site->answers[$key])) {
                 $answers[$key] = $site->answers[$key];
             }

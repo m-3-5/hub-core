@@ -112,6 +112,8 @@ return [
             'invite_cents' => (int) env('HUB_PPU_INVITE_CENTS', 500),
             // Magazzino digitale (Max 12/12/2026): accensione (300 prodotti), ogni +500 prodotti e la vetrina, 1 € l'uno una volta sola.
             'magazzino_cents' => (int) env('HUB_PPU_MAGAZZINO_CENTS', 100),
+            // «Traduci» con l'IA una promo, un servizio/prodotto o un articolo: 0,20 € + IVA per lingua (Max 16/12/2026)
+            'traduzione_cents' => (int) env('HUB_PPU_TRADUZIONE_CENTS', 20),
             // [da quante pubblicazioni pagate nel mese => centesimi]
             'steps' => [1 => 100, 6 => 80, 21 => 50],
             // Credito prepagato: 15 € in regalo la prima volta (li finanzia Hub Core), ricariche da 5 € in su,

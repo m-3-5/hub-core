@@ -11,6 +11,7 @@ use Throwable;
 /**
  * Il sito in altre lingue: 1 € per lingua, una volta sola. L'IA traduce i testi del cliente,
  * le scritte fisse della pagina sono qui sotto. Quando il sito cambia, le lingue attive si ritraducono da sole (gratis).
+ * Lingua del sito (Max 16/12/2026): chi crea il sito dalla Francia lo ha in francese (answers['lingua']); l'italiano si aggiunge come le altre.
  *
  * Tutto vive in answers['i18n']: ['active' => ['en'], 'wanted' => ['de'], 'texts' => ['en' => [...]], 'hash' => ['en' => '...']].
  */
@@ -18,6 +19,7 @@ class SiteTranslations
 {
     /** codice => [nome nella lingua, bandiera, nome in italiano, locale] */
     public const LANGS = [
+        'it' => ['Italiano', '🇮🇹', 'italiano', 'it_IT'],
         'en' => ['English', '🇬🇧', 'inglese', 'en_GB'],
         'de' => ['Deutsch', '🇩🇪', 'tedesco', 'de_DE'],
         'fr' => ['Français', '🇫🇷', 'francese', 'fr_FR'],
@@ -26,18 +28,46 @@ class SiteTranslations
 
     public function __construct(private readonly GeminiTextClient $gemini) {}
 
-    /** @return array<int, string> lingue già online per questo sito */
+    /** La lingua in cui il titolare scrive il sito (quella dell'indirizzo senza /xx). Vecchi siti: italiano. */
+    public static function base(GeneratedSite|array|null $site): string
+    {
+        $answers = $site instanceof GeneratedSite ? ($site->answers ?? []) : (array) $site;
+        $l = (string) ($answers['lingua'] ?? 'it');
+
+        return isset(self::LANGS[$l]) ? $l : 'it';
+    }
+
+    /** La lingua con cui nasce un sito nuovo: quella scelta, altrimenti quella in cui il titolare usa inm35.it (Francia → francese). */
+    public static function forNewSite(?string $chosen = null): string
+    {
+        foreach ([$chosen, app()->getLocale()] as $l) {
+            if ($l && isset(self::LANGS[$l])) {
+                return $l;
+            }
+        }
+
+        return 'it';
+    }
+
+    /** @return array<int, string> le lingue che si possono aggiungere (tutte tranne quella del sito) */
+    public static function others(GeneratedSite|array|null $site): array
+    {
+        return array_values(array_diff(array_keys(self::LANGS), [self::base($site)]));
+    }
+
+    /** @return array<int, string> lingue già online per questo sito (oltre a quella del sito) */
     public static function active(?GeneratedSite $site): array
     {
         $i18n = $site?->answers['i18n'] ?? [];
+        $base = self::base($site);
 
-        return array_values(array_filter((array) ($i18n['active'] ?? []), fn ($l) => isset(self::LANGS[$l], $i18n['texts'][$l])));
+        return array_values(array_filter((array) ($i18n['active'] ?? []), fn ($l) => $l !== $base && isset(self::LANGS[$l], $i18n['texts'][$l])));
     }
 
     /** @return array<int, string> lingue scelte che aspettano la carta */
     public static function wanted(?GeneratedSite $site): array
     {
-        return array_values(array_filter((array) ($site?->answers['i18n']['wanted'] ?? []), fn ($l) => isset(self::LANGS[$l])));
+        return array_values(array_filter((array) ($site?->answers['i18n']['wanted'] ?? []), fn ($l) => isset(self::LANGS[$l]) && $l !== self::base($site)));
     }
 
     public static function names(array $langs): string
@@ -67,12 +97,12 @@ class SiteTranslations
         return md5(json_encode(self::source($answers), JSON_UNESCAPED_UNICODE));
     }
 
-    /** Le risposte del sito con i testi nella lingua chiesta (l'italiano resta com'è). */
+    /** Le risposte del sito con i testi nella lingua chiesta (la lingua del sito resta com'è). */
     public static function localized(array $answers, string $lang): array
     {
         $t = $answers['i18n']['texts'][$lang] ?? null;
 
-        if ($lang === 'it' || ! is_array($t)) {
+        if ($lang === self::base($answers) || ! is_array($t)) {
             return $answers;
         }
 
@@ -118,8 +148,9 @@ class SiteTranslations
         $source = self::source($answers);
         $json = json_encode($source, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         $target = self::LANGS[$lang][2];
+        $from = self::LANGS[self::base($answers)][2];
         $prompt = <<<PROMPT
-Traduci in {$target} i testi di questo sito di una piccola attività italiana. Rispondi SOLO con un JSON con le stesse chiavi e lo stesso numero di elementi negli elenchi.
+Traduci in {$target} (lingua di partenza: {$from}) i testi di questo sito di una piccola attività. Rispondi SOLO con un JSON con le stesse chiavi e lo stesso numero di elementi negli elenchi.
 Regole: traduzione naturale e semplice, come la scriverebbe un madrelingua; non aggiungere né togliere informazioni; lascia invariati nomi propri, nomi dell'attività, marchi (es. Invisalign), numeri, orari e città; testi vuoti restano vuoti; niente emoji nuove.
 
 {$json}
@@ -173,7 +204,7 @@ PROMPT;
         $failed = [];
 
         foreach (array_values(array_unique($langs)) as $lang) {
-            if (! isset(self::LANGS[$lang]) || in_array($lang, self::active($site), true)) {
+            if (! isset(self::LANGS[$lang]) || $lang === self::base($site) || in_array($lang, self::active($site), true)) {
                 continue;
             }
 

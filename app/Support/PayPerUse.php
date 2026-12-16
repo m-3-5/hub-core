@@ -101,6 +101,11 @@ class PayPerUse
     /** Prezzo della prossima pubblicazione di questo tipo, in centesimi (0 = inclusa). */
     public static function priceCents(Tenant $tenant, string $kind): int
     {
+        // «Traduci» una promo, un servizio/prodotto o un articolo (Max 16/12/2026): 0,20 € + IVA per lingua, fuori dai pacchetti
+        if (str_starts_with($kind, 'trad_')) {
+            return TraduzioniContenuti::prezzoCents();
+        }
+
         // Pacchetto attivo (Base, Premium, Business): incluso, o 0,50 € oltre il tetto.
         if (($packagePrice = Packages::priceFor($tenant, $kind)) !== null) {
             return $packagePrice;
@@ -478,6 +483,9 @@ class PayPerUse
         }
         if (str_starts_with($kind, 'addon_')) {
             return 'opzione del sito';
+        }
+        if (str_starts_with($kind, 'trad_')) {
+            return 'traduzione';
         }
         if (str_starts_with($kind, 'mag_')) {
             return 'magazzino digitale';
