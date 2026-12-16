@@ -127,6 +127,8 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        // Chi esce non rientra subito da solo passando da piramide35.com (vedi ProvaPontePiramide)
+        \Illuminate\Support\Facades\Cookie::queue(\Illuminate\Support\Facades\Cookie::make(\App\Http\Middleware\ProvaPontePiramide::COOKIE, '1', 24 * 60, '/', null, null, true, false, 'lax'));
 
         return redirect()->route('welcome');
     }

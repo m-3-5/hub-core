@@ -112,6 +112,8 @@ class RicercaLocale
                     'sito' => $t->website,
                     // Dove porta il nome della scheda: il sito suo, il sito IA online o la vetrina del magazzino
                     'link' => self::link($t),
+                    // La scheda su inm35.it, aperta sul servizio cercato se c'è (Max 16/12/2026: «Sito» di M 3.5 riapriva l'app di piramide)
+                    'scheda' => self::scheda($t, $radici),
                     'cosa' => $cosa,
                     'prezzo_centesimi' => self::$ultimoPrezzo,
                     'prezzo' => self::$ultimoPrezzo ? '€ '.number_format(self::$ultimoPrezzo / 100, 2, ',', '.') : null,
@@ -252,6 +254,28 @@ class RicercaLocale
         }
 
         return $t->settore ?: ($m[1] ?? $t->name);
+    }
+
+    /** La promo/servizio pubblicato dell'attività che somiglia di più a quello cercato; senza, l'elenco delle sue promo; senza promo, niente. */
+    public static function scheda(Tenant $t, array $radici): ?string
+    {
+        $promo = $t->promos()->published()->latest('id')->limit(100)->get(['id', 'tenant_id', 'slug', 'title', 'description']);
+        if ($promo->isEmpty()) {
+            return null;
+        }
+        $forti = RicercaWeb::radiciDeiTipi(RicercaWeb::categorie($radici));
+        $corte = array_map(fn ($r) => mb_substr($r, 0, 6), array_filter($radici, fn ($r) => mb_strlen($r) >= 6));
+        $migliore = $promo->map(function ($p) use ($radici, $forti, $corte) {
+            $testo = Str::lower(Str::ascii($p->title.' '.$p->description));
+            $punti = 3 * count(array_filter($radici, fn ($r) => str_contains($testo, $r)))
+                + 2 * count(array_filter($forti, fn ($r) => str_contains($testo, $r)))
+                + count(array_filter($corte, fn ($r) => str_contains($testo, $r)))
+                + (str_contains(Str::lower(Str::ascii($p->title)), (string) ($radici[0] ?? '~')) ? 2 : 0);
+
+            return [$p, $punti];
+        })->sortByDesc(fn ($x) => $x[1])->first();
+
+        return $migliore[1] > 0 ? $migliore[0]->setRelation('tenant', $t)->publicUrl() : route('promo.archive', $t);
     }
 
     /** La pagina pubblica dell'attività: il suo sito, poi il sito fatto con l'IA se è online, poi la vetrina del magazzino. */

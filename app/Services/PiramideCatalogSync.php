@@ -24,12 +24,19 @@ class PiramideCatalogSync
     public function sync(Tenant $tenant, ?string $feedUrl = null, bool $dryRun = false, ?array $solo = null): array
     {
         $feedUrl ??= (string) config('hub.piramide_feed');
+        $tuttiServizi = $solo === null && config('hub.piramide_tutti_servizi', true);
         $solo ??= (array) config('hub.piramide_selezione', []);
         $esito = ['creati' => 0, 'aggiornati' => 0, 'ritirati' => 0, 'saltati' => 0, 'errori' => []];
 
         $risposta = Http::timeout(30)->acceptJson()->get($feedUrl);
         if (! $risposta->successful() || ! is_array($voci = $risposta->json('voci'))) {
             throw new RuntimeException('Non riesco a leggere l\'elenco di piramide35.com ('.$risposta->status().').');
+        }
+
+        // Max 16/12/2026: sulla scheda di M 3.5 tutti i servizi del sito, non solo quelli scelti (chi cerca «elettricista» trova il servizio giusto)
+        if ($tuttiServizi) {
+            $servizi = array_filter(array_map(fn ($v) => (string) ($v['id'] ?? ''), $voci), fn ($id) => str_starts_with($id, 'servizio-'));
+            $solo = array_values(array_unique(array_merge($solo, $servizi)));
         }
 
         $host = parse_url($feedUrl, PHP_URL_HOST);
@@ -50,7 +57,7 @@ class PiramideCatalogSync
         }
 
         $tolte = PromoSource::query()->where('tenant_id', $tenant->id)->where('source', self::SOURCE)
-            ->whereIn('external_id', $solo)->whereNotIn('external_id', $presenti)->whereNotNull('promo_id')->with('promo')->get();
+            ->where(fn ($q) => $q->whereIn('external_id', $solo)->when($tuttiServizi, fn ($q) => $q->orWhere('external_id', 'like', 'servizio-%')))->whereNotIn('external_id', $presenti)->whereNotNull('promo_id')->with('promo')->get();
         foreach ($tolte as $riga) {
             if ($riga->promo?->status === 'published') {
                 $dryRun || $riga->promo->update(['status' => 'draft', 'published_at' => null]);
