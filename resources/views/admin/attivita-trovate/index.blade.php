@@ -9,7 +9,7 @@
 <div class="card" style="max-width:860px;margin:0 auto">
     <h1 style="margin:0 0 6px">🧭 Attività trovate</h1>
     <p style="color:#666;margin:0 0 14px">Le attività che la ricerca nel paese ha trovato sulla mappa libera e sul web. Sono <strong>offline</strong>: non pubbliche e non iscritte,
-        ma escono nelle ricerche dei cittadini. Il magazzino generico (macro e reparti) viene dal loro tipo. Email e telefono servono per l'invito futuro: da qui non parte nessuna email.</p>
+        ma escono nelle ricerche dei cittadini. Il magazzino generico (macro e reparti) viene dal loro tipo. Email e telefono servono per l'invito futuro: da qui non parte nessuna email. «📣 Contatta» prepara il messaggio con i numeri veri del paese e i tasti WhatsApp, Facebook e Instagram: lo mandi tu, uno a uno.</p>
     @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
 
     <form method="GET" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
@@ -56,6 +56,17 @@
                         </form>
                     @endforeach
                     @if ($a->cose_cercate)<div style="color:#777;font-size:.85rem">🔎 {{ implode(' · ', array_slice((array) $a->cose_cercate, 0, 5)) }}</div>@endif
+                    {{-- Fase 2: messaggio e tasti pronti; li manda Max a mano, da qui non parte niente --}}
+                    <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;min-height:32px">📣 Contatta (messaggio pronto)</summary>
+                        <textarea readonly rows="7" style="width:100%;margin-top:6px;font-size:.85rem" id="msg-{{ $a->id }}">{{ \App\Support\QuantoTiCercano::messaggio($a) }}</textarea>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+                            @foreach (\App\Support\QuantoTiCercano::tasti($a) as [$etichetta, $url])
+                                <a class="btn" href="{{ $url }}" target="_blank" rel="noopener" style="min-height:36px;padding:4px 12px">{{ $etichetta }}</a>
+                            @endforeach
+                            <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px" onclick="navigator.clipboard.writeText(document.getElementById('msg-{{ $a->id }}').value);this.textContent='✅ Copiato'">📋 Copia il messaggio</button>
+                            <a class="btn btn-secondary" href="{{ \App\Support\QuantoTiCercano::link($a) }}" target="_blank" rel="noopener" style="min-height:36px;padding:4px 12px">👀 La sua pagina</a>
+                        </div>
+                    </details>
                     <form method="POST" action="{{ route('admin.attivita-trovate.stato', $a) }}" style="display:flex;gap:6px;margin-top:6px">@csrf
                         <button name="stato" value="esiste" class="btn" type="submit" style="min-height:36px;padding:4px 12px">✅ Esiste</button>
                         <button name="stato" value="non_esiste" class="btn btn-secondary" type="submit" style="min-height:36px;padding:4px 12px">❌ Non esiste</button>

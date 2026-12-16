@@ -43,6 +43,9 @@ class SitemapController extends Controller
         foreach (array_keys(\App\Http\Controllers\GuideController::guides()) as $slug) {
             $urls[] = ['loc' => route('guides.show', $slug), 'lastmod' => null, 'priority' => '0.5'];
         }
+        foreach (array_keys((array) config('domanda_paesi')) as $paese) {   // fase 2: «Quanto ti cercano?» dei paesi studiati
+            $urls[] = ['loc' => route('quanto-ti-cercano.paese', $paese), 'lastmod' => null, 'priority' => '0.5'];
+        }
         $urls[] = ['loc' => route('terms.economic'), 'lastmod' => null, 'priority' => '0.4'];
         $urls[] = ['loc' => route('terms.buyer'), 'lastmod' => null, 'priority' => '0.4'];
 

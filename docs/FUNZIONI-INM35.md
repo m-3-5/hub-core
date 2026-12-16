@@ -151,6 +151,12 @@ Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/
 - Il premio (`invite_cents`, 500) arriva **una volta sola** a chi ha invitato quando l'amico ha **pagato il sito** (voce `site` a pagamento) **e** ha fatto **una ricarica vera** (`hasRealTopUp`: non il benvenuto, non i buoni dei giochi, non i «regali»). Controllo dopo il pagamento del sito e dopo ogni ricarica (`Invito::forsePremia`).
 - Niente premio se è lo stesso titolare: stesso account, stessa email o stesso telefono. Il premio è un «regalo»: non conta come ricarica per i pacchetti. Ricevuta per email come le altre.
 
+## Quanto ti cercano? e messaggi alle aziende (fase 2, Max 16/12/2026)
+- `/quanto-ti-cercano/{paese}`: quanto si cerca su Google nel paese, per tipo di attività. Numeri veri in `config/domanda_paesi.php` (oggi solo Senise, da `piramide-app/docs/ricerche/senise.md`). Nella sitemap e in llms.txt.
+- `/quanto-ti-cercano/a/{id}`: la pagina di un'attività non iscritta (`AttivitaTrovata`), **solo col link firmato**, `noindex`. Mostra i numeri del paese, le volte che l'app l'ha trovata e le offerte (1 €, 50 € + IVA, da 300 € + IVA).
+- In «Attività trovate» ogni attività ha «📣 Contatta»: messaggio pronto con i numeri veri e il link, tasti WhatsApp (solo cellulari), Chiama (fissi), Facebook e Instagram (ricerca o pagina nota), «Copia il messaggio». **Li manda Max a mano**: da qui non parte niente (`App\Support\QuantoTiCercano`).
+- Un paese nuovo: si aggiunge in `config/domanda_paesi.php` dopo la sua ricerca (stessi gruppi e chiavi).
+
 ## Facebook
 
 - **App Meta:** «Hub Core», pubblicata. Webhook sul campo `feed` all'indirizzo `/api/facebook/webhook` (`routes/api.php`), Graph API v27.0.

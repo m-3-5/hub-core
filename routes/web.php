@@ -82,6 +82,9 @@ Route::view('/privacy', 'guides.privacy')->name('privacy');
 Route::view('/guida/facebook', 'guides.facebook')->name('guides.facebook');
 // «Cosa puoi fare con inm35.it» (solo le cose già attive) e la guida passo passo dell'app. Promemoria per chi lavora sul codice: docs/FUNZIONI-INM35.md
 Route::view('/cosa-puoi-fare', 'guides.features')->name('guides.features');
+// Fase 2 (Max 16/12/2026): «Quanto ti cercano?» del paese e dell'attività non iscritta (link firmato mandato da Max)
+Route::get('/quanto-ti-cercano/a/{attivita}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'show'])->middleware(['signed', 'throttle:60,1'])->whereNumber('attivita')->name('quanto-ti-cercano.show');
+Route::get('/quanto-ti-cercano/{paese}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'paese'])->where('paese', '[a-z0-9-]+')->name('quanto-ti-cercano.paese');
 Route::view('/guida/app', 'guides.app')->name('guides.app');
 // Ritorno dal collegamento Facebook (l'attività viaggia cifrata nello «state»).
 Route::get('/facebook/ritorno', [\App\Http\Controllers\FacebookController::class, 'callback'])->middleware(['auth', 'throttle:20,1'])->name('facebook.callback');

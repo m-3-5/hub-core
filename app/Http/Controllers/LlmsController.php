@@ -51,6 +51,7 @@ class LlmsController extends Controller
             '- Presentazione e registrazione: '.url('/'),
             '- Prezzi: '.route('pricing.show'),
             '- Cosa si può fare: '.route('guides.features'),
+            '- Quanto si cerca a Senise, per tipo di attività: '.route('quanto-ti-cercano.paese', 'senise'),
             '- Guida passo passo all\'app: '.route('guides.app'),
             '- Pubblicare da Facebook con gli hashtag: '.route('guides.facebook'),
             '- Promozioni attive di tutte le attività: '.route('promo.hub-archive'),

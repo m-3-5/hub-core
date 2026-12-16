@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>@yield('title') — Hub Core</title>
     <meta name="description" content="@yield('description')">
+    @hasSection('robots')<meta name="robots" content="@yield('robots')">@endif
     <link rel="canonical" href="{{ \App\Support\Lingua::canonica(url()->current()) }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="@yield('title') — Hub Core">
