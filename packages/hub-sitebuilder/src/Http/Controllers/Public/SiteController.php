@@ -20,7 +20,7 @@ class SiteController extends Controller
     }
 
     /** Privacy e cookie del sito, con i dati dell'attività (titolare) e di chi lo ospita. */
-    public function privacy(Tenant $tenant): View
+    public function privacy(\Illuminate\Http\Request $request, Tenant $tenant): View
     {
         $site = $tenant->generatedSite;
         $user = auth()->user();
@@ -28,9 +28,20 @@ class SiteController extends Controller
 
         abort_unless($site && ($site->isLive() || ($preview && ($site->isPublished() || $site->isPreview()))), 404);
 
+        // Nella lingua della pagina da cui si arriva (?lingua=xx), se il sito ce l'ha; altrimenti nella lingua del sito.
+        $base = SiteTranslations::base($site);
+        $lang = (string) $request->query('lingua', $base);
+        if ($lang !== $base && ! in_array($lang, SiteTranslations::active($site), true)) {
+            $lang = $base;
+        }
+        $testi = require dirname(__DIR__, 4).'/resources/lang/privacy.php';
+
         return view('hub-sitebuilder::public.privacy', [
             'tenant' => $tenant,
             'vat' => $site->answers['info']['vat'] ?? null,
+            'lang' => $lang,
+            'p' => $testi[$lang] ?? $testi['it'],
+            'back' => $lang === $base ? route('site.public.show', $tenant) : route('site.public.lang', [$tenant, $lang]),
         ]);
     }
 

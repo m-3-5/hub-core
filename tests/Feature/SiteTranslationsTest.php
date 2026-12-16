@@ -186,6 +186,27 @@ class SiteTranslationsTest extends TestCase
         $this->post(route('admin.sitebuilder.languages', $tenant), ['langs' => ['fr']])->assertSessionHasErrors('langs.0');
     }
 
+    public function test_la_privacy_del_sito_e_nella_lingua_della_pagina(): void
+    {
+        $testi = require base_path('packages/hub-sitebuilder/resources/lang/privacy.php');
+        foreach (array_keys(SiteTranslations::LANGS) as $l) {
+            $this->assertSame(array_keys($testi['it']), array_keys($testi[$l] ?? []), "privacy: manca o è incompleta la lingua $l");
+        }
+
+        [$tenant, $user, $site] = $this->siteOnline();
+        $answers = $site->answers;
+        $answers['lingua'] = 'fr';
+        $answers['i18n'] = ['active' => ['it'], 'texts' => ['it' => ['tagline' => 'Ciao']]];
+        $site->forceFill(['answers' => $answers])->save();
+
+        $this->get(route('site.public.privacy', $tenant))->assertOk()->assertSee('<html lang="fr">', false)->assertSee('Confidentialité et cookies')->assertDontSee('Chi è il titolare');
+        $this->get(route('site.public.privacy', [$tenant, 'lingua' => 'it']))->assertOk()->assertSee('Chi è il titolare')->assertSee('/site/'.$tenant->slug.'/it', false);
+        // una lingua che il sito non ha: resta quella del sito
+        $this->get(route('site.public.privacy', [$tenant, 'lingua' => 'de']))->assertOk()->assertSee('<html lang="fr">', false);
+        // dal sito in italiano il link porta alla privacy in italiano
+        $this->get('/site/'.$tenant->slug.'/it')->assertSee('privacy?lingua=it', false);
+    }
+
     public function test_un_sito_nuovo_nasce_nella_lingua_del_titolare(): void
     {
         app()->setLocale('fr');
