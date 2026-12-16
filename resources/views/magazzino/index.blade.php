@@ -29,6 +29,29 @@
 
     <div class="mg-azioni">{!! __('<a class="mg-b mg-b--pieno" href=":primo">📷 Scansiona</a> <a class="mg-b" href=":secondo">＋ Nuovo prodotto</a>', ['primo' => e(route('magazzino.scansiona', $t)), 'secondo' => e(route('magazzino.nuovo', $t))]) !!}</div>
 
+    @if ($domanda->isNotEmpty())
+        {{-- Fase 7: ogni settimana «Hai ancora questi?»; dopo 60 giorni senza risposta il prodotto scende nella ricerca --}}
+        <div class="mg-box" id="ancora">
+            <h2>{{ __('🤔 Hai ancora questi?') }}</h2>
+            <p class="m-muted m-small" style="margin-top:0">{{ __('Un tocco a settimana: così chi cerca nel paese trova solo cose vere. Se un prodotto non è confermato per 60 giorni, scende nella ricerca.') }}@if ($scesi > 0) <b>{{ __(':n prodotti sono già scesi.', ['n' => $scesi]) }}</b>@endif</p>
+            <ul class="mg-lista">
+                @foreach ($domanda as $p)
+                    <li style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <span style="flex:1;min-width:140px"><b>{{ $p->nome }}</b>@if ($p->daConfermare()) <small class="mg-q--basso">{{ __('da confermare') }}</small>@endif</span>
+                        <form method="POST" action="{{ route('magazzino.conferma', $t) }}" style="display:flex;gap:6px">@csrf<input type="hidden" name="prodotti[]" value="{{ $p->id }}">
+                            <button class="mg-b mg-b--pieno" name="azione" value="si">{{ __('✅ Sì') }}</button>
+                            <button class="mg-b" name="azione" value="finito">{{ __('❌ Finito') }}</button>
+                        </form>
+                    </li>
+                @endforeach
+            </ul>
+            <form method="POST" action="{{ route('magazzino.conferma', $t) }}" style="margin-top:8px">@csrf
+                @foreach ($domanda as $p)<input type="hidden" name="prodotti[]" value="{{ $p->id }}">@endforeach
+                <button class="mg-b" name="azione" value="tutti" style="width:100%">{{ __('✅ Sì, li ho ancora tutti') }}</button>
+            </form>
+        </div>
+    @endif
+
     <div class="mg-box">
         <h2>{{ __('🔎 Vi hanno cercato') }}</h2>
         @if ($cercati > 0)
@@ -94,6 +117,22 @@
             <input class="mg-campo" type="file" name="file" accept=".xlsx,.csv,.txt" required style="padding:10px">
             <button class="mg-b mg-b--pieno" type="submit" style="width:100%;margin-top:8px">{{ __('Carica e controlla') }}</button>
         </form>
+        {{-- Fase 7: file sempre aggiornato --}}
+        <details style="margin-top:10px" @if ($file || $errors->has('url')) open @endif>
+            <summary style="min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer">{{ __('🔄 File sempre aggiornato (Google Drive, Dropbox, vostro sito)') }}</summary>
+            @if ($file)
+                <p class="m-small" style="margin-top:0">{{ __('Collegato: lo rileggiamo ogni notte.') }} <span class="m-muted" style="word-break:break-all">{{ $file['url'] }}</span></p>
+                @if (! empty($file['errore']))<p class="mg-err">{{ __('Ultima lettura non riuscita:') }} {{ $file['errore'] }}</p>
+                @elseif (! empty($file['esito']))<p class="m-muted m-small">{{ __('Ultima lettura:') }} {{ \Illuminate\Support\Carbon::parse($file['ultimo'])->timezone('Europe/Rome')->format('d/m H:i') }} · {{ $file['esito'] }}</p>@endif
+                <form method="POST" action="{{ route('magazzino.file.togli', $t) }}">@csrf @method('DELETE')<button class="mg-b" type="submit">{{ __('Scollega il file') }}</button></form>
+            @else
+                <p class="m-muted m-small" style="margin-top:0">{{ __('Mettete il vostro Excel o CSV su Google Drive o Dropbox, condividetelo con «chiunque abbia il link» e incollate il link qui: ogni notte prendiamo prezzi e quantità nuove. Nella prima riga servono i titoli (Nome, Codice, Prezzo, Quantità).') }}</p>
+                <form method="POST" action="{{ route('magazzino.file', $t) }}">@csrf
+                    <input class="mg-campo" type="url" name="url" required maxlength="500" placeholder="https://drive.google.com/…" value="{{ old('url') }}">
+                    <button class="mg-b mg-b--pieno" type="submit" style="width:100%;margin-top:8px">{{ __('Collega e leggi adesso') }}</button>
+                </form>
+            @endif
+        </details>
         <div class="mg-azioni" style="margin-bottom:0">{!! __('<a class="mg-b" href=":primo">⬇️ Scarica Excel</a> <a class="mg-b" href=":secondo">⬇️ Scarica CSV</a>', ['primo' => e(route('magazzino.esporta', [$t, 'xlsx'])), 'secondo' => e(route('magazzino.esporta', [$t, 'csv']))]) !!}</div>
         <details style="margin-top:10px">
             <summary style="min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer">{{ __('Modelli Excel vuoti per settore') }}</summary>

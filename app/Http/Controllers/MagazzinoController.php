@@ -68,6 +68,9 @@ class MagazzinoController extends Controller
                 ->where('prodotti_cercati.tenant_id', $tenant->id)->where('prodotti_cercati.created_at', '>=', $da)
                 ->selectRaw('prodotti_ricerca.nome, count(*) as n')->groupBy('prodotti_ricerca.nome')->orderByDesc('n')->limit(5)->get(),
             'max' => (bool) $request->user()?->isSuperAdmin(),
+            'domanda' => (clone $base)->daConfermare(ProdottoMagazzino::GIORNI_DOMANDA)->orderByRaw('confermato_il is not null')->orderBy('confermato_il')->limit(8)->get(),
+            'scesi' => (clone $base)->daConfermare()->count(),
+            'file' => $tenant->settings['magazzino_file'] ?? null,
             'daRispondere' => \App\Models\Prenotazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')->count(),
         ]);
     }
@@ -82,7 +85,7 @@ class MagazzinoController extends Controller
     {
         $this->consenti($request, $tenant);
 
-        return view('magazzino.prodotto', ['t' => $tenant, 'p' => new ProdottoMagazzino(['codice' => Str::limit((string) $request->query('codice', ''), 80, '') ?: null, 'trovabile' => true]), 'movimenti' => collect(), 'cercato' => 0, 'vetrina' => Magazzino::vetrinaAttiva($tenant)]);
+        return view('magazzino.prodotto', ['t' => $tenant, 'p' => new ProdottoMagazzino(['codice' => Str::limit((string) $request->query('codice', ''), 80, '') ?: null, 'nome' => Str::limit((string) $request->query('nome', ''), 250, '') ?: null, 'trovabile' => true]), 'movimenti' => collect(), 'cercato' => 0, 'vetrina' => Magazzino::vetrinaAttiva($tenant)]);
     }
 
     public function salva(Request $request, Tenant $tenant): RedirectResponse
@@ -130,7 +133,7 @@ class MagazzinoController extends Controller
         }
         if ($request->boolean('togli_foto') && $prodotto->foto) {
             \Illuminate\Support\Facades\Storage::disk('public')->delete($prodotto->foto);
-            $prodotto->update(['foto' => null]);
+            $prodotto->update(['foto' => null, 'foto_fonte' => '-']);   // tolta dal negozio: la notte non la rimette
         }
         $this->foto($request, $tenant, $prodotto);
 
@@ -188,7 +191,9 @@ class MagazzinoController extends Controller
         $p = ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->where('codice', $codice)->first();
 
         return $p ? redirect()->route('magazzino.modifica', [$tenant, $p])
-            : redirect()->route('magazzino.nuovo', [$tenant, 'codice' => $codice])->with('ok', __('Codice nuovo: scrivete il nome e salvate.'));
+            : (($trovato = \App\Support\FotoProdotti::cerca($codice)['nome'] ?? null)
+                ? redirect()->route('magazzino.nuovo', [$tenant, 'codice' => $codice, 'nome' => $trovato])->with('ok', __('Codice nuovo: abbiamo scritto il nome da Open Food Facts, controllatelo e salvate.'))
+                : redirect()->route('magazzino.nuovo', [$tenant, 'codice' => $codice])->with('ok', __('Codice nuovo: scrivete il nome e salvate.')));
     }
 
     public function esporta(Request $request, Tenant $tenant, string $formato): StreamedResponse|BinaryFileResponse
@@ -261,6 +266,57 @@ class MagazzinoController extends Controller
         $e = ListinoFile::salva($tenant, $request->boolean('intestazione') ? array_slice($righe, 1) : $righe, $mappa, $this->chi($request));
 
         return redirect()->route('magazzino.index', $tenant)->with('ok', Magazzino::esito($e));
+    }
+
+    /** Fase 7, «Hai ancora questi?»: sì (uno o tutti quelli mostrati) oppure «finito» (pezzi a zero). */
+    public function conferma(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        $d = $request->validate(['azione' => ['required', 'in:si,finito,tutti'], 'prodotti' => ['required', 'array', 'max:50'], 'prodotti.*' => ['integer']]);
+        $prodotti = ProdottoMagazzino::query()->where('tenant_id', $tenant->id)->whereIn('id', $d['prodotti'])->get();
+        foreach ($prodotti as $p) {
+            if ($d['azione'] === 'finito' && $p->quantita) {
+                $p->muovi(-$p->quantita, 'Finito', $this->chi($request));
+            }
+            $p->update(['confermato_il' => now()]);
+        }
+
+        return redirect()->to(route('magazzino.index', $tenant).'#ancora')->with('ok', $d['azione'] === 'finito' ? __('Segnato come finito.') : __('Grazie: confermati.'));
+    }
+
+    /** Fase 7, file sempre aggiornato: il negozio incolla il link del suo Excel/CSV; lo leggiamo subito e poi ogni notte. */
+    public function collegaFile(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        $url = \App\Support\MagazzinoFile::normalizza((string) $request->validate(['url' => ['required', 'string', 'max:500']])['url']);
+        try {
+            $righe = \App\Support\MagazzinoFile::leggi($url);
+        } catch (RuntimeException $e) {
+            return back()->withInput()->withErrors(['url' => $e->getMessage()]);
+        }
+        $mappa = count($righe) >= 2 ? ListinoFile::indovinaColonne($righe[0]) : ['nome' => null];
+        if (($mappa['nome'] ?? null) === null) {
+            return back()->withInput()->withErrors(['url' => __('Nel file serve una prima riga con i titoli delle colonne, almeno «Nome» (poi Codice, Prezzo, Quantità…).')]);
+        }
+        if (! Magazzino::accendi($tenant)) {
+            return $this->creditoFinito($tenant);
+        }
+        \App\Support\MagazzinoFile::ricorda($tenant, ['url' => $url, 'mappa' => $mappa, 'collegato' => now()->toIso8601String()]);
+        try {
+            $esito = \App\Support\MagazzinoFile::rileggi($tenant->fresh());
+        } catch (RuntimeException $e) {
+            return back()->withErrors(['url' => $e->getMessage()]);
+        }
+
+        return redirect()->route('magazzino.index', $tenant)->with('ok', $esito.' '.__('Lo rileggiamo ogni notte.'));
+    }
+
+    public function scollegaFile(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        \App\Support\MagazzinoFile::ricorda($tenant, null);
+
+        return redirect()->route('magazzino.index', $tenant)->with('ok', __('File scollegato: i prodotti restano.'));
     }
 
     /** Il titolare accende il magazzino: 1 € una volta sola, fino a 300 prodotti. */
@@ -365,7 +421,7 @@ class MagazzinoController extends Controller
             return;
         }
         $vecchia = $p->foto;
-        $p->update(['foto' => $request->file('foto')->store('magazzino/'.$tenant->slug, 'public')]);
+        $p->update(['foto' => $request->file('foto')->store('magazzino/'.$tenant->slug, 'public'), 'foto_fonte' => null]);
         if ($vecchia) {
             \Illuminate\Support\Facades\Storage::disk('public')->delete($vecchia);
         }

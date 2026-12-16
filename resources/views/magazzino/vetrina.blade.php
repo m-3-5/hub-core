@@ -44,7 +44,7 @@
     <div class="vt-g">
         @foreach ($prodotti as $p)
             <article class="vt-c">
-                @if ($p->fotoUrl())<img src="{{ $p->fotoUrl() }}" alt="{{ $p->nome }}" loading="lazy">@else<span class="mg-ph" aria-hidden="true">📦</span>@endif
+                @if ($p->fotoUrl())<img src="{{ $p->fotoUrl() }}" alt="{{ $p->nome }}" loading="lazy">@if ($p->foto_fonte === \App\Support\FotoProdotti::FONTE)<small class="m-muted" style="display:block;font-size:.7rem">{{ __('Foto: Open Food Facts (CC BY-SA)') }}</small>@endif@else<span class="mg-ph" aria-hidden="true">📦</span>@endif
                 <div>
                     <b>{{ $p->nome }}</b>
                     @if ($p->prezzo())<div class="vt-p">{{ $p->prezzo() }}</div>@endif

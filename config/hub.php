@@ -221,4 +221,10 @@ return [
             'for_types' => ['azienda', 'privato', 'ente'],
         ],
     ],
+
+    // Fase 7 (16/12/2026): magazzino live. Nome e foto dal codice a barre (Open Food Facts, libero, citato sotto la foto).
+    'magazzino_live' => [
+        'open_food_facts' => (bool) env('OPEN_FOOD_FACTS', true),
+        'foto_per_notte' => 100,
+    ],
 ];

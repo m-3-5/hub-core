@@ -183,7 +183,9 @@ class RicercaLocale
         $principale = collect($radici)->sortByDesc(fn ($x) => strlen($x))->first();
         // Tra quelli con la parola più precisa vince chi ha più parole della domanda («quintolo secchio» → il secchio, non la spugna)
         $prodotto = DB::table('prodotti_ricerca')->where('tenant_id', $t->id)->where('trovabile', true)->where('testo', 'like', '%'.$principale.'%')
-            ->orderByRaw('case when quantita = 0 then 1 else 0 end')->orderBy('id')->limit(200)->get(['id', 'nome', 'testo', 'prezzo_centesimi'])
+            ->orderByRaw('case when quantita = 0 then 1 else 0 end')
+            // Fase 7: non confermato da 60 giorni = scende (prima chi il negozio ha confermato di recente)
+            ->orderByRaw('case when confermato_il is null or confermato_il < ? then 1 else 0 end', [now()->subDays(\App\Models\ProdottoMagazzino::GIORNI_CONFERMA)])->orderBy('id')->limit(200)->get(['id', 'nome', 'testo', 'prezzo_centesimi'])
             ->sortByDesc(fn ($p) => count(array_filter($radici, fn ($r) => str_contains($p->testo, $r))))->first();
         if ($prodotto) {
             self::$ultimoProdotto = (int) $prodotto->id;

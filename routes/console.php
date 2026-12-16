@@ -37,6 +37,8 @@ Schedule::command('hub:weekly-tips')->weeklyOn(2, '10:00')->when(fn () => (bool)
 
 // Voci scelte di piramide35.com (pagine paese, tipi di attività) → promo pubblicate su inm35.it.
 Schedule::command('piramide:sync')->dailyAt('05:15')->withoutOverlapping();
+// Fase 7: rilegge i file dei magazzini collegati e mette le foto dal codice a barre (Open Food Facts)
+Schedule::command('magazzino:notte')->dailyAt('03:20')->withoutOverlapping();
 
 // Annunci (anche quelli pubblicati da piramide35.com): 7 giorni prima della scadenza, email con «Rinnova per 3 mesi».
 // Ricerca nel comune: le ricerche senza risposta si riprovano ogni ora; se ora c'è, avviso a chi cercava e a Max.

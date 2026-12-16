@@ -18,7 +18,7 @@ class ProdottoMagazzino extends Model
 {
     protected $table = 'prodotti_ricerca';
 
-    protected $fillable = ['tenant_id', 'nome', 'codice', 'prezzo_centesimi', 'quantita', 'scorta_minima', 'trovabile', 'in_vetrina', 'categoria', 'descrizione', 'foto', 'testo'];
+    protected $fillable = ['tenant_id', 'nome', 'codice', 'prezzo_centesimi', 'quantita', 'scorta_minima', 'trovabile', 'in_vetrina', 'categoria', 'descrizione', 'foto', 'foto_fonte', 'confermato_il', 'testo'];
 
     protected function casts(): array
     {
@@ -28,6 +28,7 @@ class ProdottoMagazzino extends Model
             'scorta_minima' => 'integer',
             'trovabile' => 'boolean',
             'in_vetrina' => 'boolean',
+            'confermato_il' => 'datetime',
         ];
     }
 
@@ -36,6 +37,10 @@ class ProdottoMagazzino extends Model
         // Il testo per la ricerca (minuscolo, senza accenti) si rifà da solo a ogni modifica
         static::saving(function (self $p) {
             $p->testo = self::testoRicerca($p->nome, $p->categoria, $p->codice, $p->descrizione);
+            // Ogni volta che il negozio tocca il prodotto (a mano, Excel, file automatico) vale come «sì, ce l'ho ancora»
+            if (! $p->isDirty('confermato_il')) {
+                $p->confermato_il = now();
+            }
         });
         static::deleting(function (self $p) {
             if ($p->foto) {
@@ -57,6 +62,22 @@ class ProdottoMagazzino extends Model
     public function movimenti(): HasMany
     {
         return $this->hasMany(MovimentoMagazzino::class, 'prodotto_id')->latest('created_at')->latest('id');
+    }
+
+    /** Dopo tanti giorni senza conferma il prodotto scende nella ricerca, con «da confermare». */
+    public const GIORNI_CONFERMA = 60;
+
+    /** Ogni settimana il negozio vede «Hai ancora questi?» per i prodotti non confermati da 7 giorni. */
+    public const GIORNI_DOMANDA = 7;
+
+    public function scopeDaConfermare(Builder $q, int $giorni = self::GIORNI_CONFERMA): Builder
+    {
+        return $q->where(fn ($w) => $w->whereNull('confermato_il')->orWhere('confermato_il', '<', now()->subDays($giorni)));
+    }
+
+    public function daConfermare(): bool
+    {
+        return $this->confermato_il === null || $this->confermato_il->lt(now()->subDays(self::GIORNI_CONFERMA));
     }
 
     /** Sotto la scorta minima (o finito, se la scorta minima c'è). */
