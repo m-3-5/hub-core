@@ -16,7 +16,7 @@ class RichiestaTrovataDopoNotification extends Notification
     public function via(object $notifiable): array
     {
         // nella lingua in cui la persona ha cercato
-        $this->locale ??= \App\Support\Lingua::valida($this->richiesta->lingua);
+        $this->locale ??= \App\Support\Lingua::perEmail($this->richiesta->lingua);
 
         return ['mail'];
     }

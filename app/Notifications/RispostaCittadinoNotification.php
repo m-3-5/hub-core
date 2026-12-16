@@ -15,7 +15,7 @@ class RispostaCittadinoNotification extends Notification
     public function via(object $notifiable): array
     {
         // nella lingua in cui la persona ha cercato
-        $this->locale ??= \App\Support\Lingua::valida($this->domanda->richiesta->lingua);
+        $this->locale ??= \App\Support\Lingua::perEmail($this->domanda->richiesta->lingua);
 
         return ['mail'];
     }

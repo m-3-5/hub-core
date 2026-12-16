@@ -29,7 +29,7 @@ class PrenotazioniApiController extends Controller
             'rif' => ['nullable', 'string', 'max:60'],
             'comune' => ['nullable', 'string', 'max:80'],
             'origine' => ['nullable', 'regex:/^[a-z0-9_-]{1,40}$/i'],
-            'lingua' => ['nullable', 'in:it,en,fr'],
+            'lingua' => ['nullable', \Illuminate\Validation\Rule::in(\App\Support\Lingua::accettate())],
         ]);
         $t = Tenant::query()->where('type', '!=', 'privato')->find($d['tenant_id']);
         if (! $t) {

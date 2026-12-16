@@ -19,6 +19,22 @@ class Lingua
         return array_keys(self::disponibili());
     }
 
+    /** Le lingue accettate dalle API (le nostre + quelle dell'app di piramide35). @return list<string> */
+    public static function accettate(): array
+    {
+        return array_values(array_unique([...self::codici(), ...(array) config('lingue.dalle_app', [])]));
+    }
+
+    /** Lingua per email e avvisi: la sua se l'abbiamo, l'inglese per le altre lingue straniere, null = non si sa (italiano). */
+    public static function perEmail(?string $codice): ?string
+    {
+        if ($l = self::valida($codice)) {
+            return $l;
+        }
+
+        return in_array($codice, self::accettate(), true) && $codice !== self::predefinita() ? 'en' : null;
+    }
+
     public static function predefinita(): string
     {
         return (string) config('lingue.predefinita', 'it');

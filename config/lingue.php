@@ -17,6 +17,10 @@ return [
         // 'es' => ['nome' => 'Español', 'sigla' => 'ES', 'og' => 'es_ES'],
     ],
 
+    // Lingue che arrivano dall'app di piramide35.com (ricerca, prenotazioni) ma che inm35.it non ha ancora:
+    // si accettano e si ricordano; email e avvisi partono in inglese finché la lingua non entra in 'disponibili'.
+    'dalle_app' => ['es', 'de'],
+
     // ?lingua=xx nel link sceglie la lingua; la scelta resta in questo cookie (e sull'account se si è entrati)
     'parametro' => 'lingua',
     'cookie' => 'inm35_lingua',

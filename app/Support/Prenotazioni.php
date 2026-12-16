@@ -37,7 +37,7 @@ class Prenotazioni
             'cliente_nome' => isset($d['nome']) ? Str::limit(trim($d['nome']), 120, '') : null,
             'cliente_rif' => $d['rif'] ?? null,
             'origine' => $d['origine'] ?? 'piramide35',
-            'lingua' => in_array($d['lingua'] ?? 'it', ['it', 'en', 'fr'], true) ? ($d['lingua'] ?? 'it') : 'it',
+            'lingua' => in_array($d['lingua'] ?? 'it', Lingua::accettate(), true) ? ($d['lingua'] ?? 'it') : 'it',
             'stato' => 'in_attesa',
             'comune' => $d['comune'] ?? null,
         ]);
@@ -122,7 +122,7 @@ class Prenotazioni
     /** Al cliente: email nella sua lingua + avviso sul telefono (piramide35), e copia a Max. */
     private static function alCliente(Prenotazione $p, array $titoli, string $testo): void
     {
-        $i = match ($p->lingua) { 'en' => 1, 'fr' => 2, default => 0 };
+        $i = match (Lingua::perEmail($p->lingua)) { 'en' => 1, 'fr' => 2, default => 0 };
         $titolo = $titoli[$i];
         $tasto = ['Apri la chat', 'Open the chat', 'Ouvrir la discussion'][$i];
         try {

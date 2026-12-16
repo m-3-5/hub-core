@@ -68,7 +68,24 @@ class RicercaLocale
     /**
      * @param  bool  $registra  true per le ricerche vere dei cittadini: conta i prodotti trovati (resoconto del Magazzino 35)
      */
-    public static function cerca(string $testo, ?string $comune, bool $registra = false): array
+    public static function cerca(string $testo, ?string $comune, bool $registra = false, bool $varianti = true): array
+    {
+        $risultati = self::cercaFrase($testo, $comune, $registra);
+        // Niente con le parole scritte: si prova la stessa frase nelle altre lingue (pharmacie → farmacia, farmacia → pharmacie). Senza IA.
+        if ($varianti && ! $risultati['attivita'] && ! $risultati['annunci']) {
+            foreach (RicercaLingue::varianti($testo) as $altra) {
+                $trovati = self::cercaFrase($altra, $comune, $registra);
+                if ($trovati['attivita'] || $trovati['annunci']) {
+                    return $trovati;
+                }
+            }
+        }
+
+        return $risultati;
+    }
+
+    /** @return array{attivita: array<int, array>, annunci: array<int, array>} */
+    private static function cercaFrase(string $testo, ?string $comune, bool $registra): array
     {
         $radici = self::radici($testo);
         if (! $radici) {
@@ -136,7 +153,8 @@ class RicercaLocale
      */
     public static function daInterpellare(string $testo, ?string $comune): Collection
     {
-        $radici = self::radici($testo);
+        // anche le parole tradotte in italiano: chi scrive «boulangerie» fa la domanda al panificio
+        $radici = array_values(array_unique([...self::radici($testo), ...self::radici(RicercaLingue::varianti($testo)[0] ?? '')]));
         if (! $radici || ! $comune) {
             return collect();
         }

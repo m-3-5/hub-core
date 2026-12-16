@@ -34,7 +34,7 @@ class RicercaLocaleController extends Controller
             'comune' => ['nullable', 'string', 'max:80'],
             'email' => ['nullable', 'email', 'max:190'],
             'origine' => ['nullable', 'regex:/^[a-z0-9_-]{1,40}$/i'],
-            'lingua' => ['nullable', 'in:it,en,fr'],
+            'lingua' => ['nullable', \Illuminate\Validation\Rule::in(\App\Support\Lingua::accettate())],
             'salva' => ['nullable', 'boolean'],
             'lat' => ['nullable', 'numeric', 'between:-90,90'],
             'lon' => ['nullable', 'numeric', 'between:-180,180'],
@@ -96,7 +96,7 @@ class RicercaLocaleController extends Controller
         $d = $request->validate([
             'richiesta_id' => ['required', 'integer', 'min:1'],
             'email' => ['required', 'email', 'max:190'],
-            'lingua' => ['nullable', 'in:it,en,fr'],
+            'lingua' => ['nullable', \Illuminate\Validation\Rule::in(\App\Support\Lingua::accettate())],
         ]);
         $richiesta = RichiestaRicerca::whereKey($d['richiesta_id'])->where('created_at', '>=', now()->subDay())->first();
         if (! $richiesta) {
