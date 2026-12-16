@@ -27,9 +27,9 @@ class AccessoUnicoTest extends TestCase
 
     public function test_chi_apre_l_app_senza_essere_dentro_passa_un_attimo_da_piramide_una_volta_sola(): void
     {
-        // Dall'accesso si torna alla pagina che voleva aprire
+        // Dall'accesso si torna all'accesso: a chi è già dentro apre da solo la pagina che voleva, gli altri vedono il modulo
         $vai = $this->withHeader('User-Agent', self::TELEFONO)->get('/entra?next=/annunci/nuovo')->headers->get('Location');
-        $this->assertStringEndsWith('vai='.urlencode('/annunci/nuovo'), (string) $vai);
+        $this->assertStringEndsWith('vai='.urlencode('/entra?next=/annunci/nuovo'), (string) $vai);
         $this->defaultCookies = [];
         $this->flushSession();
         $vai = $this->withHeader('User-Agent', self::TELEFONO)->get('/app?da=piramide')->assertRedirect()->headers->get('Location');

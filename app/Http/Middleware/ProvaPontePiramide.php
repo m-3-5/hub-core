@@ -47,18 +47,9 @@ class ProvaPontePiramide
         return str_contains($agente, 'Mozilla/') && ! $anteprima && ! preg_match('/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse|headless/i', $agente);
     }
 
-    /** Dove tornare: la stessa pagina; da una pagina di accesso, la pagina che voleva aprire (o l'app). */
+    /** Dove tornare: la stessa pagina. Le pagine di accesso, a chi è già dentro, aprono da sole la pagina che voleva (?next=) o la sua app. */
     private function ritorno(Request $request): string
     {
-        if (! in_array($request->path(), self::ACCESSI, true)) {
-            return PontePiramide::percorso($request->getRequestUri());
-        }
-        $voleva = (string) ($request->query('next') ?: $request->session()->get('url.intended', ''));
-        $parti = parse_url($voleva);
-        if ($voleva !== '' && (! isset($parti['host']) || $parti['host'] === $request->getHost())) {
-            return PontePiramide::percorso(($parti['path'] ?? '/app').(isset($parti['query']) ? '?'.$parti['query'] : ''));
-        }
-
-        return '/app';
+        return PontePiramide::percorso($request->getRequestUri());
     }
 }
