@@ -295,7 +295,8 @@ Pagina **Profilo → «⚙️ Account»** (`admin.account.show`, `App\Http\Contr
 - **«🤔 Hai ancora questi?»** in `/magazzino/{slug}`: ogni settimana i prodotti non toccati da 7 giorni, con «✅ Sì», «❌ Finito» (pezzi a zero) e «Sì, li ho ancora tutti». Ogni modifica del negozio (a mano, Excel, file) vale come conferma (`prodotti_ricerca.confermato_il`). Dopo **60 giorni** senza conferma il prodotto scende nella ricerca del paese (`RicercaLocale::trovaIn`).
 - **File sempre aggiornato**: il negozio incolla il link del suo Excel/CSV (Google Drive, Fogli Google, Dropbox, suo sito; `MagazzinoFile::normalizza`). Si legge subito e poi ogni notte alle 03:20 (`magazzino:notte`). Solo link https pubblici (niente rete interna). Si scollega con un tasto; i prodotti restano.
 - **Codice a barre** (già c'era la fotocamera): se il codice è nuovo, il nome si scrive da solo da **Open Food Facts** (alimentari). Di notte, ai prodotti senza foto con codice a barre, la foto di Open Food Facts (massimo 100 a notte, citata sotto la foto in vetrina, CC BY-SA). La foto del negozio vince sempre; se il negozio la toglie, la notte non la rimette. `OPEN_FOOD_FACTS=false` spegne tutto.
-- Da fare con Max: leggere la foto del prodotto con l'IA (costo), il ponte con i gestionali (fase 8).
+- **Ponte con il gestionale** (fase 8): chiave personale in «🔌 Collega il gestionale», invio JSON o CSV a `POST /api/v1/{slug}/magazzino/ponte`. Formato per i tecnici: `docs/PONTE-MAGAZZINO.md`.
+- Da fare con Max: leggere la foto del prodotto con l'IA (costo), il programmino da installare sul PC del negozio.
 
 ## Da fare dopo (idee di Max)
 

@@ -133,6 +133,29 @@
                 </form>
             @endif
         </details>
+        {{-- Fase 8: il ponte con il gestionale --}}
+        <details id="ponte" style="margin-top:10px" @if (session('chiave_ponte')) open @endif>
+            <summary style="min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer">{{ __('🔌 Collega il gestionale (per il vostro tecnico)') }}</summary>
+            <p class="m-muted m-small" style="margin-top:0">{{ __('Il vostro gestionale manda da solo l\'elenco dei prodotti a inm35, con una chiave solo vostra. Lo potete spegnere quando volete.') }}</p>
+            @if (session('chiave_ponte'))
+                <p class="m-ok">{{ __('Ecco la chiave: copiatela adesso, non la mostriamo più.') }}</p>
+                <input class="mg-campo" readonly value="{{ session('chiave_ponte') }}" onclick="this.select()" style="font-family:monospace">
+            @endif
+            @if ($ponte)
+                <p class="m-small">{{ __('Ponte acceso.') }} @if (! empty($ponte['ultimo'])){{ __('Ultimo invio:') }} {{ \Illuminate\Support\Carbon::parse($ponte['ultimo'])->timezone('Europe/Rome')->format('d/m H:i') }} · {{ $ponte['esito'] }}@else{{ __('Ancora nessun invio.') }}@endif</p>
+                <pre style="white-space:pre-wrap;word-break:break-all;font-size:.75rem;background:#f4f4f8;padding:10px;border-radius:10px">POST {{ route('api.magazzino.ponte', $t->slug) }}
+Authorization: Bearer m35_…
+Content-Type: application/json
+
+{"prodotti":[{"codice":"8001234567890","nome":"Trapano 18V","prezzo":"89,90","quantita":3}]}</pre>
+                <div class="mg-azioni" style="margin-bottom:0">
+                    <form method="POST" action="{{ route('magazzino.ponte', $t) }}">@csrf<button class="mg-b" type="submit">{{ __('Nuova chiave') }}</button></form>
+                    <form method="POST" action="{{ route('magazzino.ponte.togli', $t) }}">@csrf @method('DELETE')<button class="mg-b" type="submit">{{ __('Spegni il ponte') }}</button></form>
+                </div>
+            @else
+                <form method="POST" action="{{ route('magazzino.ponte', $t) }}">@csrf<button class="mg-b mg-b--pieno" type="submit" style="width:100%">{{ __('Crea la chiave') }}</button></form>
+            @endif
+        </details>
         <div class="mg-azioni" style="margin-bottom:0">{!! __('<a class="mg-b" href=":primo">⬇️ Scarica Excel</a> <a class="mg-b" href=":secondo">⬇️ Scarica CSV</a>', ['primo' => e(route('magazzino.esporta', [$t, 'xlsx'])), 'secondo' => e(route('magazzino.esporta', [$t, 'csv']))]) !!}</div>
         <details style="margin-top:10px">
             <summary style="min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer">{{ __('Modelli Excel vuoti per settore') }}</summary>

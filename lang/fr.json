@@ -3219,5 +3219,15 @@
     "File scollegato: i prodotti restano.": "Fichier délié : les produits restent.",
     "Il link deve iniziare con https:// ed essere pubblico.": "Le lien doit commencer par https:// et être public.",
     "Non riusciamo ad aprire il link: controllate che sia pubblico («chiunque abbia il link»).": "Nous ne pouvons pas ouvrir le lien : vérifiez qu’il est public (« tous ceux qui ont le lien »).",
-    "Il link apre una pagina, non il file: condividete il file Excel o CSV.": "Le lien ouvre une page, pas le fichier : partagez le fichier Excel ou CSV."
+    "Il link apre una pagina, non il file: condividete il file Excel o CSV.": "Le lien ouvre une page, pas le fichier : partagez le fichier Excel ou CSV.",
+    "Ponte spento: il gestionale non può più mandare prodotti.": "Pont désactivé : le logiciel de gestion ne peut plus envoyer de produits.",
+    "🔌 Collega il gestionale (per il vostro tecnico)": "🔌 Relier le logiciel de gestion (pour votre technicien)",
+    "Il vostro gestionale manda da solo l'elenco dei prodotti a inm35, con una chiave solo vostra. Lo potete spegnere quando volete.": "Votre logiciel de gestion envoie seul la liste des produits à inm35, avec une clé rien qu’à vous. Vous pouvez le désactiver quand vous voulez.",
+    "Ecco la chiave: copiatela adesso, non la mostriamo più.": "Voici la clé : copiez-la maintenant, nous ne la montrerons plus.",
+    "Ponte acceso.": "Pont activé.",
+    "Ultimo invio:": "Dernier envoi :",
+    "Ancora nessun invio.": "Aucun envoi pour l’instant.",
+    "Nuova chiave": "Nouvelle clé",
+    "Spegni il ponte": "Désactiver le pont",
+    "Crea la chiave": "Créer la clé"
 }

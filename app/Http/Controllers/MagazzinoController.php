@@ -71,6 +71,7 @@ class MagazzinoController extends Controller
             'domanda' => (clone $base)->daConfermare(ProdottoMagazzino::GIORNI_DOMANDA)->orderByRaw('confermato_il is not null')->orderBy('confermato_il')->limit(8)->get(),
             'scesi' => (clone $base)->daConfermare()->count(),
             'file' => $tenant->settings['magazzino_file'] ?? null,
+            'ponte' => $tenant->settings['magazzino_ponte'] ?? null,
             'daRispondere' => \App\Models\Prenotazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')->count(),
         ]);
     }
@@ -317,6 +318,22 @@ class MagazzinoController extends Controller
         \App\Support\MagazzinoFile::ricorda($tenant, null);
 
         return redirect()->route('magazzino.index', $tenant)->with('ok', __('File scollegato: i prodotti restano.'));
+    }
+
+    /** Fase 8: una chiave nuova per il gestionale (la vecchia smette di funzionare). Si vede una volta sola. */
+    public function chiavePonte(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+
+        return redirect()->to(route('magazzino.index', $tenant).'#ponte')->with('chiave_ponte', \App\Support\PonteMagazzino::crea($tenant));
+    }
+
+    public function spegniPonte(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        \App\Support\PonteMagazzino::spegni($tenant);
+
+        return redirect()->to(route('magazzino.index', $tenant).'#ponte')->with('ok', __('Ponte spento: il gestionale non può più mandare prodotti.'));
     }
 
     /** Il titolare accende il magazzino: 1 € una volta sola, fino a 300 prodotti. */

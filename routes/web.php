@@ -205,6 +205,8 @@ Route::controller(\App\Http\Controllers\MagazzinoController::class)->prefix('mag
     Route::post('/conferma', 'conferma')->middleware('throttle:120,1')->name('conferma');          // fase 7: «Hai ancora questi?»
     Route::post('/file', 'collegaFile')->middleware('throttle:10,10')->name('file');               // fase 7: file sempre aggiornato
     Route::delete('/file', 'scollegaFile')->name('file.togli');
+    Route::post('/ponte', 'chiavePonte')->middleware('throttle:10,10')->name('ponte');             // fase 8: chiave per il gestionale
+    Route::delete('/ponte', 'spegniPonte')->name('ponte.togli');
     Route::post('/vetrina/compra', 'compraVetrina')->middleware('throttle:10,1')->name('vetrina.compra');
     Route::get('/{prodotto}', 'modifica')->whereNumber('prodotto')->name('modifica');
     Route::put('/{prodotto}', 'aggiorna')->whereNumber('prodotto')->middleware('throttle:60,1')->name('aggiorna');

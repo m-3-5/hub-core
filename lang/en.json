@@ -3219,5 +3219,15 @@
     "File scollegato: i prodotti restano.": "File unlinked: the products stay.",
     "Il link deve iniziare con https:// ed essere pubblico.": "The link must start with https:// and be public.",
     "Non riusciamo ad aprire il link: controllate che sia pubblico («chiunque abbia il link»).": "We cannot open the link: check that it is public (“anyone with the link”).",
-    "Il link apre una pagina, non il file: condividete il file Excel o CSV.": "The link opens a page, not the file: share the Excel or CSV file."
+    "Il link apre una pagina, non il file: condividete il file Excel o CSV.": "The link opens a page, not the file: share the Excel or CSV file.",
+    "Ponte spento: il gestionale non può più mandare prodotti.": "Bridge off: the management software can no longer send products.",
+    "🔌 Collega il gestionale (per il vostro tecnico)": "🔌 Connect your management software (for your technician)",
+    "Il vostro gestionale manda da solo l'elenco dei prodotti a inm35, con una chiave solo vostra. Lo potete spegnere quando volete.": "Your management software sends the product list to inm35 by itself, with a key that is only yours. You can turn it off whenever you want.",
+    "Ecco la chiave: copiatela adesso, non la mostriamo più.": "Here is the key: copy it now, we will not show it again.",
+    "Ponte acceso.": "Bridge on.",
+    "Ultimo invio:": "Last sending:",
+    "Ancora nessun invio.": "Nothing sent yet.",
+    "Nuova chiave": "New key",
+    "Spegni il ponte": "Turn off the bridge",
+    "Crea la chiave": "Create the key"
 }

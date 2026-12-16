@@ -22,6 +22,8 @@ Route::prefix('v1')->name('api.')->group(function () {
 });
 
 // Annunci online per paese, letti da piramide35.com (cache 5 minuti, CORS per piramide35.com).
+// Fase 8 (16/12/2026): il ponte con il gestionale del negozio (chiave personale, formato in docs/PONTE-MAGAZZINO.md)
+Route::post('v1/{tenantSlug}/magazzino/ponte', [\App\Http\Controllers\Api\MagazzinoPonteController::class, 'ricevi'])->middleware('throttle:30,60')->name('api.magazzino.ponte');
 Route::get('annunci', [\App\Http\Controllers\Api\ClassifiedFeedController::class, 'index'])->middleware('throttle:120,1')->name('api.classifieds.feed');
 Route::get('annunci/{id}', [\App\Http\Controllers\Api\ClassifiedFeedController::class, 'show'])->whereNumber('id')->middleware('throttle:120,1')->name('api.classifieds.show');
 
