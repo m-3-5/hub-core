@@ -26,7 +26,6 @@
     @media (max-width: 380px) { .tr-due { grid-template-columns: 1fr; } }
 </style>
 <div class="tr">
-    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
 
     <div class="tr-hero">
@@ -57,7 +56,7 @@
                         @elseif ($riga && $riga->stato === 'richiesta')
                             <span class="tr-attesa">⏳ {{ __('Chiesto a Max') }}</span>
                         @else
-                            @foreach (['traduci' => '⚡ '.__('Traduci').' · '.$prezzo, 'chiedi' => '🙋 '.__('Gratis')] as $azione => $testo)
+                            @foreach (['traduci' => '⚡ '.__('Traduci').' · '.__(':primo + IVA', ['primo' => $prezzo]), 'chiedi' => '🙋 '.__('Gratis')] as $azione => $testo)
                                 <form method="POST" action="{{ route('admin.traduzioni.'.$azione, $tenant) }}">
                                     @csrf
                                     <input type="hidden" name="tipo" value="{{ $tipo }}"><input type="hidden" name="oggetto" value="{{ $v['oggetto'] }}"><input type="hidden" name="lingua" value="{{ $lingua }}">
