@@ -157,6 +157,11 @@ Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/
 - In «Attività trovate» ogni attività ha «📣 Contatta»: messaggio pronto con i numeri veri e il link, tasti WhatsApp (solo cellulari), Chiama (fissi), Facebook e Instagram (ricerca o pagina nota), «Copia il messaggio». **Li manda Max a mano**: da qui non parte niente (`App\Support\QuantoTiCercano`).
 - Un paese nuovo: si aggiunge in `config/domanda_paesi.php` dopo la sua ricerca (stessi gruppi e chiavi).
 
+## Bozza del sito per chi dice sì (fase 4, Max 16/12/2026)
+- In «Attività trovate», tasto «🌐 Ha detto sì: prepara la bozza del sito» (solo Max): nasce un'attività ospite con il sito in bozza (testi dell'IA come il sito veloce, figura a tema, nome, telefono e indirizzo della mappa). Non è online e non è nella ricerca (niente comune finché non è presa). Costa una chiamata all'IA, come un sito veloce (`App\Support\BozzaSito`).
+- Poi «👀 Vedi la bozza», «📋 Copia il link per il titolare» e «💬 Manda su WhatsApp»: il link privato `/bozza/{slug}` è firmato e scade dopo 30 giorni. Il titolare lo apre, vede il suo sito e lo prende con Google o col codice email (stesso percorso del sito veloce): solo allora va online. **Il link lo manda Max.**
+- Quando il titolare l'ha presa, l'attività trovata diventa sua (`tenant_id`) e in elenco esce «✅ Iscritta».
+
 ## Facebook
 
 - **App Meta:** «Hub Core», pubblicata. Webhook sul campo `feed` all'indirizzo `/api/facebook/webhook` (`routes/api.php`), Graph API v27.0.

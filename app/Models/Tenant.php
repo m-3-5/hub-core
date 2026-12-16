@@ -50,6 +50,12 @@ class Tenant extends Model
     {
         // Arrivata da un link d'invito? Segniamo chi l'ha invitata (App\Support\Invito).
         static::created(fn (Tenant $tenant) => \App\Support\Invito::collega($tenant));
+        // Fase 4: il titolare ha preso la bozza preparata da Max → l'attività trovata è sua (non esce più due volte nella ricerca)
+        static::updated(function (Tenant $tenant) {
+            if ($tenant->wasChanged('guest_verified_at') && $tenant->guest_verified_at && filled($id = $tenant->settings['bozza_da'] ?? null)) {
+                \App\Models\AttivitaTrovata::whereKey($id)->whereNull('tenant_id')->update(['tenant_id' => $tenant->id]);
+            }
+        });
     }
 
     protected function casts(): array

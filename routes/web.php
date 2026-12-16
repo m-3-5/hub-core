@@ -83,6 +83,8 @@ Route::view('/guida/facebook', 'guides.facebook')->name('guides.facebook');
 // «Cosa puoi fare con inm35.it» (solo le cose già attive) e la guida passo passo dell'app. Promemoria per chi lavora sul codice: docs/FUNZIONI-INM35.md
 Route::view('/cosa-puoi-fare', 'guides.features')->name('guides.features');
 // Fase 2 (Max 16/12/2026): «Quanto ti cercano?» del paese e dell'attività non iscritta (link firmato mandato da Max)
+// Fase 4: il link privato della bozza del sito preparata da Max (scade dopo 30 giorni)
+Route::get('/bozza/{tenant}', [\App\Http\Controllers\BozzaSitoController::class, 'apri'])->middleware(['signed', 'throttle:20,1'])->name('bozza-sito.apri');
 Route::get('/quanto-ti-cercano/a/{attivita}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'show'])->middleware(['signed', 'throttle:60,1'])->whereNumber('attivita')->name('quanto-ti-cercano.show');
 Route::get('/quanto-ti-cercano/{paese}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'paese'])->where('paese', '[a-z0-9-]+')->name('quanto-ti-cercano.paese');
 Route::view('/guida/app', 'guides.app')->name('guides.app');
@@ -335,6 +337,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/attivita-trovate/excel', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'csv'])->name('attivita-trovate.csv');
         Route::post('/attivita-trovate/{attivita}/prodotto', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'prodotto'])->name('attivita-trovate.prodotto');
         Route::post('/attivita-trovate/{attivita}/stato', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'stato'])->name('attivita-trovate.stato');
+        Route::post('/attivita-trovate/{attivita}/bozza', [\App\Http\Controllers\BozzaSitoController::class, 'prepara'])->middleware('throttle:10,1')->name('attivita-trovate.bozza');
         Route::get('/classifica-ricerche', \App\Http\Controllers\Admin\ClassificaRicercheController::class)->name('classifica-ricerche.index');
         Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
         Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');

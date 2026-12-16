@@ -56,6 +56,24 @@
                         </form>
                     @endforeach
                     @if ($a->cose_cercate)<div style="color:#777;font-size:.85rem">🔎 {{ implode(' · ', array_slice((array) $a->cose_cercate, 0, 5)) }}</div>@endif
+                    {{-- Fase 4: bozza del sito per chi ha detto sì; il link privato lo manda Max --}}
+                    @php($bozza = \App\Support\BozzaSito::di($a))
+                    @if ($a->tenant_id)
+                        <div style="font-size:.85rem;color:#14653a;margin-top:6px">✅ Iscritta: ha preso il suo sito.</div>
+                    @elseif ($bozza)
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px">
+                            <a class="btn" href="{{ route('site.public.show', $bozza) }}" target="_blank" rel="noopener" style="min-height:36px;padding:4px 12px">👀 Vedi la bozza</a>
+                            <input readonly value="{{ \App\Support\BozzaSito::link($bozza) }}" id="bozza-{{ $a->id }}" style="flex:1;min-width:180px;font-size:.8rem" aria-label="Link privato della bozza">
+                            <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px" onclick="navigator.clipboard.writeText(document.getElementById('bozza-{{ $a->id }}').value);this.textContent='✅ Copiato'">📋 Copia il link per il titolare</button>
+                            @if ($cell = \App\Support\QuantoTiCercano::cellulare($a->telefono))
+                                <a class="btn btn-secondary" href="https://wa.me/{{ $cell }}?text={{ rawurlencode('Ecco la bozza del vostro sito, la vedete solo voi: '.\App\Support\BozzaSito::link($bozza).' Se vi piace, la confermate con Google o con la vostra email e va online.') }}" target="_blank" rel="noopener" style="min-height:36px;padding:4px 12px">💬 Manda su WhatsApp</a>
+                            @endif
+                        </div>
+                    @else
+                        <form method="POST" action="{{ route('admin.attivita-trovate.bozza', $a) }}" style="margin-top:6px">@csrf
+                            <button class="btn btn-secondary" type="submit" style="min-height:36px;padding:4px 12px">🌐 Ha detto sì: prepara la bozza del sito</button>
+                        </form>
+                    @endif
                     {{-- Fase 2: messaggio e tasti pronti; li manda Max a mano, da qui non parte niente --}}
                     <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;min-height:32px">📣 Contatta (messaggio pronto)</summary>
                         <textarea readonly rows="7" style="width:100%;margin-top:6px;font-size:.85rem" id="msg-{{ $a->id }}">{{ \App\Support\QuantoTiCercano::messaggio($a) }}</textarea>
