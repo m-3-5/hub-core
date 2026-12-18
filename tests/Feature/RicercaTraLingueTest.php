@@ -71,8 +71,14 @@ class RicercaTraLingueTest extends TestCase
 
     public function test_le_api_accettano_la_lingua_dell_app_di_piramide(): void
     {
+        // spagnolo e tedesco ora sono lingue del sito: email nella loro lingua
         $this->assertContains('es', \App\Support\Lingua::accettate());
-        $this->assertSame('en', \App\Support\Lingua::perEmail('es'));
+        $this->assertSame('es', \App\Support\Lingua::perEmail('es'));
+        $this->assertSame('de', \App\Support\Lingua::perEmail('de'));
+        // una lingua che arriva solo dall'app (non ancora nel sito) → email in inglese
+        config(['lingue.dalle_app' => ['pt']]);
+        $this->assertContains('pt', \App\Support\Lingua::accettate());
+        $this->assertSame('en', \App\Support\Lingua::perEmail('pt'));
         $this->assertSame('fr', \App\Support\Lingua::perEmail('fr'));
         $this->assertSame('it', \App\Support\Lingua::perEmail('it'));
         $this->assertNull(\App\Support\Lingua::perEmail('xx'));

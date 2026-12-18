@@ -131,12 +131,14 @@ class LingueTest extends TestCase
         }
     }
 
-    public function test_la_home_parla_tre_lingue_con_il_selettore(): void
+    public function test_la_home_parla_cinque_lingue_con_il_selettore(): void
     {
         $attese = [
             'it' => ['Tutto sotto mano', 'Accedi'],
             'en' => ['Everything at hand', 'Log in'],
             'fr' => ['Tout sous la main', 'Se connecter'],
+            'es' => ['Todo a mano', 'Entrar'],
+            'de' => ['Alles griffbereit', 'Anmelden'],
         ];
         foreach ($attese as $codice => $testi) {
             $r = $this->get('/?lingua='.$codice);
@@ -155,7 +157,8 @@ class LingueTest extends TestCase
     public function test_senza_scelta_vale_la_lingua_del_browser_poi_italiano(): void
     {
         $this->get('/', ['Accept-Language' => 'fr-FR,fr;q=0.9'])->assertSee('<html lang="fr">', false)->assertSee('Tout sous la main');
-        $this->get('/', ['Accept-Language' => 'de-DE'])->assertSee('<html lang="it">', false);
+        $this->get('/', ['Accept-Language' => 'de-DE'])->assertSee('<html lang="de">', false)->assertSee('Alles griffbereit');
+        $this->get('/', ['Accept-Language' => 'ja-JP'])->assertSee('<html lang="it">', false);
         $this->get('/')->assertSee('<html lang="it">', false)->assertSee('Tutto sotto mano');
     }
 

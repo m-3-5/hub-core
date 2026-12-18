@@ -98,7 +98,7 @@ SYS;
     }
 
     /** Come si chiama ogni lingua nelle istruzioni (scritte in italiano) per l'IA. */
-    private const LINGUE = ['it' => 'italiano', 'en' => 'inglese', 'fr' => 'francese', 'es' => 'spagnolo'];
+    private const LINGUE = ['it' => 'italiano', 'en' => 'inglese', 'fr' => 'francese', 'es' => 'spagnolo', 'de' => 'tedesco'];
 
     /** Risposta di ripiego (senza IA) in base a parole chiave, anche in inglese e francese. */
     private function fallback(string $message): array

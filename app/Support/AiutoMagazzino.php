@@ -232,6 +232,7 @@ class AiutoMagazzino
         // La lingua la sceglie il middleware ImpostaLingua (?lingua=, account, cookie, browser) per tutto il sito.
         $l = app()->getLocale();
 
-        return isset(self::LINGUE[$l]) ? $l : 'it';
+        // spagnolo, tedesco e le altre lingue straniere: l'aiuto in inglese
+        return isset(self::LINGUE[$l]) ? $l : ($l === 'it' ? 'it' : 'en');
     }
 }

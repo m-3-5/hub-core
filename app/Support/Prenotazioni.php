@@ -69,9 +69,9 @@ class Prenotazioni
         }
 
         self::alCliente($p, match ($stato) {
-            'confermata' => ['✅ Prenotazione confermata', '✅ Booking confirmed', '✅ Réservation confirmée'],
-            'non_disponibile' => ['❌ Non disponibile', '❌ Not available', '❌ Pas disponible'],
-            default => ['💬 Il negozio ti propone altro', '💬 The shop suggests something else', '💬 Le magasin vous propose autre chose'],
+            'confermata' => ['✅ Prenotazione confermata', '✅ Booking confirmed', '✅ Réservation confirmée', '✅ Reserva confirmada', '✅ Reservierung bestätigt'],
+            'non_disponibile' => ['❌ Non disponibile', '❌ Not available', '❌ Pas disponible', '❌ No disponible', '❌ Nicht verfügbar'],
+            default => ['💬 Il negozio ti propone altro', '💬 The shop suggests something else', '💬 Le magasin vous propose autre chose', '💬 La tienda te propone otra cosa', '💬 Das Geschäft schlägt dir etwas anderes vor'],
         }, filled($testo) ? $testo : $predefinito);
     }
 
@@ -83,7 +83,7 @@ class Prenotazioni
                 '«'.Str::limit($testo, 600).'»', 'Prenotazione: '.$p->quantita.' × '.$p->prodotto_nome,
             ], 'Rispondi');
         } else {
-            self::alCliente($p, ['💬 '.$p->tenant->name.' ti ha scritto', '💬 '.$p->tenant->name.' wrote to you', '💬 '.$p->tenant->name.' vous a écrit'], $testo);
+            self::alCliente($p, ['💬 '.$p->tenant->name.' ti ha scritto', '💬 '.$p->tenant->name.' wrote to you', '💬 '.$p->tenant->name.' vous a écrit', '💬 '.$p->tenant->name.' te ha escrito', '💬 '.$p->tenant->name.' hat dir geschrieben'], $testo);
         }
     }
 
@@ -122,9 +122,9 @@ class Prenotazioni
     /** Al cliente: email nella sua lingua + avviso sul telefono (piramide35), e copia a Max. */
     private static function alCliente(Prenotazione $p, array $titoli, string $testo): void
     {
-        $i = match (Lingua::perEmail($p->lingua)) { 'en' => 1, 'fr' => 2, default => 0 };
+        $i = match (Lingua::perEmail($p->lingua)) { 'en' => 1, 'fr' => 2, 'es' => 3, 'de' => 4, default => 0 };
         $titolo = $titoli[$i];
-        $tasto = ['Apri la chat', 'Open the chat', 'Ouvrir la discussion'][$i];
+        $tasto = ['Apri la chat', 'Open the chat', 'Ouvrir la discussion', 'Abrir el chat', 'Chat öffnen'][$i];
         try {
             Notification::route('mail', $p->cliente_email)->notify(new AvvisoPrenotazioneNotification(
                 $titolo.' · '.$p->tenant->name, [$p->quantita.' × '.$p->prodotto_nome, '«'.Str::limit($testo, 600).'»'], $tasto, $p->linkCliente()));

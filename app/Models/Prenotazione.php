@@ -15,11 +15,11 @@ class Prenotazione extends Model
     protected $fillable = ['tenant_id', 'prodotto_id', 'prodotto_nome', 'quantita', 'stato', 'cliente_email', 'cliente_nome', 'cliente_rif', 'origine', 'lingua', 'comune', 'scaricata', 'risposta_at'];
 
     public const STATI = [
-        'in_attesa' => ['⏳', 'In attesa di risposta', 'Waiting for an answer', 'En attente de réponse'],
-        'confermata' => ['✅', 'Confermata: è tua', 'Confirmed: it is yours', 'Confirmée : c\'est à vous'],
-        'proposta' => ['💬', 'Il negozio propone altro', 'The shop suggests something else', 'Le magasin propose autre chose'],
-        'non_disponibile' => ['❌', 'Non disponibile', 'Not available', 'Pas disponible'],
-        'annullata' => ['🚫', 'Annullata', 'Cancelled', 'Annulée'],
+        'in_attesa' => ['⏳', 'In attesa di risposta', 'Waiting for an answer', 'En attente de réponse', 'Esperando respuesta', 'Wartet auf Antwort'],
+        'confermata' => ['✅', 'Confermata: è tua', 'Confirmed: it is yours', 'Confirmée : c\'est à vous', 'Confirmada: es tuya', 'Bestätigt: Es gehört dir'],
+        'proposta' => ['💬', 'Il negozio propone altro', 'The shop suggests something else', 'Le magasin propose autre chose', 'La tienda propone otra cosa', 'Das Geschäft schlägt etwas anderes vor'],
+        'non_disponibile' => ['❌', 'Non disponibile', 'Not available', 'Pas disponible', 'No disponible', 'Nicht verfügbar'],
+        'annullata' => ['🚫', 'Annullata', 'Cancelled', 'Annulée', 'Cancelada', 'Storniert'],
     ];
 
     protected function casts(): array
@@ -51,7 +51,7 @@ class Prenotazione extends Model
     {
         $s = self::STATI[$this->stato] ?? self::STATI['in_attesa'];
 
-        return $s[0].' '.$s[match ($lingua) { 'en' => 2, 'fr' => 3, default => 1 }];
+        return $s[0].' '.$s[match ($lingua) { 'en' => 2, 'fr' => 3, 'es' => 4, 'de' => 5, default => 1 }];
     }
 
     /** Link per il negozio, senza password (30 giorni). */

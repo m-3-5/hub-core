@@ -164,16 +164,22 @@ class Agenda
                 'it' => ['📅 Richiesta ricevuta · M 3.5', 'Abbiamo ricevuto la tua richiesta per **'.$quando.'**.', 'Ti scriviamo appena la confermiamo.', 'Vai su inm35.it'],
                 'en' => ['📅 Request received · M 3.5', 'We have received your request for **'.$quando.'**.', 'We will write to you as soon as we confirm it.', 'Go to inm35.it'],
                 'fr' => ['📅 Demande reçue · M 3.5', 'Nous avons bien reçu votre demande pour **'.$quando.'**.', 'Nous vous écrivons dès que nous la confirmons.', 'Aller sur inm35.it'],
+                'es' => ['📅 Solicitud recibida · M 3.5', 'Hemos recibido tu solicitud para el **'.$quando.'**.', 'Te escribimos en cuanto la confirmemos.', 'Ir a inm35.it'],
+                'de' => ['📅 Anfrage erhalten · M 3.5', 'Wir haben deine Anfrage für **'.$quando.'** erhalten.', 'Wir schreiben dir, sobald wir sie bestätigen.', 'Zu inm35.it'],
             ],
             'confermato' => [
                 'it' => ['✅ Appuntamento confermato · M 3.5', 'Ti aspettiamo **'.$quando.'**.', 'Aggiungilo al tuo calendario con il tasto qui sotto.', 'Aggiungi al calendario'],
                 'en' => ['✅ Appointment confirmed · M 3.5', 'See you on **'.$quando.'**.', 'Add it to your calendar with the button below.', 'Add to calendar'],
                 'fr' => ['✅ Rendez-vous confirmé · M 3.5', 'Nous vous attendons **'.$quando.'**.', 'Ajoutez-le à votre agenda avec le bouton ci-dessous.', 'Ajouter à l\'agenda'],
+                'es' => ['✅ Cita confirmada · M 3.5', 'Te esperamos el **'.$quando.'**.', 'Añádela a tu calendario con el botón de abajo.', 'Añadir al calendario'],
+                'de' => ['✅ Termin bestätigt · M 3.5', 'Wir erwarten dich am **'.$quando.'**.', 'Füge ihn mit der Taste unten zu deinem Kalender hinzu.', 'Zum Kalender hinzufügen'],
             ],
             'rifiutato' => [
                 'it' => ['❌ Appuntamento non disponibile · M 3.5', 'Ci dispiace: **'.$quando.'** non siamo disponibili.', 'Scegli un altro orario.', 'Scegli un altro orario'],
                 'en' => ['❌ Appointment not available · M 3.5', 'Sorry: we are not available on **'.$quando.'**.', 'Please choose another time.', 'Choose another time'],
                 'fr' => ['❌ Rendez-vous non disponible · M 3.5', 'Désolés : nous ne sommes pas disponibles **'.$quando.'**.', 'Choisissez un autre horaire.', 'Choisir un autre horaire'],
+                'es' => ['❌ Cita no disponible · M 3.5', 'Lo sentimos: el **'.$quando.'** no estamos disponibles.', 'Elige otra hora.', 'Elegir otra hora'],
+                'de' => ['❌ Termin nicht verfügbar · M 3.5', 'Leider sind wir am **'.$quando.'** nicht verfügbar.', 'Bitte wähle eine andere Uhrzeit.', 'Andere Uhrzeit wählen'],
             ],
         ][$cosa][$l];
         $url = match ($cosa) {
