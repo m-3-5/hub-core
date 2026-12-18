@@ -66,7 +66,7 @@ class AppHomeTiles
 
         return array_merge([
             'key' => $module['key'],
-            'label' => $module['label'],
+            'label' => __($module['label']),
             'icon' => $icon,
             'color' => $color,
             'url' => null,

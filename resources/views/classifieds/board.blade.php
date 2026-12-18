@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php($brand = $tenant?->primary_color ?: '#4f46e5')
-    <title>{{ $tenant ? 'Annunci — '.$tenant->name : 'Annunci: immobili, oggetti, servizi e lezioni' }}</title>
+    <title>{{ $tenant ? __('Annunci — :nome', ['nome' => $tenant->name]) : __('Annunci: immobili, oggetti, servizi e lezioni') }}</title>
     @include('layouts.partials.favicon')
-    <meta name="description" content="Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni{{ $tenant ? ' di '.$tenant->name : '' }}.">
+    <meta name="description" content="{{ $tenant ? __('Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni di :nome.', ['nome' => $tenant->name]) : __('Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni.') }}">
     <link rel="canonical" href="{{ \App\Support\Lingua::canonica($tenant ? route('classifieds.tenant-board', $tenant) : route('classifieds.board')) }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $tenant ? 'Annunci — '.$tenant->name : 'Annunci: immobili, oggetti, servizi e lezioni' }}">
-    <meta property="og:description" content="Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni{{ $tenant ? ' di '.$tenant->name : '' }}.">
+    <meta property="og:title" content="{{ $tenant ? __('Annunci — :nome', ['nome' => $tenant->name]) : __('Annunci: immobili, oggetti, servizi e lezioni') }}">
+    <meta property="og:description" content="{{ $tenant ? __('Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni di :nome.', ['nome' => $tenant->name]) : __('Affitti, case vacanza, immobili, oggetti in vendita, servizi e lezioni.') }}">
     <meta property="og:url" content="{{ $tenant ? route('classifieds.tenant-board', $tenant) : route('classifieds.board') }}">
     <meta name="theme-color" content="{{ $brand }}">
     <style>
@@ -59,7 +59,7 @@
 <body>
 @include('layouts.partials.public-nav')
 <div class="top">
-    <h1>{{ $tenant ? $tenant->name : 'Annunci' }}</h1>
+    <h1>{{ $tenant ? $tenant->name : __('Annunci') }}</h1>
     <p>{{ __('Immobili, oggetti in vendita, servizi e lezioni') }}</p>
     @unless ($tenant)
         <a href="{{ route('classifieds.private.create') }}" style="display:inline-block;margin-top:14px;background:#fff;color:var(--primary-dark);font-weight:800;border-radius:14px;padding:12px 22px">{{ __('+ Pubblica il tuo annuncio') }}</a>

@@ -9,7 +9,7 @@
         @foreach (\App\Support\AiutoMagazzino::LINGUE as $k => $nome)
             <button type="button" role="tab" data-aiuto-lingua="{{ $k }}" aria-selected="{{ $k === $aiutoLingua ? 'true' : 'false' }}">{{ strtoupper($k) }}</button>
         @endforeach
-        <button type="button" class="mg-aiuto__chiudi" data-aiuto-chiudi aria-label="Chiudi">✕</button>
+        <button type="button" class="mg-aiuto__chiudi" data-aiuto-chiudi aria-label="{{ __('Chiudi') }}">✕</button>
     </div>
     @foreach ($aiutoTesti as $k => [$titolo, $punti])
         <section data-aiuto-testo="{{ $k }}" lang="{{ $k }}" @if ($k !== $aiutoLingua) hidden @endif>

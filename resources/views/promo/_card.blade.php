@@ -23,7 +23,7 @@
             <p>{{ \Illuminate\Support\Str::limit($promo->description, 120) }}</p>
         @endif
         <a class="promo-card__cta" href="{{ route('promo.show', [$tenant, $promo]) }}">
-            {{ $isExpired ? 'Vedi dettagli' : ($promo->cta_label ?? 'Scopri l\'offerta') }}
+            {{ $isExpired ? __('Vedi dettagli') : __($promo->cta_label ?? 'Scopri l\'offerta') }}
         </a>
     </div>
 </article>

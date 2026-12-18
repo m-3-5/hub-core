@@ -25,7 +25,7 @@
         .share-row .sb.cp { background: #fff; color: #555; border: 1.5px solid #d9d9e3; }
         .share-row .sb.ok { background: #16a34a; color: #fff; border-color: #16a34a; }
     </style>
-    <span class="share-label">{{ $shareLabel ?? __('Condividi') }}</span>
+    <span class="share-label">{{ isset($shareLabel) ? __($shareLabel) : __('Condividi') }}</span>
     <div class="share-icons">
     <button type="button" class="sb nat" data-native-share data-title="{{ $shareTitle }}" data-url="{{ $shareUrl }}" aria-label="{{ __('Condividi') }}" title="{{ __('Condividi') }}" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2a3.3 3.3 0 0 0 0-1.4l7-4.1c.6.5 1.3.8 2.1.8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.8a3 3 0 1 0 0 4.4l7.2 4.2a2.8 2.8 0 0 0-.1.6 2.9 2.9 0 1 0 2.9-2.9z"/></svg>

@@ -16,7 +16,7 @@
 <p class="lead">{!! __('Qui spieghiamo in chiaro quanto costa usare Hub Core e vendere con i pagamenti. Le cifre dei servizi esterni sono <strong>indicative</strong>.') !!}</p>
 
 @php $ppu = $hb['pay_per_use']; $eur = fn (int $c) => \App\Support\PayPerUse::euro($c);
-    $stepsText = collect($ppu['steps'])->map(fn ($c, $from) => $from === 1 ? $eur($c)." l'uno" : 'dal '.$from.'° pubblicato nello stesso mese '.$eur($c))->implode('; ');
+    $stepsText = collect($ppu['steps'])->map(fn ($c, $from) => $from === 1 ? __(':prezzo l\'uno', ['prezzo' => $eur($c)]) : __('dal :n° pubblicato nello stesso mese :prezzo', ['n' => $from, 'prezzo' => $eur($c)]))->implode('; ');
 @endphp
 <h2>{{ __('1. Quanto costa Hub Core') }}</h2>
 <ul>

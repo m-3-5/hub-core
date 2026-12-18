@@ -17,7 +17,7 @@
     $info = $answers['info'] ?? [];
 @endphp
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -483,7 +483,7 @@
         // Sul primo passo e sulla pagina finale i tasti sono dentro la schermata.
         $('wz-bar-actions').hidden = END.includes(id) || id === 'describe';
         $('b-back').hidden = i === 0;
-        $('b-next').textContent = id === 'review' ? (PUBLISHED ? 'Salva' : 'Guarda l\'anteprima') : (editing || i < 0 ? 'Fatto' : 'Avanti');
+        $('b-next').textContent = id === 'review' ? (PUBLISHED ? {{ \Illuminate\Support\Js::from(__('Salva')) }} : {{ \Illuminate\Support\Js::from(__('Guarda l\'anteprima')) }}) : (editing || i < 0 ? {{ \Illuminate\Support\Js::from(__('Fatto')) }} : {{ \Illuminate\Support\Js::from(__('Avanti')) }});
         if (id === 'tagline') $('in-tagline').value = state.tagline;
         if (id === 'services') { $('in-services').value = state.services.join('\n'); $('in-brands').value = state.brands.join('\n'); }
         if (id === 'about') $('in-about').value = state.about;

@@ -6,8 +6,10 @@
     @php
         $city = config('landing.city');
         $place = config('landing.place');
-        $title = 'Siti web e app a '.$city.' — preventivo gratuito | M 3.5';
-        $desc = 'Realizziamo siti web e app per attività di '.$city.' e dintorni. Siamo a '.$place.': vetrina, sito aziendale o progetto su misura'.($offerActive ? ', con prezzi in offerta fino al '.$endsAt->format('d/m/Y') : '').'. Chiedi un preventivo gratuito.';
+        $title = __('Siti web e app a :citta — preventivo gratuito | M 3.5', ['citta' => $city]);
+        $desc = $offerActive
+            ? __('Realizziamo siti web e app per attività di :citta e dintorni. Siamo a :luogo: vetrina, sito aziendale o progetto su misura, con prezzi in offerta fino al :data. Chiedi un preventivo gratuito.', ['citta' => $city, 'luogo' => $place, 'data' => $endsAt->format('d/m/Y')])
+            : __('Realizziamo siti web e app per attività di :citta e dintorni. Siamo a :luogo: vetrina, sito aziendale o progetto su misura. Chiedi un preventivo gratuito.', ['citta' => $city, 'luogo' => $place]);
         $url = route('landing.web');
         $minPrice = $plans->min('price');
     @endphp
@@ -334,7 +336,7 @@
                     </article>
                 @endforeach
             </div>
-            <p class="note">{{ config('landing.price_note') }}</p>
+            <p class="note">{{ __(config('landing.price_note')) }}</p>
 
             <div class="custom">
                 <div><b>{{ __('Ti serve anche un\'app o un gestionale?') }}</b><br><span style="color:var(--muted)">{{ __('App per prenotazioni, cataloghi, pagamenti: preventivo su misura.') }}</span></div>

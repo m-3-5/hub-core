@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, follow">
-    <title>{{ __(':primo — Hub Core', ['primo' => $q !== '' ? 'Cerca «'.$q.'»' : 'Cerca']) }}</title>
+    <title>{{ __(':primo — Hub Core', ['primo' => $q !== '' ? __('Cerca «:testo»', ['testo' => $q]) : __('Cerca')]) }}</title>
     <meta name="theme-color" content="#4f46e5">
     <link rel="search" type="application/opensearchdescription+xml" title="Hub Core" href="{{ route('opensearch') }}">
     @include('layouts.partials.favicon')

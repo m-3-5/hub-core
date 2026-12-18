@@ -6,8 +6,8 @@
     @php
         $ppuDays = (int) config('services.hub_billing.pay_per_use.bill_after_days', 30);
         $ppuIncl = (int) config('services.hub_billing.pay_per_use.included_with_site', 3);
-        $title = 'Crea il tuo sito con l\'IA a 1 € | Hub Core';
-        $desc = 'Scrivi in due righe cosa fa la tua attività: l\'intelligenza artificiale prepara il sito, pronto per il telefono, con pulsante per chiamare e WhatsApp. Costa 1 € e lo paghi con i 15 € di credito che ti regaliamo.';
+        $title = __('Crea il tuo sito con l\'IA a 1 € | Hub Core');
+        $desc = __('Scrivi in due righe cosa fa la tua attività: l\'intelligenza artificiale prepara il sito, pronto per il telefono, con pulsante per chiamare e WhatsApp. Costa 1 € e lo paghi con i 15 € di credito che ti regaliamo.');
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $desc }}">
@@ -95,7 +95,7 @@
         <span class="ss-pill">{{ __('✨ Con l\'intelligenza artificiale') }}</span>
         <h1>{{ __('Il tuo sito, scritto dall\'IA in 5 minuti') }}</h1>
         <p>{{ __('Racconti in due righe cosa fai. L\'IA scrive i testi, tu controlli e lo metti online.') }}</p>
-        <a class="ss-btn" href="{{ $startUrl }}">{{ $loggedIn ? 'Crea il mio sito' : 'Crea il mio sito a 1 €' }} →</a>
+        <a class="ss-btn" href="{{ $startUrl }}">{{ $loggedIn ? __('Crea il mio sito') : __('Crea il mio sito a 1 €') }} →</a>
         <span class="ss-note">{{ $regalo > 0 ? __('Il sito costa 1 €, pagato dai :credito in regalo · niente carta · niente abbonamento', ['credito' => \App\Support\PayPerUse::euro($regalo)]) : __('1 € dal credito in regalo · niente carta · niente abbonamento') }}</span>
 
         <div class="ss-phone" aria-hidden="true">
@@ -137,7 +137,7 @@
 
 </main>
 
-<div class="ss-bar"><a class="ss-btn" href="{{ $startUrl }}">{{ $loggedIn ? 'Crea il mio sito' : 'Crea il mio sito a 1 €' }} →</a></div>
+<div class="ss-bar"><a class="ss-btn" href="{{ $startUrl }}">{{ $loggedIn ? __('Crea il mio sito') : __('Crea il mio sito a 1 €') }} →</a></div>
 
 @include('layouts.partials.app-footer')
 </body>

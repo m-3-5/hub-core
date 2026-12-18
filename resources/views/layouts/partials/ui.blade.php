@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (row.classList.contains('ui-pub__links')) { wrap.style.flex = '1'; }
         row.parentNode.insertBefore(wrap, row);
         wrap.appendChild(row);
-        [['prev', '‹', 'Indietro'], ['next', '›', 'Avanti']].forEach(function (b) {
+        [['prev', '‹', {{ \Illuminate\Support\Js::from(__('Indietro')) }}], ['next', '›', {{ \Illuminate\Support\Js::from(__('Avanti')) }}]].forEach(function (b) {
             var btn = document.createElement('button');
             btn.type = 'button'; btn.className = 'ui-scroll__btn ui-scroll__btn--' + b[0];
             btn.textContent = b[1]; btn.setAttribute('aria-label', b[2]);

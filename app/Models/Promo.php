@@ -159,13 +159,13 @@ class Promo extends Model
     public function expiryLabel(): ?string
     {
         if ($this->always_active) {
-            return 'Sempre valida';
+            return __('Sempre valida');
         }
 
         if ($this->ends_at) {
             return $this->isExpired()
-                ? 'Scaduta il '.$this->ends_at->timezone(config('app.timezone'))->format('d/m/Y')
-                : 'Valida fino al '.$this->ends_at->timezone(config('app.timezone'))->format('d/m/Y');
+                ? __('Scaduta il :data', ['data' => $this->ends_at->timezone(config('app.timezone'))->format('d/m/Y')])
+                : __('Valida fino al :data', ['data' => $this->ends_at->timezone(config('app.timezone'))->format('d/m/Y')]);
         }
 
         return null;

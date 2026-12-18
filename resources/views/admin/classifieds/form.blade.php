@@ -159,7 +159,7 @@
 
 <script>
 (function () {
-    var META = @json(\App\Models\ClassifiedAd::CATEGORY_META);
+    var META = @json(collect(\App\Models\ClassifiedAd::CATEGORY_META)->map(fn ($m) => ['hint' => __($m['hint'])] + $m));
     var sel = document.getElementById('category');
     var unit = document.getElementById('price_unit');
     var desc = document.getElementById('description');

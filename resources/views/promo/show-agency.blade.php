@@ -214,7 +214,7 @@
         <p>{{ $tagline ?? 'Progettiamo e sviluppiamo soluzioni digitali su misura: siti web, applicazioni e piattaforme, con un approccio da ingegneri, non solo da agenzia.' }}</p>
         <div class="cta-row">
             <a class="btn btn-primary" href="{{ $tenant->phone ? 'tel:'.preg_replace('/\s+/', '', $tenant->phone) : '#contatti' }}">{{ __('📞 Chiamaci ora') }}</a>
-            <a class="btn btn-ghost" href="#contatti">{{ $promo->cta_label ?? 'Richiedi un preventivo' }}</a>
+            <a class="btn btn-ghost" href="#contatti">{{ __($promo->cta_label ?? 'Richiedi un preventivo') }}</a>
         </div>
     </div>
 </section>
@@ -302,7 +302,7 @@
             <h2>{{ __('Parliamo del tuo progetto') }}</h2>
             <p>{{ \Illuminate\Support\Str::limit(strip_tags($promo->description ?? ''), 180) }}</p>
             <a class="btn btn-primary" href="{{ $tenant->phone ? 'tel:'.preg_replace('/\s+/', '', $tenant->phone) : ($tenant->website ?? '#') }}">
-                {{ $promo->cta_label ?? 'Richiedi un preventivo gratuito' }}
+                {{ __($promo->cta_label ?? 'Richiedi un preventivo gratuito') }}
             </a>
             <div class="contact-line">
                 @if ($tenant->phone)<a href="tel:{{ preg_replace('/\s+/', '', $tenant->phone) }}">{{ $tenant->phone }}</a>@endif

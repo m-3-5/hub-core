@@ -34,7 +34,7 @@
     @foreach ($features as [$ico, $title, $text, $anchor])
         <a class="card" href="{{ route('guides.app') }}#{{ $anchor }}">
             <span class="ico">{{ $ico }}</span>
-            <div><b>{{ $title }}</b><span>{{ $text }}</span></div>
+            <div><b>{{ __($title) }}</b><span>{{ __($text) }}</span></div>
         </a>
     @endforeach
 </div>

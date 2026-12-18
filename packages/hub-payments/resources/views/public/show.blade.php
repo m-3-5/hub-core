@@ -1,6 +1,6 @@
 @php $isProduct = $service->type === 'product'; @endphp
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -100,7 +100,7 @@
 @include('layouts.partials.public-nav')
 <div class="wrap">
     @unless (!empty($embedMode))
-        <p class="breadcrumb"><a href="{{ route('services.public.archive', $tenant) }}">{{ $tenant->name }}</a> · {{ $isProduct ? 'Prodotti' : 'Servizi' }}</p>
+        <p class="breadcrumb"><a href="{{ route('services.public.archive', $tenant) }}">{{ $tenant->name }}</a> · {{ $isProduct ? __('Prodotti') : __('Servizi') }}</p>
     @endunless
 
     <div class="layout">
