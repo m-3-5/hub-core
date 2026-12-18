@@ -13,9 +13,13 @@ class GeminiPromoGenerator
         private GeminiModelResolver $models,
     ) {}
 
-    /** @param  string  $kind  promo | product | service */
-    public function generateFromImage(string $imagePath, string $mimeType, ?string $hint = null, string $kind = 'promo'): array
+    /**
+     * @param  string  $kind  promo | product | service
+     * @param  string|null  $lang  lingua dei testi (it, en, fr, es, de): di solito LinguaContenuti::perAttivita($tenant)
+     */
+    public function generateFromImage(string $imagePath, string $mimeType, ?string $hint = null, string $kind = 'promo', ?string $lang = null): array
     {
+        $lingua = \App\Support\LinguaContenuti::nome($lang ?? app()->getLocale());
         $apiKey = config('services.gemini.api_key');
 
         if (! $apiKey) {
@@ -29,20 +33,20 @@ class GeminiPromoGenerator
         $this->models->ensureDiscovered();
         $imageData = base64_encode(file_get_contents($imagePath));
 
-        $prompt = <<<'PROMPT'
+        $prompt = <<<PROMPT
 Analizza questa immagine promozionale (volantino/banner) e rispondi SOLO con un JSON valido, senza markdown, con questa struttura esatta:
 {
-  "title": "titolo principale della promo",
-  "description": "descrizione breve 2-3 frasi in italiano",
+  "title": "titolo principale della promo, in {$lingua}",
+  "description": "descrizione breve 2-3 frasi in {$lingua}",
   "offers": [
     {"name": "nome offerta", "price": "prezzo se presente", "detail": "dettaglio breve"}
   ],
-  "cta_label": "testo bottone call to action in italiano",
-  "seo_title": "titolo SEO max 60 caratteri",
-  "seo_description": "meta description SEO max 155 caratteri in italiano",
+  "cta_label": "testo bottone call to action in {$lingua}",
+  "seo_title": "titolo SEO max 60 caratteri, in {$lingua}",
+  "seo_description": "meta description SEO max 155 caratteri in {$lingua}",
   "suggested_slug": "slug-url-breve-in-inglese-minuscolo"
 }
-Estrai tutti i testi visibili (prezzi, servizi, indirizzo, telefono). Usa italiano per i contenuti visibili all'utente.
+Estrai tutti i testi visibili (prezzi, servizi, indirizzo, telefono). Scrivi in {$lingua} tutti i contenuti visibili all'utente, anche se il volantino è in un'altra lingua (traducili); nomi, marchi e prezzi restano come sono.
 PROMPT;
 
         if ($kind !== 'promo') {
@@ -50,8 +54,8 @@ PROMPT;
             $prompt = <<<PROMPT
 Guarda questa foto: l'attività la userà per presentare {$what}. Rispondi SOLO con un JSON valido, senza markdown, con questa struttura esatta:
 {
-  "title": "nome breve e chiaro, massimo 60 caratteri, in italiano",
-  "description": "descrizione invitante di 2-3 frasi brevi in italiano, senza inventare prezzi",
+  "title": "nome breve e chiaro, massimo 60 caratteri, in {$lingua}",
+  "description": "descrizione invitante di 2-3 frasi brevi in {$lingua}, senza inventare prezzi",
   "price": "prezzo in euro solo se è scritto chiaramente nella foto, altrimenti stringa vuota"
 }
 PROMPT;
@@ -118,15 +122,18 @@ PROMPT;
         );
     }
 
-    public static function fallbackData(string $tenantName): array
+    /** Testi di riserva (senza IA), nella lingua dell'attività. */
+    public static function fallbackData(string $tenantName, ?string $lang = null): array
     {
+        $lang ??= app()->getLocale();
+
         return [
-            'title' => 'Promozioni '.$tenantName,
-            'description' => 'Scopri le nostre offerte speciali. Visita il centro o contattaci per informazioni.',
+            'title' => __('Promozioni :nome', ['nome' => $tenantName], $lang),
+            'description' => __('Scopri le nostre offerte speciali. Visita il centro o contattaci per informazioni.', [], $lang),
             'offers' => [],
-            'cta_label' => 'Scopri l\'offerta',
-            'seo_title' => 'Promozioni '.$tenantName,
-            'seo_description' => 'Offerte e promozioni da '.$tenantName.'.',
+            'cta_label' => __('Scopri l\'offerta', [], $lang),
+            'seo_title' => __('Promozioni :nome', ['nome' => $tenantName], $lang),
+            'seo_description' => __('Offerte e promozioni da :nome.', ['nome' => $tenantName], $lang),
             'suggested_slug' => 'promozioni',
             'generated_without_ai' => true,
         ];

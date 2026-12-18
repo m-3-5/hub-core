@@ -63,6 +63,9 @@ PROMPT;
             $prompt .= "\nTesto secondario più piccolo sotto: \"".Str::limit($subline, 100, '')."\"";
         }
 
+        $lingua = \App\Support\LinguaContenuti::nome(\App\Support\LinguaContenuti::perAttivita($tenant));
+        $prompt .= "\nOgni altra scritta che aggiungi (etichetta in alto, piccole frasi) va in {$lingua}.";
+
         $prompt .= "\n\nRegole di composizione obbligatorie:\n"
             ."- Layout con gerarchia visiva chiara: una piccola etichetta/eyebrow in alto, il titolo grande, il sottotitolo più piccolo, e almeno un elemento decorativo che faccia da punto focale (non simmetrico/centrato in modo banale).\n"
             ."- Almeno 4-5 elementi grafici distinti (forme, linee, texture), non ripetitivi.\n"

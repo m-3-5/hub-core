@@ -1,5 +1,5 @@
 @php
-    $filtri = ['' => 'Tutti', 'riordinare' => 'Da riordinare', 'nascosti' => 'Nascosti alla ricerca', 'vetrina' => 'In vetrina'];
+    $filtri = ['' => __('Tutti'), 'riordinare' => __('Da riordinare'), 'nascosti' => __('Nascosti alla ricerca'), 'vetrina' => __('In vetrina')];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">

@@ -89,7 +89,7 @@ class WizardController extends Controller
         $file = $request->file('image');
 
         try {
-            $result = $generator->generateFromImage($file->getRealPath(), $file->getMimeType(), null, $data['kind']);
+            $result = $generator->generateFromImage($file->getRealPath(), $file->getMimeType(), null, $data['kind'], \App\Support\LinguaContenuti::perAttivita($tenant));
         } catch (Throwable $e) {
             return response()->json([
                 'ok' => false,
