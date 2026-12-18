@@ -327,7 +327,7 @@
     "Aggiorna IBAN": "Update IBAN",
     "Aggiorna stato": "Refresh status",
     "Aggiorna titolo, descrizione, prezzo e foto. Le modifiche vengono sincronizzate su Stripe.": "Update title, description, price and photo. Changes are synced to Stripe.",
-    "Aggiorniamo questa pagina quando il servizio cambia. Ultimo aggiornamento: 16 novembre 2026. Vedi anche le <a href=\":primo\">Condizioni economiche</a>.": "We update this page when the service changes. Last updated: 16 November 2026. See also the <a href=\":primo\">Financial terms</a>.",
+    "Aggiorniamo questa pagina quando il servizio cambia. Ultimo aggiornamento: 18 dicembre 2026. Vedi anche le <a href=\":primo\">Condizioni economiche</a>.": "We update this page when the service changes. Last updated: 18 December 2026. See also the <a href=\":primo\">Financial terms</a>.",
     "Aggiungi": "Add",
     "Aggiungi 1 lingua": "Add 1 language",
     "Aggiungi :n lingue": "Add :n languages",
@@ -336,7 +336,7 @@
     "Aiuta chi prenota a organizzarsi (facoltativo).": "Helps people booking to plan (optional).",
     "Aiutaci a migliorare Hub Core — 2 minuti, promesso": "Help us improve Hub Core — 2 minutes, promise",
     "Al massimo 6 foto: togline qualcuna.": "6 photos at most: remove some.",
-    "Alcuni fornitori (come Google e Stripe) possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard della Commissione europea).": "Some providers (such as Google and Stripe) may process data outside the European Economic Area, with the safeguards provided by the GDPR (for example the European Commission's standard contractual clauses).",
+    "Alcuni fornitori (come Google, Stripe e Meta) possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard della Commissione europea).": "Some providers (such as Google, Stripe and Meta) may process data outside the European Economic Area, with the safeguards provided by the GDPR (for example the European Commission's standard contractual clauses).",
     "All rights reserved.": "All rights reserved.",
     "Alla prima volta ti regaliamo 15 € di credito: sito, lingue, opzioni, promo, prodotti e servizi a 1 € si scalano da lì. Finito il credito ricarichi da 5 € (carta, bonifico o contanti) o usi il credito vinto ai giochi di piramide35.com. A ogni acquisto ti arriva la ricevuta per email.": "The first time we give you €15 of credit: website, languages, options, promos, products and services at €1 are taken from it. When the credit is used up you top up from €5 (card, bank transfer or cash) or use credit won in the piramide35.com games. For every purchase you get a receipt by email.",
     "Almeno 8 caratteri": "At least 8 characters",
@@ -3380,5 +3380,9 @@
     "Promo pubblicata.": "Promo published.",
     "Il messaggio del cliente non c'è più.": "The customer's message no longer exists.",
     "La risposta non è partita.": "The reply was not sent.",
-    "Risposta mandata al cliente.": "Reply sent to the customer."
+    "Risposta mandata al cliente.": "Reply sent to the customer.",
+    "<strong>Assistente IA delle attività (Max Junior):</strong> solo per le attività il cui titolare lo attiva e ci dà il suo consenso scritto. L'assistente funziona sul servizio Muse di Meta: legge i messaggi che i clienti mandano a quell'attività, con il <strong>solo nome di battesimo</strong> del cliente (mai email né telefono), e i testi del suo sito e delle sue promo, e prepara bozze di risposte, promo e testi. <strong>Nessuna risposta e nessuna pubblicazione partono senza il sì di una persona</strong>; ogni lettura e ogni azione resta registrata.": "<strong>Business AI assistant (Max Junior):</strong> only for businesses whose owner turns it on and gives us written consent. The assistant runs on Meta's Muse service: it reads the messages customers send to that business, with the customer's <strong>first name only</strong> (never email or phone), and the texts of its website and promotions, and prepares drafts of replies, promotions and texts. <strong>No reply and no publication goes out without a person's yes</strong>; every read and every action is logged.",
+    "Assistente IA delle attività (Max Junior): per conto dell'attività che lo attiva, per rispondere prima ai suoi clienti; serve il consenso scritto del titolare dell'attività: art. 6.1.b e 6.1.f GDPR. Se scrivi a un'attività e non vuoi che passi dall'assistente, chiedile di risponderti di persona o usa telefono o email.": "Business AI assistant (Max Junior): on behalf of the business that turns it on, to answer its customers faster; the business owner's written consent is required: art. 6.1.b and 6.1.f GDPR. If you write to a business and don't want your message to go through the assistant, ask it to reply in person or use phone or email.",
+    "Registro di quello che legge e fa l'assistente IA delle attività: 12 mesi, poi si cancella da solo.": "Log of what the business AI assistant reads and does: 12 months, then it is deleted automatically.",
+    "Meta Platforms (servizio Muse), solo per le attività che attivano l'assistente IA Max Junior;": "Meta Platforms (Muse service), only for businesses that turn on the Max Junior AI assistant;"
 }

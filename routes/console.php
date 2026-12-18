@@ -58,3 +58,6 @@ Schedule::command('hub:pulisci-chat')->dailyAt('04:10')->withoutOverlapping();
 
 // «Elimina account»: passati i 30 giorni si cancella tutto (tranne fatture e ricevute, 10 anni). Aspetta se c'è una chat segnalata aperta.
 Schedule::command('hub:chiudi-account')->dailyAt('04:30')->withoutOverlapping();
+
+// Registro di Max Junior (operatori): dopo 12 mesi si cancella, come scritto nella privacy.
+Schedule::command('model:prune', ['--model' => [\App\Models\Operatore\OperatoreRegistro::class]])->dailyAt('03:20');

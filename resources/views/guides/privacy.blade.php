@@ -23,6 +23,7 @@
     <li>{!! __('<strong>Messaggi e richieste:</strong> quello che scrivi a noi o alle attività tramite i moduli e la chat.') !!}</li>
     <li id="chat">{!! __('<strong>Chat tra chi compra e chi vende:</strong> i messaggi che vi scrivete nella chat dell\'app, con data e ora. Un controllo automatico cerca le frasi tipiche delle truffe (pagare fuori, ricariche, codici, link strani). Le chat le leggiamo <strong>solo</strong> se una delle due parti le segnala o se scatta un avviso di truffa; ogni nostra lettura resta registrata.') !!}</li>
     <li id="segnalazioni">{!! __('<strong>Segnalazioni:</strong> se segnali un annuncio, una promo o un sito ci arrivano il motivo, quello che scrivi e, solo se la lasci, la tua email per risponderti. Nella chat puoi anche <strong>bloccare</strong> l\'altra persona: nessuno dei due può più scrivere.') !!}</li>
+    <li id="assistente">{!! __('<strong>Assistente IA delle attività (Max Junior):</strong> solo per le attività il cui titolare lo attiva e ci dà il suo consenso scritto. L\'assistente funziona sul servizio Muse di Meta: legge i messaggi che i clienti mandano a quell\'attività, con il <strong>solo nome di battesimo</strong> del cliente (mai email né telefono), e i testi del suo sito e delle sue promo, e prepara bozze di risposte, promo e testi. <strong>Nessuna risposta e nessuna pubblicazione partono senza il sì di una persona</strong>; ogni lettura e ogni azione resta registrata.') !!}</li>
     <li>{!! __('<strong>Pagamenti:</strong> carta, IBAN e dati di pagamento li inserisci tu sulle pagine sicure di Stripe. Noi non vediamo il numero completo della carta: teniamo solo identificativi tecnici e l\'esito dei pagamenti.') !!}</li>
     <li>{!! __('<strong>Dati tecnici:</strong> indirizzo IP, data e ora delle richieste e cookie tecnici indispensabili (per restare collegato), nei registri del server per sicurezza e antispam.') !!}</li>
 </ul>
@@ -34,6 +35,7 @@
     <li>{{ __('Obblighi contabili e fiscali: art. 6.1.c GDPR.') }}</li>
     <li>{{ __('Sicurezza, blocco di spam e contenuti vietati, recupero di somme dovute: nostro legittimo interesse, art. 6.1.f GDPR.') }}</li>
     <li>{{ __('Prevenire e scoprire truffe tra chi compra e chi vende (controllo automatico delle chat e lettura delle chat segnalate o sospette): nostro legittimo interesse e quello degli utenti a comprare e vendere sicuri, art. 6.1.f GDPR. Puoi sempre usare telefono o email al posto della chat.') }}</li>
+    <li>{{ __('Assistente IA delle attività (Max Junior): per conto dell\'attività che lo attiva, per rispondere prima ai suoi clienti; serve il consenso scritto del titolare dell\'attività: art. 6.1.b e 6.1.f GDPR. Se scrivi a un\'attività e non vuoi che passi dall\'assistente, chiedile di risponderti di persona o usa telefono o email.') }}</li>
 </ul>
 <p>{{ __('Non facciamo marketing senza un tuo consenso separato e non prendiamo decisioni automatiche che ti riguardano: il controllo dell\'IA può solo fermare una pubblicazione, e puoi sempre scriverci.') }}</p>
 
@@ -43,6 +45,7 @@
     <li>{{ __('Richieste e messaggi: al massimo 24 mesi dall\'ultimo contatto, salvo contratto.') }}</li>
     <li>{{ __('Chat tra chi compra e chi vende: 12 mesi dall\'ultimo messaggio; quelle segnalate, finché la segnalazione non è chiusa e, se serve, per difendere i diritti.') }}</li>
     <li>{{ __('Segnalazioni di annunci, promo e siti: 12 mesi dalla chiusura della segnalazione.') }}</li>
+    <li>{{ __('Registro di quello che legge e fa l\'assistente IA delle attività: 12 mesi, poi si cancella da solo.') }}</li>
     <li>{{ __('Fatture e documenti contabili: 10 anni, come vuole la legge.') }}</li>
     <li>{{ __('Registri tecnici: di norma non oltre 12 mesi.') }}</li>
 </ul>
@@ -53,12 +56,13 @@
     <li>{{ __('Google (accesso con Google; IA Gemini per scrivere e controllare i testi);') }}</li>
     <li>{{ __('Stripe Payments Europe, Ltd. (pagamenti);') }}</li>
     <li>{{ __('Meta Platforms Ireland Ltd. (solo se colleghi la tua pagina Facebook);') }}</li>
+    <li>{{ __('Meta Platforms (servizio Muse), solo per le attività che attivano l\'assistente IA Max Junior;') }}</li>
     <li>{{ __('fornitori di hosting, server e posta elettronica del sito;') }}</li>
     <li>{{ __('commercialista e consulenti, per gli obblighi fiscali;') }}</li>
     <li>{{ __('chi compra o vende con te, per i messaggi che gli scrivi in chat;') }}</li>
     <li>{{ __('autorità pubbliche, quando la legge lo richiede.') }}</li>
 </ul>
-<p>{{ __('Alcuni fornitori (come Google e Stripe) possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard della Commissione europea).') }}</p>
+<p>{{ __('Alcuni fornitori (come Google, Stripe e Meta) possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard della Commissione europea).') }}</p>
 
 <h2>{{ __('6. I tuoi diritti') }}</h2>
 <p>{!! __('Puoi chiedere in ogni momento di vedere, correggere, cancellare o portare via i tuoi dati, limitarne l\'uso o opporti (articoli 15-22 GDPR). Scrivi a <a href="mailto::primo">:secondo</a> o via PEC a :terzo. Puoi anche fare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).', ['primo' => e($co['email']), 'secondo' => e($co['email']), 'terzo' => e($co['pec'])]) !!}</p>
@@ -92,6 +96,6 @@
 <p>{{ __('Puoi cancellare i cookie quando vuoi dalle impostazioni del browser. Senza i cookie tecnici, però, non riesci a restare collegato.') }}</p>
 
 <h2>{{ __('8. Modifiche') }}</h2>
-<p>{!! __('Aggiorniamo questa pagina quando il servizio cambia. Ultimo aggiornamento: 16 novembre 2026. Vedi anche le <a href=":primo">Condizioni economiche</a>.', ['primo' => e(route('terms.economic'))]) !!}</p>
+<p>{!! __('Aggiorniamo questa pagina quando il servizio cambia. Ultimo aggiornamento: 18 dicembre 2026. Vedi anche le <a href=":primo">Condizioni economiche</a>.', ['primo' => e(route('terms.economic'))]) !!}</p>
 <p style="color:#6b6b7b;font-size:.9rem">{{ __('Informativa scritta in buona fede su come il sito funziona oggi. Non sostituisce una consulenza legale: per esigenze specifiche rivolgiti a un consulente privacy.') }}</p>
 @endsection

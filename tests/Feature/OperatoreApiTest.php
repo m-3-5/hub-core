@@ -130,6 +130,22 @@ class OperatoreApiTest extends TestCase
             ->assertStatus(401)->assertJsonPath('error.code', 'token_non_valido')->assertHeader('X-Request-Id');
     }
 
+    public function test_il_registro_si_cancella_dopo_12_mesi_e_la_privacy_lo_dice(): void
+    {
+        $vecchio = \App\Models\Operatore\OperatoreRegistro::create(['operatore_id' => $this->operatore->id, 'request_id' => 'req_vecchio', 'metodo' => 'GET', 'percorso' => 'me', 'status' => 200]);
+        $vecchio->forceFill(['created_at' => now()->subMonths(13)])->saveQuietly();
+        $nuovo = \App\Models\Operatore\OperatoreRegistro::create(['operatore_id' => $this->operatore->id, 'request_id' => 'req_nuovo', 'metodo' => 'GET', 'percorso' => 'me', 'status' => 200]);
+
+        $this->artisan('model:prune', ['--model' => [\App\Models\Operatore\OperatoreRegistro::class]])->assertSuccessful();
+
+        $this->assertDatabaseMissing('operatore_registro', ['id' => $vecchio->id]);
+        $this->assertDatabaseHas('operatore_registro', ['id' => $nuovo->id]);
+
+        foreach (['it' => 'Max Junior', 'en' => 'first name only', 'fr' => 'seul prénom', 'es' => 'solo el nombre de pila', 'de' => 'nur dem Vornamen'] as $lingua => $testo) {
+            $this->get('/privacy?lingua='.$lingua)->assertOk()->assertSee($testo, false)->assertSee('Muse', false);
+        }
+    }
+
     public function test_idempotency_key_obbligatoria_e_niente_doppioni(): void
     {
         [, $chiaro] = $this->chiave();

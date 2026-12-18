@@ -327,7 +327,7 @@
     "Aggiorna IBAN": "Mettre à jour l'IBAN",
     "Aggiorna stato": "Mettre à jour l'état",
     "Aggiorna titolo, descrizione, prezzo e foto. Le modifiche vengono sincronizzate su Stripe.": "Mettez à jour titre, description, prix et photo. Les modifications sont synchronisées sur Stripe.",
-    "Aggiorniamo questa pagina quando il servizio cambia. Ultimo aggiornamento: 16 novembre 2026. Vedi anche le <a href=\":primo\">Condizioni economiche</a>.": "Nous mettons à jour cette page quand le service change. Dernière mise à jour : 16 novembre 2026. Voir aussi les <a href=\":primo\">Conditions financières</a>.",
+    "Aggiorniamo questa pagina quando il servizio cambia. Ultimo aggiornamento: 18 dicembre 2026. Vedi anche le <a href=\":primo\">Condizioni economiche</a>.": "Nous mettons à jour cette page quand le service change. Dernière mise à jour : 18 décembre 2026. Voir aussi les <a href=\":primo\">Conditions financières</a>.",
     "Aggiungi": "Ajouter",
     "Aggiungi 1 lingua": "Ajouter 1 langue",
     "Aggiungi :n lingue": "Ajouter :n langues",
@@ -336,7 +336,7 @@
     "Aiuta chi prenota a organizzarsi (facoltativo).": "Aide ceux qui réservent à s'organiser (facultatif).",
     "Aiutaci a migliorare Hub Core — 2 minuti, promesso": "Aidez-nous à améliorer Hub Core — 2 minutes, promis",
     "Al massimo 6 foto: togline qualcuna.": "6 photos au maximum : retirez-en quelques-unes.",
-    "Alcuni fornitori (come Google e Stripe) possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard della Commissione europea).": "Certains fournisseurs (comme Google et Stripe) peuvent traiter des données hors de l'Espace économique européen, avec les garanties prévues par le RGPD (par exemple les clauses contractuelles types de la Commission européenne).",
+    "Alcuni fornitori (come Google, Stripe e Meta) possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR (ad esempio le clausole contrattuali standard della Commissione europea).": "Certains fournisseurs (comme Google, Stripe et Meta) peuvent traiter des données hors de l'Espace économique européen, avec les garanties prévues par le RGPD (par exemple les clauses contractuelles types de la Commission européenne).",
     "All rights reserved.": "Tous droits réservés.",
     "Alla prima volta ti regaliamo 15 € di credito: sito, lingue, opzioni, promo, prodotti e servizi a 1 € si scalano da lì. Finito il credito ricarichi da 5 € (carta, bonifico o contanti) o usi il credito vinto ai giochi di piramide35.com. A ogni acquisto ti arriva la ricevuta per email.": "La première fois nous vous offrons 15 € de crédit : site, langues, options, promos, produits et services à 1 € sont débités dessus. Une fois le crédit épuisé, vous rechargez à partir de 5 € (carte, virement ou espèces) ou utilisez le crédit gagné aux jeux de piramide35.com. À chaque achat vous recevez le reçu par e-mail.",
     "Almeno 8 caratteri": "Au moins 8 caractères",
@@ -3380,5 +3380,9 @@
     "Promo pubblicata.": "Promo publiée.",
     "Il messaggio del cliente non c'è più.": "Le message du client n'existe plus.",
     "La risposta non è partita.": "La réponse n'est pas partie.",
-    "Risposta mandata al cliente.": "Réponse envoyée au client."
+    "Risposta mandata al cliente.": "Réponse envoyée au client.",
+    "<strong>Assistente IA delle attività (Max Junior):</strong> solo per le attività il cui titolare lo attiva e ci dà il suo consenso scritto. L'assistente funziona sul servizio Muse di Meta: legge i messaggi che i clienti mandano a quell'attività, con il <strong>solo nome di battesimo</strong> del cliente (mai email né telefono), e i testi del suo sito e delle sue promo, e prepara bozze di risposte, promo e testi. <strong>Nessuna risposta e nessuna pubblicazione partono senza il sì di una persona</strong>; ogni lettura e ogni azione resta registrata.": "<strong>Assistant IA des entreprises (Max Junior) :</strong> uniquement pour les entreprises dont le titulaire l'active et nous donne son consentement écrit. L'assistant fonctionne sur le service Muse de Meta : il lit les messages que les clients envoient à cette entreprise, avec le <strong>seul prénom</strong> du client (jamais l'e-mail ni le téléphone), ainsi que les textes de son site et de ses promotions, et prépare des brouillons de réponses, de promotions et de textes. <strong>Aucune réponse ni publication ne part sans le oui d'une personne</strong> ; chaque lecture et chaque action est enregistrée.",
+    "Assistente IA delle attività (Max Junior): per conto dell'attività che lo attiva, per rispondere prima ai suoi clienti; serve il consenso scritto del titolare dell'attività: art. 6.1.b e 6.1.f GDPR. Se scrivi a un'attività e non vuoi che passi dall'assistente, chiedile di risponderti di persona o usa telefono o email.": "Assistant IA des entreprises (Max Junior) : pour le compte de l'entreprise qui l'active, afin de répondre plus vite à ses clients ; le consentement écrit du titulaire de l'entreprise est nécessaire : art. 6.1.b et 6.1.f RGPD. Si vous écrivez à une entreprise et ne voulez pas que votre message passe par l'assistant, demandez-lui de vous répondre en personne ou utilisez le téléphone ou l'e-mail.",
+    "Registro di quello che legge e fa l'assistente IA delle attività: 12 mesi, poi si cancella da solo.": "Registre de ce que lit et fait l'assistant IA des entreprises : 12 mois, puis il s'efface automatiquement.",
+    "Meta Platforms (servizio Muse), solo per le attività che attivano l'assistente IA Max Junior;": "Meta Platforms (service Muse), uniquement pour les entreprises qui activent l'assistant IA Max Junior ;"
 }
