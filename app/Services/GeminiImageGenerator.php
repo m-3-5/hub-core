@@ -60,12 +60,13 @@ PROMPT;
     ): ?string {
         $sector = $this->sectorHint($tenant);
         $hintText = $hint ?: "Promozione {$tenant->name}";
+        $lingua = \App\Support\LinguaContenuti::nome(\App\Support\LinguaContenuti::perAttivita($tenant));
 
         $prompt = <<<PROMPT
 Crea UN volantino promozionale verticale (flyer A5) per {$tenant->name}.
 Settore: {$sector}. Usa il logo allegato e colore brand {$tenant->primary_color}.
 Tema: {$hintText}.
-Testo in italiano, leggibile, layout professionale. Niente watermark.
+Testo in {$lingua}, leggibile, layout professionale. Niente watermark.
 PROMPT;
 
         return $this->generateWithReference($logoAbsolutePath, $prompt, $outputRelativePath);

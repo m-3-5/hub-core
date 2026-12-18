@@ -150,15 +150,15 @@ class PromoController extends Controller
             $generated = $aiPayload;
             $flashMessage = 'Promo creata in bozza. Controlla anteprima e pubblica quando pronta.';
         } elseif ($request->boolean('skip_ai') || $request->input('promo_source') === 'svg') {
-            $generated = GeminiPromoGenerator::fallbackData($tenant->name);
+            $generated = GeminiPromoGenerator::fallbackData($tenant->name, \App\Support\LinguaContenuti::perAttivita($tenant));
             $flashMessage = 'Promo creata in bozza. Controlla anteprima e pubblica quando pronta.';
         } else {
             try {
-                $generated = $generator->generateFromImage($absolutePath, $mime, $request->input('promo_hint'));
+                $generated = $generator->generateFromImage($absolutePath, $mime, $request->input('promo_hint'), 'promo', \App\Support\LinguaContenuti::perAttivita($tenant));
                 $flashMessage = 'Promo generata con Gemini. Controlla anteprima e clicca Pubblica per inviarla su '.$tenant->name.'.';
             } catch (GeminiApiException $e) {
                 if ($e->quotaExceeded) {
-                    $generated = GeminiPromoGenerator::fallbackData($tenant->name);
+                    $generated = GeminiPromoGenerator::fallbackData($tenant->name, \App\Support\LinguaContenuti::perAttivita($tenant));
                     $generated['gemini_error'] = $e->getMessage();
                     $flashMessage = 'Promo creata in bozza con testi predefiniti.';
                     $flashWarning = $e->getMessage().' Puoi modificare i testi e pubblicare quando vuoi.';

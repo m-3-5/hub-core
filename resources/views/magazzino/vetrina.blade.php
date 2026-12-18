@@ -1,7 +1,7 @@
 @php
     $tel = preg_replace('/\D+/', '', (string) $t->phone);
     $wa = $tel ? (str_starts_with($tel, '39') || strlen($tel) > 11 ? $tel : '39'.$tel) : null;
-    $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Vetrina di '.$t->name, 'itemListElement' => $prodotti->values()->map(fn ($p, $i) => array_filter([
+    $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => __('Vetrina di :nome', ['nome' => $t->name]), 'itemListElement' => $prodotti->values()->map(fn ($p, $i) => array_filter([
         '@type' => 'ListItem', 'position' => $i + 1,
         'item' => array_filter(['@type' => 'Product', 'name' => $p->nome, 'image' => $p->fotoUrl(), 'description' => $p->descrizione, 'sku' => $p->codice, 'category' => $p->categoria,
             'offers' => $p->prezzo_centesimi !== null ? ['@type' => 'Offer', 'price' => number_format($p->prezzo_centesimi / 100, 2, '.', ''), 'priceCurrency' => 'EUR',
