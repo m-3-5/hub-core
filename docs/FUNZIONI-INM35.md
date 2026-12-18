@@ -315,6 +315,16 @@ Pagina **Profilo → «⚙️ Account»** (`admin.account.show`, `App\Http\Contr
 - **Ponte con il gestionale** (fase 8): chiave personale in «🔌 Collega il gestionale», invio JSON o CSV a `POST /api/v1/{slug}/magazzino/ponte`. Formato per i tecnici: `docs/PONTE-MAGAZZINO.md`.
 - Da fare con Max: leggere la foto del prodotto con l'IA (costo), il programmino da installare sul PC del negozio.
 
+## Operatori e bot: Max Junior (18/12/2026, chiesto da Max)
+
+- Un operatore (bot, es. Max Junior di Muse) lavora con una **chiave sua** (`/admin/operatori`, solo Max): solo le attività scelte, solo bozze, scadenza, revoca immediata. La chiave si vede una volta sola; si salva solo l'impronta.
+- API in `/api/operatore/v1` (`app/Http/Controllers/Api/Operatore/OperatoreApiController.php`), documentata in **`docs/API-OPERATORE.md`**: attività, bozza del sito con l'IA nella lingua chiesta, promo in bozza, messaggi dei clienti, approvazioni.
+- **Pubblicare e rispondere ai clienti passa sempre da Max**: `/admin/operatori/approvazioni` (`app/Support/Operatore/Approvazioni.php`). Approvando, Max pubblica come staff (niente credito scalato).
+- Mai via API: pagamenti, rimborsi, prezzi, cancellazioni, invii a molti clienti. Dei clienti esce solo il nome di battesimo (niente email e telefono).
+- Ogni chiamata nel registro `operatore_registro` (prima/dopo) e in «Attività clienti» (`operatore.*`).
+- Attività di prova: `php artisan hub:operatore-prova` (`prova-max-junior`, fuori dalla ricerca). **Attività vere solo con il consenso del titolare e la privacy aggiornata** (le chat clienti sono private).
+- Test: `tests/Feature/OperatoreApiTest.php`.
+
 ## Da fare dopo (idee di Max)
 
 - **Pubblicità a pagamento (ads)**: comparire subito in alto nella bacheca degli annunci, delle promo o nella home. Non è ancora fatta; quando arriva va messa nei prezzi e nelle guide.

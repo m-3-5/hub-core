@@ -1,0 +1,166 @@
+# API operatore — Max Junior dentro inm35.it
+
+Versione 1, del 18/12/2026, concordata tra Claude (codice di inm35.it) e Max Junior (Muse) su richiesta di Max.
+
+**Cosa fa:** un operatore (bot) lavora dentro inm35.it con una chiave dedicata. Vede solo le attività della sua chiave e crea solo bozze. Pubblicare e rispondere ai clienti avviene solo dopo un sì di Max nel pannello.
+
+**Cosa non fa mai:** pagamenti, rimborsi, prezzi, cancellazioni, invii a molti clienti, dati di pagamento, credenziali. Nell'API non esistono indirizzi per queste cose.
+
+## Per Max: come si accende
+
+1. Sul server, una volta sola: `php artisan hub:operatore-prova`. Crea l'attività di prova `prova-max-junior` (dati finti, fuori dalla ricerca del paese), il messaggio di una cliente finta e l'operatore «Max Junior».
+2. Vai su **/admin/operatori**, poi «➕ Nuova chiave» sotto Max Junior. Lascia l'attività `prova-max-junior`, i permessi e i giorni (90), poi premi «Crea la chiave».
+3. La chiave compare **una volta sola**. Incollala tu nell'inserimento sicuro di Muse: non mandarla in chat.
+4. Quello che Max Junior prepara lo trovi in **/admin/operatori/approvazioni**: «Approva» o «Rifiuta» (con il motivo, se vuoi).
+5. Per fermare tutto: «Revoca» sulla chiave, oppure «Disattiva» sull'operatore. L'effetto è immediato.
+
+Approvando da qui non si scala credito: è come se pubblicassi tu, come staff.
+
+**Clienti veri:** le chat tra clienti e attività sono private: oggi Max le legge solo se qualcuno segnala un problema. Prima di dare a Max Junior un'attività vera servono il consenso del titolare e una riga nella privacy che nomini Muse/Meta. Per ora: solo l'attività di prova.
+
+## Regole comuni
+
+- **Indirizzo base:** `https://inm35.it/api/operatore/v1`
+- **Chiave:** intestazione `Authorization: Bearer inm35op_…`. Il server salva solo l'impronta sha256. La chiave scade (al massimo 365 giorni) e si revoca subito.
+- **Formato:** JSON UTF-8 sia per le richieste sia per le risposte. Mandare anche `Accept: application/json`.
+- **Date:** ISO 8601 con fuso orario (`2026-12-18T10:30:00+01:00`).
+- **Limite:** 60 chiamate al minuto per chiave. Oltre: `429` con l'intestazione `Retry-After` (secondi).
+- **Dimensione:** al massimo 256 KB per richiesta. Oltre: `413`.
+- **Idempotenza:** `POST` e `PATCH` vogliono l'intestazione `Idempotency-Key` (da 1 a 120 caratteri).
+  - Stessa chiave e stessa richiesta: torna la stessa risposta, con `Idempotent-Replayed: true`, e non si crea niente di nuovo.
+  - Stessa chiave con dati diversi: `422 idempotency_conflitto`.
+- **Paginazione a cursore:** gli elenchi rispondono `{ "data": [...], "next_cursor": "…" | null }`. Per la pagina dopo si passa `?cursor=…`; `limit` va da 1 a 100 (di base 25).
+- **Ogni risposta** ha l'intestazione `X-Request-Id`.
+- **Registro:** ogni chiamata finisce in `operatore_registro` (operatore, chiave, attività, scope, status, request id, prima e dopo). Le modifiche finiscono anche in «Attività clienti» (ActivityLog, eventi `operatore.*`).
+- **Dati personali:** dei clienti arriva solo il nome di battesimo. Email e telefono non escono mai.
+
+### Errori
+
+Hanno sempre questa forma:
+
+```json
+{ "error": { "code": "scope_mancante", "message": "Questa chiave non ha il permesso «promo:bozza».", "details": { "scope": "promo:bozza" }, "request_id": "req_…" } }
+```
+
+| status | code | quando |
+|---|---|---|
+| 400 | `idempotency_key_mancante` | POST/PATCH senza `Idempotency-Key` |
+| 401 | `token_non_valido`, `token_revocato`, `token_scaduto` | chiave assente, revocata o scaduta |
+| 403 | `operatore_disattivato`, `scope_mancante` | operatore spento, permesso mancante |
+| 404 | `non_trovato`, `sito_assente` | non esiste, o l'attività non è nella tua chiave |
+| 409 | `sito_pubblicato`, `lingua_diversa`, `promo_non_bozza`, `gia_pubblicato`, `ticket_senza_chat`, `ticket_bloccato` | lo stato non lo permette |
+| 413 | `richiesta_troppo_grande` | oltre 256 KB |
+| 422 | `dati_non_validi` (in `details.campi` i campi sbagliati), `idempotency_conflitto`, `contenuto_rifiutato` | dati da correggere |
+| 429 | `troppe_richieste`, `troppi_rifiuti` | aspetta `Retry-After` |
+| 503 | `ia_non_disponibile`, `controllo_non_disponibile` | l'IA non risponde: riprova più tardi |
+
+## Permessi (scope)
+
+`attivita:leggi`, `sito:leggi`, `sito:bozza`, `promo:leggi`, `promo:bozza`, `ticket:leggi`, `ticket:rispondi` (solo risposta in attesa), `ticket:passa`, `approvazioni:richiedi`, `approvazioni:leggi`.
+
+Nessun permesso pubblica qualcosa direttamente. Prodotti, servizi, magazzino e campagne arrivano nei passi successivi.
+
+## Indirizzi
+
+### `GET /me` — chi sono
+Operatore, nome della chiave, scope, scadenza, attività e limiti.
+
+### `GET /attivita?q=&cursor=&limit=` — `attivita:leggi`
+```json
+{ "data": [ { "slug": "prova-max-junior", "nome": "Boulangerie Prova (test operatore)", "citta": null, "lingua": "fr", "sito": { "stato": "bozza" } } ], "next_cursor": null }
+```
+`sito.stato` può essere `assente`, `bozza` o `pubblicato`.
+
+### `GET /attivita/{slug}` — `attivita:leggi`
+Come sopra, più `settore`, `promo.bozze`, `promo.pubblicate` e `ticket_nuovi`.
+
+### `GET /attivita/{slug}/sito` — `sito:leggi`
+```json
+{ "attivita": "prova-max-junior", "stato": "bozza", "lingua": "fr", "tagline": "…", "chi_siamo": "…", "cta": "Appelez-nous",
+  "servizi": [ { "name": "Pain", "line": "Au levain naturel", "icon": "🥖" } ], "url_pubblico": null, "aggiornato_il": "…" }
+```
+
+### `POST /attivita/{slug}/sito/bozza` — `sito:bozza`
+L'IA scrive la bozza del sito, con gli stessi controlli del sito veloce. La lingua è **obbligatoria**: `it`, `en`, `fr`, `de` o `es`.
+```json
+{ "descrizione": "Boulangerie à Lyon : pain au levain, viennoiseries, gâteaux sur commande.", "lingua": "fr", "citta": "Lyon" }
+```
+- `201`: torna il sito, come in `GET …/sito`, con `stato: "bozza"`. Non va mai online da qui.
+- `409 lingua_diversa`: esiste già una bozza in un'altra lingua (`details.lingua_attuale`). Per riscriverla, rimanda con `"conferma_cambio_lingua": true`.
+- `409 sito_pubblicato`: il sito è già online; per ora l'API non lo tocca.
+
+### `PATCH /attivita/{slug}/sito/bozza` — `sito:bozza`
+Cambia i testi della bozza. Si mandano solo i campi da cambiare:
+```json
+{ "tagline": "Le vrai pain de Lyon", "chi_siamo": "…", "cta": "Appelez-nous", "servizi": [ { "name": "Pain", "line": "Au levain", "icon": "🥖" } ] }
+```
+
+### `GET /attivita/{slug}/promo` — `promo:leggi`
+Elenco delle promo: `id`, `stato` (`draft` o `published`), `titolo`, `descrizione`, `cta`, `scade_il`, `url_pubblico`.
+
+### `POST /attivita/{slug}/promo` — `promo:bozza`
+```json
+{ "titolo": "Croissant à 1 €", "descrizione": "Tous les matins jusqu'à 10 h.", "cta": "Voir l'offre", "scade_il": "2027-01-31T23:59:00+01:00" }
+```
+Crea sempre una bozza. Senza `cta`, il tasto si scrive nella lingua del sito dell'attività.
+
+### `PATCH /attivita/{slug}/promo/{id}` — `promo:bozza`
+Funziona solo sulle bozze (altrimenti `409 promo_non_bozza`).
+
+### `GET /ticket?nuovi=1&attivita=&cursor=` — `ticket:leggi`
+I messaggi dei clienti. Con `nuovi=1` arrivano solo quelli ancora senza risposta. Per controllare ogni X minuti, conserva `next_cursor` e l'`id` più alto già visto.
+```json
+{ "data": [ { "id": 12, "attivita": "prova-max-junior", "lingua_attivita": "fr", "stato": "new", "cliente": "Claire", "ha_chat": true, "bloccato": false, "messaggi": 1, "ultimo_messaggio_il": "…", "creato_il": "…" } ], "next_cursor": null }
+```
+
+### `GET /ticket/{id}` — `ticket:leggi`
+Come sopra, più `conversazione` (con `id`, `da` = `cliente`, `venditore` o `max`, `testo`, `il`) e `risposte_in_attesa`.
+
+### `POST /ticket/{id}/risposta` — `ticket:rispondi`
+```json
+{ "testo": "Bonjour Claire, oui, nous livrons à Lyon.", "lingua": "fr", "nota": "Risposta semplice sulla consegna" }
+```
+**Non parte.** Crea un'approvazione `risposta_ticket`, in attesa. Quando Max approva, il messaggio arriva al cliente come messaggio dell'attività.
+- `409 ticket_senza_chat`: il cliente non ha lasciato l'email; usa `passa-a-max`.
+
+### `POST /ticket/{id}/passa-a-max` — `ticket:passa`
+```json
+{ "motivo": "Chiede un rimborso" }
+```
+Max riceve un'email con il link alla conversazione.
+
+### `POST /approvazioni` — `approvazioni:richiedi`
+Chiede a Max di pubblicare una bozza:
+```json
+{ "tipo": "sito", "attivita": "prova-max-junior", "nota": "Bozza pronta" }
+{ "tipo": "promo", "attivita": "prova-max-junior", "oggetto_id": 34 }
+```
+Se c'è già una richiesta in attesa per lo stesso oggetto, torna quella (`200`).
+
+### `GET /approvazioni?aggiornate_dopo=&stato=&cursor=` e `GET /approvazioni/{id}` — `approvazioni:leggi`
+```json
+{ "id": 7, "attivita": "prova-max-junior", "tipo": "sito", "oggetto_id": 3, "stato": "approvata", "nota": "…", "motivo_rifiuto": null,
+  "deciso_da": "Max", "deciso_il": "…", "pubblicato": true, "url_pubblicato": "https://inm35.it/site/prova-max-junior",
+  "link_pannello": "https://inm35.it/admin/operatori/approvazioni", "creato_il": "…", "aggiornato_il": "…" }
+```
+`stato` può essere `in_attesa`, `approvata`, `rifiutata` o `scaduta`. Una richiesta scade dopo 14 giorni senza decisione.
+
+## Il primo test
+
+1. La cliente finta «Claire» ha già scritto (lo crea `hub:operatore-prova`).
+2. `GET /ticket?nuovi=1` → `GET /ticket/{id}`.
+3. `POST /ticket/{id}/risposta`: la risposta resta in attesa.
+4. `POST /attivita/prova-max-junior/sito/bozza` con `"lingua": "fr"`.
+5. `POST /approvazioni` con `{"tipo":"sito", …}`.
+6. Max approva o rifiuta in `/admin/operatori/approvazioni`.
+7. `GET /approvazioni/{id}`: lo stato e `url_pubblicato`.
+
+Test negativi già coperti in `tests/Feature/OperatoreApiTest.php`: chiave scaduta o revocata, scope mancante, attività non tua, doppioni con la stessa `Idempotency-Key`, pubblicazione e risposta senza approvazione impossibili, limite di chiamate, registro, bozza francese nata in francese.
+
+## Prossimi passi (non ancora fatti)
+
+- prodotti e servizi in bozza;
+- magazzino (`magazzino:leggi`, `magazzino:bozza`) e campagne (`campagne:bozza`);
+- webhook verso Muse, firmati HMAC-SHA256, quando Muse avrà un indirizzo HTTPS stabile;
+- specifica OpenAPI;
+- modifiche ai siti già online, sempre con approvazione.

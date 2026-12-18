@@ -54,3 +54,29 @@ Route::get('facebook/webhook', [\App\Http\Controllers\FacebookController::class,
 Route::post('facebook/webhook', [\App\Http\Controllers\FacebookController::class, 'webhook'])->middleware('throttle:300,1')->name('facebook.webhook');
 
 Route::post('stripe/webhook', [StripeBillingWebhookController::class, 'handle'])->name('stripe.webhook');
+
+// API per gli operatori (Max Junior, 18/12/2026): chiave Bearer dedicata, solo bozze, Max approva. Docs: docs/API-OPERATORE.md
+Route::prefix('operatore/v1')->name('api.operatore.')
+    ->middleware(\App\Http\Middleware\Operatore\AutenticaOperatore::class)
+    ->controller(\App\Http\Controllers\Api\Operatore\OperatoreApiController::class)->group(function () {
+        $s = fn (string $scope) => \App\Http\Middleware\Operatore\ScopeOperatore::class.':'.$scope;
+        $idem = \App\Http\Middleware\Operatore\IdempotenzaOperatore::class;
+
+        Route::get('me', 'me')->name('me');
+        Route::get('attivita', 'attivita')->middleware($s('attivita:leggi'))->name('attivita');
+        Route::get('attivita/{slug}', 'unaAttivita')->middleware($s('attivita:leggi'))->name('attivita.show');
+        Route::get('attivita/{slug}/sito', 'sito')->middleware($s('sito:leggi'))->name('sito');
+        Route::post('attivita/{slug}/sito/bozza', 'creaBozzaSito')->middleware([$s('sito:bozza'), $idem])->name('sito.bozza');
+        Route::patch('attivita/{slug}/sito/bozza', 'modificaBozzaSito')->middleware([$s('sito:bozza'), $idem])->name('sito.bozza.update');
+        Route::get('attivita/{slug}/promo', 'promo')->middleware($s('promo:leggi'))->name('promo');
+        Route::post('attivita/{slug}/promo', 'creaPromo')->middleware([$s('promo:bozza'), $idem])->name('promo.store');
+        Route::patch('attivita/{slug}/promo/{id}', 'modificaPromo')->whereNumber('id')->middleware([$s('promo:bozza'), $idem])->name('promo.update');
+        Route::get('ticket', 'ticket')->middleware($s('ticket:leggi'))->name('ticket');
+        Route::get('ticket/{id}', 'unTicket')->whereNumber('id')->middleware($s('ticket:leggi'))->name('ticket.show');
+        Route::post('ticket/{id}/risposta', 'rispondiTicket')->whereNumber('id')->middleware([$s('ticket:rispondi'), $idem])->name('ticket.risposta');
+        Route::post('ticket/{id}/passa-a-max', 'passaAMax')->whereNumber('id')->middleware([$s('ticket:passa'), $idem])->name('ticket.passa');
+        Route::post('approvazioni', 'chiediApprovazione')->middleware([$s('approvazioni:richiedi'), $idem])->name('approvazioni.store');
+        Route::get('approvazioni', 'approvazioni')->middleware($s('approvazioni:leggi'))->name('approvazioni');
+        Route::get('approvazioni/{id}', 'unaApprovazione')->whereNumber('id')->middleware($s('approvazioni:leggi'))->name('approvazioni.show');
+        Route::fallback(fn () => \App\Support\Operatore\Risposta::errore('non_trovato', 'Indirizzo inesistente.', 404));
+    });

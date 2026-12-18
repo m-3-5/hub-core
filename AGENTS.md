@@ -27,6 +27,7 @@ php artisan hub:provision-workspace {slug} --skip-create
 - `docs/FUNZIONI-INM35.md` — **funzioni per i clienti, credito, Facebook, sito IA e guide pubbliche da tenere allineate** (leggilo prima di cambiare una funzione)
 - `docs/MODIFICHE-SICURE.md` — **prompt da incollare in qualsiasi chat IA per modificare inm35.it e piramide35.com senza rompere nulla** (in Claude Code: `/modifica-sicura`)
 - `docs/MODULO-PAGAMENTI.md` — servizi Stripe
+- `docs/API-OPERATORE.md` — API per gli operatori/bot (Max Junior): chiavi, bozze, approvazioni di Max
 - `docs/DEPLOY-PLESK.md` — deploy produzione
 - `docs/PIANO-SVILUPPO.md` — roadmap
 - `docs/PLAY-STORE.md` — cosa manca per pubblicare l'app su Google Play

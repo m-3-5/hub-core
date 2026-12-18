@@ -389,6 +389,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/activity', [ActivityLogController::class, 'index'])->name('activity.index');
 
+        // Operatori e bot (Max Junior): chiavi dedicate e approvazioni di Max. Docs: docs/API-OPERATORE.md
+        Route::prefix('operatori')->name('operatori.')->controller(\App\Http\Controllers\Admin\OperatoriController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'creaOperatore')->name('store');
+            Route::post('/{operatore}/attiva', 'attivaDisattiva')->whereNumber('operatore')->name('attiva');
+            Route::post('/{operatore}/chiave', 'creaToken')->whereNumber('operatore')->middleware('throttle:10,1')->name('token');
+            Route::post('/chiavi/{token}/revoca', 'revocaToken')->whereNumber('token')->name('revoca');
+            Route::get('/approvazioni', 'approvazioni')->name('approvazioni');
+            Route::post('/approvazioni/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
+            Route::post('/approvazioni/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
+        });
+
         Route::get('/feedback', [\App\Http\Controllers\Admin\FeedbackAdminController::class, 'index'])->name('feedback.index');
 
         Route::post('/tenants/{tenant}/max/query', [MaxController::class, 'query'])->name('max.query');

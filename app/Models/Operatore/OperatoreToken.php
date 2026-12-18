@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Models\Operatore;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
+
+/** La chiave di un operatore: si vede una volta sola, scade, si revoca. Si salva solo l'impronta (sha256). */
+class OperatoreToken extends Model
+{
+    protected $table = 'operatore_token';
+
+    /** Tutti i permessi possibili. Mai: pagamenti, rimborsi, prezzi, cancellazioni, invii a molti clienti. */
+    public const SCOPE = [
+        'attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza',
+        'ticket:leggi', 'ticket:rispondi', 'ticket:passa', 'approvazioni:richiedi', 'approvazioni:leggi',
+    ];
+
+    public const PREFISSO = 'inm35op_';
+
+    protected $fillable = ['operatore_id', 'nome', 'prefisso', 'hash', 'scope', 'tenant_ids', 'scade_il', 'usato_il', 'revocato_il', 'creato_da'];
+
+    protected $hidden = ['hash'];
+
+    protected function casts(): array
+    {
+        return [
+            'scope' => 'array',
+            'tenant_ids' => 'array',
+            'scade_il' => 'datetime',
+            'usato_il' => 'datetime',
+            'revocato_il' => 'datetime',
+        ];
+    }
+
+    public function operatore(): BelongsTo
+    {
+        return $this->belongsTo(Operatore::class);
+    }
+
+    /**
+     * Crea una chiave nuova e restituisce il testo intero: è l'unica volta che esiste in chiaro.
+     *
+     * @param  list<string>  $scope
+     * @param  list<int>  $tenantIds
+     * @return array{0: self, 1: string}
+     */
+    public static function emetti(Operatore $operatore, string $nome, array $scope, array $tenantIds, int $giorni, ?int $creatoDa = null): array
+    {
+        $chiaro = self::PREFISSO.Str::random(48);
+        $token = self::create([
+            'operatore_id' => $operatore->id,
+            'nome' => $nome,
+            'prefisso' => substr($chiaro, 0, 12),
+            'hash' => hash('sha256', $chiaro),
+            'scope' => array_values(array_intersect(self::SCOPE, $scope)),
+            'tenant_ids' => array_values(array_map('intval', $tenantIds)),
+            'scade_il' => now()->addDays(max(1, min(365, $giorni))),
+            'creato_da' => $creatoDa,
+        ]);
+
+        return [$token, $chiaro];
+    }
+
+    public static function trova(string $chiaro): ?self
+    {
+        return self::where('hash', hash('sha256', $chiaro))->first();
+    }
+
+    public function valido(): bool
+    {
+        return ! $this->revocato_il && $this->scade_il->isFuture() && $this->operatore?->attivo;
+    }
+
+    public function puo(string $scope): bool
+    {
+        return in_array($scope, $this->scope ?? [], true);
+    }
+
+    public function vedeTenant(int $tenantId): bool
+    {
+        return in_array($tenantId, $this->tenant_ids ?? [], true);
+    }
+}
