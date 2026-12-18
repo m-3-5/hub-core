@@ -78,5 +78,8 @@ Route::prefix('operatore/v1')->name('api.operatore.')
         Route::post('approvazioni', 'chiediApprovazione')->middleware([$s('approvazioni:richiedi'), $idem])->name('approvazioni.store');
         Route::get('approvazioni', 'approvazioni')->middleware($s('approvazioni:leggi'))->name('approvazioni');
         Route::get('approvazioni/{id}', 'unaApprovazione')->whereNumber('id')->middleware($s('approvazioni:leggi'))->name('approvazioni.show');
-        Route::fallback(fn () => \App\Support\Operatore\Risposta::errore('non_trovato', 'Indirizzo inesistente.', 404));
+        // Ultima: ogni indirizzo o metodo che non esiste (pubblica, pagamenti, DELETE…) → 404 strutturato con request_id.
+        // Route::fallback() vale solo per GET: gli altri metodi darebbero un 405 di Laravel senza error.code.
+        Route::any('{resto}', fn () => \App\Support\Operatore\Risposta::errore('non_trovato', 'Indirizzo o metodo inesistente.', 404))
+            ->where('resto', '.*')->fallback()->name('non_trovato');
     });

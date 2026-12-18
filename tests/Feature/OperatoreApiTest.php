@@ -104,6 +104,32 @@ class OperatoreApiTest extends TestCase
         $this->assertNotNull($altra->id);
     }
 
+    public function test_indirizzi_e_metodi_inesistenti_danno_404_strutturato(): void
+    {
+        [, $chiaro] = $this->chiave();
+        $promo = $this->tenant->promos()->create(['title' => 'Bozza', 'slug' => 'bozza-405', 'status' => 'draft']);
+        $base = '/api/operatore/v1';
+
+        $prove = [
+            ['post', $base.'/attivita/prova-max-junior/promo/'.$promo->id.'/pubblica'],
+            ['post', $base.'/pagamenti'],
+            ['post', $base.'/rimborsi'],
+            ['patch', $base.'/prezzi'],
+            ['delete', $base.'/attivita/prova-max-junior/promo/'.$promo->id],
+            ['put', $base.'/attivita/prova-max-junior/sito/bozza'],
+            ['get', $base.'/non-esiste'],
+        ];
+
+        foreach ($prove as [$metodo, $url]) {
+            $this->api($chiaro)->json(strtoupper($metodo), $url, [], ['Idempotency-Key' => 'k-'.md5($url.$metodo)])
+                ->assertStatus(404)->assertJsonPath('error.code', 'non_trovato')->assertHeader('X-Request-Id');
+        }
+
+        $this->assertDatabaseHas('promos', ['id' => $promo->id, 'status' => 'draft']);
+        $this->flushHeaders()->json('DELETE', $base.'/attivita/prova-max-junior/promo/'.$promo->id, [], ['Accept' => 'application/json'])
+            ->assertStatus(401)->assertJsonPath('error.code', 'token_non_valido')->assertHeader('X-Request-Id');
+    }
+
     public function test_idempotency_key_obbligatoria_e_niente_doppioni(): void
     {
         [, $chiaro] = $this->chiave();

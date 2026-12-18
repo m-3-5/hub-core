@@ -47,7 +47,7 @@ Hanno sempre questa forma:
 | 400 | `idempotency_key_mancante` | POST/PATCH senza `Idempotency-Key` |
 | 401 | `token_non_valido`, `token_revocato`, `token_scaduto` | chiave assente, revocata o scaduta |
 | 403 | `operatore_disattivato`, `scope_mancante` | operatore spento, permesso mancante |
-| 404 | `non_trovato`, `sito_assente` | non esiste, o l'attività non è nella tua chiave |
+| 404 | `non_trovato`, `sito_assente` | non esiste (anche un indirizzo o un metodo che l'API non ha, come pubblica, pagamenti o DELETE), o l'attività non è nella tua chiave |
 | 409 | `sito_pubblicato`, `lingua_diversa`, `promo_non_bozza`, `gia_pubblicato`, `ticket_senza_chat`, `ticket_bloccato` | lo stato non lo permette |
 | 413 | `richiesta_troppo_grande` | oltre 256 KB |
 | 422 | `dati_non_validi` (in `details.campi` i campi sbagliati), `idempotency_conflitto`, `contenuto_rifiutato` | dati da correggere |
