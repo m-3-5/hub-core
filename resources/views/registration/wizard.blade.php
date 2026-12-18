@@ -58,7 +58,7 @@
             @if (\App\Http\Controllers\GoogleLoginController::configured())
                 <div style="margin-top:22px">
                     <p class="hint" style="text-align:center;margin:0 0 10px">{{ __('Più veloce: niente email da confermare') }}</p>
-                    @include('layouts.partials.google-button', ['googleParams' => ['per' => $forSite ? 'sito' : null, 'ref' => $source ?? null], 'googleLabel' => 'Registrati con Google', 'googleOr' => false])
+                    @include('layouts.partials.google-button', ['googleParams' => ['per' => $forSite ? 'sito' : null, 'ref' => $source ?? null], 'googleLabel' => __('Registrati con Google'), 'googleOr' => false])
                 </div>
             @endif
         </section>
@@ -90,7 +90,7 @@
         <section class="wz-step" data-step="email">
             <h1>{{ __('Qual è la tua email?') }}</h1>
             <p class="sub">{{ __('Ti mando un link per confermare: serve per entrare e per recuperare l\'account.') }}</p>
-            <input class="field" id="in-email" type="email" inputmode="email" maxlength="190" autocomplete="email" placeholder="la-tua-email@esempio.it">
+            <input class="field" id="in-email" type="email" inputmode="email" maxlength="190" autocomplete="email" placeholder="{{ __('la-tua-email@esempio.it') }}">
             <div class="err" id="err-email"></div>
         </section>
 

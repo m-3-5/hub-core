@@ -77,7 +77,7 @@
                 @csrf
                 <label class="qs-field">
                     <b>{{ __('La tua email') }}</b>
-                    <input name="email" type="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" value="{{ old('email', $codeEmail) }}">
+                    <input name="email" type="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="{{ __('nome@esempio.it') }}" value="{{ old('email', $codeEmail) }}">
                 </label>
                 <button class="qs-btn" type="submit">{{ __('Mandami il codice') }}</button>
             </form>

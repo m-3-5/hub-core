@@ -363,7 +363,7 @@
             <h2>{{ __('A :primo e in tutta la zona', ['primo' => $city]) }}</h2>
             <p class="lead">{{ __('Se sei di zona ci vediamo di persona, altrimenti ci sentiamo a distanza senza problemi.') }}</p>
             <div class="zones">
-                @foreach ($zones as $zone)<span class="{{ $zone === $place ? 'here' : '' }}">{{ $zone === $place ? '📍 ' : '' }}{{ $zone }}</span>@endforeach
+                @foreach ($zones as $zone)<span class="{{ $zone === $place ? 'here' : '' }}">{{ $zone === $place ? '📍 ' : '' }}{{ __($zone) }}</span>@endforeach
             </div>
         </div>
     </section>
@@ -376,7 +376,7 @@
             <div class="pts">
                 @foreach ($points as $pt)
                     <a class="pt {{ $pt['here'] ? 'here' : '' }}" href="{{ $pt['maps'] }}" target="_blank" rel="noopener">
-                        <span class="pt-role">{{ $pt['role'] }}</span>
+                        <span class="pt-role">{{ __($pt['role']) }}</span>
                         <b>{{ $pt['name'] }}@if ($pt['detail']) <small>· {{ $pt['detail'] }}</small>@endif</b>
                         <span class="pt-prov">{{ __(':primo · Apri su Google Maps ↗', ['primo' => $pt['province']]) }}</span>
                     </a>
@@ -561,7 +561,7 @@
     </section>
 </main>
 
-@include('layouts.partials.share-bar', ['shareTitle' => 'Siti web e app per le attività — M 3.5 S.R.L.', 'shareUrl' => route('landing.web'), 'shareSection' => true, 'shareLabel' => 'Condividi questa pagina'])
+@include('layouts.partials.share-bar', ['shareTitle' => __('Siti web e app per le attività — M 3.5 S.R.L.'), 'shareUrl' => route('landing.web'), 'shareSection' => true, 'shareLabel' => 'Condividi questa pagina'])
 
 @include('layouts.partials.app-footer')
 

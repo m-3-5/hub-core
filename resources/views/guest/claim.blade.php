@@ -43,7 +43,7 @@
     <form method="POST" action="{{ route('guest.claim.store') }}">
         @csrf
         <label class="gc-l" for="contact">{{ __('Email o cellulare') }}</label>
-        <input class="gc-in" id="contact" name="contact" type="text" inputmode="email" autocomplete="username" maxlength="190" required value="{{ old('contact') }}" placeholder="nome@esempio.it o 333 123 4567">
+        <input class="gc-in" id="contact" name="contact" type="text" inputmode="email" autocomplete="username" maxlength="190" required value="{{ old('contact') }}" placeholder="{{ __('nome@esempio.it o 333 123 4567') }}">
         @error('contact')<p class="gc-err">{{ $message }}</p>@enderror
 
         <label class="gc-l" for="password">{{ __('Scegli una password') }}</label>

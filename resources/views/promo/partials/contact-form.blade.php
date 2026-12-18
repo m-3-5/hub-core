@@ -16,7 +16,7 @@
             @error('name')<p class="pcf-error">{{ $message }}</p>@enderror
 
             <div class="pcf-row">
-                <input type="email" name="email" maxlength="190" value="{{ old('email') }}" placeholder="Email" class="pcf-input">
+                <input type="email" name="email" maxlength="190" value="{{ old('email') }}" placeholder="{{ __('Email') }}" class="pcf-input">
                 <input type="tel" name="phone" maxlength="30" value="{{ old('phone') }}" placeholder="{{ __('Telefono') }}" class="pcf-input">
             </div>
             @error('email')<p class="pcf-error">{{ $message }}</p>@enderror

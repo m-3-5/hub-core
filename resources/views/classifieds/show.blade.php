@@ -173,7 +173,7 @@
                     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
                     <input type="text" name="name" required maxlength="120" value="{{ old('name') }}" placeholder="{{ __('Il tuo nome') }}">
                     @error('name')<div class="err">{{ $message }}</div>@enderror
-                    <input type="email" name="email" maxlength="190" value="{{ old('email') }}" placeholder="Email">
+                    <input type="email" name="email" maxlength="190" value="{{ old('email') }}" placeholder="{{ __('Email') }}">
                     <input type="tel" name="phone" maxlength="30" value="{{ old('phone') }}" placeholder="{{ __('Telefono') }}">
                     @error('email')<div class="err">{{ $message }}</div>@enderror
                     @error('phone')<div class="err">{{ $message }}</div>@enderror
