@@ -385,6 +385,8 @@ PROMPT;
         'Questo sito usa solo cookie tecnici.' => ['en' => 'This site only uses technical cookies.', 'de' => 'Diese Website verwendet nur technische Cookies.', 'fr' => 'Ce site utilise uniquement des cookies techniques.', 'es' => 'Este sitio solo usa cookies técnicas.'],
         'Info' => ['en' => 'Info', 'de' => 'Info', 'fr' => 'Infos', 'es' => 'Info'],
         'Segnala' => ['en' => 'Report', 'de' => 'Melden', 'fr' => 'Signaler', 'es' => 'Denunciar'],
+        'Privacy' => ['en' => 'Privacy', 'de' => 'Datenschutz', 'fr' => 'Confidentialité', 'es' => 'Privacidad'],
+        'Cookie' => ['en' => 'Cookies', 'de' => 'Cookies', 'fr' => 'Cookies', 'es' => 'Cookies'],
         'Servizi' => ['en' => 'Services', 'de' => 'Leistungen', 'fr' => 'Services', 'es' => 'Servicios'],
         'Chi siamo' => ['en' => 'About us', 'de' => 'Über uns', 'fr' => 'Qui sommes-nous', 'es' => 'Quiénes somos'],
         'Offerte' => ['en' => 'Offers', 'de' => 'Angebote', 'fr' => 'Offres', 'es' => 'Ofertas'],

@@ -98,7 +98,7 @@ class QuickSiteController extends Controller
             'phone.regex' => __('Controlla il numero di telefono: usa solo cifre.'),
             'facebook.regex' => __('Scrivi l\'indirizzo della pagina Facebook (es. facebook.com/latuaattivita).'),
             'instagram.regex' => __('Scrivi il nome Instagram (es. @latuaattivita).'),
-            'vat.regex' => __('La partita IVA ha 11 cifre.'),
+            'vat.regex' => __('Controlla la partita IVA: 11 cifre in Italia, oppure il numero IVA del tuo paese (es. FR12345678901).'),
             'photos.max' => __('Al massimo 6 foto.'),
             'photos.*.image' => __('Una delle foto non è un\'immagine.'),
             'photos.*.max' => __('Una delle foto è troppo pesante (max 8 MB).'),

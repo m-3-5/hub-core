@@ -277,7 +277,7 @@ class SiteWithAiJourneyTest extends TestCase
 
         // Valori sbagliati: messaggi chiari.
         $this->actingAs($user)->post(route('admin.sitebuilder.generate', $tenant), [...$payload, 'logo' => null, 'photos' => null, 'vat' => '123', 'facebook' => 'ciao'])
-            ->assertSessionHasErrors(['vat' => 'La partita IVA ha 11 cifre.', 'facebook']);
+            ->assertSessionHasErrors(['vat' => 'Controlla la partita IVA: 11 cifre in Italia, oppure il numero IVA del tuo paese (es. FR12345678901).', 'facebook']);
     }
 
     public function test_weekly_hours_promos_shop_and_chosen_style_appear_in_the_site(): void

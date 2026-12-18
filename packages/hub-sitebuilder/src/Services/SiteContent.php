@@ -144,7 +144,8 @@ class SiteContent
             'hours' => ['nullable', 'string', 'max:300'],
             'facebook' => ['nullable', 'string', 'max:200', 'regex:~^(https?://)?([a-z0-9-]+\.)?(facebook|fb)\.com/\S+$~i'],
             'instagram' => ['nullable', 'string', 'max:200', 'regex:~^(@?[A-Za-z0-9._]{1,30}|(https?://)?(www\.)?instagram\.com/[A-Za-z0-9._]{1,30}/?)$~'],
-            'vat' => ['nullable', 'string', 'regex:/^\s*(IT)?\s*\d{11}\s*$/i'],
+            // Partita IVA italiana (11 cifre) o numero IVA di un altro paese (es. FR12345678901, DE123456789)
+            'vat' => ['nullable', 'string', 'max:24', 'regex:/^\s*(?:[A-Za-z]{2}[\s.\-]*)?(?:[0-9A-Za-z][\s.\-]*){7,14}$/'],
             'reviews' => ['nullable', 'array', 'max:3'],
             'reviews.*.text' => ['nullable', 'string', 'max:300'],
             'reviews.*.name' => ['nullable', 'string', 'max:60'],
@@ -287,13 +288,24 @@ class SiteContent
         return collect($byHours)->map(fn ($days, $hours) => $daysOf($days).' '.$hours)->implode(', ');
     }
 
+    /** Partita IVA italiana: solo le 11 cifre (come prima); numero IVA estero: con la sigla del paese, es. FR12345678901. */
+    public static function vat(?string $vat): ?string
+    {
+        $v = strtoupper(preg_replace('/[\s.\-]/', '', (string) $vat));
+        if (preg_match('/^(IT)?(\d{11})$/', $v, $m)) {
+            return $m[2];
+        }
+
+        return $v !== '' ? $v : null;
+    }
+
     /** @return array<string, string> */
     public static function messages(): array
     {
         return [
             'facebook.regex' => 'Scrivi l\'indirizzo della pagina Facebook (es. facebook.com/latuaattivita).',
             'instagram.regex' => 'Scrivi il nome Instagram (es. @latuaattivita).',
-            'vat.regex' => 'La partita IVA ha 11 cifre.',
+            'vat.regex' => 'Controlla la partita IVA: 11 cifre in Italia, oppure il numero IVA del tuo paese (es. FR12345678901).',
             'photos.max' => 'Al massimo 6 foto.',
             'photos.*.image' => 'Una delle foto non è un\'immagine.',
             'photos.*.max' => 'Una delle foto è troppo pesante (max 8 MB).',
@@ -322,7 +334,7 @@ class SiteContent
             'schedule' => self::schedule($validated),
             'facebook' => $facebook !== '' ? (preg_match('~^https?://~i', $facebook) ? $facebook : 'https://'.$facebook) : null,
             'instagram' => $instagram ?: null,
-            'vat' => preg_replace('/\D/', '', (string) ($validated['vat'] ?? '')) ?: null,
+            'vat' => self::vat($validated['vat'] ?? null),
             'reviews' => collect($validated['reviews'] ?? [])
                 ->map(fn ($r) => ['text' => SiteCopyWriter::clean($r['text'] ?? '', 300), 'name' => SiteCopyWriter::clean($r['name'] ?? '', 60)])
                 ->filter(fn ($r) => $r['text'] !== '')

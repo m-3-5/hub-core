@@ -152,7 +152,7 @@
             <div class="qs-legal"><span aria-hidden="true">✅</span><span>{{ __('Privacy e cookie sono già pronti, con i dati della tua attività.') }}</span></div>
             <label class="qs-field">
                 <b>{{ __('Partita IVA') }}</b>
-                <input name="vat" inputmode="numeric" maxlength="16" placeholder="{{ __('11 cifre') }}" value="{{ old('vat', $more['vat'] ?? '') }}">
+                <input name="vat" autocapitalize="characters" maxlength="24" placeholder="{{ ['fr' => 'FR12345678901', 'es' => 'ESX1234567X', 'de' => 'DE123456789', 'en' => 'GB123456789'][app()->getLocale()] ?? __('11 cifre') }}" value="{{ old('vat', $more['vat'] ?? '') }}">
             </label>
             <label class="qs-field">
                 <b>{{ __('Pagina Facebook') }}</b>
