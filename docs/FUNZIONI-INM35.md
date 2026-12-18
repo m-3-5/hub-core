@@ -196,6 +196,14 @@ Il sito del cliente resta suo; i contenuti (promo, servizi, prodotti, novità, l
 
 ## Sito con l'IA (`packages/hub-sitebuilder`)
 
+**Lingua del sito (Max 18/12/2026, l'app è per tutto il mondo; `SiteTranslations::forNewSite`).** L'IA scrive il sito nella lingua di chi lo crea, salvata in `answers.lingua`. Vale sia nella creazione guidata sia nel percorso veloce `/crea-sito` dei QR, che prima faceva sempre l'italiano. Ordine:
+1. la lingua scelta nel modulo;
+2. la lingua scelta su inm35.it (`?lingua=`, account, tasti IT · EN · FR);
+3. la prima lingua del browser, se le pagine di inm35.it non ce l'hanno ma l'IA sì (tedesco, spagnolo);
+4. una lingua che non abbiamo (es. polacco): Max riceve l'email «[Lingue] … lingua non disponibile» (una al giorno per lingua, con il paese del browser) e il sito si fa nella prossima lingua del browser che abbiamo, altrimenti in inglese;
+5. altrimenti la lingua delle pagine.
+Nel percorso veloce, sotto «Cosa fai?», si legge «L'IA scrive il sito in …». Un'anteprima riscritta in un'altra lingua prende la nuova; un sito online tiene la sua. L'italiano (e le altre lingue) si aggiunge dopo, 1 € + IVA a lingua.
+
 **Creazione guidata** (`resources/views/admin/wizard.blade.php`), questi passi in ordine:
 1. describe (l'IA scrive);
 2. tagline;

@@ -532,10 +532,15 @@ class SiteContent
 
         // Le lingue pagate restano sempre (si ritraducono a parte se i testi cambiano).
         // Così come le novità e i lavori arrivati da Facebook (#novita, #evento, #blog, #lavori) e i loghi dei marchi («Completa il tuo sito»).
-        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at', 'blocked_at', 'brand_logos', 'lingua'] as $key) {
+        foreach (['i18n', 'addons', 'news', 'facebook_works', 'offline_at', 'blocked_at', 'brand_logos'] as $key) {
             if (isset($site->answers[$key])) {
                 $answers[$key] = $site->answers[$key];
             }
+        }
+        // La lingua del sito resta quella di prima quando il sito è online o chi salva non la manda;
+        // un'anteprima riscritta in un'altra lingua prende la nuova (Max 18/12/2026).
+        if (isset($site->answers['lingua']) && ($site->published_at || ! isset($answers['lingua']))) {
+            $answers['lingua'] = $site->answers['lingua'];
         }
 
         $site->fill([

@@ -22,6 +22,7 @@ use M35\HubSitebuilder\Services\SiteArtLibrary;
 use M35\HubSitebuilder\Services\SiteCompletion;
 use M35\HubSitebuilder\Services\SiteContent;
 use M35\HubSitebuilder\Services\SiteCopyWriter;
+use M35\HubSitebuilder\Services\SiteTranslations;
 use M35\HubSitebuilder\Services\SiteGuard;
 use M35\HubSitebuilder\Services\SiteOwners;
 
@@ -68,6 +69,8 @@ class QuickSiteController extends Controller
             // Riscrivendo restano orari, social, logo e foto già dati.
             'more' => $tenant?->generatedSite?->answers['info'] ?? [],
             'media' => $tenant?->generatedSite?->answers['media'] ?? [],
+            // In che lingua l'IA scriverà il sito (si cambia con i tasti IT · EN · FR in alto)
+            'linguaSito' => $tenant?->generatedSite?->published_at ? SiteTranslations::base($tenant->generatedSite) : SiteTranslations::forNewSite(),
         ]);
     }
 
@@ -119,8 +122,11 @@ class QuickSiteController extends Controller
             return back()->withInput()->withErrors(['description' => __('Per oggi non posso scrivere altri siti: scrivici su WhatsApp e ti aiutiamo noi.')]);
         }
 
+        // La lingua del sito (Max 18/12/2026): quella scelta su inm35.it o del browser; un sito già online la tiene.
+        $lingua = $tenant?->generatedSite?->published_at ? SiteTranslations::base($tenant->generatedSite) : SiteTranslations::forNewSite();
+
         // Prima i testi (con un'attività non ancora salvata): se l'IA non risponde non resta niente nel database.
-        $copy = $writer->write($tenant ? $tenant->fill(['name' => $name]) : new Tenant(['name' => $name, 'type' => 'azienda']), $description, $comune);
+        $copy = $writer->write($tenant ? $tenant->fill(['name' => $name]) : new Tenant(['name' => $name, 'type' => 'azienda']), $description, $comune, $lingua);
         if (! $copy) {
             return back()->withInput()->withErrors(['description' => __('L\'IA non risponde in questo momento: riprova tra un minuto.')]);
         }
@@ -135,6 +141,7 @@ class QuickSiteController extends Controller
             'cta_label' => $copy['cta_label'],
             'extra' => $copy['about'] ?: null,
             'extras' => $copy['extras'],
+            'lingua' => $lingua,
         ];
 
         // Logo e foto dal telefono (facoltativi): si controllano solo quelli nuovi, come nella creazione guidata.

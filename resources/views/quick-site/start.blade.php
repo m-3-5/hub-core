@@ -89,6 +89,10 @@
             <label class="qs-field">
                 <textarea name="description" id="in-description" required minlength="10" maxlength="600" aria-label="{{ __('Cosa fai?') }}" placeholder="{{ __('Es. Pizza nel forno a legna, anche da asporto. Facciamo pranzi per comunioni e feste.') }}">{{ old('description', $info['description'] ?? '') }}</textarea>
             </label>
+            @isset($linguaSito)
+                @php [$linguaNome, $linguaBandiera] = \M35\HubSitebuilder\Services\SiteTranslations::LANGS[$linguaSito]; @endphp
+                <p class="qs-sub">{{ __('L\'IA scrive il sito in :lingua. Le altre lingue si aggiungono dopo.', ['lingua' => $linguaBandiera.' '.$linguaNome]) }}</p>
+            @endisset
             <label class="qs-field">
                 <b>{{ __('In quale paese?') }}</b>
                 <input name="comune" maxlength="80" autocomplete="address-level2" placeholder="{{ __('Es. Senise') }}" value="{{ old('comune', $info['comune'] ?? '') }}">

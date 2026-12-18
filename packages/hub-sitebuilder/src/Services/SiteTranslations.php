@@ -3,8 +3,13 @@
 namespace M35\HubSitebuilder\Services;
 
 use App\Models\Tenant;
+use App\Notifications\AvvisoPrenotazioneNotification;
 use App\Services\GeminiTextClient;
+use App\Support\Lingua;
 use App\Support\PayPerUse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Notification;
 use M35\HubSitebuilder\Models\GeneratedSite;
 use Throwable;
 
@@ -37,16 +42,91 @@ class SiteTranslations
         return isset(self::LANGS[$l]) ? $l : 'it';
     }
 
-    /** La lingua con cui nasce un sito nuovo: quella scelta, altrimenti quella in cui il titolare usa inm35.it (Francia → francese). */
+    /**
+     * La lingua con cui nasce un sito nuovo (Max 18/12/2026, l'app è per tutto il mondo):
+     * 1. quella scelta nel modulo;
+     * 2. quella scelta su inm35.it (?lingua=, account, tasto IT/EN/FR);
+     * 3. la prima lingua del browser, anche se le pagine di inm35.it non ce l'hanno (tedesco e spagnolo: l'IA li scrive);
+     * 4. una lingua che non abbiamo (es. polacco): Max riceve un'email (una al giorno per lingua) e il sito si fa
+     *    nella prossima lingua del browser che abbiamo, altrimenti in inglese;
+     * 5. altrimenti la lingua delle pagine (italiano, inglese o francese).
+     */
     public static function forNewSite(?string $chosen = null): string
     {
-        foreach ([$chosen, app()->getLocale()] as $l) {
-            if ($l && isset(self::LANGS[$l])) {
-                return $l;
+        if ($chosen && isset(self::LANGS[$chosen])) {
+            return $chosen;
+        }
+
+        $request = request();
+        $scelta = Lingua::valida($request->query(config('lingue.parametro', 'lingua')))
+            ?? Lingua::valida($request->user()?->lingua)
+            ?? Lingua::valida($request->cookie(config('lingue.cookie', 'inm35_lingua')));
+        if ($scelta && isset(self::LANGS[$scelta])) {
+            return $scelta;
+        }
+
+        // Italiano, inglese, francese: la lingua delle pagine, che segue già la scelta e il browser (Lingua::perRichiesta).
+        // Una lingua del browser che le pagine non hanno decide da sola: tedesco e spagnolo li scrive l'IA, le altre si dicono a Max.
+        $browser = self::browser($request);
+        $primo = $browser[0]['lingua'] ?? null;
+        if ($primo && ! Lingua::valida($primo)) {
+            if (isset(self::LANGS[$primo])) {
+                return $primo;
+            }
+            self::avvisaLinguaMancante($primo, $browser[0]['paese']);
+            foreach ($browser as $b) {
+                if (isset(self::LANGS[$b['lingua']])) {
+                    return $b['lingua'];
+                }
+            }
+
+            return 'en';
+        }
+
+        return isset(self::LANGS[app()->getLocale()]) ? app()->getLocale() : 'it';
+    }
+
+    /**
+     * Le lingue del browser, in ordine, con il paese (de-CH → de, CH).
+     *
+     * @return list<array{lingua: string, paese: ?string}>
+     */
+    public static function browser(Request $request): array
+    {
+        $trovate = [];
+        foreach ($request->getLanguages() as $tag) {
+            if (preg_match('/^([a-z]{2,3})(?:[_-]([a-z]{2}))?$/i', (string) $tag, $m)) {
+                $trovate[] = ['lingua' => strtolower($m[1]), 'paese' => isset($m[2]) ? strtoupper($m[2]) : null];
             }
         }
 
-        return 'it';
+        return $trovate;
+    }
+
+    /** Email a Max: qualcuno crea un sito in una lingua che non abbiamo. Una sola al giorno per lingua. */
+    public static function avvisaLinguaMancante(string $lingua, ?string $paese = null): void
+    {
+        $to = config('mail.leads_monitor_email');
+        if (! $to || ! preg_match('/^[a-z]{2,3}$/', $lingua) || ! Cache::add('lingua-mancante:'.$lingua.':'.now()->toDateString(), true, now()->endOfDay())) {
+            return;
+        }
+        $nome = class_exists(\Locale::class) ? (\Locale::getDisplayLanguage($lingua, 'it') ?: $lingua) : $lingua;
+        $da = $paese ? ' (paese: '.(class_exists(\Locale::class) ? (\Locale::getDisplayRegion('-'.$paese, 'it') ?: $paese) : $paese).')' : '';
+
+        try {
+            Notification::route('mail', $to)->notify((new AvvisoPrenotazioneNotification(
+                '[Lingue] Qualcuno crea un sito in '.$nome.': lingua non disponibile',
+                [
+                    'Una persona con il telefono o il computer in '.$nome.' ('.$lingua.')'.$da.' sta creando un sito su inm35.it.',
+                    'Questa lingua non è ancora disponibile: il sito viene scritto in inglese.',
+                    'Le lingue di oggi: '.implode(', ', array_map(fn ($l) => $l[2], self::LANGS)).'. Per aggiungerne una, chiedilo in una chat di sviluppo.',
+                ],
+                'Apri inm35.it',
+                url('/'),
+            ))->locale('it'));
+        } catch (Throwable $e) {
+            report($e);
+        }
     }
 
     /** @return array<int, string> le lingue che si possono aggiungere (tutte tranne quella del sito) */

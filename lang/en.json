@@ -3251,5 +3251,6 @@
     "Richiesta inviata a Max: la traduzione arriva gratis entro un giorno.": "Request sent to Max: the translation arrives for free within a day.",
     "Traduzioni fatte: :primo.": "Translations done: :primo.",
     "Traduci promo, servizi e articoli": "Translate offers, services and articles",
-    ":primo + IVA": ":primo + VAT"
+    ":primo + IVA": ":primo + VAT",
+    "L'IA scrive il sito in :lingua. Le altre lingue si aggiungono dopo.": "The AI writes your site in :lingua. You can add other languages later."
 }
