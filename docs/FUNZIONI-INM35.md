@@ -145,6 +145,15 @@ Regole di Max che valgono **solo** per questo pagamento (`App\Support\SitoFattoD
 
 Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/{tenant}/sito-fatto-da-noi`), FAQ «E se il sito me lo fate voi?» in `/prezzi#sito-fatto-da-noi`, riga in `/crea-sito`, guida app, Max IA. Pagamento confermato dal ritorno e dal webhook (`metadata.sito_noi`), una volta sola per sessione. Email: a Max (`SitoNoiPagatoNotification`, c'è un sito da fare + fattura), al cliente (benvenuto/rinnovato). `hub:sito-noi-rinnovi` ogni giorno alle 9:30: promemoria a 30 e 7 giorni e alla scadenza (anche a Max); il sito non si spegne da solo. Max può segnare bonifico/contanti dalla stessa pagina.
 
+## Agenda di M 3.5: appuntamenti con Max (18/12/2026)
+
+- Pagina pubblica `/appuntamento` (it, en, fr): il cliente sceglie giorno e ora e lascia nome, email, telefono, attività e un messaggio. Orari decisi da Max: **dal lunedì al sabato, dalle 17 alle 20, un'ora ciascuno; domenica chiuso**; prenotabile da 12 ore a 21 giorni prima (`config/agenda.php`, si cambiano con `HUB_AGENDA_*`).
+- La richiesta resta **da confermare** e quell'ora non la prende nessun altro. Al massimo 3 richieste in attesa per email. Campo nascosto contro i robot.
+- Email a Max (`LEADS_MONITOR_EMAIL`) con il link firmato (60 giorni) a `/appuntamento/{id}/gestisci`: **Confermo / Non posso** con un messaggio facoltativo. Al cliente, nella sua lingua: «richiesta ricevuta», poi «confermato» con il tasto «Aggiungi al calendario» (Google Calendar) oppure «non disponibile» con il link per scegliere un altro orario. Max l'ha approvato il 18/12/2026.
+- Calendario di Max: link segreto `/agenda/{HUB_AGENDA_ICS_TOKEN}.ics` da aggiungere in Google Calendar (Altri calendari → Da URL), iPhone o Outlook. Mostra confermati e «(da confermare)». Senza `HUB_AGENDA_ICS_TOKEN` nel .env il link è spento. Google aggiorna i calendari da URL ogni qualche ora: per averlo subito c'è anche «Aggiungi al mio Google Calendar» nella pagina dell'appuntamento.
+- Oggi è solo per M 3.5. Dopo: agenda per tutte le aziende (modulo `agenda` in `config/hub.php`, oggi spento) e collegamento a Google Calendar in due direzioni (serve l'approvazione di Google).
+- Codice: `App\Support\Agenda`, `AppuntamentoController`, modello `Appuntamento`, viste `resources/views/appuntamento/`, test `AgendaTest`.
+
 ## Invito amico: 5 € a chi invita (Max 14/12/2026)
 - Ogni attività ha un codice di 6 caratteri e un link `/crea-sito?invito=CODICE` (`App\Support\Invito`). In «Pagamenti» c'è il riquadro «Invita un amico» con «Manda su WhatsApp» e «Copia il link».
 - Chi apre il link viene ricordato (sessione + cookie 30 giorni, middleware `RicordaInvito`); l'attività che nasce in quella visita salva `settings.invito.da` (evento `created` di `Tenant`; non per le schede create da Max).

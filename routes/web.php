@@ -38,6 +38,16 @@ Route::get('/', WelcomeController::class)->name('welcome');
 
 Route::get('/prezzi', [PricingController::class, 'show'])->name('pricing.show');
 
+// Agenda di M 3.5: il cliente chiede un appuntamento, Max conferma o rifiuta; .ics per il calendario di Max.
+Route::controller(\App\Http\Controllers\AppuntamentoController::class)->group(function () {
+    Route::get('/appuntamento', 'show')->name('appuntamento.show');
+    Route::post('/appuntamento', 'store')->middleware('throttle:6,10')->name('appuntamento.store');
+    Route::get('/appuntamento/inviato', 'inviato')->name('appuntamento.inviato');
+    Route::get('/appuntamento/{appuntamento}/gestisci', 'gestisci')->whereNumber('appuntamento')->name('appuntamento.gestisci');
+    Route::post('/appuntamento/{appuntamento}/rispondi', 'rispondi')->whereNumber('appuntamento')->middleware('throttle:30,1')->name('appuntamento.rispondi');
+    Route::get('/agenda/{token}.ics', 'ics')->where('token', '[A-Za-z0-9_-]{16,80}')->middleware('throttle:60,1')->name('agenda.ics');
+});
+
 // Landing «Siti web e app a Corigliano-Rossano» + elenco pagine per Google.
 Route::get('/siti-web-corigliano-rossano', [LandingController::class, 'show'])->name('landing.web');
 Route::post('/siti-web-corigliano-rossano/richiesta', [LandingController::class, 'store'])
