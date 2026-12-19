@@ -10,7 +10,7 @@ class Operatore extends Model
 {
     protected $table = 'operatori';
 
-    protected $fillable = ['nome', 'attivo', 'creato_da'];
+    protected $fillable = ['nome', 'attivo', 'creato_da', 'tenant_id'];
 
     protected function casts(): array
     {
@@ -20,6 +20,18 @@ class Operatore extends Model
     public function token(): HasMany
     {
         return $this->hasMany(OperatoreToken::class)->latest('id');
+    }
+
+    /** L'assistente IA del titolare (pezzo 5): lavora solo per la sua attività, non serve il consenso a Max Junior. */
+    public function delTitolare(): bool
+    {
+        return $this->tenant_id !== null;
+    }
+
+    /** L'operatore dell'assistente del titolare: uno per attività, creato alla prima chiave. */
+    public static function delTitolareDi(\App\Models\Tenant $tenant, ?int $creatoDa = null): self
+    {
+        return self::firstOrCreate(['tenant_id' => $tenant->id], ['nome' => __('Assistente IA del titolare'), 'attivo' => true, 'creato_da' => $creatoDa]);
     }
 
     public function approvazioni(): HasMany

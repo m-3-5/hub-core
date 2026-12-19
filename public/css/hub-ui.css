@@ -665,3 +665,47 @@ body:is(.has-shell, .hub-app) input[type=file]::file-selector-button { min-heigh
 .rg-cols dl div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: .86rem; }
 .rg-cols dt { color: #5d5a78; }
 .rg-cols dd { margin: 0; word-break: break-word; }
+
+/* Profilo attività > Collegamenti: «Collega il tuo assistente IA» (pezzo 5) */
+.cl { max-width: 720px; margin: 0 auto; }
+.cl h1 { margin: 0 0 12px; font-size: 1.5rem; }
+.cl-back { margin: 0 0 6px; font-size: .9rem; }
+.cl-back a, .cl-box a { color: #4c2fe0; font-weight: 700; }
+.cl-mj { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 20px; background: linear-gradient(135deg, #4c2fe0, #7b5cff); color: #fff !important; text-decoration: none; margin: 0 0 14px; line-height: 1.35; font-size: .92rem; }
+.cl-mj img { border-radius: 50%; object-fit: cover; flex: none; background: #fff; }
+.cl-box { background: #fff; border: 1px solid #e6e2fb; border-radius: 22px; padding: 16px 18px; margin: 0 0 14px; }
+.cl-box h2 { margin: 0 0 8px; font-size: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cl-tag { font-size: .72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #fff1ec; color: #c2410c; }
+.cl-due { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+.cl-due > div { border-radius: 16px; padding: 10px 14px; font-size: .9rem; }
+.cl-due ul { margin: 6px 0 0; padding-left: 18px; }
+.cl-si { background: #ecfbf3; }
+.cl-no { background: #fff4f1; }
+.cl-small { color: #5d5a78; font-size: .86rem; }
+.cl-nuova { border: 2px solid #4c2fe0; background: #f6f3ff; }
+.cl-chiave { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cl-chiave code { flex: 1 1 220px; word-break: break-all; background: #fff; border: 1px dashed #b9a9ff; border-radius: 12px; padding: 10px 12px; font-size: .85rem; }
+.cl-hot { border: 2px solid #ff5a3c; }
+.cl-bozza { border-top: 1px dashed #ece9fb; padding: 10px 0 0; margin: 10px 0 0; }
+.cl-bozza p { margin: 0 0 8px; }
+.cl-azioni { display: flex; gap: 8px; flex-wrap: wrap; }
+.cl-azioni .btn { min-height: 48px; }
+.cl-k { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #ece9fb; }
+.cl-k.is-off { opacity: .55; }
+.cl-k code { font-size: .8rem; color: #5d5a78; }
+.cl-crea { margin: 12px 0 0; }
+.cl-crea summary { list-style: none; display: inline-flex; min-height: 48px; align-items: center; cursor: pointer; }
+.cl-crea summary::-webkit-details-marker { display: none; }
+.cl-crea form { display: grid; gap: 12px; margin: 12px 0 0; }
+.cl-crea label { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; }
+.cl-crea input[type=text], .cl-crea select { min-height: 48px; border: 1px solid #d6d0f5; border-radius: 12px; padding: 0 12px; font-size: 1rem; }
+.cl-crea fieldset { border: 1px solid #ece9fb; border-radius: 16px; padding: 10px 14px; }
+.cl-crea legend { font-weight: 800; padding: 0 6px; }
+.cl .cl-check { display: flex !important; grid-template-columns: none; gap: 10px; align-items: flex-start; font-weight: 600; margin: 6px 0; }
+.cl .cl-check input { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+.cl-tec summary { cursor: pointer; }
+.cl-tec pre { background: #15132b; color: #e9e4ff; border-radius: 14px; padding: 12px; font-size: .8rem; overflow: auto; }
+.cl-reg { margin: 4px 0; font-size: .85rem; display: flex; gap: 8px; flex-wrap: wrap; }
+.cl-reg span:first-child { color: #5d5a78; }
+.cl-ok { color: #1f6f47; font-weight: 700; }
+.cl-err { color: #c2410c; font-weight: 700; }

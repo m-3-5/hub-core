@@ -47,7 +47,7 @@ class AutenticaOperatore
             return Risposta::errore('token_non_valido', 'Manca la chiave o non è valida.', 401);
         }
         if ($token->revocato_il) {
-            return Risposta::errore('token_revocato', 'Questa chiave è stata revocata da Max.', 401);
+            return Risposta::errore('token_revocato', 'Questa chiave è stata revocata.', 401);
         }
         if ($token->scade_il->isPast()) {
             return Risposta::errore('token_scaduto', 'Questa chiave è scaduta: Max ne crea una nuova.', 401, ['scaduto_il' => Risposta::data($token->scade_il)]);
@@ -71,7 +71,13 @@ class AutenticaOperatore
         }
 
         // Senza il consenso valido del titolare l'attività non esiste per l'operatore (in memoria: la chiave non si salva più).
-        $token->tenant_ids = \App\Models\Operatore\OperatoreConsenso::filtra($token->tenant_ids ?? []);
+        // L'assistente del titolare (pezzo 5) vede solo la sua attività e solo i permessi da titolare: la chiave l'ha creata lui.
+        if ($token->operatore->delTitolare()) {
+            $token->tenant_ids = [(int) $token->operatore->tenant_id];
+            $token->scope = array_values(array_intersect(OperatoreToken::SCOPE_TITOLARE, $token->scope ?? []));
+        } else {
+            $token->tenant_ids = \App\Models\Operatore\OperatoreConsenso::filtra($token->tenant_ids ?? []);
+        }
 
         return null;
     }

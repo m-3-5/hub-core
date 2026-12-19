@@ -17,6 +17,9 @@ class OperatoreToken extends Model
         'ticket:leggi', 'ticket:rispondi', 'ticket:passa', 'approvazioni:richiedi', 'approvazioni:leggi',
     ];
 
+    /** Permessi che il titolare può dare al suo assistente IA: solo leggere e preparare bozze. Mai messaggi ai clienti. */
+    public const SCOPE_TITOLARE = ['attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza', 'approvazioni:richiedi', 'approvazioni:leggi'];
+
     public const PREFISSO = 'inm35op_';
 
     protected $fillable = ['operatore_id', 'nome', 'prefisso', 'hash', 'scope', 'tenant_ids', 'scade_il', 'usato_il', 'revocato_il', 'creato_da'];

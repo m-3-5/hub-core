@@ -175,3 +175,7 @@ Test negativi già coperti in `tests/Feature/OperatoreApiTest.php`: chiave scadu
 - webhook verso Muse, firmati HMAC-SHA256, quando Muse avrà un indirizzo HTTPS stabile;
 - specifica OpenAPI;
 - modifiche ai siti già online, sempre con approvazione.
+
+## Assistente IA del titolare (Collegamenti)
+
+Il titolare può creare da solo una chiave in Profilo attività → Collegamenti. L'operatore ha `tenant_id` valorizzato: la chiave vede solo quella attività (anche se `tenant_ids` nel database dicesse altro), solo i permessi di `OperatoreToken::SCOPE_TITOLARE` (attivita/sito/promo in lettura, bozze di sito e promo, approvazioni), non richiede il consenso a Max Junior e ignora `token_stima`/`token_tetto` (non scala i token di Max Junior). Le approvazioni le decide il titolare nella pagina Collegamenti; anche Max può approvarle dalla sua coda.

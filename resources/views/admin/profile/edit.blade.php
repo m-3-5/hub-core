@@ -234,6 +234,7 @@
 </form>
 
 <p style="margin:8px 0 0"><a href="{{ route('admin.assistente-ia.show', $tenant) }}" style="display:inline-flex;align-items:center;min-height:48px;gap:8px;font-weight:600">🤖 {{ __('Assistente IA Max Junior: consenso') }}</a></p>
+<p style="margin:8px 0 0"><a href="{{ route('admin.collegamenti.show', $tenant) }}" style="display:inline-flex;align-items:center;min-height:48px;gap:8px;font-weight:600">🔌 {{ __('Collegamenti: collega il tuo assistente IA (per esperti)') }}</a></p>
 <p style="margin:8px 0 24px"><a href="{{ route('admin.account.show', $tenant) }}" style="display:inline-flex;align-items:center;min-height:48px;gap:8px;font-weight:600">⚙️ {{ __('Account: spegni il sito o elimina l\'account') }}</a></p>
 
 <script>

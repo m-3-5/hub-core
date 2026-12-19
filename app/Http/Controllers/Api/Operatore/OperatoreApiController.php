@@ -528,6 +528,11 @@ class OperatoreApiController extends Controller
 
     private function tokenTetto(array $dati): int
     {
+        // L'assistente del titolare usa la sua IA: non consuma i token di Max Junior.
+        if (request()->attributes->get('operatore_token')?->operatore?->delTitolare()) {
+            return 0;
+        }
+
         return (int) ($dati['token_tetto'] ?? $dati['token_stima'] ?? 0);
     }
 

@@ -417,6 +417,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/tenants/{tenant}/assistente-ia/accetta', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'accetta'])->middleware('throttle:10,1')->name('assistente-ia.accetta');
         Route::post('/tenants/{tenant}/assistente-ia/revoca', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'revoca'])->middleware('throttle:10,1')->name('assistente-ia.revoca');
 
+        // Profilo attività > Collegamenti: «Collega il tuo assistente IA», per esperti (pezzo 5, 19/12/2026)
+        Route::prefix('/tenants/{tenant}/collegamenti')->name('collegamenti.')->controller(\App\Http\Controllers\Admin\CollegamentiController::class)->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::post('/chiave', 'crea')->middleware('throttle:10,1')->name('crea');
+            Route::post('/chiavi/{token}/revoca', 'revoca')->whereNumber('token')->middleware('throttle:20,1')->name('revoca');
+            Route::post('/bozze/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
+            Route::post('/bozze/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
+        });
+
         Route::get('/tenants/{tenant}/account', [\App\Http\Controllers\Admin\AccountController::class, 'show'])->name('account.show');
         Route::post('/tenants/{tenant}/account/elimina', [\App\Http\Controllers\Admin\AccountController::class, 'close'])->middleware('throttle:5,1')->name('account.close');
         Route::post('/tenants/{tenant}/account/annulla', [\App\Http\Controllers\Admin\AccountController::class, 'cancel'])->middleware('throttle:5,1')->name('account.cancel');
