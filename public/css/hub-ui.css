@@ -655,7 +655,7 @@ body:is(.has-shell, .hub-app) input[type=file]::file-selector-button { min-heigh
 .rg-filtri .btn { flex: 0 0 auto; }
 .rg-item { border: 1px solid #e6e2fb; border-radius: 18px; padding: 12px 14px; margin: 0 0 10px; background: #fff; }
 .rg-item.is-err { border: 2px solid #ff5a3c; background: #fff8f6; }
-.rg-item header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.rg-item header { background: none !important; color: inherit !important; padding: 0 !important; position: static !important; box-shadow: none !important; border: 0 !important; min-height: 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
 .rg-item time { margin-left: auto; font-size: .8rem; color: #5d5a78; }
 .rg-tipo { font-size: .75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #f0edff; color: #4c2fe0; }
 .rg-err { font-size: .75rem; font-weight: 800; color: #c2410c; }
