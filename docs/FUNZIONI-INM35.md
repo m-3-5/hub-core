@@ -166,6 +166,18 @@ Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/
 - In «Attività trovate» ogni attività ha «📣 Contatta»: messaggio pronto con i numeri veri e il link, tasti WhatsApp (solo cellulari), Chiama (fissi), Facebook e Instagram (ricerca o pagina nota), «Copia il messaggio». **Li manda Max a mano**: da qui non parte niente (`App\Support\QuantoTiCercano`).
 - Un paese nuovo: si aggiunge in `config/domanda_paesi.php` dopo la sua ricerca (stessi gruppi e chiavi).
 
+## Schede pubbliche delle attività (Max 19/12/2026)
+- `/attivita/{paese}` (elenco per tipo) e `/attivita/{paese}/{id-nome}` (scheda): le attività trovate (`AttivitaTrovata`) non ancora iscritte, come gli elenchi delle attività sul web. `SchedePubblicheController`, viste `resources/views/schede/`.
+- Solo i paesi in `HUB_SCHEDE_COMUNI` (oggi `Senise`). **`noindex` finché Max non mette `HUB_SCHEDE_INDICIZZA=true`** (prima: controllo di un consulente privacy). Non sono ancora nella sitemap.
+- Ogni scheda: «Da verificare»/«Verificata», fonte con data, «Portami lì», nessuna email, foto o recensione. Righe in privacy, sezione `#schede` (6-ter).
+- **«Sei il titolare? Prendila»** porta al sito veloce (`ref=campagna-scheda`) già compilato con nome, paese, indirizzo e telefono; Max riceve un avviso.
+- **«Toglila»**: chiunque, senza domande. Stato `rimossa` (`AttivitaTrovata::FUORI`): sparisce subito da schede, ricerche e «Quanto ti cercano?», e resta tolta anche se una ricerca la ritrova. Max riceve un avviso. Non si cancella niente.
+- Dati: `database/data/schede/{paese}.json` (115 attività di Senise da pagine pubbliche e schede delle imprese, con fonte; quelle che Max conosce senza una pagina da citare hanno `"fonte": "segnalata"` e si vedono «Segnalata a inm35.it», raccolte il 19/12/2026; mai dati di bilancio) caricati con `php artisan schede:importa senise` (si può ripetere, niente doppioni). Più quelle della mappa: `php artisan ricerca:popola Senise`.
+- Voce `servizi` (gli hashtag degli elenchi di Max): entrano nella ricerca come prodotti «da confermare». Orari, foto, email e cellulari degli elenchi non si importano; niente persone senza insegna (avvocati, notai, dentisti, nomi e cognomi).
+- **Mai pubblicate:** `config('hub.schede_pubbliche.mai')` (oggi l'Avv. Teresa De Fina, su sua richiesta): la scheda nasce già «rimossa» da qualunque ricerca arrivi.
+- Mai: copiare Google Maps o Facebook in massa, foto o recensioni altrui, email di pubblicità senza consenso.
+- Test: `tests/Feature/SchedePubblicheTest.php`.
+
 ## Bozza del sito per chi dice sì (fase 4, Max 16/12/2026)
 - In «Attività trovate», tasto «🌐 Ha detto sì: prepara la bozza del sito» (solo Max): nasce un'attività ospite con il sito in bozza (testi dell'IA come il sito veloce, figura a tema, nome, telefono e indirizzo della mappa). Non è online e non è nella ricerca (niente comune finché non è presa). Costa una chiamata all'IA, come un sito veloce (`App\Support\BozzaSito`).
 - Poi «👀 Vedi la bozza», «📋 Copia il link per il titolare» e «💬 Manda su WhatsApp»: il link privato `/bozza/{slug}` è firmato e scade dopo 30 giorni. Il titolare lo apre, vede il suo sito e lo prende con Google o col codice email (stesso percorso del sito veloce): solo allora va online. **Il link lo manda Max.**

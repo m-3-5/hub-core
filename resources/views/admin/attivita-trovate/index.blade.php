@@ -4,7 +4,7 @@
 
 @section('content')
 @php
-    $statoLab = ['nascosta' => ['da verificare', '#f4f4f8', '#555'], 'esiste' => ['verificata', '#e8f8ef', '#14653a'], 'non_esiste' => ['non esiste', '#fde8e8', '#8a1c1c']];
+    $statoLab = ['nascosta' => ['da verificare', '#f4f4f8', '#555'], 'esiste' => ['verificata', '#e8f8ef', '#14653a'], 'non_esiste' => ['non esiste', '#fde8e8', '#8a1c1c'], 'rimossa' => ['tolta da chi l\'ha chiesto', '#fff4e5', '#8a5a00']];
 @endphp
 <div class="card" style="max-width:860px;margin:0 auto">
     <h1 style="margin:0 0 6px">🧭 Attività trovate</h1>

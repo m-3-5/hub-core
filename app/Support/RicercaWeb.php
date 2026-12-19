@@ -299,7 +299,7 @@ class RicercaWeb
         $orari = collect(MappaLocale::punti($comune) ?? [])->filter(fn ($p) => filled($p['orari'] ?? null))
             ->mapWithKeys(fn ($p) => [Str::slug($p['nome']) => $p['orari']])->all();
 
-        return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->where('stato', '!=', 'non_esiste')->whereNull('tenant_id')
+        return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->whereNotIn('stato', AttivitaTrovata::FUORI)->whereNull('tenant_id')
             ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
             ->filter(function (AttivitaTrovata $a) use ($radici, $principale, $tipi) {
                 if ($a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true)) {
@@ -572,7 +572,7 @@ class RicercaWeb
             // Nei dintorni vale il paese scritto sulla mappa, se c'è
             $a = AttivitaTrovata::registra($x, in_array($zona, ['dintorni', 'vicino'], true) && filled($x['citta'] ?? null) ? (string) $x['citta'] : $comune, $x['fonte'], $testo);
 
-            if ($a->stato === 'non_esiste') {
+            if (in_array($a->stato, AttivitaTrovata::FUORI, true)) {
                 return null;
             }
             // «Aperto ora · chiude alle 20:00», «Chiuso ora · apre alle 16:00» o «Orari non indicati» (Gemini non dà gli orari)
