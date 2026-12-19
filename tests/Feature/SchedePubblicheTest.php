@@ -7,6 +7,7 @@ use App\Models\Tenant;
 use App\Notifications\AvvisoPrenotazioneNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -90,6 +91,25 @@ class SchedePubblicheTest extends TestCase
 
         // Ritrovata da una ricerca: resta tolta.
         $this->assertSame('rimossa', AttivitaTrovata::registra(['nome' => 'Panificio Prova'], 'Senise', 'osm:node/1')->stato);
+    }
+
+    public function test_chi_ha_chiesto_di_non_comparire_non_compare_mai(): void
+    {
+        $a = $this->scheda(['nome' => 'Avv. Teresa De Fina']);
+        $this->assertSame('rimossa', $a->stato);
+        $this->assertSame('rimossa', AttivitaTrovata::registra(['nome' => 'Studio Legale De Fina'], 'Senise', 'osm:node/9')->stato);
+        $this->assertSame('nascosta', $this->scheda(['nome' => 'Ferramenta Fina'])->fresh()->stato);
+        $this->artisan('schede:importa', ['paese' => 'senise'])->assertSuccessful();
+        $this->assertSame(0, AttivitaTrovata::pubbliche()->get()->filter(fn ($x) => str_contains(Str::slug($x->nome), 'de-fina'))->count());
+    }
+
+    public function test_le_parole_dei_servizi_entrano_nella_ricerca_senza_doppioni(): void
+    {
+        $this->artisan('schede:importa', ['paese' => 'senise'])->assertSuccessful();
+        $this->artisan('schede:importa', ['paese' => 'senise'])->assertSuccessful();
+        $f = AttivitaTrovata::where('nome', 'Ferramenta Avvitasvita')->first();
+        $this->assertStringContainsString('duplicazionechiavi', $f->paroleProdotti());
+        $this->assertSame(1, substr_count($f->paroleProdotti(), 'duplicazionechiavi'));
     }
 
     public function test_i_robot_non_tolgono_schede(): void

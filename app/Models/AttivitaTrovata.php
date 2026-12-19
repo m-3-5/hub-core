@@ -54,6 +54,15 @@ class AttivitaTrovata extends Model
         })->unique('nome')->values()->all();
     }
 
+    /** Vero se il nome contiene tutti i pezzi di una voce di config('hub.schede_pubbliche.mai'). */
+    public static function maiPubblica(string $nome): bool
+    {
+        $slug = Str::slug($nome);
+
+        return collect((array) config('hub.schede_pubbliche.mai', []))
+            ->contains(fn ($pezzi) => collect((array) $pezzi)->every(fn ($p) => str_contains($slug, (string) $p)));
+    }
+
     public static function chiave(string $nome, string $comune): string
     {
         return Str::limit(Str::slug($nome).'|'.Str::slug($comune), 200, '');
@@ -77,6 +86,19 @@ class AttivitaTrovata extends Model
         }
         if ($a->lat === null && is_numeric($d['lat'] ?? null) && is_numeric($d['lon'] ?? null)) {
             [$a->lat, $a->lon] = [round((float) $d['lat'], 7), round((float) $d['lon'], 7)];
+        }
+        // Parole dei servizi (dagli elenchi di Max): entrano nella ricerca come prodotti «da confermare», senza doppioni.
+        $note = array_map(fn ($p) => Str::lower(Str::ascii((string) ($p['cosa'] ?? ''))), (array) $a->prodotti);
+        foreach (array_slice((array) ($d['servizi'] ?? []), 0, 12) as $parola) {
+            $parola = Str::limit(trim(strip_tags((string) $parola)), 60, '');
+            if ($parola !== '' && ! in_array(Str::lower(Str::ascii($parola)), $note, true)) {
+                $a->prodotti = array_slice([...(array) $a->prodotti, ['cosa' => $parola, 'stato' => 'da_confermare', 'conferme' => 1, 'ultima' => now()->toDateString()]], -100);
+                $note[] = Str::lower(Str::ascii($parola));
+            }
+        }
+        // Chi ha chiesto di non comparire mai (config hub.schede_pubbliche.mai) resta tolta, da qualunque ricerca arrivi.
+        if (self::maiPubblica($a->nome)) {
+            $a->stato = 'rimossa';
         }
         $a->social = array_values(array_unique(array_merge((array) $a->social, array_slice((array) ($d['social'] ?? []), 0, 4))));
         $a->fonti = array_values(array_unique(array_merge((array) $a->fonti, [$fonte])));
