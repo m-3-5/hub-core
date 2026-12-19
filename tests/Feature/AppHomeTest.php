@@ -21,6 +21,25 @@ class AppHomeTest extends TestCase
         return [$tenant, $user];
     }
 
+    public function test_la_home_ha_max_junior_al_pc_i_numeri_veri_e_il_tasto_sempre_visibile(): void
+    {
+        [$tenant, $user] = $this->tenant();
+        \App\Models\CustomerTicket::create(['tenant_id' => $tenant->id, 'name' => 'Anna', 'email' => 'anna@example.com', 'message' => 'Ciao', 'status' => 'new']);
+
+        $html = $this->actingAs($user)->get(route('app.home', $tenant).'?lingua=it')->assertOk()
+            ->assertSee('class="mjh"', false)
+            ->assertSee('1 cosa da fare oggi')
+            ->assertSee('messaggi nuovi')->assertSee('promo attive')->assertSee('prodotti e servizi')
+            ->assertSee('Chiedi a Max Junior')
+            ->assertSee('images/max-junior/max-junior-lavora-pc.mp4', false)
+            ->getContent();
+
+        // niente visite finché non c'è il contatore senza cookie
+        $this->assertStringNotContainsString('visite', $html);
+        // Max Junior prima di tutto il resto
+        $this->assertLessThan(strpos($html, 'Sito web a 1 €'), strpos($html, 'class="mjh"'));
+    }
+
     public function test_a_business_home_shows_the_one_euro_site_first_and_every_service_without_descriptions(): void
     {
         [$tenant, $user] = $this->tenant();

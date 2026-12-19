@@ -66,7 +66,7 @@ class MaxChatAndRegistrationWizardTest extends TestCase
     {
         $html = $this->get('/?lingua=it')->assertOk()->getContent();
         $this->assertStringContainsString('Max Junior', $html);
-        $this->assertStringContainsString('images/max-junior/max-junior-idle.mp4', $html);
+        $this->assertStringContainsString('images/max-junior/max-junior-pc.jpg', $html); // sempre lui seduto al PC
         $this->assertStringContainsString('images/max-junior/max-junior-lavora-pc.mp4', $html);
         $this->assertStringContainsString('preload="none"', $html);
 
@@ -75,7 +75,7 @@ class MaxChatAndRegistrationWizardTest extends TestCase
         Http::assertSent(fn ($r) => str_contains($r['systemInstruction']['parts'][0]['text'], 'Sei Max Junior')
             && str_contains($r['systemInstruction']['parts'][0]['text'], 'non vedi né modifichi i dati di nessuna attività'));
 
-        foreach (['max-junior-idle.mp4', 'max-junior-lavora-pc.mp4', 'max-junior-idle.jpg'] as $file) {
+        foreach (['max-junior-lavora-pc.mp4', 'max-junior-pc.jpg', 'max-junior-crea.mp4'] as $file) {
             $this->assertFileExists(public_path('images/max-junior/'.$file));
         }
     }

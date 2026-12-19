@@ -1,16 +1,22 @@
 <style>
+    /* Tasto sempre visibile «Chiedi a Max Junior» (proposta C, scelta di Max 19/12/2026) */
     .max-fab {
         position: fixed;
         right: 16px;
         bottom: 24px;
-        width: 56px; height: auto;
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 56px;
+        padding: 6px 18px 6px 6px;
         border: 0;
-        background: none;
-        padding: 0;
+        border-radius: 999px;
+        background: #4c2fe0;
+        color: #fff;
+        font: inherit; font-weight: 800; font-size: 1rem;
         cursor: pointer;
         z-index: 60;
-        filter: drop-shadow(0 10px 22px rgba(15, 23, 42, .28));
+        box-shadow: 0 12px 28px rgba(76, 47, 224, .38);
     }
+    .max-fab .mj-ava { border: 2px solid #fff; }
     @media (max-width: 860px) {
         .max-fab { bottom: calc(64px + env(safe-area-inset-bottom) + 16px); }
     }
@@ -118,14 +124,15 @@
     }
 </style>
 
-<button type="button" class="max-fab" id="max-fab" aria-label="{{ __('Apri Max, il tuo assistente') }}">
-    @include('app.partials.max-avatar', ['size' => 56, 'animated' => true])
+<button type="button" class="max-fab" id="max-fab" aria-label="{{ __('Apri Max Junior, il tuo assistente') }}">
+    @include('partials.max-junior-avatar', ['size' => 44])
+    <span>{{ __('Chiedi a Max Junior') }}</span>
 </button>
 
 <div class="max-panel" id="max-panel" hidden>
     <div class="max-header">
-        <span class="max-avatar">@include('app.partials.max-avatar', ['size' => 30, 'animated' => false])</span>
-        <strong>Max</strong>
+        <span class="max-avatar">@include('partials.max-junior-avatar', ['size' => 34])</span>
+        <strong>Max Junior</strong>
         <button type="button" id="max-close" aria-label="{{ __('Chiudi') }}">✕</button>
     </div>
     <div class="max-body" id="max-body">

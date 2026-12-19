@@ -41,6 +41,8 @@
     </div>
 </header>
 
+@include('app.partials.home-max-junior', ['daFare' => count($todo)])
+
 @include('layouts.partials.install-app')
 
 @if ($showSite)
@@ -62,7 +64,7 @@
 @if (! empty($todo))
 <section class="ah-sec">
     <h2 class="ah-h">{{ __('Da fare adesso') }}</h2>
-    <div class="ah-todo">
+    <div class="ah-todo ah-todo--mj">
         @foreach ($todo as $t)
             <a class="ah-todo__i" href="{{ $t[3] }}" style="--c: {{ $t[4] }}">
                 <span class="ah-ic">@include('layouts.partials.icon', ['name' => $t[0], 'size' => 21])</span>
