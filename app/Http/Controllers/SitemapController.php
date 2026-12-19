@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AttivitaTrovata;
 use App\Models\ClassifiedAd;
 use App\Models\Promo;
-use App\Models\Tenant;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use M35\HubPayments\Models\PayableService;
+use M35\HubSitebuilder\Models\GeneratedSite;
+use M35\HubSitebuilder\Services\SiteAddons;
+use M35\HubSitebuilder\Services\SiteTranslations;
 
 /**
  * /sitemap.xml: l'elenco di tutte le pagine pubbliche che Google deve poter trovare
@@ -40,11 +44,24 @@ class SitemapController extends Controller
         foreach (['guides.features', 'guides.app', 'guides.facebook'] as $name) {
             $urls[] = ['loc' => route($name), 'lastmod' => null, 'priority' => '0.6'];
         }
-        foreach (array_keys(\App\Http\Controllers\GuideController::guides()) as $slug) {
+        foreach (array_keys(GuideController::guides()) as $slug) {
             $urls[] = ['loc' => route('guides.show', $slug), 'lastmod' => null, 'priority' => '0.5'];
         }
         foreach (array_keys((array) config('domanda_paesi')) as $paese) {   // fase 2: «Quanto ti cercano?» dei paesi studiati
             $urls[] = ['loc' => route('quanto-ti-cercano.paese', $paese), 'lastmod' => null, 'priority' => '0.5'];
+        }
+        // Schede pubbliche delle attività (Max 19/12/2026): solo se Max le ha aperte a Google (hub.schede_pubbliche.indicizza)
+        if (config('hub.schede_pubbliche.indicizza')) {
+            foreach ((array) config('hub.schede_pubbliche.comuni') as $comune) {
+                $schede = AttivitaTrovata::pubbliche($comune)->get(['id', 'nome', 'comune', 'updated_at']);
+                if ($schede->isEmpty()) {
+                    continue;
+                }
+                $urls[] = ['loc' => route('schede.comune', Str::slug($comune)), 'lastmod' => $schede->max('updated_at'), 'priority' => '0.5'];
+                foreach ($schede as $a) {
+                    $urls[] = ['loc' => $a->urlPubblico(), 'lastmod' => $a->updated_at, 'priority' => '0.4'];
+                }
+            }
         }
         $urls[] = ['loc' => route('terms.economic'), 'lastmod' => null, 'priority' => '0.4'];
         $urls[] = ['loc' => route('terms.buyer'), 'lastmod' => null, 'priority' => '0.4'];
@@ -106,13 +123,13 @@ class SitemapController extends Controller
         }
 
         // Siti fatti con l'IA con l'opzione «Indicizza il sito» (e le loro lingue).
-        if (class_exists(\M35\HubSitebuilder\Models\GeneratedSite::class)) {
-            $sites = \M35\HubSitebuilder\Models\GeneratedSite::query()->where('status', 'published')->with('tenant')->get()
-                ->filter(fn ($site) => $site->isLive() && \M35\HubSitebuilder\Services\SiteAddons::active($site, 'index'));
+        if (class_exists(GeneratedSite::class)) {
+            $sites = GeneratedSite::query()->where('status', 'published')->with('tenant')->get()
+                ->filter(fn ($site) => $site->isLive() && SiteAddons::active($site, 'index'));
 
             foreach ($sites as $site) {
                 $urls[] = ['loc' => route('site.public.show', $site->tenant), 'lastmod' => $site->updated_at, 'priority' => '0.8'];
-                foreach (\M35\HubSitebuilder\Services\SiteTranslations::active($site) as $lang) {
+                foreach (SiteTranslations::active($site) as $lang) {
                     $urls[] = ['loc' => route('site.public.lang', [$site->tenant, $lang]), 'lastmod' => $site->updated_at, 'priority' => '0.6'];
                 }
             }

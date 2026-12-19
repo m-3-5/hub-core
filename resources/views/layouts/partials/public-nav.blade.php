@@ -1,13 +1,14 @@
 {{-- Barra in alto delle pagine pubbliche di inm35.it: tutte le sezioni sempre in vista (stili in public/css/hub-ui.css). --}}
 @php
     $pubItems = [
+        // Sul telefono restano 6 sezioni con la scritta intera; Magazzino solo da computer (ui-pub__opt): la sua guida resta in «Guide». Max 19/12/2026
+        [__('Cerca'), 'search', route('search'), request()->routeIs('search') || request()->routeIs('schede.*'), false],
         [__('Promo'), 'promo', route('promo.hub-archive'), request()->routeIs('promo.hub-archive'), false],
         [__('Annunci'), 'classifieds', route('classifieds.board'), request()->routeIs('classifieds.board'), false],
-        [__('Magazzino'), 'archive', route('magazzino.guida'), request()->routeIs('magazzino.guida'), false],
         [__('Sito a 1 €'), 'globe', route('site.start'), request()->routeIs('site.start'), false],
         [__('Prezzi'), 'tag', route('pricing.show'), request()->routeIs('pricing.show'), false],
-        [__('Guide'), 'book', route('guides.index'), request()->routeIs('guides.*') || request()->routeIs('terms.*'), true],
-        [__('Cerca'), 'search', route('search'), request()->routeIs('search'), false],
+        [__('Guide'), 'book', route('guides.index'), request()->routeIs('guides.*') || request()->routeIs('terms.*'), false],
+        [__('Magazzino'), 'archive', route('magazzino.guida'), request()->routeIs('magazzino.guida'), true],
     ];
 @endphp
 <nav class="ui-pub" aria-label="{{ __('Menu del sito') }}">

@@ -301,14 +301,23 @@ class RicercaWeb
 
         return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->whereNotIn('stato', AttivitaTrovata::FUORI)->whereNull('tenant_id')
             ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
-            ->filter(function (AttivitaTrovata $a) use ($radici, $principale, $tipi) {
-                if ($a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true)) {
-                    return true;
-                }
-                $t = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.config('ricerca_sinonimi.'.$a->categoria_chiave, '').' '.$a->paroleProdotti()));
+            // Punteggio (Max 19/12/2026: per «idraulico» uscivano prima le ferramenta): la parola nel nome, nella categoria
+            // o nei servizi della scheda vale di più delle parole simili della categoria; a parità resta l'ordine di prima.
+            ->map(function (AttivitaTrovata $a) use ($radici, $principale, $tipi) {
+                $diretto = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.$a->paroleProdotti()));
+                $simili = Str::lower(Str::ascii(implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.config('ricerca_sinonimi.'.$a->categoria_chiave, '')));
+                $quante = fn (string $t) => count(array_filter($radici, fn ($r) => str_contains($t, $r)));
+                $punti = match (true) {
+                    str_contains(Str::lower(Str::ascii($a->nome.' '.$a->categoria)), $principale) => 12 + $quante($diretto),
+                    str_contains($diretto, $principale) => 10 + $quante($diretto),
+                    $quante($diretto) >= 2 => 8 + $quante($diretto),
+                    $a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true) => 6,
+                    str_contains($simili, $principale) || $quante($diretto.' '.$simili) >= 2 => 3 + $quante($simili),
+                    default => 0,
+                };
 
-                return str_contains($t, $principale) || count(array_filter($radici, fn ($r) => str_contains($t, $r))) >= 2;
-            })->take($aperto || $da !== null ? 40 : 5)
+                return ['a' => $a, 'punti' => $punti];
+            })->filter(fn (array $x) => $x['punti'] > 0)->sortByDesc('punti')->pluck('a')->take($aperto || $da !== null ? 40 : 5)
             ->map(fn (AttivitaTrovata $a) => ['a' => $a] + Orari::stato(Orari::daOsm($orari[Str::slug($a->nome)] ?? null))
                 + ($da !== null && $a->lat !== null && $a->lon !== null ? ['metri' => MappaLocale::metri($da[0], $da[1], (float) $a->lat, (float) $a->lon)] : []))
             ->pipe(fn ($c) => collect($aperto || $da !== null ? Orari::ordina($c->all(), $aperto) : $c->all()))->take(5)
