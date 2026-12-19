@@ -179,3 +179,12 @@ Test negativi già coperti in `tests/Feature/OperatoreApiTest.php`: chiave scadu
 ## Assistente IA del titolare (Collegamenti)
 
 Il titolare può creare da solo una chiave in Profilo attività → Collegamenti. L'operatore ha `tenant_id` valorizzato: la chiave vede solo quella attività (anche se `tenant_ids` nel database dicesse altro), solo i permessi di `OperatoreToken::SCOPE_TITOLARE` (attivita/sito/promo in lettura, bozze di sito e promo, approvazioni), non richiede il consenso a Max Junior e ignora `token_stima`/`token_tetto` (non scala i token di Max Junior). Le approvazioni le decide il titolare nella pagina Collegamenti; anche Max può approvarle dalla sua coda.
+
+## Chiave che segue i consensi e richieste «Crea con Max Junior» (19/12/2026)
+
+- Nella pagina Operatori Max preme **«Segui i consensi»** su una chiave: da allora vale per **tutte le attività con consenso valido** e per nessun'altra. Chi revoca sparisce subito (404). Nessuna chiave a mano per ogni cliente.
+- Il titolare chiede un lavoro dal tasto **«✨ Crea con Max Junior»** (menu, home dell'app, pagina Aiuto e assistenza).
+- `GET /richieste` (scope `richieste:leggi`): richieste `nuova` e `in_lavoro` delle attività col consenso. Filtro `?stato=`, paginazione `cursor`/`limit`.
+- `PATCH /richieste/{id}` (scope `richieste:aggiorna`, serve `Idempotency-Key`): `stato` = `in_lavoro` | `pronta` | `annullata`, `approvazione_id` (la bozza chiesta con `POST /approvazioni`), `nota` per il titolare.
+- Il titolare approva la bozza da **Aiuto e assistenza**, con la conferma del prezzo. Niente va online senza il suo sì.
+- Token finiti: le richieste nuove vanno a Max come ticket e torna Max automatico; a Max arriva anche un avviso (una volta ogni 30 giorni).
