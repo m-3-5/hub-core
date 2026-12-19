@@ -29,6 +29,7 @@
         <a class="btn btn-ghost" href="{{ route('admin.customer-tickets.index', $tenant) }}">{{ __('Messaggi clienti') }}
             @if ($newCustomerTicketsCount)<span class="ah-pill">{{ $newCustomerTicketsCount }}</span>@endif
         </a>
+        <button type="button" class="btn btn-ghost ah-aiuto" data-max-open aria-label="{{ __('Apri aiuto e assistenza') }}">❓ {{ __('Aiuto') }}</button>
         <a class="btn btn-ghost" href="{{ route('admin.profile.edit', $tenant) }}">{{ __('Profilo') }}</a>
         @if (auth()->user()->isSuperAdmin())
             <a class="btn btn-ghost" href="{{ route('app.index') }}">{{ __('Attività') }}</a>

@@ -11,8 +11,9 @@
         .sc-stato{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-weight:700;z-index:1;text-shadow:0 1px 3px #000}
     </style>
 </head>
-<body>
-@include('layouts.partials.public-nav')
+<body class="hub-app @auth has-shell has-bottom-nav @endauth">
+@guest @include('layouts.partials.public-nav') @endguest
+@include('layouts.partials.bottom-nav', ['tenant' => $t])
 <main class="m-wrap">
     <p style="margin:0 0 8px">{!! __('<a href=":primo" style="display:inline-flex;align-items:center;min-height:48px">← Magazzino</a>', ['primo' => e(route('magazzino.index', $t))]) !!}</p>
     <h1 style="font-size:1.3rem;margin:0">{{ __('📷 Scansiona il codice a barre') }}</h1>

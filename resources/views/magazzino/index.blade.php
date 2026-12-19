@@ -8,8 +8,9 @@
     <meta name="robots" content="noindex">
     @include('magazzino._testa')
 </head>
-<body>
-@include('layouts.partials.public-nav')
+<body class="hub-app @auth has-shell has-bottom-nav @endauth">
+@guest @include('layouts.partials.public-nav') @endguest
+@include('layouts.partials.bottom-nav', ['tenant' => $t])
 <main class="m-wrap">
     <div class="mg-top">
         <h1>{{ __('📦 Magazzino') }}</h1>
@@ -19,7 +20,7 @@
     @if ($errors->any())<p class="mg-err">{{ $errors->first() }}</p>@endif
 
     @unless ($attivo)
-    <div class="mg-box" id="accendi" style="border-color:#0f766e;background:#effaf7">
+    <div class="mg-box" id="accendi" style="border-color:#4c2fe0;background:#f6f5ff">
         <h2>{{ __('🔌 Accendi il magazzino') }}</h2>
         <p class="m-small" style="margin-top:0">{{ __('Fino a :n prodotti, e chi cerca nel vostro paese su piramide35.com e inm35.it trova voi. Caricate a mano, con la scansione o da un file Excel o CSV.', ['n' => number_format(\App\Support\Magazzino::LIMITE_PROVA, 0, ',', '.')]) }}</p>
         <p class="m-small"><b>{{ $prezzi['accendi'] > 0 ? __(':prezzo una volta sola, dal credito (anche dai 15 € in regalo). Niente canone.', ['prezzo' => \App\Support\PayPerUse::euro($prezzi['accendi'])]) : __('Gratis.') }}</b></p>

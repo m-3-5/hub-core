@@ -19,6 +19,8 @@
     .max-fab .mj-ava { border: 2px solid #fff; }
     @media (max-width: 860px) {
         .max-fab { bottom: calc(64px + env(safe-area-inset-bottom) + 16px); }
+        /* sul telefono il tasto «Aiuto» sta in alto tra i tasti (non copre i riquadri; segnalazione di Max Junior 19/12/2026) */
+        .max-fab { display: none; }
     }
     .max-mascot-body { animation: max-bounce 2.6s ease-in-out infinite; transform-origin: center; }
     @keyframes max-bounce {
@@ -237,10 +239,12 @@
         if (next) showStep(next.dataset.step);
     }
 
-    fab.addEventListener('click', () => {
+    const toggle = () => {
         panel.hidden = !panel.hidden;
         if (!panel.hidden) showStep('greeting');
-    });
+    };
+    fab.addEventListener('click', toggle);
+    document.querySelectorAll('[data-max-open]').forEach((b) => b.addEventListener('click', toggle));
     close.addEventListener('click', () => {
         panel.hidden = true;
         sessionStorage.setItem('maxDismissed', '1');

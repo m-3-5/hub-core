@@ -63,7 +63,7 @@
     @include('layouts.partials.app-mobile')
 @include('layouts.partials.ui')
 </head>
-<body class="@if (auth()->check() && (isset($tenant) || auth()->user()->isSuperAdmin())) has-shell has-bottom-nav @endif">
+<body class="hub-app @if (auth()->check() && (isset($tenant) || auth()->user()->isSuperAdmin())) has-shell has-bottom-nav @endif">
 <header class="hdr">
     <div>
         <span style="background:#fff;border-radius:10px;padding:3px 7px;display:inline-flex;vertical-align:middle;margin-right:8px"><img src="{{ asset('images/logo-m35.png') }}" alt="M 3.5" height="28" style="height:28px;width:auto;display:block"></span><strong>Hub Core</strong>
@@ -73,6 +73,9 @@
     </div>
     <div style="display:flex;gap:8px;align-items:center">
         @auth
+            @if (isset($tenant) && $tenant instanceof \App\Models\Tenant)
+                <a href="{{ route('feedback.show', $tenant) }}" class="btn btn-secondary hdr-aiuto" style="padding:8px 14px">{{ __('Aiuto') }}</a>
+            @endif
             @if (auth()->user()->accessibleTenants()->count() === 1)
                 <a href="{{ route('app.home', auth()->user()->accessibleTenants()->first()) }}" class="btn btn-secondary" style="padding:8px 14px">{{ __('Home app') }}</a>
             @elseif (auth()->user()->accessibleTenants()->isNotEmpty())

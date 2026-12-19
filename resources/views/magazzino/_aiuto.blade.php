@@ -20,15 +20,15 @@
     @endforeach
 </dialog>
 <style>
-    .mg-aiuto-tasto{position:fixed;right:16px;bottom:88px;z-index:50;width:56px;height:56px;border-radius:50%;border:0;background:#0f766e;color:#fff;font-size:1.6rem;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+    .mg-aiuto-tasto{position:fixed;right:16px;bottom:88px;z-index:50;width:56px;height:56px;border-radius:50%;border:0;background:#4c2fe0;color:#fff;font-size:1.6rem;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
     .mg-aiuto{border:0;border-radius:20px;padding:16px;width:min(560px,calc(100vw - 24px));max-height:85vh;overflow:auto;box-sizing:border-box}
     .mg-aiuto::backdrop{background:rgba(0,0,0,.45)}
     .mg-aiuto h2{font-size:1.15rem;margin:10px 0 6px}
     .mg-aiuto ul{padding-left:20px;margin:0 0 12px;line-height:1.5}
     .mg-aiuto li{margin:6px 0}
     .mg-aiuto__lingue{display:flex;gap:6px;align-items:center}
-    .mg-aiuto__lingue button{min-width:48px;min-height:44px;border-radius:12px;border:1px solid #d6e7e4;background:#fff;font-weight:700;cursor:pointer}
-    .mg-aiuto__lingue button[aria-selected="true"]{background:#0f766e;color:#fff;border-color:#0f766e}
+    .mg-aiuto__lingue button{min-width:48px;min-height:44px;border-radius:12px;border:1px solid #e6e2fb;background:#fff;font-weight:700;cursor:pointer}
+    .mg-aiuto__lingue button[aria-selected="true"]{background:#4c2fe0;color:#fff;border-color:#4c2fe0}
     .mg-aiuto__chiudi{margin-left:auto}
 </style>
 <script>

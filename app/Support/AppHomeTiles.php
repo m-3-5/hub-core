@@ -23,11 +23,13 @@ class AppHomeTiles
 
     public function __construct(private HubModules $modules) {}
 
-    /** Tessere per un'attività: prima quelle che si usano già, poi quelle in arrivo o da sbloccare. */
+    /** Tessere per un'attività: prima quelle che si usano già, poi quelle da sbloccare. Le «Presto» non ci sono. */
     public function forTenant(Tenant $tenant): array
     {
         return collect($this->modules->forTenant($tenant))
             ->filter(fn (array $m) => $m['fits_type'] && ! in_array($m['key'], self::NOT_IN_GRID, true))
+            // Le funzioni «Presto» non si mostrano finché non servono (segnalazione di Max Junior, 19/12/2026); restano quelle da sbloccare
+            ->filter(fn (array $m) => $m['active'] || ! empty($m['badge']))
             ->map(fn (array $m) => $this->tile($m, [
                 'url' => $m['active'] ? $m['url'] : (! empty($m['badge']) ? route('admin.billing.show', $tenant) : null),
                 'tag' => $m['active'] ? null : ($m['badge'] ?? __('Presto')),
@@ -42,6 +44,7 @@ class AppHomeTiles
     {
         return collect(config('hub.modules'))
             ->reject(fn (array $m) => in_array($m['key'], self::NOT_IN_GRID, true))
+            ->filter(fn (array $m) => (bool) $m['active'])
             ->map(fn (array $m) => $this->tile($m, [
                 'guest' => (bool) $m['active'],
                 'tag' => $m['active'] ? null : __('Presto'),

@@ -17,6 +17,7 @@
         if (in_array('promo', $uiActive, true)) $uiItems[] = [__('Promo'), 'promo', route('admin.promos.index', $uiTenant), request()->routeIs('admin.promos.*')];
         if (in_array('services', $uiActive, true)) $uiItems[] = [__('Servizi'), 'services', route('admin.services.index', $uiTenant), request()->routeIs('admin.services.*')];
         if (in_array('products', $uiActive, true)) $uiItems[] = [__('Prodotti'), 'products', route('admin.products.index', $uiTenant), request()->routeIs('admin.products.*')];
+        if (in_array('magazzino', $uiActive, true)) $uiItems[] = [__('Magazzino'), 'archive', route('magazzino.index', $uiTenant), request()->routeIs('magazzino.*')];
         if (in_array('quotes', $uiActive, true)) $uiItems[] = [__('Preventivi'), 'quotes', route('admin.quotes.index', $uiTenant), request()->routeIs('admin.quotes.*')];
         if (in_array('classifieds', $uiActive, true)) $uiItems[] = [__('Annunci'), 'classifieds', route('admin.classifieds.index', $uiTenant), request()->routeIs('admin.classifieds.*')];
         if (in_array('website', $uiActive, true)) $uiItems[] = [__('Sito web'), 'globe', route('admin.sitebuilder.show', $uiTenant), request()->routeIs('admin.sitebuilder.*')];
@@ -25,6 +26,8 @@
 
         $uiMore = [];
         $uiMore[] = [__('Profilo'), 'user', route('admin.profile.edit', $uiTenant), request()->routeIs('admin.profile.*')];
+        // Aiuto sempre raggiungibile (segnalazione di Max Junior, 19/12/2026): scrivi a Max, una persona vera
+        $uiMore[] = [__('Aiuto e assistenza'), 'messages', route('feedback.show', $uiTenant), request()->routeIs('feedback.*')];
         // «Traduci» promo, servizi, prodotti e articoli (Max 16/12/2026)
         $uiMore[] = [__('Traduci'), 'globe', route('admin.traduzioni.index', $uiTenant), request()->routeIs('admin.traduzioni.*')];
         if (\App\Services\FacebookPages::enabled()) $uiMore[] = ['Facebook', 'globe', route('admin.facebook.show', $uiTenant), request()->routeIs('admin.facebook.*')];

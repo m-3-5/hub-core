@@ -615,3 +615,10 @@ body:is(.has-shell, .hub-app) input[type=file]::file-selector-button { min-heigh
 .mjh__passi li.is-next small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: #ff5a3c; }
 .mjh__passi li.is-next span { flex: 1; }
 .mjh__passi li.is-next em { font-style: normal; font-weight: 800; color: #ff5a3c; }
+
+/* Barra in alto delle pagine interne sul telefono: logo + Aiuto · Home app · Esci senza sovrapporsi (Max 19/12/2026) */
+@media (max-width: 480px) {
+    body.hub-app header.hdr strong, body.hub-app header.hdr .hdr-name { display: none; }
+    body.hub-app header.hdr .btn { padding: 8px 11px !important; font-size: .88rem; }
+    body.hub-app header.hdr > div:last-child { gap: 6px !important; }
+}

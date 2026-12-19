@@ -9,8 +9,9 @@
     <meta name="robots" content="noindex">
     @include('magazzino._testa')
 </head>
-<body>
-@include('layouts.partials.public-nav')
+<body class="hub-app @auth has-shell has-bottom-nav @endauth">
+@guest @include('layouts.partials.public-nav') @endguest
+@include('layouts.partials.bottom-nav', ['tenant' => $t])
 <main class="m-wrap">
     <p style="margin:0 0 8px">{!! __('<a href=":primo" style="display:inline-flex;align-items:center;min-height:48px">← Magazzino</a>', ['primo' => e(route('magazzino.index', $t))]) !!}</p>
     <h1 style="font-size:1.3rem;margin:0 0 8px">{{ $nuovo ? __('Nuovo prodotto') : $p->nome }}</h1>
@@ -96,7 +97,7 @@
                 <h2>{{ __('Storico') }}</h2>
                 <ul class="mg-mov">
                     @foreach ($movimenti as $m)
-                        <li><span>{{ $m->created_at?->format('d/m/Y H:i') }} · {{ $m->nota ?: ($m->variazione > 0 ? 'Carico' : 'Scarico') }}@if ($m->chi) <small class="m-muted">({{ $m->chi }})</small>@endif</span><b style="color:{{ $m->variazione > 0 ? '#0f766e' : '#9b1c1c' }}">{{ $m->variazione > 0 ? '+' : '' }}{{ $m->variazione }} → {{ $m->quantita_dopo }}</b></li>
+                        <li><span>{{ $m->created_at?->format('d/m/Y H:i') }} · {{ $m->nota ?: ($m->variazione > 0 ? 'Carico' : 'Scarico') }}@if ($m->chi) <small class="m-muted">({{ $m->chi }})</small>@endif</span><b style="color:{{ $m->variazione > 0 ? '#4c2fe0' : '#9b1c1c' }}">{{ $m->variazione > 0 ? '+' : '' }}{{ $m->variazione }} → {{ $m->quantita_dopo }}</b></li>
                     @endforeach
                 </ul>
             </div>
