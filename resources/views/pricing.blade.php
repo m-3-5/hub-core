@@ -227,7 +227,7 @@
     <a class="cta" href="{{ route('app.index') }}">{{ __('Apri l\'app') }}</a>
 </div>
 
-@include('partials.max-public-chat', ['autoOpen' => false, 'lift' => 72])
+@include('partials.max-public-chat', ['lift' => 72])
 
 <script>
 // «Indietro» torna alla pagina da cui arrivi (anche dentro il sito); se non c'è, porta alla home.

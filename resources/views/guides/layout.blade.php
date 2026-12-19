@@ -66,7 +66,7 @@
     <a class="b" href="@yield('back_url', route('guides.index'))" id="g-back2">{{ __('← Indietro') }}</a>
     <a class="m" href="{{ route('registration.create') }}">{{ __('Registrati gratis') }}</a>
 </div>
-@include('partials.max-public-chat', ['autoOpen' => false, 'lift' => 72])
+@include('partials.max-public-chat', ['lift' => 72])
 <script>
 (function () {
     function back(e) { var i = document.referrer && document.referrer.indexOf(location.origin) === 0; if (i && history.length > 1) { e.preventDefault(); history.back(); } }

@@ -30,7 +30,8 @@ class AppHomeTest extends TestCase
             ->assertSee('class="mjh"', false)
             ->assertSee('1 cosa da fare oggi')
             ->assertSee('messaggi nuovi')->assertSee('promo attive')->assertSee('prodotti e servizi')
-            ->assertSee('Chiedi a Max Junior')
+            ->assertSee('Aiuto e assistenza')
+            ->assertSee('Max Junior non è attivo: non legge i tuoi dati.')
             ->assertSee('images/max-junior/max-junior-lavora-pc.mp4', false)
             ->getContent();
 
@@ -38,6 +39,35 @@ class AppHomeTest extends TestCase
         $this->assertStringNotContainsString('visite', $html);
         // Max Junior prima di tutto il resto
         $this->assertLessThan(strpos($html, 'Sito web a 1 €'), strpos($html, 'class="mjh"'));
+    }
+
+    public function test_con_il_consenso_la_home_dice_che_max_junior_e_attivo_e_si_puo_revocare(): void
+    {
+        [$tenant, $user] = $this->tenant();
+        \App\Models\Operatore\OperatoreConsenso::create([
+            'tenant_id' => $tenant->id, 'nome_titolare' => 'Prova', 'versione' => \App\Models\Operatore\OperatoreConsenso::VERSIONE,
+            'lingua' => 'it', 'testo' => 'prova', 'prova' => true, 'accettato_il' => now(),
+        ]);
+
+        $this->actingAs($user)->get(route('app.home', $tenant).'?lingua=it')->assertOk()
+            ->assertSee('Max Junior è attivo')->assertSee('Gestisci o revoca')
+            ->assertSee(route('admin.assistente-ia.show', $tenant), false)
+            ->assertDontSee('Max Junior non è attivo');
+
+        \App\Models\Operatore\OperatoreConsenso::revoca($tenant->id, null);
+        $this->actingAs($user)->get(route('app.home', $tenant).'?lingua=it')->assertSee('Max Junior non è attivo');
+    }
+
+    public function test_un_account_senza_lingua_resta_in_italiano_anche_col_browser_francese(): void
+    {
+        [$tenant, $user] = $this->tenant();
+        $user->forceFill(['lingua' => null])->save();
+
+        $this->actingAs($user)->withHeader('Accept-Language', 'fr-FR,fr;q=0.9')
+            ->get(route('app.home', $tenant))->assertOk()->assertHeader('Content-Language', 'it');
+        // chi non è entrato vede ancora la lingua del browser
+        auth()->logout();
+        $this->withHeader('Accept-Language', 'fr-FR,fr;q=0.9')->get('/')->assertHeader('Content-Language', 'fr');
     }
 
     public function test_a_business_home_shows_the_one_euro_site_first_and_every_service_without_descriptions(): void

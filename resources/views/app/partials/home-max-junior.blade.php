@@ -15,6 +15,8 @@
     $terzo = $tenant->type === 'privato'
         ? [(int) ($overview['ads_published'] ?? 0), __('annunci online')]
         : [(int) (($overview['products'] ?? 0) + ($overview['services'] ?? 0)), __('prodotti e servizi')];
+    // Max Junior (l'assistente di Muse) lavora sui dati dell'attività SOLO col consenso del titolare: lo stato si vede sempre
+    $mjAttivo = \App\Models\Operatore\OperatoreConsenso::valido($tenant->id) !== null;
 @endphp
 <section class="mjh" aria-label="Max Junior">
     <div class="mjh__band">
@@ -29,4 +31,11 @@
         <a href="{{ route('admin.promos.index', $tenant) }}"><b>{{ (int) ($overview['promos_active'] ?? 0) }}</b><span>{{ __('promo attive') }}</span></a>
         <div><b>{{ $terzo[0] }}</b><span>{{ $terzo[1] }}</span></div>
     </div>
+    <a class="mjh__stato {{ $mjAttivo ? 'is-on' : '' }}" href="{{ route('admin.assistente-ia.show', $tenant) }}">
+        @if ($mjAttivo)
+            <i aria-hidden="true"></i> {{ __('Max Junior è attivo: prepara bozze, tu approvi prima che vadano online.') }} <u>{{ __('Gestisci o revoca') }}</u>
+        @else
+            <i aria-hidden="true"></i> {{ __('Max Junior non è attivo: non legge i tuoi dati.') }} <u>{{ __('Attivalo') }}</u>
+        @endif
+    </a>
 </section>

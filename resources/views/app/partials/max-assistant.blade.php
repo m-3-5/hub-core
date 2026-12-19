@@ -124,15 +124,15 @@
     }
 </style>
 
-<button type="button" class="max-fab" id="max-fab" aria-label="{{ __('Apri Max Junior, il tuo assistente') }}">
+<button type="button" class="max-fab" id="max-fab" aria-label="{{ __('Apri aiuto e assistenza') }}">
     @include('partials.max-junior-avatar', ['size' => 44])
-    <span>{{ __('Chiedi a Max Junior') }}</span>
+    <span>{{ __('Aiuto') }}</span>
 </button>
 
 <div class="max-panel" id="max-panel" hidden>
     <div class="max-header">
         <span class="max-avatar">@include('partials.max-junior-avatar', ['size' => 34])</span>
-        <strong>Max Junior</strong>
+        <strong>{{ __('Aiuto e assistenza') }}</strong>
         <button type="button" id="max-close" aria-label="{{ __('Chiudi') }}">✕</button>
     </div>
     <div class="max-body" id="max-body">

@@ -3,6 +3,11 @@
     :root { --pmax-lift: {{ (int) ($lift ?? 0) }}px; }
     .pmax-fab { position: fixed; right: 16px; bottom: calc(18px + var(--pmax-lift) + env(safe-area-inset-bottom)); width: 64px; height: 64px; border: 3px solid #fff; border-radius: 50%; background: #fff; padding: 0; cursor: pointer; z-index: 80; box-shadow: 0 10px 24px rgba(15, 23, 42, .3); }
     .pmax-fab .mj-ava { width: 100% !important; height: 100% !important; }
+    /* Pillola «Max Junior» (Max 19/12/2026): avatar al PC + nome, piccola, non copre i tasti */
+    .pmax-fab { width: auto; height: 56px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px 0 3px; border-radius: 999px; background: #4c2fe0; border-color: #4c2fe0; color: #fff; }
+    .pmax-fab .mj-ava { width: 50px !important; height: 50px !important; border: 2px solid #fff; }
+    .pmax-fab__txt { font-weight: 800; font-size: .92rem; white-space: nowrap; }
+    @media (max-width: 420px) { .pmax-fab { padding-right: 3px; } .pmax-fab__txt { display: none; } }
     .pmax-fab .pmax-dot { position: absolute; top: -2px; right: -2px; width: 16px; height: 16px; border-radius: 50%; background: #ef4444; border: 2px solid #fff; }
     .max-mascot-body { animation: max-bounce 2.6s ease-in-out infinite; transform-origin: center; }
     @keyframes max-bounce { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-2.5deg); } }
@@ -39,7 +44,8 @@
 </style>
 
 <button type="button" class="pmax-fab" id="pmax-fab" aria-label="{{ __('Chiedi aiuto a Max Junior') }}">
-    @include('partials.max-junior-avatar', ['size' => 58])
+    @include('partials.max-junior-avatar', ['size' => 50])
+    <span class="pmax-fab__txt" aria-hidden="true">Max Junior</span>
     <span class="pmax-dot" id="pmax-dot" hidden></span>
 </button>
 
@@ -180,10 +186,7 @@
     $('pmax-close').addEventListener('click', close);
     form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
 
-    let dismissed = false;
-    try { dismissed = !!sessionStorage.getItem('pmaxDismissed'); } catch (e) {}
-    const AUTO = @json($autoOpen ?? true);
-    // Si apre da sola solo su schermi larghi: su telefono e finestre strette coprirebbe la pagina.
-    if (!dismissed && AUTO && window.innerWidth >= 1200) setTimeout(open, 1500); else $('pmax-dot').hidden = false;
+    // Parte sempre chiusa (Max 19/12/2026): solo la pillola con Max Junior, il pallino invita ad aprirla.
+    $('pmax-dot').hidden = false;
 })();
 </script>

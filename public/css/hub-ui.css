@@ -575,3 +575,10 @@ body:is(.has-shell, .hub-app) header.hdr { background: var(--ui-ink); }
 /* Carica file: tasto vero invece del grigio del telefono */
 body:is(.has-shell, .hub-app) input[type=file] { font: inherit; font-size: .9rem; color: var(--ui-muted); max-width: 100%; }
 body:is(.has-shell, .hub-app) input[type=file]::file-selector-button { min-height: 44px; margin-right: 10px; padding: 8px 16px; border: 1.5px dashed var(--ui-brand); border-radius: 14px; background: var(--ui-soft); color: var(--ui-brand-dark); font: inherit; font-weight: 800; cursor: pointer; }
+
+/* Stato di Max Junior nella home dell'app (consenso del titolare, Max 19/12/2026) */
+.mjh__stato { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 12px 0; padding: 10px 14px; border-radius: 16px; background: #fff4f1; color: #15132b; font-size: .86rem; font-weight: 600; line-height: 1.35; text-decoration: none; border: 1px solid #ffd6cc; }
+.mjh__stato i { width: 10px; height: 10px; border-radius: 50%; background: #ff5a3c; flex: none; }
+.mjh__stato u { color: #4c2fe0; font-weight: 800; }
+.mjh__stato.is-on { background: #ecfbf3; border-color: #bdeed3; }
+.mjh__stato.is-on i { background: #1fae6b; }

@@ -55,7 +55,9 @@ class Lingua
         return self::valida($request->query(config('lingue.parametro', 'lingua')))
             ?? self::valida($request->user()?->lingua)
             ?? self::valida($request->cookie(config('lingue.cookie', 'inm35_lingua')))
-            ?? self::valida($request->getPreferredLanguage(self::codici()))
+            // la lingua del browser solo per chi non ha un account vero (visitatori e ospiti appena creati):
+            // un account senza lingua salvata resta in italiano, anche se il browser è in un'altra lingua
+            ?? (($u = $request->user()) && ! \App\Services\GuestAccount::isGuestUser($u) ? null : self::valida($request->getPreferredLanguage(self::codici())))
             ?? self::predefinita();
     }
 

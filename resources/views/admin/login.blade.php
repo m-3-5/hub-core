@@ -25,7 +25,7 @@
         h1 { margin: 0 0 8px; font-size: 1.6rem; }
         .sub { color: #64748b; margin: 0 0 24px; font-size: .95rem; }
         label { display: block; margin-bottom: 6px; font-weight: 600; font-size: .9rem; }
-        input[type=email], input[type=password], input#email {
+        input[type=email], input[type=password], input#email, input#password {
             width: 100%; padding: 12px 14px; margin-bottom: 16px;
             border: 1.5px solid #dcd8f0; border-radius: 14px; font-size: 1rem; min-height: 50px; box-sizing: border-box;
         }
@@ -50,13 +50,26 @@
         .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #f1f5f9; border-radius: 14px; margin: 0 0 22px; }
         .seg a, .seg span { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 11px; font-weight: 700; text-decoration: none; color: #475569; }
         .seg span { background: #fff; color: #4c2fe0; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
+        .login-lang { position: relative; z-index: 1; display: flex; justify-content: center; margin: 0 0 14px; }
+        .login-lang .ui-lang-row { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+        .login-lang .ui-lang-row a { color: #fff; background: rgba(255,255,255,.14); border-radius: 999px; padding: 6px 9px; font-weight: 700; font-size: .78rem; text-decoration: none; }
+        .login-lang .ui-lang-row a.is-on { background: #fff; color: #4c2fe0; }
+        .pw-wrap { position: relative; margin-bottom: 16px; }
+        .pw-wrap input#password { margin-bottom: 0; }
+        .pw-wrap input { padding-right: 92px !important; }
+        .pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); min-height: 38px !important; width: auto !important; margin: 0 !important; padding: 0 12px !important; border-radius: 10px !important; background: #f0edff !important; color: #4c2fe0 !important; font-weight: 800; font-size: .85rem !important; box-shadow: none !important; }
+        .help { margin: 16px 0 0; font-size: .86rem; color: #5d5a78; line-height: 1.5; text-align: center; }
+        .help a { color: #4c2fe0; font-weight: 700; }
+        .login-legal { position: relative; z-index: 1; text-align: center; color: #e2ddff; font-size: .8rem; line-height: 1.6; margin: 18px auto 8px; max-width: 420px; }
+        .login-legal a { color: #fff; font-weight: 700; }
     </style>
 @include('layouts.partials.ui')
 </head>
 <body>
+<div class="login-lang">@include('layouts.partials.lingue', ['tipo' => 'riga'])</div>
 <div class="mj-hello">
     @include('partials.max-junior-avatar', ['size' => 72])
-    <p>{{ __('Bentornato! Entra e ti aiuto io.') }}</p>
+    <p>{{ __('Ciao! Entra e ti aiuto io.') }}</p>
 </div>
 <div class="card">
     <h1>Hub Core</h1>
@@ -79,7 +92,10 @@
         <input type="text" inputmode="email" name="email" id="email" value="{{ old('email') }}" required autofocus autocomplete="username" maxlength="190">
 
         <label for="password">{{ __('Password') }}</label>
-        <input type="password" name="password" id="password" required autocomplete="current-password">
+        <div class="pw-wrap">
+            <input type="password" name="password" id="password" required autocomplete="current-password">
+            <button type="button" class="pw-eye" aria-controls="password" aria-pressed="false" data-mostra="{{ __('Mostra') }}" data-nascondi="{{ __('Nascondi') }}">{{ __('Mostra') }}</button>
+        </div>
 
         <label class="remember">
             <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
@@ -90,6 +106,23 @@
     </form>
 
     <div class="links">{!! __('<a href=":primo">Password dimenticata? Ricevi istruzioni via email</a> <a class="back" href=":secondo">← Torna alla home</a>', ['primo' => e(route('admin.password.request')), 'secondo' => e(route('welcome'))]) !!}</div>
+    <p class="help">{{ __('Entri col cellulare e non ricordi la password? Scrivici e ti aiutiamo noi.') }}<br>
+        <a href="mailto:{{ config('company.email') }}">{{ config('company.email') }}</a> · <a href="tel:{{ preg_replace('/\s+/', '', config('company.phone')) }}">{{ config('company.phone') }}</a></p>
 </div>
+<footer class="login-legal">
+    <a href="{{ route('privacy') }}">{{ __('Privacy') }}</a> · <a href="{{ route('privacy') }}#cookie">{{ __('Cookie') }}</a> · <a href="{{ route('terms.economic') }}">{{ __('Condizioni') }}</a><br>
+    {{ config('company.name') }} · {{ __('P. IVA') }} {{ config('company.vat') }} · {{ config('company.seat.city') }} ({{ config('company.seat.province') }})
+</footer>
+<script>
+    document.querySelectorAll('.pw-eye').forEach(function (b) {
+        b.addEventListener('click', function () {
+            const i = document.getElementById(b.getAttribute('aria-controls'));
+            const vedi = i.type === 'password';
+            i.type = vedi ? 'text' : 'password';
+            b.setAttribute('aria-pressed', vedi ? 'true' : 'false');
+            b.textContent = vedi ? b.dataset.nascondi : b.dataset.mostra;
+        });
+    });
+</script>
 </body>
 </html>
