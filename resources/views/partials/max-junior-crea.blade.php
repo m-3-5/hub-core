@@ -15,7 +15,11 @@
     var d = document.getElementById('mj-crea');
     if (!d || !d.showModal) return;
     document.addEventListener('click', function (e) {
-        var a = e.target.closest('[data-mj-crea]');
+        // il video dell'avatar ha data-mj-crea (è il filmato «crea»): non apre la finestra
+        if (e.target.closest('[data-junior-apri]')) return;
+        var a = e.target.closest('[data-mj-crea]:not(video)');
+        // con Junior disponibile (o Max automatico) si apre la chat; la finestra resta per attivarlo
+        if (a && window.juniorChat && window.juniorChat.apri(false)) { e.preventDefault(); return; }
         if (a) { e.preventDefault(); d.showModal(); return; }
         if (e.target.closest('[data-mj-chiudi]') || e.target === d) d.close();
     });

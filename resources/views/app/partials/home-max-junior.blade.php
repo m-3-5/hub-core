@@ -32,11 +32,13 @@
     $prossimo = collect($passi)->search(fn ($p) => ! $p[1]);
 @endphp
 <section class="mjh" aria-label="Max Junior">
-    <div class="mjh__band">
+    {{-- Tutta la fascia apre la chat di Junior, non solo il tasto sotto (Max 19/12/2026) --}}
+    <div class="mjh__band" role="button" tabindex="0" data-junior-apri aria-label="{{ __('Apri la chat di Junior') }}">
         <span class="mjh__ava">@include('partials.max-junior-avatar', ['size' => 80])</span>
         <p class="mjh__bubble">
             @if ($nome !== '')<small>{{ __('Ciao :nome!', ['nome' => $nome]) }}</small>@endif
             <b>{{ $frase }}</b>
+            <span class="mjh__chat">💬 {{ __('Tocca per scrivermi') }}</span>
         </p>
     </div>
     {{-- «Crea con Max Junior» (Max 19/12/2026): apre la finestra con consenso, richiesta o Max automatico --}}

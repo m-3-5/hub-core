@@ -426,6 +426,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/bozze/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
         });
 
+        // Chat di Junior nell'app: Gemini risponde subito, Muse per i lavori grossi, Max automatico se i token finiscono (Max 19/12/2026)
+        Route::prefix('/tenants/{tenant}/chat-junior')->name('chat-junior.')->controller(\App\Http\Controllers\Admin\ChatJuniorController::class)->group(function () {
+            Route::get('/', 'index')->middleware('throttle:60,1')->name('index');
+            Route::post('/', 'scrivi')->middleware('throttle:20,1')->name('scrivi');
+            Route::post('/muse', 'muse')->middleware('throttle:10,1')->name('muse');
+            Route::post('/max', 'max')->middleware('throttle:10,1')->name('max');
+        });
+
         // Profilo attività > Collegamenti: «Collega il tuo assistente IA», per esperti (pezzo 5, 19/12/2026)
         Route::prefix('/tenants/{tenant}/collegamenti')->name('collegamenti.')->controller(\App\Http\Controllers\Admin\CollegamentiController::class)->group(function () {
             Route::get('/', 'show')->name('show');

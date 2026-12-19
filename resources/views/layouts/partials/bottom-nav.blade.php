@@ -115,3 +115,4 @@
 @endauth
 @include('partials.conferma-prezzo')
 @include('partials.max-junior-crea', ['tenant' => $tenant ?? null])
+@include('partials.chat-junior', ['tenant' => $tenant ?? null])

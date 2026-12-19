@@ -1,0 +1,316 @@
+{{--
+    Chat di Junior nell'app (Max 19/12/2026). Non sparisce: al massimo diventa un'icona in basso a destra.
+    - consenso + token: risponde Junior (Gemini, subito); Max automatico è il puntino sull'icona;
+    - token finiti: avviso «ricarica qui», risponde Max automatico e Junior diventa il puntino; con la ricarica si scambiano da soli;
+    - lavoro grosso: il titolare attiva Muse e la chat va a schermo intero; Muse scrive qui quando aggiorna la richiesta.
+    Si apre con [data-junior-apri] (la fascia in alto della home) e con i tasti «Crea con Max Junior» se Junior non è spento.
+    Voce: dettatura col microfono e risposte lette ad alta voce (se il telefono lo permette).
+--}}
+@if (isset($tenant) && $tenant instanceof \App\Models\Tenant && auth()->check() && auth()->user()->belongsToTenant($tenant) && ! $tenant->isGuestPending())
+@once
+@php
+    $jcStato = \App\Support\MaxJuniorStato::per($tenant);
+    $jcTxt = [
+        'junior' => __('Junior'), 'max' => __('Max automatico'), 'muse' => __('Junior'), 'tu' => __('Tu'),
+        'attivo' => __('Ti rispondo subito'), 'finiti' => __('Risponditore automatico'), 'spento' => __('Risponditore automatico'),
+        'ciaoJ' => __('Ciao! Sono Junior: creo al posto tuo. Dimmi cosa vuoi fare e mi metto all\'opera.'),
+        'ciaoM' => __('Ciao! Sono Max, il risponditore automatico. Ti aiuto a farlo da solo, oppure giro il messaggio a Max.'),
+        'scrivi' => __('Scrivi a Junior…'), 'scriviM' => __('Scrivi a Max…'), 'invia' => __('Invia'),
+        'errore' => __('Non riesco a rispondere adesso. Riprova tra poco.'), 'pensa' => __('Sta scrivendo…'),
+        'parla' => __('Parla'), 'ascolto' => __('Ti ascolto…'), 'voceOn' => __('Leggi le risposte ad alta voce'),
+        'chips' => $tenant->type === 'privato'
+            ? [__('Voglio pubblicare un annuncio'), __('Voglio il mio sito'), __('Come funziona?')]
+            : [__('Voglio fare una promo'), __('Voglio il mio sito'), __('Aggiungo un prodotto'), __('Come funziona?')],
+    ];
+@endphp
+<div id="jc" class="jc" data-stato="{{ $jcStato['stato'] }}"
+     data-url="{{ route('admin.chat-junior.index', $tenant) }}"
+     data-muse-url="{{ route('admin.chat-junior.muse', $tenant) }}"
+     data-max-url="{{ route('admin.chat-junior.max', $tenant) }}"
+     data-txt="{{ json_encode($jcTxt, JSON_UNESCAPED_UNICODE) }}">
+    <button type="button" class="jc-fab" id="jc-fab" aria-label="{{ __('Apri la chat') }}">
+        <span class="jc-fab__main" aria-hidden="true">
+            <img class="jc-ava jc-ava--junior" src="{{ asset('images/max-junior/max-junior-idle.jpg') }}" alt="" width="58" height="58" onerror="this.style.visibility='hidden'">
+            <span class="jc-ava jc-ava--max">M</span>
+        </span>
+        <span class="jc-fab__dot" aria-hidden="true" title=""></span>
+        <span class="jc-fab__new" id="jc-new" hidden></span>
+    </button>
+
+    <section class="jc-panel" id="jc-panel" role="dialog" aria-modal="false" aria-labelledby="jc-nome" hidden>
+        <header class="jc-head">
+            <span class="jc-head__ava" aria-hidden="true">
+                <img class="jc-ava jc-ava--junior" src="{{ asset('images/max-junior/max-junior-idle.jpg') }}" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
+                <span class="jc-ava jc-ava--max">M</span>
+            </span>
+            <div class="jc-head__t">
+                <b id="jc-nome"></b>
+                <small id="jc-sub"></small>
+            </div>
+            <button type="button" class="jc-ico" id="jc-voce" aria-pressed="false" title="{{ __('Leggi le risposte ad alta voce') }}" aria-label="{{ __('Leggi le risposte ad alta voce') }}">🔇</button>
+            <button type="button" class="jc-ico" id="jc-full" title="{{ __('Schermo intero') }}" aria-label="{{ __('Schermo intero') }}">⤢</button>
+            <button type="button" class="jc-ico" id="jc-riduci" title="{{ __('Riduci a icona') }}" aria-label="{{ __('Riduci a icona') }}">—</button>
+        </header>
+
+        <div class="jc-avviso jc-avviso--finiti" data-se="finiti">
+            <b>{{ __('Token finiti') }}:</b> <a href="{{ route('admin.credit.show', $tenant) }}#token-max-junior">{{ __('ricarica qui') }}</a>.
+            {{ __('Ora parlerai con il risponditore automatico Max.') }}
+        </div>
+        <div class="jc-avviso jc-avviso--spento" data-se="spento">
+            {{ __('Junior non è attivo: con il tuo consenso crea lui al posto tuo.') }}
+            <button type="button" class="jc-link" data-mj-attiva>✨ {{ __('Attiva Junior') }}</button>
+        </div>
+        <div class="jc-avviso jc-avviso--muse" id="jc-muse" hidden>🚀 {{ __('Junior sta lavorando per te: ti scrive qui. Niente va online senza il tuo sì.') }}</div>
+
+        <div class="jc-body" id="jc-body" aria-live="polite"></div>
+
+        <form class="jc-form" id="jc-form" autocomplete="off">
+            <button type="button" class="jc-mic" id="jc-mic" aria-label="{{ __('Parla') }}" title="{{ __('Parla') }}" hidden>🎤</button>
+            <textarea id="jc-testo" rows="1" maxlength="1000" required></textarea>
+            <button type="submit" class="jc-send" aria-label="{{ __('Invia') }}">➤</button>
+        </form>
+    </section>
+</div>
+
+<style>
+    /* il vecchio tasto di Max automatico lascia il posto alla chat (Junior e Max nella stessa icona) */
+    .max-fab { display: none !important; }
+    .jc { --jc: #4c2fe0; --jc-ink: #15132b; font-family: inherit; }
+    .jc-fab { position: fixed; right: 16px; bottom: 24px; z-index: 61; width: 66px; height: 66px; padding: 0; border: 0; border-radius: 50%; background: var(--jc); box-shadow: 0 12px 28px rgba(76, 47, 224, .38); cursor: pointer; }
+    .jc-fab__main { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; border: 3px solid #fff; }
+    .jc-ava { display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .jc-ava--max { align-items: center; justify-content: center; background: #ff5a3c; color: #fff; font-weight: 900; font-size: 1.5rem; }
+    .jc[data-stato="attivo"] .jc-ava--junior { display: block; }
+    .jc:not([data-stato="attivo"]) .jc-ava--max { display: flex; }
+    /* il puntino: l'altro che aspetta (Max quando lavora Junior, Junior quando risponde Max) */
+    .jc-fab__dot { position: absolute; left: -2px; bottom: 2px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff; background: #ff5a3c; }
+    .jc:not([data-stato="attivo"]) .jc-fab__dot { background: var(--jc); }
+    .jc-fab__new { position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; border-radius: 10px; background: #dc2626; border: 2px solid #fff; }
+    .jc.is-open .jc-fab { display: none; }
+
+    .jc-panel { position: fixed; right: 16px; bottom: 24px; z-index: 62; display: flex; flex-direction: column; width: min(380px, calc(100vw - 24px)); height: min(600px, calc(100dvh - 120px)); background: #fff; color: var(--jc-ink); border-radius: 24px; box-shadow: 0 20px 50px rgba(21, 19, 43, .28); overflow: hidden; }
+    .jc-panel[hidden] { display: none; }
+    .jc.is-full .jc-panel { inset: 0; width: auto; height: 100dvh; border-radius: 0; }
+    .jc-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; background: var(--jc); color: #fff; }
+    .jc-head__ava { position: relative; display: flex; width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; border: 2px solid #fff; }
+    .jc-head__ava .jc-ava--max { font-size: 1.05rem; }
+    .jc-head__t { flex: 1; min-width: 0; line-height: 1.2; }
+    .jc-head__t b { display: block; font-size: 1.02rem; }
+    .jc-head__t small { display: block; font-size: .76rem; opacity: .88; }
+    .jc-ico { flex: none; width: 40px; height: 40px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.05rem; cursor: pointer; }
+    .jc-avviso { display: none; padding: 10px 14px; font-size: .86rem; line-height: 1.35; border-bottom: 1px solid #eee; }
+    .jc[data-stato="finiti"] .jc-avviso--finiti, .jc[data-stato="spento"] .jc-avviso--spento { display: block; }
+    .jc-avviso--finiti { background: #fff4e5; }
+    .jc-avviso--finiti a { color: #b45309; font-weight: 800; }
+    .jc-avviso--spento { background: #f6f5ff; }
+    .jc-avviso--muse { display: block; background: #ecfdf5; font-weight: 700; }
+    .jc-avviso--muse[hidden] { display: none; }
+    .jc-link { border: 0; background: none; padding: 0; color: var(--jc); font: inherit; font-weight: 800; cursor: pointer; }
+    .jc-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #f7f6fc; overscroll-behavior: contain; }
+    .jc-m { max-width: 86%; padding: 9px 13px; border-radius: 18px; font-size: .95rem; line-height: 1.4; white-space: pre-line; word-wrap: break-word; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); align-self: flex-start; border-bottom-left-radius: 6px; }
+    .jc-m small { display: block; font-size: .7rem; font-weight: 800; color: var(--jc); margin-bottom: 2px; }
+    .jc-m--utente { align-self: flex-end; background: var(--jc); color: #fff; border-radius: 18px 18px 6px 18px; }
+    .jc-m--utente small { display: none; }
+    .jc-m--max small { color: #d63a1c; }
+    .jc-m--muse { background: #ecfdf5; }
+    .jc-m--muse small { color: #047857; }
+    .jc-m--sistema { align-self: center; max-width: 94%; background: #fff4e5; font-size: .85rem; text-align: center; border-radius: 14px; }
+    .jc-m--sistema small { display: none; }
+    .jc-m--pensa { color: #6b6890; font-style: italic; }
+    .jc-az { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .jc-az a, .jc-az button, .jc-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--jc); background: #fff; color: var(--jc); font: inherit; font-size: .88rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .jc-az .is-muse { background: var(--jc); color: #fff; }
+    .jc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .jc-form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid #eee; background: #fff; }
+    .jc-form textarea { flex: 1; min-height: 44px; max-height: 120px; padding: 11px 14px; border: 2px solid #e4e2f3; border-radius: 22px; font: inherit; font-size: 1rem; resize: none; }
+    .jc-form textarea:focus { outline: none; border-color: var(--jc); }
+    .jc-send, .jc-mic { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--jc); color: #fff; font-size: 1.15rem; cursor: pointer; }
+    .jc-mic { background: #f0eefc; }
+    .jc-mic.is-on { background: #ff5a3c; animation: jc-pulse 1s ease-in-out infinite; }
+    @keyframes jc-pulse { 50% { transform: scale(1.08); } }
+    @media (max-width: 900px) {
+        .jc-fab { bottom: calc(72px + env(safe-area-inset-bottom)); width: 60px; height: 60px; }
+        .jc-panel { right: 0; left: 0; bottom: 0; width: auto; height: min(78dvh, 640px); border-radius: 24px 24px 0 0; }
+        .jc.is-full .jc-panel { height: 100dvh; }
+    }
+    @media (prefers-reduced-motion: reduce) { .jc-mic.is-on { animation: none; } }
+</style>
+<script>
+(function () {
+    var root = document.getElementById('jc');
+    if (!root || !window.fetch) return;
+    var T = JSON.parse(root.dataset.txt || '{}');
+    var panel = document.getElementById('jc-panel'), body = document.getElementById('jc-body'), form = document.getElementById('jc-form');
+    var input = document.getElementById('jc-testo'), mic = document.getElementById('jc-mic'), voceBtn = document.getElementById('jc-voce');
+    var csrf = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+    var ultimo = 0, caricato = false, timer = null, nuovi = 0, prima = true;
+    var voce = localStorage.getItem('jcVoce') === '1';
+    var lingua = document.documentElement.lang || 'it';
+
+    function stato() { return root.dataset.stato; }
+    function chi() { return stato() === 'attivo' ? 'junior' : 'max'; }
+    function intesta() {
+        document.getElementById('jc-nome').textContent = T[chi()];
+        document.getElementById('jc-sub').textContent = T[stato()] || '';
+        input.placeholder = chi() === 'junior' ? T.scrivi : T.scriviM;
+    }
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function giu() { body.scrollTop = body.scrollHeight; }
+
+    function mostra(m) {
+        if (m.id && body.querySelector('[data-id="' + m.id + '"]')) return;
+        var b = el('div', 'jc-m jc-m--' + m.ruolo);
+        if (m.id) b.dataset.id = m.id;
+        b.appendChild(el('small', null, T[m.ruolo] || ''));
+        b.appendChild(document.createTextNode(m.testo));
+        if (m.azioni && m.azioni.length) {
+            var az = el('div', 'jc-az');
+            m.azioni.forEach(function (a) {
+                var x;
+                if (a.url) { x = el('a', null, a.etichetta); x.href = a.url; }
+                else {
+                    x = el('button', a.muse ? 'is-muse' : null, a.etichetta); x.type = 'button';
+                    x.addEventListener('click', function () {
+                        if (a.attiva) return attiva();
+                        x.disabled = true;
+                        if (a.muse) manda(root.dataset.museUrl, a.muse, true);
+                        else if (a.max) manda(root.dataset.maxUrl, { testo: a.max });
+                    });
+                }
+                az.appendChild(x);
+            });
+            b.appendChild(az);
+        }
+        body.appendChild(b);
+        if (m.id) ultimo = Math.max(ultimo, m.id);
+        if (!prima && voce && (m.ruolo === 'junior' || m.ruolo === 'max' || m.ruolo === 'muse')) leggi(m.testo);
+    }
+    function saluto() {
+        if (body.querySelector('.jc-m')) return;
+        var b = el('div', 'jc-m jc-m--' + chi());
+        b.appendChild(el('small', null, T[chi()]));
+        b.appendChild(document.createTextNode(chi() === 'junior' ? T.ciaoJ : T.ciaoM));
+        var c = el('div', 'jc-chips jc-az');
+        (T.chips || []).forEach(function (t) {
+            var x = el('button', 'jc-chip', t); x.type = 'button';
+            x.addEventListener('click', function () { invia(t); });
+            c.appendChild(x);
+        });
+        b.appendChild(c);
+        body.appendChild(b);
+    }
+    function aggiorna(d) {
+        if (!d) return;
+        if (d.stato && d.stato !== stato()) { root.dataset.stato = d.stato; intesta(); }
+        document.getElementById('jc-muse').hidden = !d.muse;
+        (d.messaggi || []).forEach(function (m) {
+            var nuovo = m.id > ultimo;
+            mostra(m);
+            if (nuovo && panel.hidden && !prima && m.ruolo !== 'utente') nuovi++;
+        });
+        document.getElementById('jc-new').hidden = nuovi === 0;
+        if (!body.querySelector('.jc-m')) saluto();
+        prima = false;
+        giu();
+    }
+    function chiedi(url, opt) {
+        opt = opt || {};
+        opt.headers = Object.assign({ 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf, 'X-Requested-With': 'XMLHttpRequest' }, opt.headers || {});
+        opt.credentials = 'same-origin';
+        return fetch(url, opt).then(function (r) { if (!r.ok) throw r; return r.json(); });
+    }
+    function carica() {
+        return chiedi(root.dataset.url + (caricato ? '?dopo=' + ultimo : '')).then(function (d) { caricato = true; aggiorna(d); }).catch(function () {});
+    }
+    function manda(url, dati, schermoIntero) {
+        var p = el('div', 'jc-m jc-m--pensa', T.pensa); body.appendChild(p); giu();
+        return chiedi(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })
+            .then(function (d) { p.remove(); aggiorna(d); if (schermoIntero) intero(true); })
+            .catch(function () { p.remove(); mostra({ ruolo: 'sistema', testo: T.errore }); giu(); });
+    }
+    function invia(testo) {
+        testo = (testo || '').trim();
+        if (!testo) return;
+        input.value = ''; alza();
+        manda(root.dataset.url, { testo: testo });
+    }
+
+    function intero(si) { root.classList.toggle('is-full', !!si); sessionStorage.setItem('jcFull', si ? '1' : ''); }
+    function apri(daBanda) {
+        if (!daBanda && stato() === 'spento') return false; // da spento i tasti «Crea» aprono la finestra del consenso
+        panel.hidden = false; root.classList.add('is-open'); nuovi = 0;
+        document.getElementById('jc-new').hidden = true;
+        sessionStorage.setItem('jcAperta', '1');
+        intesta();
+        if (!caricato) carica().then(function () { if (!document.getElementById('jc-muse').hidden) intero(true); });
+        giu();
+        setTimeout(function () { input.focus({ preventScroll: true }); }, 50);
+        ritmo();
+        return true;
+    }
+    function riduci() {
+        panel.hidden = true; root.classList.remove('is-open'); intero(false);
+        sessionStorage.setItem('jcAperta', '');
+        ritmo();
+    }
+    function ritmo() { clearInterval(timer); timer = setInterval(carica, panel.hidden ? 30000 : 6000); }
+    function attiva() {
+        var d = document.getElementById('mj-crea');
+        if (d && d.showModal) { riduci(); d.showModal(); }
+    }
+    window.juniorChat = { apri: apri, riduci: riduci };
+
+    document.getElementById('jc-fab').addEventListener('click', function () { apri(true); });
+    document.getElementById('jc-riduci').addEventListener('click', riduci);
+    document.getElementById('jc-full').addEventListener('click', function () { intero(!root.classList.contains('is-full')); });
+    root.querySelector('[data-mj-attiva]').addEventListener('click', attiva);
+    form.addEventListener('submit', function (e) { e.preventDefault(); invia(input.value); });
+    function alza() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+    input.addEventListener('input', alza);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); invia(input.value); } });
+
+    // la fascia in alto della home (e ogni [data-junior-apri]) apre la chat, anche da tastiera
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-junior-apri]')) { e.preventDefault(); apri(true); }
+    });
+    document.addEventListener('keydown', function (e) {
+        var b = e.target.closest && e.target.closest('[data-junior-apri]');
+        if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); apri(true); }
+    });
+
+    // Voce: risposte lette ad alta voce e dettatura col microfono
+    function segnaVoce() { voceBtn.textContent = voce ? '🔊' : '🔇'; voceBtn.setAttribute('aria-pressed', voce ? 'true' : 'false'); }
+    function leggi(t) {
+        if (!window.speechSynthesis) return;
+        try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = lingua; speechSynthesis.speak(u); } catch (e) {}
+    }
+    if (window.speechSynthesis) {
+        segnaVoce();
+        voceBtn.addEventListener('click', function () { voce = !voce; localStorage.setItem('jcVoce', voce ? '1' : '0'); segnaVoce(); if (!voce) speechSynthesis.cancel(); });
+    } else { voceBtn.hidden = true; }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+        mic.hidden = false;
+        var rec = null;
+        mic.addEventListener('click', function () {
+            if (rec) { rec.stop(); return; }
+            rec = new SR(); rec.lang = lingua; rec.interimResults = true;
+            mic.classList.add('is-on'); input.placeholder = T.ascolto;
+            rec.onresult = function (ev) {
+                var t = ''; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+                input.value = t; alza();
+                if (ev.results[ev.results.length - 1].isFinal) { rec.stop(); invia(t); }
+            };
+            rec.onend = rec.onerror = function () { mic.classList.remove('is-on'); rec = null; intesta(); };
+            rec.start();
+        });
+    }
+
+    intesta();
+    // la chat non sparisce cambiando pagina: se era aperta si riapre (e a schermo intero se Muse lavorava)
+    if (sessionStorage.getItem('jcAperta') === '1') { apri(true); if (sessionStorage.getItem('jcFull') === '1') intero(true); }
+    else { carica(); ritmo(); }
+})();
+</script>
+@endonce
+@endif

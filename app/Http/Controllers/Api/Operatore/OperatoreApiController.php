@@ -289,6 +289,8 @@ class OperatoreApiController extends Controller
             'approvazione_id' => $dati['approvazione_id'] ?? null,
             'nota' => isset($dati['nota']) ? trim(strip_tags($dati['nota'])) : null,
         ], fn ($v) => $v !== null));
+        // Muse risponde anche nella chat di Junior del titolare (Max 19/12/2026)
+        \App\Models\ChatJuniorMessaggio::daMuse($r->fresh());
 
         return response()->json($this->presentaRichiesta($r->fresh('tenant')));
     }
