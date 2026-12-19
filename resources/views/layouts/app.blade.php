@@ -140,7 +140,7 @@
     @include('layouts.partials.app-mobile')
 @include('layouts.partials.ui')
 </head>
-<body class="@if (auth()->check() && (isset($tenant) || auth()->user()->isSuperAdmin())) has-shell has-bottom-nav @endif">
+<body class="hub-app @if (auth()->check() && (isset($tenant) || auth()->user()->isSuperAdmin())) has-shell has-bottom-nav @endif">
 <div class="app-shell">
     @if (session('success'))
         <div class="alert">{{ session('success') }}</div>

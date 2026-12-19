@@ -503,3 +503,75 @@ span.ah-gi.is-off { cursor: default; }
 /* Riquadro «Sito web a 1 €» nei colori nuovi: scuro, tasto corallo */
 .ah-hero { background: #15132b; box-shadow: 0 14px 30px rgba(21, 19, 43, .22); }
 .ah-hero__go { background: #ff5a3c; color: #fff; }
+
+/* ═════════ TEMA 2026-12 «Max Junior» — colori vivaci di A su tutta l'app (scelta di Max, 19/12/2026) ═════════
+   Solo aspetto: nessun indirizzo o collegamento cambia (piramide35.com e /app restano come sono).
+   Vale per le pagine con il menu dell'app (body:is(.has-shell, .hub-app)): app dell'attività e admin. */
+:root {
+    --ui-brand: #4c2fe0;
+    --ui-brand-dark: #3a20c0;
+    --ui-coral: #ff5a3c;
+    --ui-ink: #15132b;
+    --ui-muted: #5d5a78;
+    --ui-soft: #f0edff;
+    --ui-line: rgba(21, 19, 43, .08);
+    --ui-radius: 20px;
+    --ui-shadow: 0 1px 2px rgba(21, 19, 43, .04), 0 8px 24px rgba(76, 47, 224, .07);
+}
+body:is(.has-shell, .hub-app) { background: #f6f5ff; color: var(--ui-ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+body:is(.has-shell, .hub-app) h1 { font-weight: 800; letter-spacing: -.02em; }
+body:is(.has-shell, .hub-app) h2, body:is(.has-shell, .hub-app) h3 { font-weight: 800; letter-spacing: -.01em; }
+
+/* Tasti: grandi, arrotondati, viola; secondari bianchi col bordo */
+body:is(.has-shell, .hub-app) .btn, body:is(.has-shell, .hub-app) .btn-main { min-height: 46px; padding: 10px 18px; border-radius: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1.2; transition: transform .12s, box-shadow .12s, background .12s; }
+body:is(.has-shell, .hub-app) .btn:not(.btn-secondary):not(.btn-ghost):not(.btn-danger):not(.btn-wa):not(.ghost),
+body:is(.has-shell, .hub-app) .btn-accent, body:is(.has-shell, .hub-app) .btn-primary, body:is(.has-shell, .hub-app) .btn-brand, body:is(.has-shell, .hub-app) .btn-main { background: var(--ui-brand); color: #fff; box-shadow: 0 6px 16px rgba(76, 47, 224, .25); }
+body:is(.has-shell, .hub-app) .btn:not(.btn-secondary):not(.btn-ghost):not(.btn-danger):not(.btn-wa):not(.ghost):hover,
+body:is(.has-shell, .hub-app) .btn-accent:hover, body:is(.has-shell, .hub-app) .btn-primary:hover { background: var(--ui-brand-dark); }
+body:is(.has-shell, .hub-app) .btn-secondary, body:is(.has-shell, .hub-app) .btn-ghost, body:is(.has-shell, .hub-app) .btn.ghost { background: #fff; color: var(--ui-ink); border: 1.5px solid #e3e0f5; box-shadow: none; }
+body:is(.has-shell, .hub-app) .btn-secondary:hover, body:is(.has-shell, .hub-app) .btn-ghost:hover { border-color: var(--ui-brand); color: var(--ui-brand-dark); }
+body:is(.has-shell, .hub-app) .btn-danger { border-radius: 14px; }
+body:is(.has-shell, .hub-app) .btn:active { transform: translateY(1px); }
+body:is(.has-shell, .hub-app) .btn-sm { min-height: 38px; padding: 6px 12px; }
+
+/* Campi dei moduli: alti e comodi al dito */
+body:is(.has-shell, .hub-app) input[type=text], body:is(.has-shell, .hub-app) input[type=email], body:is(.has-shell, .hub-app) input[type=tel], body:is(.has-shell, .hub-app) input[type=number],
+body:is(.has-shell, .hub-app) input[type=url], body:is(.has-shell, .hub-app) input[type=password], body:is(.has-shell, .hub-app) input[type=search], body:is(.has-shell, .hub-app) input[type=date],
+body:is(.has-shell, .hub-app) input[type=datetime-local], body:is(.has-shell, .hub-app) input[type=time], body:is(.has-shell, .hub-app) select, body:is(.has-shell, .hub-app) textarea {
+    border: 1.5px solid #dcd8f0; border-radius: 14px; background: #fff; font: inherit; color: var(--ui-ink);
+}
+body:is(.has-shell, .hub-app) input[type=text], body:is(.has-shell, .hub-app) input[type=email], body:is(.has-shell, .hub-app) input[type=tel], body:is(.has-shell, .hub-app) input[type=number],
+body:is(.has-shell, .hub-app) input[type=url], body:is(.has-shell, .hub-app) input[type=password], body:is(.has-shell, .hub-app) input[type=search], body:is(.has-shell, .hub-app) input[type=date],
+body:is(.has-shell, .hub-app) input[type=datetime-local], body:is(.has-shell, .hub-app) input[type=time], body:is(.has-shell, .hub-app) select { min-height: 46px; padding: 8px 12px; }
+body:is(.has-shell, .hub-app) textarea { padding: 10px 12px; }
+body:is(.has-shell, .hub-app) input:focus-visible, body:is(.has-shell, .hub-app) select:focus-visible, body:is(.has-shell, .hub-app) textarea:focus-visible { outline: 3px solid rgba(76, 47, 224, .25); outline-offset: 1px; border-color: var(--ui-brand); }
+body:is(.has-shell, .hub-app) input[type=checkbox], body:is(.has-shell, .hub-app) input[type=radio] { accent-color: var(--ui-brand); }
+
+/* Card e avvisi */
+body:is(.has-shell, .hub-app) .card, body:is(.has-shell, .hub-app) .section-card { border-radius: 22px; box-shadow: var(--ui-shadow); border: 1px solid var(--ui-line); }
+body:is(.has-shell, .hub-app) .mcard { border-radius: 22px; }
+body:is(.has-shell, .hub-app) .mcard--new { border-color: var(--ui-brand); background: var(--ui-soft); }
+body:is(.has-shell, .hub-app) .mcard--new a, body:is(.has-shell, .hub-app) .mcard__open { color: var(--ui-brand); }
+body:is(.has-shell, .hub-app) .alert { border-radius: 16px; font-weight: 700; }
+
+/* Testata dell'admin: scura come la barra dell'app */
+body:is(.has-shell, .hub-app) header.hdr { background: var(--ui-ink); }
+
+/* Menu laterale (computer) e barra in basso (telefono) */
+@media (min-width: 901px) {
+    .ui-side { background: #fff; }
+    .ui-side__logo { background: var(--ui-brand); border-radius: 14px; }
+    .ui-side__item { border-radius: 14px; font-weight: 700; }
+    .ui-side__item.is-active { background: var(--ui-brand); color: #fff; box-shadow: 0 6px 16px rgba(76, 47, 224, .25); }
+    .ui-side__item.is-active .ui-side__badge { background: #fff; color: var(--ui-coral); }
+    .ui-side__badge { background: var(--ui-coral); }
+}
+@media (max-width: 900px) {
+    .ui-tabbar { border-top: 0; box-shadow: 0 -6px 24px rgba(21, 19, 43, .08); border-radius: 22px 22px 0 0; }
+    .ui-tab { border-radius: 16px; }
+    .ui-tab.is-active { background: var(--ui-soft); color: var(--ui-brand); }
+    .ui-tab__badge { background: var(--ui-coral); }
+}
+/* Carica file: tasto vero invece del grigio del telefono */
+body:is(.has-shell, .hub-app) input[type=file] { font: inherit; font-size: .9rem; color: var(--ui-muted); max-width: 100%; }
+body:is(.has-shell, .hub-app) input[type=file]::file-selector-button { min-height: 44px; margin-right: 10px; padding: 8px 16px; border: 1.5px dashed var(--ui-brand); border-radius: 14px; background: var(--ui-soft); color: var(--ui-brand-dark); font: inherit; font-weight: 800; cursor: pointer; }

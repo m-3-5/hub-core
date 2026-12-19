@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ __('Le tue attività') }} — Hub Core</title>
     <style>
-        body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6fb; color: #0f172a; min-height: 100dvh; }
+        body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f6f5ff; color: #15132b; min-height: 100dvh; }
         .wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px; }
         h1 { margin: 0 0 8px; }
         p { color: #64748b; }
@@ -21,11 +21,14 @@
         .tenant-card:hover { box-shadow: 0 12px 32px rgba(15,23,42,.1); }
         .tenant-card strong { display: block; font-size: 1.1rem; }
         .tenant-card small { color: #64748b; }
-        .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+        .dot { width: 48px; height: 48px; border-radius: 16px; flex-shrink: 0; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.3rem; }
+        .tenant-card { border-radius: 22px; min-height: 76px; }
+        .tenant-card .go { width: 40px; height: 40px; border-radius: 14px; background: #f0edff; color: #4c2fe0; display: grid; place-items: center; font-weight: 900; }
+        .mjh { margin-bottom: 18px; }
     </style>
 @include('layouts.partials.ui')
 </head>
-<body>
+<body class="hub-app">
 <div class="wrap">
     <div class="top">
         <div>
@@ -44,19 +47,24 @@
         </div>
     </div>
 
+    <section class="mjh" aria-label="Max Junior"><div class="mjh__band" style="padding-bottom:18px">
+        <span class="mjh__ava">@include('partials.max-junior-avatar', ['size' => 72])</span>
+        <p class="mjh__bubble"><b>{{ __('Quale attività apriamo oggi?') }}</b></p>
+    </div></section>
+
     @include('layouts.partials.install-app')
 
     <div class="tenant-grid">
         @foreach ($tenants as $tenant)
             <a class="tenant-card" href="{{ route('app.home', $tenant) }}">
                 <div style="display:flex;align-items:center;gap:14px">
-                    <span class="dot" style="background:{{ $tenant->primary_color }}"></span>
+                    <span class="dot" style="background:{{ $tenant->primary_color ?: '#4c2fe0' }}">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
                     <div>
                         <strong>{{ $tenant->name }}</strong>
                         <small>{{ $tenant->website }}</small>
                     </div>
                 </div>
-                <span>→</span>
+                <span class="go" aria-hidden="true">→</span>
             </a>
         @endforeach
     </div>

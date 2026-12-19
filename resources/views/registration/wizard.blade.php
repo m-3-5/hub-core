@@ -7,7 +7,7 @@
     <title>{{ (($forSite ?? false) || old('first_module') === 'website') ? __('Crea il tuo sito — Hub Core') : __('Registrati — Hub Core') }}</title>
     <meta name="robots" content="noindex">
     @include('layouts.partials.favicon')
-    @include('layouts.partials.wizard-css', ['color' => '#6366f1'])
+    @include('layouts.partials.wizard-css', ['color' => '#4c2fe0'])
 @include('layouts.partials.ui')
 </head>
 <body>

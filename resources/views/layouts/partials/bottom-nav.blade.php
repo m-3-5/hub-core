@@ -50,6 +50,8 @@
             [__('Attività'), 'chart', route('admin.activity.index'), request()->routeIs('admin.activity.*')],
             [__('Feedback'), 'messages', route('admin.feedback.index'), request()->routeIs('admin.feedback.*')],
             [__('Archivio siti'), 'archive', route('admin.site-archive.index'), request()->routeIs('admin.site-archive.*')],
+            // Max Junior (operatori): bozze da approvare in evidenza
+            ['Max Junior', 'check', route('admin.operatori.approvazioni'), request()->routeIs('admin.operatori.*'), (int) \App\Models\Operatore\OperatoreApprovazione::where('stato', 'in_attesa')->count()],
         ];
         $uiMore = [[__('Le mie attività'), 'home', route('app.index'), request()->routeIs('app.index')]];
         $uiPublic = [[__('Listino prezzi'), 'tag', route('pricing.show'), false]];

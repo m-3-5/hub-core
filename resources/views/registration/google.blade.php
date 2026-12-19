@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex">
     <title>{{ __(':primo — Hub Core', ['primo' => $forSite ? __('Crea il tuo sito') : __('Registrati')]) }}</title>
     @include('layouts.partials.favicon')
-    @include('layouts.partials.wizard-css', ['color' => '#6366f1'])
+    @include('layouts.partials.wizard-css', ['color' => '#4c2fe0'])
     <style>
         .wz-stage { padding-left: 16px; padding-right: 16px; }
         .mail { display: inline-flex; gap: 8px; align-items: center; background: #e8f5e9; color: #2e7d32; font-weight: 600; padding: 8px 14px; border-radius: 99px; font-size: .92rem; overflow-wrap: anywhere; }
