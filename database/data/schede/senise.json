@@ -1,7 +1,7 @@
 {
   "comune": "Senise",
   "raccolte_il": "2026-12-19",
-  "nota": "Attività trovate sul web (pagine dell'attività, social, portali di settore). Solo dati di lavoro, niente foto né recensioni. Catene escluse. Tutto da verificare: ogni voce ha la sua fonte.",
+  "nota": "Attività trovate sul web (pagine dell'attività, social, portali di settore, schede pubbliche delle imprese). Solo nome, tipo, indirizzo e contatti di lavoro: niente foto, recensioni o dati di bilancio. Catene escluse. Tutto da verificare: ogni voce ha la sua fonte.",
   "attivita": [
     {"nome": "Farmacia Mele", "categoria": "Farmacia", "categoria_chiave": "pharmacy", "tipo": "amenity", "indirizzo": "Rione Rotalupo, Senise", "telefono": "0973 683541", "sito": "https://farmaciamelesenise.it/", "fonte": "https://farmaciamelesenise.it/?page_id=103"},
     {"nome": "Farmacia Pisano-Petruzzelli", "categoria": "Farmacia", "categoria_chiave": "pharmacy", "tipo": "amenity", "indirizzo": "Largo Rosario 4, Senise", "fonte": "https://guidafarmacie.it/farmacie/pisano-petruzzelli-snc-di-pisano-gaetano-e-c/"},
@@ -45,6 +45,20 @@
     {"nome": "Outlet Sport Senise", "categoria": "Scarpe e abbigliamento sportivo", "categoria_chiave": "shoes", "tipo": "shop", "indirizzo": "Centro commerciale Il Girasole, Senise", "social": ["https://www.facebook.com/p/Outlet-Sport-Senise-100054245090496/"], "fonte": "https://www.facebook.com/p/Outlet-Sport-Senise-100054245090496/"},
     {"nome": "Centro Ferramenta Di Scarpino", "categoria": "Ferramenta", "categoria_chiave": "hardware", "tipo": "shop", "indirizzo": "Contrada Mercato 23, Senise", "fonte": "https://oraridiapertura24.it/filiale/Senise-Centro%20Ferramenta%20Di%20Scarpino-1350917K.html"},
     {"nome": "Ferramenta De Donato", "categoria": "Ferramenta e arredo giardino", "categoria_chiave": "hardware", "tipo": "shop", "indirizzo": "Contrada Mercato, Senise", "telefono": "0973 584331", "fonte": "https://www.aziendit.com/aziende/ferramenta-de-donato-senise-contrada-mercato-"},
-    {"nome": "Idea Casa di Bellusci Rocco", "categoria": "Ferramenta e casalinghi", "categoria_chiave": "hardware", "tipo": "shop", "indirizzo": "Via Alcide De Gasperi, Senise", "social": ["https://www.facebook.com/ferramentaideacasa/"], "fonte": "https://www.facebook.com/ferramentaideacasa/"}
+    {"nome": "Idea Casa di Bellusci Rocco", "categoria": "Ferramenta e casalinghi", "categoria_chiave": "hardware", "tipo": "shop", "indirizzo": "Via Alcide De Gasperi, Senise", "social": ["https://www.facebook.com/ferramentaideacasa/"], "fonte": "https://www.facebook.com/ferramentaideacasa/"},
+    {"nome": "Assifutura", "categoria": "Agenzia di assicurazioni", "categoria_chiave": "insurance", "tipo": "office", "indirizzo": "Via San Francesco 7, Senise", "fonte": "https://www.aziende.it/assifutura-s-r-l"},
+    {"nome": "Paternostro Automobili", "categoria": "Concessionaria auto", "categoria_chiave": "car", "tipo": "shop", "indirizzo": "SS653, Contrada Visciglio, Senise", "fonte": "https://www.autoscout24.it/concessionari/paternostro-automobili-di-paternostro-pasquale/chi-siamo"},
+    {"nome": "Centro Servizi Funebri Gulfo", "categoria": "Onoranze funebri", "categoria_chiave": "funeral_directors", "tipo": "shop", "indirizzo": "Corso Marconi, Senise", "fonte": "https://www.virgilio.it/italia/senise/cat"},
+    {"nome": "Abalsamo Costruzioni", "categoria": "Impresa edile", "categoria_chiave": "builder", "tipo": "craft", "fonte": "https://creditsafe.com/business-index/en-lu/sector/italy/basilicata/senise/construction"},
+    {"nome": "Filardi Immobiliare Casa", "categoria": "Agenzia immobiliare", "categoria_chiave": "estate_agent", "tipo": "office", "fonte": "https://case.trovit.it/senise"},
+    {"nome": "Basilicata Immobiliare", "categoria": "Agenzia immobiliare", "categoria_chiave": "estate_agent", "tipo": "office", "fonte": "https://case.trovit.it/senise"},
+    {"nome": "Egidio Gioielli", "categoria": "Gioielleria", "categoria_chiave": "jewelry", "tipo": "shop", "indirizzo": "Via Alcide De Gasperi 20, Senise", "fonte": "https://www.companyreports.it/gioielleria_egidio_srl-01480950763"},
+    {"nome": "Impianti Elettrici Uccelli & Calderaro", "categoria": "Impianti elettrici e fotovoltaici", "categoria_chiave": "electrician", "tipo": "craft", "indirizzo": "Via Aia Marina, Senise", "fonte": "https://www.companyreports.it/impianti-elettrici-snc-di-rocco-uccelli-salvatore-calderaro-01635480765"},
+    {"nome": "Forastieri Srls", "categoria": "Impresa edile", "categoria_chiave": "builder", "tipo": "craft", "indirizzo": "Via Prof. Palazzo 35, Senise", "fonte": "https://m.companyreports.it/forastieri_societa_a_responsabilita_limitata_semplificata-02085370761"},
+    {"nome": "My Car", "categoria": "Ricambi auto", "categoria_chiave": "car_parts", "tipo": "shop", "indirizzo": "Via Zona Mercato 29, Senise", "fonte": "https://www.companyreports.it/my_car_di_lista_francesco_c_sas-00880490768"},
+    {"nome": "Tutto Piaggio", "categoria": "Officina meccanica", "categoria_chiave": "car_repair", "tipo": "shop", "indirizzo": "Via A. Moro 13, Senise", "fonte": "https://www.companyreports.it/tutto-piaggio-di-amendolara-vincenzo-ed-elefante-cesare-00919940767"},
+    {"nome": "Commerciale Lucana", "categoria": "Ingrosso ricambi auto", "categoria_chiave": "car_parts", "tipo": "shop", "indirizzo": "Zona Industriale, Senise", "fonte": "https://m.companyreports.it/commerciale_lucana_lamiere_e_paraurti_srl-01595280767"},
+    {"nome": "Automeccanica Lucana", "categoria": "Ingrosso ricambi auto", "categoria_chiave": "car_parts", "tipo": "shop", "fonte": "https://www.companyreports.it/automeccanica_lucana_srl-01504040765"},
+    {"nome": "Futura Group Service", "categoria": "Cooperativa sociale", "categoria_chiave": "company", "tipo": "office", "indirizzo": "Via Rocco Pizzo, Senise", "fonte": "https://m.companyreports.it/futura_group_service_societa_cooperativa_sociale-01616940761"}
   ]
 }
