@@ -138,6 +138,27 @@
             .wl-mod span.t { display: none; }
             .wl-card__b b { font-size: .9rem; }
         }
+        /* Tema «Max Junior» (scelta di Max, 19/12/2026): viola pieno, Max Junior al PC, corallo per l'azione */
+        .wl-hero { background: #4c2fe0; color: #fff; }
+        .wl-hero::before { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: #6a50ff; }
+        .wl-hero__in { position: relative; }
+        .wl-hero h1 em { background: none; -webkit-background-clip: initial; background-clip: initial; color: #ffd0c4; }
+        .wl-hero .lead { color: #e2ddff; }
+        .wl-hero .lead strong { color: #fff; }
+        .wl-hero .wl-chip { background: #2fd08a; color: #06311f; border: 0; box-shadow: none; }
+        .wl-hero .wl-chip i { background: #06311f; }
+        .wl-hero .wl-trust, .wl-hero .wl-trust li { color: #e2ddff; }
+        .wl-mj { display: flex; align-items: flex-end; gap: 12px; margin: 0 0 18px; }
+        .wl-mj .mj-ava { border: 4px solid #fff; }
+        .wl-mj p { margin: 0; background: #fff; color: #15132b; border-radius: 20px 20px 20px 6px; padding: 10px 15px; font-weight: 800; line-height: 1.3; max-width: 340px; }
+        .wl-btn--main { background: #ff5a3c; box-shadow: 0 12px 28px rgba(255,90,60,.38); }
+        .wl-hero .wl-btn:not(.wl-btn--main):not(.wl-btn--noi) { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.45); }
+        .wl-btn--noi { background: #fff; color: #4c2fe0; border: 0; }
+        .wl-plan--noi { text-decoration: none; color: inherit; border: 2px solid #4c2fe0 !important; }
+        @media (max-width: 900px) { .wl-mj { justify-content: center; text-align: left; } }
+        .wl-hero p.lead { color: #e2ddff !important; opacity: 1; }
+        .wl-hero .wl-screen { color: #12122b; }
+        @media (max-width: 520px) { .wl-btns .wl-btn--noi, .wl-btns .wl-btn { flex-basis: 100%; } }
     </style>
     @isset($jsonLd)
     <script type="application/ld+json">{!! $jsonLd !!}</script>
@@ -159,12 +180,17 @@
     <div class="wl-hero__in">
         <div>
             <span class="wl-chip"><i>@include('layouts.partials.icon', ['name' => 'check', 'size' => 13])</i> {{ __('Sito a 1 €, pagato dai 15 € in regalo') }}</span>
-            <h1>{!! __('Tutto per la tua attività, <em>in un\'unica app</em>') !!}</h1>
+            <h1>{!! __('Il tuo sito in 5 minuti. <em>Lo scrive Max Junior.</em>') !!}</h1>
+            <div class="wl-mj">
+                @include('partials.max-junior-avatar', ['size' => 76])
+                <p>{{ __('Dimmi cosa fai, al resto penso io. Anche nella tua lingua.') }}</p>
+            </div>
             <p class="lead">{!! __('Promo, servizi, negozio, magazzino digitale, annunci e sito web. Per <strong>aziende</strong>, <strong>privati</strong> ed <strong>enti</strong> — semplice come le app del telefono.') !!}</p>
             @error('registration')<p class="wl-err">{{ $message }}</p>@enderror
             @error('guest')<p class="wl-err">{{ $message }}</p>@enderror
             <div class="wl-btns">
                 <a class="wl-btn wl-btn--main" href="{{ route('site.start') }}">{{ __('Sito web a 1 €') }} @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 18])</a>
+                <a class="wl-btn wl-btn--noi" href="{{ route('appuntamento.show') }}">{{ __('Te lo facciamo noi: 50 € + IVA/anno') }}</a>
                 <a class="wl-btn" href="{{ route('app.index') }}">{{ __('Apri l\'app') }}</a>
             </div>
             @include('layouts.partials.install-app')
@@ -290,6 +316,7 @@
     <div class="wl-price">
         <div class="wl-plan"><b>{{ __('Annunci') }}</b><strong>{{ __('Gratis') }}</strong> <small>{{ __('per tutti') }}</small></div>
         <div class="wl-plan wl-plan--hot"><b>{{ __('Promo, prodotti, servizi') }}</b><strong>1 €</strong> <small>{{ __('l\'uno · meno se pubblichi di più') }}</small></div>
+        <a class="wl-plan wl-plan--noi" href="{{ route('appuntamento.show') }}"><b>{{ __('Il sito te lo facciamo noi') }}</b><strong>50 €</strong> <small>{{ __('+ IVA all\'anno · anche in sede, con 3 mesi di servizi gratis') }}</small></a>
         <div class="wl-plan"><b>{{ __('Sito web') }}</b><strong>1 €</strong> <small>{{ __('con :n promo, prodotti e servizi inclusi', ['n' => (int) config('services.hub_billing.pay_per_use.included_with_site', 3)]) }}</small></div>
         <div class="wl-plan"><b>{{ __('Magazzino digitale') }}</b><strong>1 €</strong> <small>{{ __('una volta sola · fino a 300 prodotti, trovati nella ricerca del paese') }}</small></div>
         <div class="wl-plan"><b>{{ __('Vetrina del magazzino') }}</b><strong>1 €</strong> <small>{{ __('una volta sola · i prodotti con prezzo e foto, anche su Google') }}</small></div>

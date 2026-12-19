@@ -341,3 +341,13 @@ Pagina **Profilo → «⚙️ Account»** (`admin.account.show`, `App\Http\Contr
   2. Artisan → `optimize:clear`, `route:cache`, e `migrate --force` se ci sono migrazioni.
 
 Vedi `docs/DEPLOY-PLESK.md`.
+
+## Grafica nuova «Max Junior» (Max 19/12/2026)
+
+Scelta di Max tra 3 proposte (tavola su claude.ai «3 proposte home app Hub Core (telefono)»): **app = C «Max Junior ti guida» con i colori di A**, **home pubblica = A con Max Junior**, B «Notte premium» solo come tema scuro facoltativo (non fatto).
+- Colori: viola `#4c2fe0`, corallo `#ff5a3c` per l'azione principale, sfondo `#f6f5ff`, riquadri pastello. Tutto in `public/css/hub-ui.css` (blocco «TEMA 2026-12»), vale per `body.has-shell` e `body.hub-app`.
+- Avatar: **sempre Max Junior seduto al PC che si muove** (`partials/max-junior-avatar`, video `max-junior-lavora-pc.mp4`, fotogramma `max-junior-pc.jpg`).
+- Home dell'app (`app/partials/home-max-junior`): saluto, «N cose da fare oggi», 3 numeri veri (messaggi nuovi, promo attive, prodotti e servizi / annunci per i privati). **Visite al sito: non ancora** (serve il contatore senza cookie). Tasto fisso «Chiedi a Max Junior»; «Invia a Max» resta per scrivere al vero Max.
+- Home pubblica: «Il tuo sito in 5 minuti. Lo scrive Max Junior.», tasto «Sito web a 1 €» (credito: **senza «+ IVA»**) e strada principale «Te lo facciamo noi: 50 € + IVA/anno» → `/appuntamento`; riga uguale nei prezzi.
+- Accesso (`admin/login`) e scelta dell'attività (`app/index`) con Max Junior; admin di Max con la voce «Max Junior» (bozze da approvare).
+- Nessun indirizzo cambiato: i collegamenti da piramide35.com e piramide35.com/app restano uguali.
