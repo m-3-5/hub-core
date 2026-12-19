@@ -32,7 +32,8 @@ class SchedeImporta extends Command
                 continue;
             }
             $esisteva = AttivitaTrovata::where('chiave', AttivitaTrovata::chiave($x['nome'], $dati['comune']))->exists();
-            AttivitaTrovata::registra($x, $dati['comune'], 'web:'.$x['fonte']);
+            // «segnalata»: Max conosce l'attività ma non c'è una pagina pubblica da citare (si vede «Segnalata a inm35.it»).
+            AttivitaTrovata::registra($x, $dati['comune'], $x['fonte'] === 'segnalata' ? 'segnalata' : 'web:'.$x['fonte']);
             $esisteva ? $gia++ : $nuove++;
         }
 

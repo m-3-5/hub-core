@@ -1,7 +1,7 @@
 {
   "comune": "Senise",
   "raccolte_il": "2026-12-19",
-  "nota": "Attività trovate sul web (pagine dell'attività, social, portali di settore, schede pubbliche delle imprese). Solo nome, tipo, indirizzo e contatti di lavoro: niente foto, recensioni o dati di bilancio. Catene escluse. Tutto da verificare: ogni voce ha la sua fonte.",
+  "nota": "Attività trovate sul web (pagine dell'attività, social, portali di settore, schede pubbliche delle imprese). Solo nome, tipo, indirizzo e contatti di lavoro: niente foto, recensioni o dati di bilancio. Catene escluse. Tutto da verificare: ogni voce ha la sua fonte. «fonte»: «segnalata» = attività indicata da Max (M 3.5, Senise) senza una pagina pubblica da citare.",
   "attivita": [
     {"nome": "Farmacia Mele", "categoria": "Farmacia", "categoria_chiave": "pharmacy", "tipo": "amenity", "indirizzo": "Rione Rotalupo, Senise", "telefono": "0973 683541", "sito": "https://farmaciamelesenise.it/", "fonte": "https://farmaciamelesenise.it/?page_id=103"},
     {"nome": "Farmacia Pisano-Petruzzelli", "categoria": "Farmacia", "categoria_chiave": "pharmacy", "tipo": "amenity", "indirizzo": "Largo Rosario 4, Senise", "fonte": "https://guidafarmacie.it/farmacie/pisano-petruzzelli-snc-di-pisano-gaetano-e-c/"},
@@ -65,6 +65,30 @@
     {"nome": "Commerciale Lucana Illuminazione", "categoria": "Ricambi e accessori auto", "categoria_chiave": "car_parts", "tipo": "shop", "indirizzo": "Zona Industriale, Senise", "fonte": "https://registroaziende.it/azienda/commerciale-lucana-illuminazione-srl-senise"},
     {"nome": "Ydor M.I.A.", "categoria": "Ingrosso prodotti chimici", "categoria_chiave": "wholesale", "tipo": "shop", "fonte": "https://registroaziende.it/azienda/ydor-mia-srl-senise"},
     {"nome": "Agoraut", "categoria": "Comunicazione e pubbliche relazioni", "categoria_chiave": "company", "tipo": "office", "fonte": "https://registroaziende.it/azienda/agoraut-senise"},
-    {"nome": "Azienda Agricola Gazzaneo", "categoria": "Azienda agricola", "categoria_chiave": "farm", "tipo": "shop", "fonte": "https://registroaziende.it/azienda/gazzaneo-azienda-agricola-di-gazzaneo-giuseppe-luca-senise"}
+    {"nome": "Azienda Agricola Gazzaneo", "categoria": "Azienda agricola", "categoria_chiave": "farm", "tipo": "shop", "fonte": "https://registroaziende.it/azienda/gazzaneo-azienda-agricola-di-gazzaneo-giuseppe-luca-senise"},
+    {"nome": "Andreotta Ceramiche e Marmi", "categoria": "Ceramiche, pavimenti e bagno", "categoria_chiave": "tiles", "tipo": "shop", "indirizzo": "Zona Mercato 19, Senise", "fonte": "https://www.reteimprese.it/senise"},
+    {"nome": "Protigy", "categoria": "Ingegneria e prototipazione rapida", "categoria_chiave": "engineer", "tipo": "office", "indirizzo": "Via Soldato Vincenzo Cristiano 19, Senise", "fonte": "https://www.reteimprese.it/senise"},
+    {"nome": "Omtec Engineering", "categoria": "Energie rinnovabili e fotovoltaico", "categoria_chiave": "engineer", "tipo": "office", "indirizzo": "Contrada San Giovanni la Serra, Senise", "fonte": "https://www.reteimprese.it/senise"},
+    {"nome": "Centro Commerciale Il Girasole", "categoria": "Centro commerciale", "categoria_chiave": "mall", "tipo": "shop", "indirizzo": "Contrada Chianizzi 180, Zona Industriale, Senise", "fonte": "https://www.promoqui.it/senise/negozi"},
+    {"nome": "Jonica Cementi Armati", "categoria": "Prefabbricati in cemento", "categoria_chiave": "builder", "tipo": "craft", "indirizzo": "Contrada Chianizzi, Senise", "fonte": "https://aziende.virgilio.it/ita/basilicata/cat/EDILIZIA_MATERIALI.html"},
+    {"nome": "Casa Fucci Resort", "categoria": "Agriturismo", "categoria_chiave": "guest_house", "tipo": "tourism", "indirizzo": "Contrada Cappuccini, Senise", "fonte": "https://www.agriturismo.it/en/farmhouse/basilicata/potenza/CasaFucciResort-8510383/index.html"},
+    {"nome": "Bel Frutta Senise", "categoria": "Società agricola", "categoria_chiave": "farm", "tipo": "shop", "indirizzo": "Contrada Vigne della Vena 1, Senise", "fonte": "https://atoka.io/public/it/azienda/bel-frutta-senise-societa-agricola-semplice/902a083b2e7b"},
+    {"nome": "Masseria Agricola Buongiorno", "categoria": "Azienda agricola, peperoni cruschi", "categoria_chiave": "farm", "tipo": "shop", "indirizzo": "Strada comunale Sant'Antonio, Senise", "fonte": "segnalata"},
+    {"nome": "Tenuta D'Agostino", "categoria": "Azienda agricola, peperone crusco", "categoria_chiave": "farm", "tipo": "shop", "indirizzo": "Via Palermo Soldato 36, Senise", "fonte": "segnalata"},
+    {"nome": "Azienda Agricola Terrae Vitae", "categoria": "Azienda agricola", "categoria_chiave": "farm", "tipo": "shop", "indirizzo": "Contrada Piano delle Maniche, Senise", "fonte": "segnalata"},
+    {"nome": "Azienda Agricola Vittoria", "categoria": "Azienda agricola", "categoria_chiave": "farm", "tipo": "shop", "indirizzo": "Via Francesco Saverio Nitti, Senise", "fonte": "segnalata"},
+    {"nome": "Azienda Agricola Sud", "categoria": "Servizi agricoli", "categoria_chiave": "farm", "tipo": "shop", "indirizzo": "Via Palazzo Sergente Serafino 23, Senise", "fonte": "segnalata"},
+    {"nome": "Edil Center", "categoria": "Materiali edili", "categoria_chiave": "doityourself", "tipo": "shop", "indirizzo": "Zona Mercato 15, Senise", "fonte": "segnalata"},
+    {"nome": "Termoidraulica Bellusci", "categoria": "Termoidraulica", "categoria_chiave": "plumber", "tipo": "craft", "indirizzo": "Via Don Minzoni 8, Senise", "fonte": "segnalata"},
+    {"nome": "Erre Emme Impianti", "categoria": "Impianti elettrici, idraulici e fotovoltaici", "categoria_chiave": "electrician", "tipo": "craft", "indirizzo": "Contrada Portello, Senise", "fonte": "segnalata"},
+    {"nome": "Edil Ferro", "categoria": "Edilizia", "categoria_chiave": "builder", "tipo": "craft", "indirizzo": "Zona Industriale, Senise", "fonte": "segnalata"},
+    {"nome": "Divini Sapori", "categoria": "Bar ed enoteca", "categoria_chiave": "wine", "tipo": "shop", "indirizzo": "Via San Francesco, Senise", "fonte": "segnalata"},
+    {"nome": "Autodemolizione Rossi", "categoria": "Autodemolizione", "categoria_chiave": "car_repair", "tipo": "shop", "indirizzo": "Contrada Visciglio 2, Senise", "fonte": "segnalata"},
+    {"nome": "P.V. Motor", "categoria": "Moto, accessori e ricambi", "categoria_chiave": "motorcycle", "tipo": "shop", "indirizzo": "Via Aldo Moro, Senise", "fonte": "segnalata"},
+    {"nome": "Senise Carni", "categoria": "Carni e spaccio aziendale", "categoria_chiave": "butcher", "tipo": "shop", "indirizzo": "Via Rotalupo, Senise", "fonte": "segnalata"},
+    {"nome": "Biomedical Center", "categoria": "Laboratorio analisi", "categoria_chiave": "laboratory", "tipo": "healthcare", "indirizzo": "Via John Fitzgerald Kennedy, Senise", "fonte": "segnalata"},
+    {"nome": "Caseificio San Rocco", "categoria": "Caseificio", "categoria_chiave": "cheese", "tipo": "shop", "indirizzo": "Strada Statale 92, Senise", "fonte": "segnalata"},
+    {"nome": "Garden Flower", "categoria": "Fiori e piante", "categoria_chiave": "florist", "tipo": "shop", "indirizzo": "Via Dott. Giovanni Anzilotta 15, Senise", "fonte": "segnalata"},
+    {"nome": "Macelleria Fratelli Manieri", "categoria": "Macelleria", "categoria_chiave": "butcher", "tipo": "shop", "indirizzo": "Largo della Libertà 6, Senise", "fonte": "segnalata"}
   ]
 }

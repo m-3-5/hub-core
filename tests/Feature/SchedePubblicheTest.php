@@ -38,6 +38,11 @@ class SchedePubblicheTest extends TestCase
         $this->assertContains('web:https://farmaciamelesenise.it/?page_id=103', $mele->fonti);
         $this->assertGreaterThanOrEqual(40, AttivitaTrovata::where('comune', 'Senise')->count());
 
+        // Segnalata da Max senza pagina pubblica: si vede «Segnalata a inm35.it».
+        $tenuta = AttivitaTrovata::where('nome', "Tenuta D'Agostino")->first();
+        $this->assertSame(['segnalata'], $tenuta->fonti);
+        $this->get($tenuta->urlPubblico())->assertOk()->assertSee('Segnalata a inm35.it');
+
         // Una seconda volta non fa doppioni.
         $prima = AttivitaTrovata::count();
         $this->artisan('schede:importa', ['paese' => 'senise'])->assertSuccessful();

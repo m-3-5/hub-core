@@ -49,6 +49,7 @@ class AttivitaTrovata extends Model
         return collect((array) $this->fonti)->map(fn ($f) => match (true) {
             str_starts_with((string) $f, 'osm:') => ['nome' => 'OpenStreetMap', 'url' => 'https://www.openstreetmap.org/'.substr((string) $f, 4)],
             str_starts_with((string) $f, 'web:http') => ['nome' => parse_url(substr((string) $f, 4), PHP_URL_HOST) ?: 'web', 'url' => substr((string) $f, 4)],
+            $f === 'segnalata' => ['nome' => __('Segnalata a inm35.it'), 'url' => null],
             default => ['nome' => 'web', 'url' => null],
         })->unique('nome')->values()->all();
     }
