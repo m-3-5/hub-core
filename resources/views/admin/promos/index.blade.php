@@ -41,7 +41,7 @@
                         </div>
                     </div>
                     <div class="appr__btns">
-                        <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}">@csrf<button type="submit" class="btn">{{ __('Approva e pubblica') }}</button></form>
+                        <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}" data-conferma="{{ \App\Support\PayPerUse::conferma($tenant, 'promo', $promo->id) }}">@csrf<button type="submit" class="btn">{{ __('Approva e pubblica') }}</button></form>
                         <a class="btn btn-secondary" href="{{ route('admin.promos.edit', [$tenant, $promo]) }}">{{ __('Modifica') }}</a>
                         <form method="POST" action="{{ route('admin.promos.destroy', [$tenant, $promo]) }}" onsubmit="return confirm('Scartare questa promo? Lo stesso post non tornerà.')">@csrf @method('DELETE')<button type="submit" class="btn btn-danger">{{ __('Elimina') }}</button></form>
                     </div>

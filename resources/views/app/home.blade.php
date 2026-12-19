@@ -29,7 +29,12 @@
         <a class="btn btn-ghost" href="{{ route('admin.customer-tickets.index', $tenant) }}">{{ __('Messaggi clienti') }}
             @if ($newCustomerTicketsCount)<span class="ah-pill">{{ $newCustomerTicketsCount }}</span>@endif
         </a>
-        <button type="button" class="btn btn-ghost ah-aiuto" data-max-open aria-label="{{ __('Apri aiuto e assistenza') }}">❓ {{ __('Aiuto') }}</button>
+        {{-- Con Max Junior attivo (consenso + token) c'è solo lui; altrimenti l'aiuto automatico (Max 19/12/2026) --}}
+        @if ($tenant instanceof \App\Models\Tenant && \App\Support\MaxJuniorStato::per($tenant)['stato'] === 'attivo')
+            <button type="button" class="btn btn-ghost ah-aiuto" data-mj-crea aria-label="{{ __('Crea con Max Junior') }}">✨ {{ __('Max Junior') }}</button>
+        @else
+            <button type="button" class="btn btn-ghost ah-aiuto" data-max-open aria-label="{{ __('Apri aiuto e assistenza') }}">❓ {{ __('Aiuto') }}</button>
+        @endif
         <a class="btn btn-ghost" href="{{ route('admin.profile.edit', $tenant) }}">{{ __('Profilo') }}</a>
         @if (auth()->user()->isSuperAdmin())
             <a class="btn btn-ghost" href="{{ route('app.index') }}">{{ __('Attività') }}</a>
@@ -127,6 +132,8 @@
 </section>
 @endif
 
+@if (! ($tenant instanceof \App\Models\Tenant && \App\Support\MaxJuniorStato::per($tenant)['stato'] === 'attivo'))
 @include('app.partials.max-assistant')
+@endif
 @include('app.partials.module-request-modal')
 @endsection

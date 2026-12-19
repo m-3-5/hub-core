@@ -162,7 +162,7 @@ class MagazzinoTest extends TestCase
         $this->assertSame(500, Magazzino::limite($t));
 
         $this->actingAs($u)->get('/magazzino/'.$t->slug)->assertOk()
-            ->assertSee('che potete caricare')->assertDontSee('del vostro piano')
+            ->assertSee('che puoi caricare')->assertDontSee('del vostro piano')
             ->assertSee('Accendi la vetrina')->assertDontSee('si attiva a parte');
 
         foreach (['base' => [false, 500], 'premium' => [true, 5000], 'business' => [true, 5000]] as $plan => [$vetrina, $limite]) {

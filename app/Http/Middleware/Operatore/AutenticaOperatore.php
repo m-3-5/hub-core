@@ -75,6 +75,10 @@ class AutenticaOperatore
         if ($token->operatore->delTitolare()) {
             $token->tenant_ids = [(int) $token->operatore->tenant_id];
             $token->scope = array_values(array_intersect(OperatoreToken::SCOPE_TITOLARE, $token->scope ?? []));
+        } elseif ($token->segueConsensi()) {
+            // La chiave segue i consensi (Max 19/12/2026): ogni attività che dà il consenso compare da sola, chi revoca sparisce (404).
+            $token->tenant_ids = \App\Models\Operatore\OperatoreConsenso::query()->whereNull('revocato_il')
+                ->where('versione', \App\Models\Operatore\OperatoreConsenso::VERSIONE)->pluck('tenant_id')->map(fn ($id) => (int) $id)->unique()->values()->all();
         } else {
             $token->tenant_ids = \App\Models\Operatore\OperatoreConsenso::filtra($token->tenant_ids ?? []);
         }

@@ -75,6 +75,8 @@ Route::prefix('operatore/v1')->name('api.operatore.')
         Route::get('ticket/{id}', 'unTicket')->whereNumber('id')->middleware($s('ticket:leggi'))->name('ticket.show');
         Route::post('ticket/{id}/risposta', 'rispondiTicket')->whereNumber('id')->middleware([$s('ticket:rispondi'), $idem])->name('ticket.risposta');
         Route::post('ticket/{id}/passa-a-max', 'passaAMax')->whereNumber('id')->middleware([$s('ticket:passa'), $idem])->name('ticket.passa');
+        Route::get('richieste', 'richieste')->middleware($s('richieste:leggi'))->name('richieste');
+        Route::patch('richieste/{id}', 'aggiornaRichiesta')->whereNumber('id')->middleware([$s('richieste:aggiorna'), $idem])->name('richieste.update');
         Route::post('approvazioni', 'chiediApprovazione')->middleware([$s('approvazioni:richiedi'), $idem])->name('approvazioni.store');
         Route::get('approvazioni', 'approvazioni')->middleware($s('approvazioni:leggi'))->name('approvazioni');
         Route::get('approvazioni/{id}', 'unaApprovazione')->whereNumber('id')->middleware($s('approvazioni:leggi'))->name('approvazioni.show');

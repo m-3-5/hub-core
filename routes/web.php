@@ -403,6 +403,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/{operatore}/attiva', 'attivaDisattiva')->whereNumber('operatore')->name('attiva');
             Route::post('/{operatore}/chiave', 'creaToken')->whereNumber('operatore')->middleware('throttle:10,1')->name('token');
             Route::post('/chiavi/{token}/revoca', 'revocaToken')->whereNumber('token')->name('revoca');
+            Route::post('/chiavi/{token}/segui-consensi', 'segueConsensi')->whereNumber('token')->name('segui');
             Route::get('/approvazioni', 'approvazioni')->name('approvazioni');
             Route::post('/approvazioni/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
             Route::post('/approvazioni/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
@@ -416,6 +417,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/tenants/{tenant}/assistente-ia', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'show'])->name('assistente-ia.show');
         Route::post('/tenants/{tenant}/assistente-ia/accetta', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'accetta'])->middleware('throttle:10,1')->name('assistente-ia.accetta');
         Route::post('/tenants/{tenant}/assistente-ia/revoca', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'revoca'])->middleware('throttle:10,1')->name('assistente-ia.revoca');
+
+        // «Aiuto e assistenza» e «Crea con Max Junior» (Max 19/12/2026)
+        Route::prefix('/tenants/{tenant}/aiuto')->name('aiuto.')->controller(\App\Http\Controllers\Admin\AiutoController::class)->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::post('/max-junior', 'richiesta')->middleware('throttle:10,1')->name('richiesta');
+            Route::post('/bozze/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
+            Route::post('/bozze/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
+        });
 
         // Profilo attività > Collegamenti: «Collega il tuo assistente IA», per esperti (pezzo 5, 19/12/2026)
         Route::prefix('/tenants/{tenant}/collegamenti')->name('collegamenti.')->controller(\App\Http\Controllers\Admin\CollegamentiController::class)->group(function () {

@@ -35,7 +35,7 @@ class GraficaUnicaTest extends TestCase
         [$t, $u] = $this->negozio();
         $this->actingAs($u)->get(route('admin.promos.index', $t).'?lingua=it')->assertOk()
             ->assertSee('class="btn btn-secondary hdr-aiuto"', false)
-            ->assertSee(route('feedback.show', $t), false)
+            ->assertSee(route('admin.aiuto.show', $t), false)
             ->assertSee('Aiuto e assistenza');
     }
 

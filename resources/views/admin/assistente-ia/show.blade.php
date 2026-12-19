@@ -20,7 +20,6 @@
     .cs-piccolo { color: #64748b; font-size: .88rem; }
 </style>
 <div class="cs">
-    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
 
     <h1>🤖 {{ __('Assistente IA Max Junior') }}</h1>

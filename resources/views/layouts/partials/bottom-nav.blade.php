@@ -27,7 +27,7 @@
         $uiMore = [];
         $uiMore[] = [__('Profilo'), 'user', route('admin.profile.edit', $uiTenant), request()->routeIs('admin.profile.*')];
         // Aiuto sempre raggiungibile (segnalazione di Max Junior, 19/12/2026): scrivi a Max, una persona vera
-        $uiMore[] = [__('Aiuto e assistenza'), 'messages', route('feedback.show', $uiTenant), request()->routeIs('feedback.*')];
+        $uiMore[] = [__('Aiuto e assistenza'), 'messages', route('admin.aiuto.show', $uiTenant), request()->routeIs('admin.aiuto.*')];
         // «Traduci» promo, servizi, prodotti e articoli (Max 16/12/2026)
         $uiMore[] = [__('Traduci'), 'globe', route('admin.traduzioni.index', $uiTenant), request()->routeIs('admin.traduzioni.*')];
         if (\App\Services\FacebookPages::enabled()) $uiMore[] = ['Facebook', 'globe', route('admin.facebook.show', $uiTenant), request()->routeIs('admin.facebook.*')];
@@ -73,6 +73,9 @@
         <span><b>{{ $brandName }}</b><small>{{ $brandSub }}</small></span>
     </a>
 
+    @if ($uiTenant && $uiUser->belongsToTenant($uiTenant) && ! $uiTenant->isGuestPending())
+        <a class="ui-side__crea" href="{{ route('admin.aiuto.show', $uiTenant) }}" data-mj-crea>✨ {{ __('Crea con Max Junior') }}</a>
+    @endif
     @foreach ($uiItems as $it)
         <a class="ui-side__item {{ $it[3] ? 'is-active' : '' }}" href="{{ $it[2] }}" @if($it[3]) aria-current="page" @endif>
             <span class="ui-side__ico">@include('layouts.partials.icon', ['name' => $it[1], 'size' => 19])</span>{{ $it[0] }}
@@ -110,3 +113,5 @@
 </nav>
 @endif
 @endauth
+@include('partials.conferma-prezzo')
+@include('partials.max-junior-crea', ['tenant' => $tenant ?? null])

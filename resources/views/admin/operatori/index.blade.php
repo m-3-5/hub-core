@@ -55,7 +55,7 @@
                 <div class="op-riga">
                     <div>
                         <b>{{ $t->nome }}</b> <span class="op-piccolo">{{ $t->prefisso }}…</span><br>
-                        <span class="op-piccolo">{{ __('Attività') }}: {{ collect($t->tenant_ids)->map(fn ($id) => $tenantNomi[$id] ?? '#'.$id)->implode(', ') }}</span><br>
+                        <span class="op-piccolo">{{ __('Attività') }}: @if ($t->segueConsensi()) <b>{{ __('tutte quelle che danno il consenso') }}</b> @else {{ collect($t->tenant_ids)->map(fn ($id) => $tenantNomi[$id] ?? '#'.$id)->implode(', ') }} @endif</span><br>
                         <span class="op-piccolo">{{ __('Scade il :data', ['data' => $t->scade_il->timezone('Europe/Rome')->format('d/m/Y')]) }}
                             · {{ $t->usato_il ? __('Usata il :data', ['data' => $t->usato_il->timezone('Europe/Rome')->format('d/m/Y H:i')]) : __('Mai usata') }}</span>
                     </div>
@@ -64,9 +64,16 @@
                     @elseif ($t->scade_il->isPast())
                         <span class="op-no">{{ __('Scaduta') }}</span>
                     @else
+                        <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        @if (! $t->segueConsensi() && ! $op->delTitolare())
+                            <form method="post" action="{{ route('admin.operatori.segui', $t) }}" onsubmit="return confirm(@js(__('Da adesso la chiave vale per tutte le attività che danno il consenso a Max Junior (e per nessun\'altra). Chi revoca sparisce subito. Confermi?')))">@csrf
+                                <button class="btn btn-secondary">{{ __('Segui i consensi') }}</button>
+                            </form>
+                        @endif
                         <form method="post" action="{{ route('admin.operatori.revoca', $t) }}" onsubmit="return confirm(@js(__('Revocare questa chiave? Smette subito di funzionare.')))">@csrf
                             <button class="btn btn-danger">{{ __('Revoca') }}</button>
                         </form>
+                        </div>
                     @endif
                 </div>
             @endforeach

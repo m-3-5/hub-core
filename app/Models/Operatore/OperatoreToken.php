@@ -15,7 +15,16 @@ class OperatoreToken extends Model
     public const SCOPE = [
         'attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza',
         'ticket:leggi', 'ticket:rispondi', 'ticket:passa', 'approvazioni:richiedi', 'approvazioni:leggi',
+        'richieste:leggi', 'richieste:aggiorna',
     ];
+
+    /** In tenant_ids, 0 vuol dire «tutte le attività che hanno dato il consenso» (la chiave segue i consensi). */
+    public const TUTTE_COL_CONSENSO = 0;
+
+    public function segueConsensi(): bool
+    {
+        return in_array(self::TUTTE_COL_CONSENSO, array_map('intval', $this->getOriginal('tenant_ids') ?? $this->tenant_ids ?? []), true);
+    }
 
     /** Permessi che il titolare può dare al suo assistente IA: solo leggere e preparare bozze. Mai messaggi ai clienti. */
     public const SCOPE_TITOLARE = ['attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza', 'approvazioni:richiedi', 'approvazioni:leggi'];

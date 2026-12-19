@@ -48,11 +48,11 @@
         <div class="mg-box">
             <h2>{{ __('Chi lo vede') }}</h2>
             <div class="mg-int">
-                <span>{!! __('<b>🔎 Si trova nella ricerca del paese</b><small>Chi cerca questo prodotto vede il vostro negozio e i contatti (non il prezzo).</small>') !!}</span>
+                <span>{!! __('<b>🔎 Si trova nella ricerca del paese</b><small>Chi cerca questo prodotto vede il tuo negozio e i contatti (non il prezzo).</small>') !!}</span>
                 <form method="POST" action="{{ route('magazzino.interruttore', [$t, $p, 'trovabile']) }}">@csrf<button class="mg-sw" type="submit" aria-pressed="{{ $p->trovabile ? 'true' : 'false' }}" aria-label="{{ __('Si trova nella ricerca') }}"></button></form>
             </div>
             <div class="mg-int">
-                <span>{!! __('<b>🛍️ In vetrina</b><small>:primo</small>', ['primo' => e($vetrina ? __('Si vede nella vostra vetrina pubblica, con foto e prezzo.') : __('La vetrina pubblica non è ancora attiva per voi.'))]) !!}</span>
+                <span>{!! __('<b>🛍️ In vetrina</b><small>:primo</small>', ['primo' => e($vetrina ? __('Si vede nella tua vetrina pubblica, con foto e prezzo.') : __('La vetrina pubblica non è ancora attiva per te.'))]) !!}</span>
                 <form method="POST" action="{{ route('magazzino.interruttore', [$t, $p, 'in_vetrina']) }}">@csrf<button class="mg-sw" type="submit" aria-pressed="{{ $p->in_vetrina ? 'true' : 'false' }}" aria-label="{{ __('In vetrina') }}" @disabled(! $vetrina && ! $p->in_vetrina)></button></form>
             </div>
             <p class="m-small m-muted" style="margin:6px 0 0">{{ __('🔎 Cercato e trovato :primo :secondo negli ultimi 30 giorni.', ['primo' => $cercato, 'secondo' => $cercato === 1 ? 'volta' : 'volte']) }}</p>

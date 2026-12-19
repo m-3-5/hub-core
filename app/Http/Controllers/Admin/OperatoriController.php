@@ -87,6 +87,19 @@ class OperatoriController extends Controller
         ]);
     }
 
+    /** La chiave segue i consensi: vale per ogni attività che dà il consenso, e può leggere le richieste «Crea con Max Junior». */
+    public function segueConsensi(Request $request, OperatoreToken $token): RedirectResponse
+    {
+        $this->soloMax($request);
+        abort_if($token->revocato_il || $token->operatore?->delTitolare(), 404);
+        $token->update([
+            'tenant_ids' => [OperatoreToken::TUTTE_COL_CONSENSO],
+            'scope' => array_values(array_unique(array_merge($token->scope ?? [], ['richieste:leggi', 'richieste:aggiorna']))),
+        ]);
+
+        return back()->with('success', __('Fatto: la chiave segue i consensi. Ogni attività che attiva Max Junior compare da sola.'));
+    }
+
     public function revocaToken(Request $request, OperatoreToken $token): RedirectResponse
     {
         $this->soloMax($request);

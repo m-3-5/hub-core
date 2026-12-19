@@ -1,0 +1,119 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
+use App\Models\Operatore\OperatoreApprovazione;
+use App\Models\Promo;
+use App\Models\RichiestaMaxJunior;
+use App\Models\Tenant;
+use App\Models\User;
+use App\Notifications\NewTicketNotification;
+use App\Support\MaxJuniorStato;
+use App\Support\Operatore\Approvazioni;
+use App\Support\PayPerUse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\View\View;
+
+/**
+ * «Aiuto e assistenza» e «Crea con Max Junior» (Max 19/12/2026).
+ * Con consenso e token: chiedi a Max Junior, lui prepara la bozza, tu approvi. Token finiti o niente consenso:
+ * Max automatico (creazione guidata) e i messaggi arrivano a Max.
+ */
+class AiutoController extends Controller
+{
+    public function show(Request $request, Tenant $tenant): View
+    {
+        OperatoreApprovazione::scadiVecchie();
+        $daApprovare = OperatoreApprovazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')
+            ->whereIn('tipo', ['promo', 'sito'])->whereHas('operatore', fn ($q) => $q->whereNull('tenant_id'))->oldest('id')->get();
+
+        return view('admin.aiuto.show', [
+            'tenant' => $tenant,
+            'mj' => MaxJuniorStato::per($tenant),
+            'titolare' => $request->user()->belongsToTenant($tenant),
+            'richieste' => RichiestaMaxJunior::where('tenant_id', $tenant->id)->latest('id')->limit(10)->get(),
+            'daApprovare' => $daApprovare,
+            'anteprime' => $daApprovare->mapWithKeys(fn ($a) => [$a->id => $this->anteprima($tenant, $a)]),
+        ]);
+    }
+
+    /** Il titolare chiede a Max Junior. Se Max Junior non può (niente consenso o token finiti) il messaggio va a Max. */
+    public function richiesta(Request $request, Tenant $tenant): RedirectResponse
+    {
+        abort_unless($request->user()->belongsToTenant($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
+        $dati = $request->validate([
+            'tipo' => ['required', 'in:'.implode(',', RichiestaMaxJunior::TIPI)],
+            'testo' => ['required', 'string', 'min:5', 'max:2000'],
+        ], ['testo.min' => __('Scrivi qualche parola in più: cosa vuoi che prepari?')]);
+        $testo = trim(strip_tags($dati['testo']));
+        $mj = MaxJuniorStato::per($tenant);
+
+        if ($mj['stato'] !== 'attivo') {
+            $this->messaggioAMax($request, $tenant, $mj['stato'] === 'finiti'
+                ? __('Richiesta per Max (token di Max Junior finiti) — :tipo: :testo', ['tipo' => $dati['tipo'], 'testo' => $testo])
+                : __('Richiesta per Max (Max Junior non attivo) — :tipo: :testo', ['tipo' => $dati['tipo'], 'testo' => $testo]));
+
+            return back()->with('success', __('Messaggio inviato a Max: ti rispondiamo entro 24 ore.'));
+        }
+
+        $r = RichiestaMaxJunior::create(['tenant_id' => $tenant->id, 'user_id' => $request->user()->id, 'tipo' => $dati['tipo'], 'testo' => $testo, 'stato' => 'nuova']);
+        ActivityLog::record($tenant, 'max_junior.richiesta', input: ['tipo' => $r->tipo], subject: $r);
+
+        return back()->with('success', __('Fatto: Max Junior ha ricevuto la richiesta. Quando la bozza è pronta la trovi qui e la approvi tu.'));
+    }
+
+    public function approva(Request $request, Tenant $tenant, OperatoreApprovazione $approvazione, Approvazioni $servizio): RedirectResponse
+    {
+        $this->suaBozza($request, $tenant, $approvazione);
+        if (! \App\Models\Operatore\OperatoreConsenso::attivo($tenant->id)) {
+            return back()->withErrors(['approva' => __('Max Junior non è attivo per la tua attività: riattivalo per approvare le sue bozze.')]);
+        }
+        $esito = $servizio->approva($approvazione, $request->user());
+        if ($esito['ok']) {
+            RichiestaMaxJunior::where('approvazione_id', $approvazione->id)->update(['stato' => 'pronta']);
+        }
+
+        return $esito['ok'] ? back()->with('success', $esito['message']) : back()->withErrors(['approva' => $esito['message']]);
+    }
+
+    public function rifiuta(Request $request, Tenant $tenant, OperatoreApprovazione $approvazione, Approvazioni $servizio): RedirectResponse
+    {
+        $this->suaBozza($request, $tenant, $approvazione);
+        $motivo = $request->validate(['motivo' => ['nullable', 'string', 'max:500']])['motivo'] ?? null;
+
+        return $servizio->rifiuta($approvazione, $request->user(), $motivo)
+            ? back()->with('success', __('Bozza rifiutata: non va online.'))
+            : back()->withErrors(['approva' => __('Questa richiesta è già stata decisa.')]);
+    }
+
+    private function suaBozza(Request $request, Tenant $tenant, OperatoreApprovazione $a): void
+    {
+        abort_unless($request->user()->belongsToTenant($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
+        abort_unless((int) $a->tenant_id === (int) $tenant->id && in_array($a->tipo, ['promo', 'sito'], true), 404);
+    }
+
+    private function messaggioAMax(Request $request, Tenant $tenant, string $testo): void
+    {
+        $ticket = $tenant->tickets()->create([
+            'user_id' => $request->user()->id, 'context_type' => 'max-junior', 'context_label' => 'Max Junior',
+            'message' => \Illuminate\Support\Str::limit($testo, 2000, ''), 'status' => 'open',
+        ]);
+        Notification::send(User::where('is_super_admin', true)->get(), new NewTicketNotification($ticket));
+    }
+
+    /** @return array{titolo: string, link: ?string, conferma: ?string} */
+    private function anteprima(Tenant $tenant, OperatoreApprovazione $a): array
+    {
+        if ($a->tipo === 'promo') {
+            $p = Promo::where('tenant_id', $tenant->id)->find($a->oggetto_id);
+
+            return ['titolo' => (string) $p?->title, 'link' => $p ? route('admin.promos.show', [$tenant, $p]) : null, 'conferma' => $p ? PayPerUse::conferma($tenant, 'promo', $p->id) : null];
+        }
+
+        return ['titolo' => __('Bozza del sito'), 'link' => route('admin.sitebuilder.show', $tenant), 'conferma' => PayPerUse::conferma($tenant, PayPerUse::SITE, $a->oggetto_id, __('Mettere online il sito'))];
+    }
+}

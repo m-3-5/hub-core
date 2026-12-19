@@ -38,12 +38,12 @@
             @if ($promo->isDraft() && $tenant->isGuestPending())
                 <a class="btn" href="{{ route('guest.claim', ['promo' => $promo->id]) }}">{{ __('Pubblica') }}</a>
             @elseif ($promo->isDraft())
-                <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}">
+                <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}" data-conferma="{{ \App\Support\PayPerUse::conferma($tenant, 'promo', $promo->id) }}">
                     @csrf
                     <button type="submit" class="btn">{{ $promo->isImported() ? __('Approva e pubblica') : __('Pubblica su :nome', ['nome' => $tenant->name]) }}</button>
                 </form>
             @elseif ($tenant->hasAutoSiteSync())
-                <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}">
+                <form method="POST" action="{{ route('admin.promos.publish', [$tenant, $promo]) }}" data-conferma="{{ \App\Support\PayPerUse::conferma($tenant, 'promo', $promo->id) }}">
                     @csrf
                     <button type="submit" class="btn btn-secondary">{{ __('Aggiorna il sito') }}</button>
                 </form>

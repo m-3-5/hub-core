@@ -39,6 +39,8 @@
             <b>{{ $frase }}</b>
         </p>
     </div>
+    {{-- «Crea con Max Junior» (Max 19/12/2026): apre la finestra con consenso, richiesta o Max automatico --}}
+    <a class="mjh__crea" href="{{ route('admin.aiuto.show', $tenant) }}" data-mj-crea>✨ {{ __('Crea con Max Junior') }}</a>
     <div class="mjh__nums">
         <a href="{{ route('admin.customer-tickets.index', $tenant) }}" class="{{ ($overview['messages_new'] ?? 0) > 0 ? 'is-hot' : '' }}"><b>{{ (int) ($overview['messages_new'] ?? 0) }}</b><span>{{ __('messaggi nuovi') }}</span></a>
         <a href="{{ route('admin.promos.index', $tenant) }}"><b>{{ (int) ($overview['promos_active'] ?? 0) }}</b><span>{{ __('promo attive') }}</span></a>

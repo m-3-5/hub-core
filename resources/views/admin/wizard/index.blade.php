@@ -408,6 +408,8 @@
     // ---- invio ----
     function submit(publish) {
         if (busy) return;
+        const CONFERMA = {{ \Illuminate\Support\Js::from($conferma ?? null) }};
+        if (publish && CONFERMA && !window.confirm(CONFERMA)) return;
         busy = true;
         $('f-title').value = state.title;
         $('f-desc').value = state.desc;

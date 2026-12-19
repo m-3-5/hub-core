@@ -54,7 +54,9 @@ class Lingua
     {
         return self::valida($request->query(config('lingue.parametro', 'lingua')))
             ?? self::valida($request->user()?->lingua)
-            ?? self::valida($request->cookie(config('lingue.cookie', 'inm35_lingua')))
+            // il cookie solo per chi non ha un account vero: un account nasce in italiano e cambia lingua solo se la sceglie lui
+            // (segnalazione di Max Junior 19/12/2026: account nuovo arrivato in francese per un cookie rimasto da una prova)
+            ?? (($u = $request->user()) && ! \App\Services\GuestAccount::isGuestUser($u) ? null : self::valida($request->cookie(config('lingue.cookie', 'inm35_lingua'))))
             // la lingua del browser solo per chi non ha un account vero (visitatori e ospiti appena creati):
             // un account senza lingua salvata resta in italiano, anche se il browser è in un'altra lingua
             ?? (($u = $request->user()) && ! \App\Services\GuestAccount::isGuestUser($u) ? null : self::valida($request->getPreferredLanguage(self::codici())))

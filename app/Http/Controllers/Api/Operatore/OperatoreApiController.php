@@ -249,6 +249,65 @@ class OperatoreApiController extends Controller
 
     // ── Messaggi dei clienti ────────────────────────────────────────────────
 
+    /** Le richieste dei titolari («Crea con Max Junior»): nuove e in lavoro, solo delle attività col consenso. */
+    public function richieste(Request $request): JsonResponse
+    {
+        $token = $this->token($request);
+        $dati = $request->validate([
+            'stato' => ['nullable', 'in:'.implode(',', \App\Models\RichiestaMaxJunior::STATI)],
+            'cursor' => ['nullable', 'string', 'max:40'],
+            'limit' => ['nullable', 'integer', 'min:1', 'max:100'],
+        ]);
+        $limit = (int) ($dati['limit'] ?? self::PAGINA);
+
+        $righe = \App\Models\RichiestaMaxJunior::with('tenant')->whereIn('tenant_id', $token->tenant_ids ?? [])
+            ->when($dati['stato'] ?? null, fn ($q, $v) => $q->where('stato', $v), fn ($q) => $q->whereIn('stato', ['nuova', 'in_lavoro']))
+            ->when($this->cursore($dati['cursor'] ?? null), fn ($q, $dopo) => $q->where('id', '>', $dopo))
+            ->orderBy('id')->limit($limit + 1)->get();
+
+        return $this->pagina($righe, $limit, fn ($r) => $this->presentaRichiesta($r));
+    }
+
+    /** Max Junior segna la richiesta: in_lavoro, pronta (con l'approvazione chiesta) o annullata (con una nota per il titolare). */
+    public function aggiornaRichiesta(Request $request, int $id): JsonResponse
+    {
+        $token = $this->token($request);
+        $r = \App\Models\RichiestaMaxJunior::with('tenant')->whereIn('tenant_id', $token->tenant_ids ?? [])->find($id);
+        if (! $r) {
+            return Risposta::errore('non_trovato', 'Richiesta non trovata.', 404);
+        }
+        $dati = $request->validate([
+            'stato' => ['required', 'in:in_lavoro,pronta,annullata'],
+            'approvazione_id' => ['nullable', 'integer'],
+            'nota' => ['nullable', 'string', 'max:1000'],
+        ]);
+        if (! empty($dati['approvazione_id']) && ! \App\Models\Operatore\OperatoreApprovazione::where('tenant_id', $r->tenant_id)->whereKey($dati['approvazione_id'])->exists()) {
+            return Risposta::errore('dati_non_validi', 'Approvazione non trovata per questa attività.', 422);
+        }
+        $r->update(array_filter([
+            'stato' => $dati['stato'],
+            'approvazione_id' => $dati['approvazione_id'] ?? null,
+            'nota' => isset($dati['nota']) ? trim(strip_tags($dati['nota'])) : null,
+        ], fn ($v) => $v !== null));
+
+        return response()->json($this->presentaRichiesta($r->fresh('tenant')));
+    }
+
+    private function presentaRichiesta(\App\Models\RichiestaMaxJunior $r): array
+    {
+        return [
+            'id' => $r->id,
+            'attivita' => $r->tenant?->slug,
+            'tipo' => $r->tipo,
+            'testo' => $r->testo,
+            'stato' => $r->stato,
+            'approvazione_id' => $r->approvazione_id,
+            'nota' => $r->nota,
+            'creata_il' => Risposta::data($r->created_at),
+            'aggiornata_il' => Risposta::data($r->updated_at),
+        ];
+    }
+
     public function ticket(Request $request): JsonResponse
     {
         $token = $this->token($request);

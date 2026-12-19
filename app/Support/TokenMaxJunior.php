@@ -82,7 +82,7 @@ class TokenMaxJunior
             return true;
         }
 
-        return DB::transaction(function () use ($tenant, $token, $descrizione, $riferimento) {
+        $ok = DB::transaction(function () use ($tenant, $token, $descrizione, $riferimento) {
             Tenant::whereKey($tenant->id)->lockForUpdate()->first();
             $saldo = self::saldo($tenant);
             if ($saldo['totale'] < $token) {
@@ -95,6 +95,30 @@ class TokenMaxJunior
 
             return true;
         });
+
+        if ($ok && self::saldo($tenant)['totale'] === 0) {
+            self::avvisaMaxFiniti($tenant);
+        }
+
+        return $ok;
+    }
+
+    /**
+     * Token finiti: torna Max automatico per il titolare e arriva un messaggio a Max (Max 19/12/2026).
+     * Uno solo ogni 30 giorni per attività.
+     */
+    public static function avvisaMaxFiniti(Tenant $tenant): void
+    {
+        $gia = \App\Models\Ticket::where('tenant_id', $tenant->id)->where('context_type', 'max-junior-token')->where('created_at', '>=', now()->subDays(30))->exists();
+        if ($gia) {
+            return;
+        }
+        $ticket = $tenant->tickets()->create([
+            'user_id' => null, 'context_type' => 'max-junior-token', 'context_label' => 'Max Junior',
+            'message' => 'Token di Max Junior finiti per «'.$tenant->name.'»: ora vede Max automatico. Contattalo se serve aiuto o una ricarica.',
+            'status' => 'open',
+        ]);
+        \Illuminate\Support\Facades\Notification::send(\App\Models\User::where('is_super_admin', true)->get(), new \App\Notifications\NewTicketNotification($ticket));
     }
 
     /** Ultimi movimenti, per la pagina «Pagamenti». */

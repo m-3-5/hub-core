@@ -234,7 +234,7 @@
     <div class="cr-prices" aria-label="{{ __('Quanto costa pubblicare adesso') }}">
         <div>{!! __('<small>Annuncio</small><b>Gratis</b>') !!}</div>
         @foreach (\App\Support\PayPerUse::KINDS as $kind => $label)
-            <div><small>{{ ucfirst(__($label)) }}</small><b>{{ $prices[$kind] === 0 ? __('Incluso') : $eur($prices[$kind]) }}</b></div>
+            <div><small>{{ ucfirst(__($label)) }}</small><b>{{ $prices[$kind] === 0 ? (\App\Support\Packages::active($tenant) ? __('Incluso nel pacchetto') : __('Gratis adesso')) : $eur($prices[$kind]) }}</b></div>
         @endforeach
     </div>
 

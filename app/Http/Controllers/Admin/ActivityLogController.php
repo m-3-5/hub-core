@@ -68,6 +68,8 @@ class ActivityLogController extends Controller
                 continue;
             }
             $v = preg_replace_callback('/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+)/', fn ($m) => $m[1].'•••'.$m[2], (string) $v);
+            // identificativi Stripe (cus_, pi_, cs_, acct_, sub_, pm_, ch_, in_, re_, seti_…) a metà (Max Junior 19/12/2026)
+            $v = preg_replace_callback('/\b((?:cus|pi|cs|acct|sub|pm|ch|in|re|seti|evt|price|prod|txn|po|tr)_(?:test_|live_)?)([A-Za-z0-9]{6,})/', fn ($m) => $m[1].'•••'.substr($m[2], -4), $v);
             $v = preg_replace_callback('/\+?\d[\d\s]{7,}\d/', fn ($m) => substr(preg_replace('/\s+/', '', $m[0]), 0, 4).'••••'.substr(preg_replace('/\s+/', '', $m[0]), -2), $v);
             $righe[str_replace('_', ' ', (string) $k)] = \Illuminate\Support\Str::limit($v, 160);
             if (count($righe) >= 8) {

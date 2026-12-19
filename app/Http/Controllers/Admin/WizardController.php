@@ -61,6 +61,8 @@ class WizardController extends Controller
             'color' => $tenant->primary_color ?: '#e91e8c',
             // Col credito il costo si dice nel riepilogo (PublishCost); il vecchio avviso resta per gli abbonati.
             'cost' => $cost = PublishCost::for($tenant, $kind),
+            // conferma col prezzo prima di pubblicare (Max Junior 19/12/2026)
+            'conferma' => ! $tenant->isGuestPending() && isset(\App\Support\PayPerUse::KINDS[$kind]) ? \App\Support\PayPerUse::conferma($tenant, $kind) : null,
             'overQuota' => ! $cost && ! PayPerUse::enabled() && $kind === 'promo' && ! TenantPromoQuota::hasIncludedSlot($tenant),
             'defaultEnd' => now()->addMonth()->toDateString(),
             'today' => now()->toDateString(),

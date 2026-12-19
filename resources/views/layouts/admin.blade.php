@@ -74,7 +74,7 @@
     <div style="display:flex;gap:8px;align-items:center">
         @auth
             @if (isset($tenant) && $tenant instanceof \App\Models\Tenant)
-                <a href="{{ route('feedback.show', $tenant) }}" class="btn btn-secondary hdr-aiuto" style="padding:8px 14px">{{ __('Aiuto') }}</a>
+                <a href="{{ route('admin.aiuto.show', $tenant) }}" class="btn btn-secondary hdr-aiuto" style="padding:8px 14px">{{ __('Aiuto') }}</a>
             @endif
             @if (auth()->user()->accessibleTenants()->count() === 1)
                 <a href="{{ route('app.home', auth()->user()->accessibleTenants()->first()) }}" class="btn btn-secondary" style="padding:8px 14px">{{ __('Home app') }}</a>

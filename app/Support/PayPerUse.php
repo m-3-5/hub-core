@@ -500,6 +500,29 @@ class PayPerUse
         return (int) TenantUsageEntry::where('tenant_id', $tenant->id)->whereIn('status', ['pending', 'failed'])->sum('amount_cents');
     }
 
+    /**
+     * Testo della conferma prima di pubblicare (segnalazione di Max Junior 19/12/2026: niente credito scalato in silenzio).
+     * null = non costa niente adesso (inclusa, già pagata, esente) e non serve chiedere.
+     */
+    public static function conferma(Tenant $tenant, string $kind, ?int $itemId = null, ?string $cosa = null): ?string
+    {
+        if (self::exempt($tenant) || ($itemId !== null && self::alreadyPaid($tenant, $kind, $itemId))) {
+            return null;
+        }
+        $prezzo = self::priceCents($tenant, $kind);
+        if ($prezzo <= 0) {
+            return null;
+        }
+        $credito = self::spendableCents($tenant);
+        $cosa ??= __('Pubblicare');
+
+        if ($credito >= $prezzo) {
+            return __(':cosa costa :prezzo dal credito. Ti restano :resto. Confermi?', ['cosa' => $cosa, 'prezzo' => self::euro($prezzo), 'resto' => self::euro($credito - $prezzo)]);
+        }
+
+        return __(':cosa costa :prezzo. Il credito (:credito) non basta: ti chiediamo come pagare prima di pubblicare. Continui?', ['cosa' => $cosa, 'prezzo' => self::euro($prezzo), 'credito' => self::euro(max(0, $credito))]);
+    }
+
     public static function euro(int $cents): string
     {
         return number_format($cents / 100, $cents % 100 === 0 ? 0 : 2, ',', '.').' €';

@@ -16,7 +16,6 @@
     $sceglibili = array_diff($scope, ['approvazioni:richiedi', 'approvazioni:leggi']);
 @endphp
 <div class="cl">
-    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
 
     <p class="cl-back"><a href="{{ route('admin.profile.edit', $tenant) }}">← {{ __('Profilo attività') }}</a></p>
@@ -34,7 +33,7 @@
             <div class="cl-si"><b>✅ {{ __('Può') }}</b><ul><li>{{ __('leggere i dati pubblici della tua attività') }}</li><li>{{ __('preparare bozze di sito e promo') }}</li></ul></div>
             <div class="cl-no"><b>⛔ {{ __('Non può mai') }}</b><ul><li>{{ __('pubblicare senza il tuo sì') }}</li><li>{{ __('pagamenti, prezzi o cancellazioni') }}</li><li>{{ __('scrivere ai tuoi clienti') }}</li><li>{{ __('vedere altre attività') }}</li></ul></div>
         </div>
-        <p class="cl-small">{{ __('Ogni cosa che fa resta nel registro qui sotto. Puoi revocare la chiave quando vuoi: smette di funzionare subito. Non consuma i token di Max Junior.') }}</p>
+        <p class="cl-small">{{ __('Ogni cosa che fa resta nel registro qui sotto. Puoi revocare la chiave quando vuoi: smette di funzionare subito. Non consuma i token di Max Junior.') }} {{ __('Puoi avere fino a 3 chiavi attive.') }}</p>
     </section>
 
     @if ($chiaveNuova)

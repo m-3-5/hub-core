@@ -268,7 +268,7 @@ class LingueTest extends TestCase
             route('admin.promos.index', $tenant) => ['Nuova promo', 'New promo', 'Nouvelle promo'],
             route('magazzino.index', $tenant) => ['Cerca nel magazzino', 'Search the stock', 'Chercher dans le stock'],
             route('magazzino.nuovo', $tenant) => ['Dati del prodotto', 'Product details', 'Données du produit'],
-            route('magazzino.scansiona', $tenant) => ['Oppure scrivete il codice', 'Or type the code', 'Ou écrivez le code'],
+            route('magazzino.scansiona', $tenant) => ['Oppure scrivi il codice', 'Or type the code', 'Ou écrivez le code'],
             route('magazzino.prenotazioni', $tenant) => ['Ancora nessuna prenotazione.', 'No bookings yet.', 'Encore aucune réservation.'],
         ];
         foreach ($pagine as $url => [$it, $en, $fr]) {

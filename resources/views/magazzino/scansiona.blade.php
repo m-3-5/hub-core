@@ -17,17 +17,17 @@
 <main class="m-wrap">
     <p style="margin:0 0 8px">{!! __('<a href=":primo" style="display:inline-flex;align-items:center;min-height:48px">← Magazzino</a>', ['primo' => e(route('magazzino.index', $t))]) !!}</p>
     <h1 style="font-size:1.3rem;margin:0">{{ __('📷 Scansiona il codice a barre') }}</h1>
-    <p class="m-muted m-small" style="margin:4px 0 0">{{ __('Inquadrate il codice: se il prodotto c\'è si apre, se è nuovo lo aggiungete.') }}</p>
+    <p class="m-muted m-small" style="margin:4px 0 0">{{ __('Inquadra il codice: se il prodotto c\'è si apre, se è nuovo lo aggiungi.') }}</p>
 
     <div class="sc-cam" data-cam hidden>
         <video playsinline muted></video>
         <span class="sc-stato" data-stato>{{ __('Inquadra il codice…') }}</span>
     </div>
-    <p class="mg-err" data-niente hidden>{{ __('Su questo telefono la fotocamera non legge i codici (succede su iPhone). Scrivete il codice qui sotto, oppure usate un lettore di codici a barre collegato: scrive da solo nella casella.') }}</p>
+    <p class="mg-err" data-niente hidden>{{ __('Su questo telefono la fotocamera non legge i codici (succede su iPhone). Scrivi il codice qui sotto, oppure usa un lettore di codici a barre collegato: scrive da solo nella casella.') }}</p>
     <button class="mg-b mg-b--pieno" type="button" data-avvia style="width:100%;margin:10px 0">{{ __('📷 Apri la fotocamera') }}</button>
 
     <form method="GET" action="{{ route('magazzino.codice', $t) }}" data-form>
-        <label class="mg-l" for="sc-c">{{ __('Oppure scrivete il codice') }}</label>
+        <label class="mg-l" for="sc-c">{{ __('Oppure scrivi il codice') }}</label>
         <input class="mg-campo" id="sc-c" name="c" inputmode="numeric" autocomplete="off" maxlength="80" required>
         <button class="mg-b" type="submit" style="width:100%;margin-top:8px">{{ __('Cerca il codice') }}</button>
     </form>
@@ -66,7 +66,7 @@
                     })();
                 });
             });
-        }).catch(function () { cam.hidden = true; niente.textContent = {{ \Illuminate\Support\Js::from(__('Non riesco ad aprire la fotocamera: date il permesso al browser oppure scrivete il codice qui sotto.')) }}; niente.hidden = false; });
+        }).catch(function () { cam.hidden = true; niente.textContent = {{ \Illuminate\Support\Js::from(__('Non riesco ad aprire la fotocamera: dai il permesso al browser oppure scrivi il codice qui sotto.')) }}; niente.hidden = false; });
     });
 })();
 </script>

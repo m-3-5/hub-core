@@ -418,7 +418,7 @@
     </form>
     <form id="f-visibility" method="POST" action="{{ route('admin.sitebuilder.visibility', $tenant) }}" hidden @unless ($site?->isOffline()) onsubmit="return confirm({{ \Illuminate\Support\Js::from(__('Mettere il sito offline? Nessuno lo vedrà finché non lo rimetti online.')) }})" @endunless>@csrf</form>
     <form id="f-art" method="POST" action="{{ route('admin.sitebuilder.art', $tenant) }}" data-art hidden>@csrf</form>
-    <form id="f-publish" method="POST" action="{{ route('admin.sitebuilder.publish', $tenant) }}" hidden>@csrf</form>
+    <form id="f-publish" method="POST" action="{{ route('admin.sitebuilder.publish', $tenant) }}" hidden data-conferma="{{ \App\Support\PayPerUse::conferma($tenant, \App\Support\PayPerUse::SITE, $tenant->generatedSite?->id, __('Mettere online il sito')) }}">@csrf</form>
     <form id="f-cancel" method="POST" action="{{ route('admin.sitebuilder.cancel-max', $tenant) }}" hidden>@csrf</form>
     @if ($isMax)<form id="f-max-done" method="POST" action="{{ route('admin.sitebuilder.max-done', $tenant) }}" hidden>@csrf</form>@endif
     <form id="f-ask" method="POST" action="{{ route('admin.sitebuilder.ask-max', $tenant) }}" hidden>@csrf</form>
@@ -690,7 +690,7 @@
         state.cta = c.dataset.cta; $('in-cta').value = state.cta; markCta();
     }));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { if (b.dataset.goto === 'tagline') ORDER = LONG; show(b.dataset.goto); }));
-    document.querySelectorAll('[data-once]').forEach(b => b.addEventListener('click', () => setTimeout(() => { b.disabled = true; b.textContent = b.dataset.once; }, 0)));
+    document.querySelectorAll('[data-once]').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (b.form && b.form.__annullato) return; b.disabled = true; b.textContent = b.dataset.once; }, 0)));
     if ($('ask-open')) $('ask-open').addEventListener('click', () => { $('ask-open').hidden = true; $('ask-body').hidden = false; $('in-ask').focus(); });
     $('b-ai').addEventListener('click', () => { if (!busy) askAi(); });
     $('b-next').addEventListener('click', next);
@@ -731,5 +731,6 @@
     show(current);
 })();
 </script>
+@include('partials.conferma-prezzo')
 </body>
 </html>
