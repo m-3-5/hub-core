@@ -24,7 +24,7 @@ class QuantoTiCercanoController extends Controller
 
     public function show(Request $request, AttivitaTrovata $attivita): View
     {
-        abort_if($attivita->stato === 'non_esiste', 404);
+        abort_if(in_array($attivita->stato, AttivitaTrovata::FUORI, true), 404);
 
         return view('quanto-ti-cercano.show', ['a' => $attivita, 'd' => QuantoTiCercano::domanda($attivita)]);
     }

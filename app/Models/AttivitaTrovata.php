@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\CatalogoGenerico;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /** Profilo nascosto: un'attività trovata fuori dall'app (mappa libera o web) quando un cittadino ha cercato nel suo paese. Mai pubblico. */
@@ -16,6 +18,49 @@ class AttivitaTrovata extends Model
     protected function casts(): array
     {
         return ['social' => 'array', 'fonti' => 'array', 'cose_cercate' => 'array', 'prodotti' => 'array'];
+    }
+
+    /** Stati che non escono mai: non esiste più, oppure il titolare (o chiunque) ha chiesto di toglierla. */
+    public const FUORI = ['non_esiste', 'rimossa'];
+
+    /** Le schede che si possono mostrare in pubblico: paese acceso in config, non tolte, non già di un'attività iscritta. */
+    public function scopePubbliche($q, ?string $comune = null)
+    {
+        $comuni = array_map('mb_strtolower', (array) config('hub.schede_pubbliche.comuni', []));
+
+        return $q->whereNotIn('stato', self::FUORI)->whereNull('tenant_id')
+            ->whereIn(DB::raw('LOWER(comune)'), $comune !== null ? array_intersect($comuni, [mb_strtolower($comune)]) : $comuni);
+    }
+
+    public function pubblica(): bool
+    {
+        return ! in_array($this->stato, self::FUORI, true) && $this->tenant_id === null
+            && in_array(mb_strtolower($this->comune), array_map('mb_strtolower', (array) config('hub.schede_pubbliche.comuni', [])), true);
+    }
+
+    public function urlPubblico(): string
+    {
+        return route('schede.show', ['comune' => Str::slug($this->comune), 'scheda' => $this->id.'-'.Str::slug($this->nome)]);
+    }
+
+    /** Le fonti da mostrare: «OpenStreetMap» o il sito web da cui viene il dato. */
+    public function fontiLeggibili(): array
+    {
+        return collect((array) $this->fonti)->map(fn ($f) => match (true) {
+            str_starts_with((string) $f, 'osm:') => ['nome' => 'OpenStreetMap', 'url' => 'https://www.openstreetmap.org/'.substr((string) $f, 4)],
+            str_starts_with((string) $f, 'web:http') => ['nome' => parse_url(substr((string) $f, 4), PHP_URL_HOST) ?: 'web', 'url' => substr((string) $f, 4)],
+            $f === 'segnalata' => ['nome' => __('Segnalata a inm35.it'), 'url' => null],
+            default => ['nome' => 'web', 'url' => null],
+        })->unique('nome')->values()->all();
+    }
+
+    /** Vero se il nome contiene tutti i pezzi di una voce di config('hub.schede_pubbliche.mai'). */
+    public static function maiPubblica(string $nome): bool
+    {
+        $slug = Str::slug($nome);
+
+        return collect((array) config('hub.schede_pubbliche.mai', []))
+            ->contains(fn ($pezzi) => collect((array) $pezzi)->every(fn ($p) => str_contains($slug, (string) $p)));
     }
 
     public static function chiave(string $nome, string $comune): string
@@ -41,6 +86,19 @@ class AttivitaTrovata extends Model
         }
         if ($a->lat === null && is_numeric($d['lat'] ?? null) && is_numeric($d['lon'] ?? null)) {
             [$a->lat, $a->lon] = [round((float) $d['lat'], 7), round((float) $d['lon'], 7)];
+        }
+        // Parole dei servizi (dagli elenchi di Max): entrano nella ricerca come prodotti «da confermare», senza doppioni.
+        $note = array_map(fn ($p) => Str::lower(Str::ascii((string) ($p['cosa'] ?? ''))), (array) $a->prodotti);
+        foreach (array_slice((array) ($d['servizi'] ?? []), 0, 12) as $parola) {
+            $parola = Str::limit(trim(strip_tags((string) $parola)), 60, '');
+            if ($parola !== '' && ! in_array(Str::lower(Str::ascii($parola)), $note, true)) {
+                $a->prodotti = array_slice([...(array) $a->prodotti, ['cosa' => $parola, 'stato' => 'da_confermare', 'conferme' => 1, 'ultima' => now()->toDateString()]], -100);
+                $note[] = Str::lower(Str::ascii($parola));
+            }
+        }
+        // Chi ha chiesto di non comparire mai (config hub.schede_pubbliche.mai) resta tolta, da qualunque ricerca arrivi.
+        if (self::maiPubblica($a->nome)) {
+            $a->stato = 'rimossa';
         }
         $a->social = array_values(array_unique(array_merge((array) $a->social, array_slice((array) ($d['social'] ?? []), 0, 4))));
         $a->fonti = array_values(array_unique(array_merge((array) $a->fonti, [$fonte])));
@@ -115,6 +173,6 @@ class AttivitaTrovata extends Model
     {
         return ['id' => $this->id, 'zona' => $zona, 'nome' => $this->nome, 'categoria' => $this->categoria, 'comune' => $this->comune, 'indirizzo' => $this->indirizzo,
             'telefono' => $this->telefono, 'link' => $this->link(), 'mappa' => $this->mappa(), 'fonte' => $fonte, 'da_verificare' => $this->stato !== 'esiste',
-            'reparto' => \App\Support\CatalogoGenerico::reparto($this->categoria_chiave, $radici)];
+            'reparto' => CatalogoGenerico::reparto($this->categoria_chiave, $radici)];
     }
 }

@@ -2,7 +2,7 @@
 
 return [
 
-  /*
+    /*
   |--------------------------------------------------------------------------
   | WordPress bridge (ponte SSO da sito cliente)
   |--------------------------------------------------------------------------
@@ -95,7 +95,6 @@ return [
     'promo_ai_images' => env('PROMO_AI_IMAGES', false),
 
     'promo_included_quota' => (int) env('PROMO_INCLUDED_QUOTA', 20),
-
 
     'workspace' => [
         'beauty-of-image' => [
@@ -222,6 +221,20 @@ return [
             'emoji' => '🧾',
             'active' => true,
             'for_types' => ['azienda', 'privato', 'ente'],
+        ],
+    ],
+
+    // Schede pubbliche delle attività trovate (Max 19/12/2026): elenco del paese e scheda con «Prendila» e «Toglila».
+    // Solo i paesi elencati; su Google vanno solo se Max accende HUB_SCHEDE_INDICIZZA (prima: controllo privacy).
+    'schede_pubbliche' => [
+        'comuni' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_SCHEDE_COMUNI', 'Senise'))))),
+        'indicizza' => (bool) env('HUB_SCHEDE_INDICIZZA', false),
+        // Persone che hanno chiesto di non comparire mai (Max 19/12/2026): ogni voce = pezzi del nome che devono esserci tutti.
+        // Le schede con questi nomi nascono già «rimosse», da qualunque ricerca o elenco arrivino.
+        'mai' => [
+            ['de-fina', 'teresa'],
+            ['de-fina', 'avv'],
+            ['de-fina', 'legal'],
         ],
     ],
 
