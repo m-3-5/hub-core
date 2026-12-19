@@ -1685,7 +1685,6 @@
     "Promo del mese finite.": "Promos des Monats aufgebraucht.",
     "Promo e servizi compaiono subito sul tuo sito, senza toccare codice.": "Promos und Dienstleistungen erscheinen sofort auf deiner Website, ohne Code anzufassen.",
     "Promo eliminata.": "Promo gelöscht.",
-    "Promo pubblicata! Popup, card WordPress e landing sono ora attivi.": "Promo veröffentlicht! Popup, WordPress-Karte und Landingpage sind jetzt aktiv.",
     "Promo sempre attiva (nessuna scadenza)": "Promo immer aktiv (kein Enddatum)",
     "Promo sempre attiva (senza data di scadenza)": "Promo immer aktiv (ohne Ablaufdatum)",
     "Promo, prodotti, servizi": "Promos, Produkte, Dienstleistungen",
@@ -3670,5 +3669,10 @@
     "Segui i consensi": "Einwilligungen folgen",
     "Token di Max Junior finiti": "Max-Junior-Token aufgebraucht",
     "Vedi i token": "Token ansehen",
-    "tutte quelle che danno il consenso": "alle, die einwilligen"
+    "tutte quelle che danno il consenso": "alle, die einwilligen",
+    "Promo pubblicata! Ora è online e i clienti la vedono.": "Aktion veröffentlicht! Sie ist jetzt online und deine Kunden sehen sie.",
+    "Sono il tuo chatbot: creo al posto tuo.": "Ich bin dein Chatbot: Ich erstelle für dich.",
+    "Dimmi solo cosa vuoi fare: un sito, una promo, un annuncio.": "Sag mir nur, was du willst: eine Website, eine Aktion, eine Anzeige.",
+    "Io ti rispondo e mi metto all'opera.": "Ich antworte dir und mache mich an die Arbeit.",
+    "Preparo la bozza, tu la approvi. Poi va online.": "Ich bereite den Entwurf vor, du genehmigst ihn. Dann geht er online."
 }

@@ -6,7 +6,6 @@
 <div class="card" style="max-width:720px;margin:0 auto">
     <h1 style="margin:0 0 6px">Annunci da controllare</h1>
     <p style="color:#666;margin:0 0 14px">Annunci dei privati. Approvati restano online 3 mesi (avviso 7 giorni prima della scadenza).</p>
-    @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
 
     @forelse ($ads as $ad)
         <div style="border:1px solid #e5e5ee;border-radius:16px;padding:14px;margin-bottom:14px">

@@ -479,7 +479,8 @@
         if (back) sections[id].classList.add('back');
         const i = ORDER.indexOf(id);
         $('wz-bar').style.width = END.includes(id) ? '100%' : ((i < 0 ? ORDER.length : i + 1) / ORDER.length * 100) + '%';
-        $('wz-count').textContent = END.includes(id) || i < 0 ? '' : (i + 1) + '/' + ORDER.length;
+        // Al primo passo non si sa ancora quanti passi ci saranno (con l'IA 4, a mano 6): niente numero che poi cambia.
+        $('wz-count').textContent = END.includes(id) || i < 0 || id === 'describe' ? '' : (i + 1) + '/' + ORDER.length;
         // Sul primo passo e sulla pagina finale i tasti sono dentro la schermata.
         $('wz-bar-actions').hidden = END.includes(id) || id === 'describe';
         $('b-back').hidden = i === 0;

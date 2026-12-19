@@ -32,6 +32,7 @@
         .hint { color: var(--muted); font-size: .88rem; margin-top: 8px; }
         .err { color: #c62828; font-size: .95rem; margin-top: 10px; min-height: 1.2em; }
         .ai { display: inline-flex; align-items: center; gap: 6px; background: var(--c-soft); color: var(--c-dark); font-weight: 600; font-size: .85rem; padding: 6px 12px; border-radius: 99px; margin-bottom: 12px; }
+        .ai[hidden] { display: none; }
         .preview-photo { position: relative; border-radius: 20px; overflow: hidden; background: #f1f1f5; margin: 10px 0 0; }
         .preview-photo img { width: 100%; max-height: 46vh; object-fit: cover; display: block; }
         .yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }

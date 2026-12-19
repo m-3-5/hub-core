@@ -12,9 +12,6 @@
 <div class="card">
     <h1 style="margin:0 0 16px">{{ $isEdit ? __('Modifica annuncio') : __('Nuovo annuncio') }}</h1>
 
-    @if (session('success'))
-        <div style="background:#e8f5e9;color:#1b5e20;border-radius:10px;padding:10px 14px;margin-bottom:16px">{{ session('success') }}</div>
-    @endif
     @if ($errors->any())
         <div style="background:#ffebee;color:#c62828;border-radius:10px;padding:10px 14px;margin-bottom:16px">
             @foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach

@@ -17,7 +17,6 @@
     .ap input[type=text] { min-height: 48px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 1rem; width: 100%; margin-bottom: 6px; }
 </style>
 <div class="ap">
-    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
 
     <h1>✅ {{ __('Da approvare') }}</h1>

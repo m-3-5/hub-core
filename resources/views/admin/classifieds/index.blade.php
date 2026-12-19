@@ -17,9 +17,6 @@
         <p style="margin:-8px 0 20px">{!! __('<a href=":primo">🧾 Ordini e pagamenti ricevuti →</a>', ['primo' => e(route('admin.orders.index', $tenant))]) !!}</p>
     @endif
 
-    @if (session('success'))
-        <div style="background:#e8f5e9;color:#1b5e20;border-radius:10px;padding:10px 14px;margin-bottom:16px;word-break:break-all">{{ session('success') }}</div>
-    @endif
 
     <div class="mgrid">
         @foreach ($ads as $ad)

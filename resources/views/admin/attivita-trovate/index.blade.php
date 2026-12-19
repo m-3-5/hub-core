@@ -10,7 +10,6 @@
     <h1 style="margin:0 0 6px">🧭 Attività trovate</h1>
     <p style="color:#666;margin:0 0 14px">Le attività che la ricerca nel paese ha trovato sulla mappa libera e sul web. Sono <strong>offline</strong>: non pubbliche e non iscritte,
         ma escono nelle ricerche dei cittadini. Il magazzino generico (macro e reparti) viene dal loro tipo. Email e telefono servono per l'invito futuro: da qui non parte nessuna email. «📣 Contatta» prepara il messaggio con i numeri veri del paese e i tasti WhatsApp, Facebook e Instagram: lo mandi tu, uno a uno.</p>
-    @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
 
     <form method="GET" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
         <select name="comune" style="min-height:44px;padding:8px 10px;border:1px solid #d9d9e3;border-radius:12px;font:inherit" onchange="this.form.submit()">

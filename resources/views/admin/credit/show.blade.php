@@ -42,7 +42,6 @@
     <h1 style="margin:0 0 14px">{{ __('Pagamenti') }}</h1>
 
     @if (session('status'))<p class="alert">{{ session('status') }}</p>@endif
-    @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
     @error('credit')<p class="error">{{ $message }}</p>@enderror
 
     {{-- Due saldi separati (Max 19/12/2026): euro per pubblicare, token per farsi aiutare da Max Junior --}}

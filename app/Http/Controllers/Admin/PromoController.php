@@ -280,7 +280,7 @@ class PromoController extends Controller
 
             $redirect = redirect()
                 ->route('admin.promos.show', [$tenant, $promo])
-                ->with('success', __('Promo pubblicata! Popup, card WordPress e landing sono ora attivi.'));
+                ->with('success', __('Promo pubblicata! Ora è online e i clienti la vedono.'));
 
             if ($flashWarning) {
                 $redirect->with('warning', $flashWarning);
@@ -562,7 +562,7 @@ class PromoController extends Controller
 
         return redirect()
             ->route('admin.promos.show', [$tenant, $promo])
-            ->with('success', __('Promo pubblicata! Popup, card WordPress e landing sono ora attivi.'));
+            ->with('success', __('Promo pubblicata! Ora è online e i clienti la vedono.'));
     }
 
     public function generateVideo(Tenant $tenant, Promo $promo, FlyerVideoGenerator $videoGenerator): RedirectResponse

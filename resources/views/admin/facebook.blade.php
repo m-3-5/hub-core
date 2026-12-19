@@ -23,7 +23,6 @@
 <div class="fb">
     <div class="fb-hero">{!! __('<b>📘 Pubblica da Facebook</b><small>Scrivi il post una volta sola: con #promo diventa una promo e va anche nel tuo sito.</small>') !!}</div>
 
-    @if (session('success'))<div class="fb-ok">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="fb-bad">{{ $errors->first() }}</div>@endif
 
     @if (! $enabled)

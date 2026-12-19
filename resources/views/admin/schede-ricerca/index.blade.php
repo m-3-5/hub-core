@@ -11,7 +11,6 @@
     <h1 style="margin:0 0 6px">📍 Schede per la ricerca</h1>
     <p style="color:#666;margin:0 0 14px">Chi cerca qualcosa nel suo paese (su piramide35.com e inm35.it) trova prima queste aziende ed enti. Il cliente vede solo nome, cosa ha e come contattarlo: mai il catalogo.
         Le schede <strong>solo ricerca</strong> non hanno account: nessuna email, nessun pagamento.</p>
-    @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
     @if ($errors->any())<p class="alert" style="background:#fde8e8;color:#8a1c1c">{{ $errors->first() }}</p>@endif
 
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-radius:16px;padding:12px 14px;margin-bottom:14px;background:{{ $domandeAccese ? '#e8f8ef' : '#f4f4f8' }}">

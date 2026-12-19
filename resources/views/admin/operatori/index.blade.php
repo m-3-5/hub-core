@@ -24,7 +24,6 @@
     .op td { padding: 6px 4px; border-top: 1px solid #f1f5f9; vertical-align: top; }
 </style>
 <div class="op">
-    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
 
     <h1>🤖 {{ __('Operatori e bot') }}</h1>

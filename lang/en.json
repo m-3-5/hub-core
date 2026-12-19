@@ -1685,7 +1685,6 @@
     "Promo del mese finite.": "This month's promos are used up.",
     "Promo e servizi compaiono subito sul tuo sito, senza toccare codice.": "Promos and services show up on your website right away, no coding.",
     "Promo eliminata.": "Promo deleted.",
-    "Promo pubblicata! Popup, card WordPress e landing sono ora attivi.": "Promo published! Popup, WordPress card and landing page are now active.",
     "Promo sempre attiva (nessuna scadenza)": "Always-on promo (no end date)",
     "Promo sempre attiva (senza data di scadenza)": "Always-on promo (no end date)",
     "Promo, prodotti, servizi": "Promos, products, services",
@@ -3670,5 +3669,10 @@
     "Segui i consensi": "Follow consents",
     "Token di Max Junior finiti": "Max Junior tokens run out",
     "Vedi i token": "See tokens",
-    "tutte quelle che danno il consenso": "all those that give consent"
+    "tutte quelle che danno il consenso": "all those that give consent",
+    "Promo pubblicata! Ora è online e i clienti la vedono.": "Promotion published! It is online now and customers can see it.",
+    "Sono il tuo chatbot: creo al posto tuo.": "I am your chatbot: I create for you.",
+    "Dimmi solo cosa vuoi fare: un sito, una promo, un annuncio.": "Just tell me what you want: a website, a promotion, an ad.",
+    "Io ti rispondo e mi metto all'opera.": "I answer you and get to work.",
+    "Preparo la bozza, tu la approvi. Poi va online.": "I prepare the draft, you approve it. Then it goes online."
 }

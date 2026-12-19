@@ -151,6 +151,9 @@
         .wl-mj { display: flex; align-items: flex-end; gap: 12px; margin: 0 0 18px; }
         .wl-mj .mj-ava { border: 4px solid #fff; }
         .wl-mj p { margin: 0; background: #fff; color: #15132b; border-radius: 20px 20px 20px 6px; padding: 10px 15px; font-weight: 800; line-height: 1.3; max-width: 340px; }
+        .wl-mj__msg { min-height: 2.6em; transition: opacity .35s ease, transform .35s ease; }
+        .wl-mj__msg.is-out { opacity: 0; transform: translateY(6px); }
+        .wl-mj__msg.is-typing { color: #8a87a6; letter-spacing: 3px; }
         .wl-btn--main { background: #ff5a3c; box-shadow: 0 12px 28px rgba(255,90,60,.38); }
         .wl-hero .wl-btn:not(.wl-btn--main):not(.wl-btn--noi) { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.45); }
         .wl-btn--noi { background: #fff; color: #4c2fe0; border: 0; }
@@ -186,7 +189,9 @@
             <h1>{!! __('Il tuo sito in 5 minuti. <em>Lo scrive Max Junior.</em>') !!}</h1>
             <div class="wl-mj">
                 @include('partials.max-junior-avatar', ['size' => 76])
-                <p>{{ __('Dimmi cosa fai, al resto penso io. Anche nella tua lingua.') }}</p>
+                {{-- La chat finta scorre e racconta come lavora Max Junior (Max 19/12/2026) --}}
+                @php $mjMsg = [__('Sono il tuo chatbot: creo al posto tuo.'), __('Dimmi solo cosa vuoi fare: un sito, una promo, un annuncio.'), __('Io ti rispondo e mi metto all\'opera.'), __('Preparo la bozza, tu la approvi. Poi va online.'), __('Dimmi cosa fai, al resto penso io. Anche nella tua lingua.')]; @endphp
+                <p class="wl-mj__msg" data-mj-msg="{{ json_encode($mjMsg, JSON_UNESCAPED_UNICODE) }}">{{ $mjMsg[0] }}</p>
             </div>
             <p class="lead">{!! __('Promo, servizi, negozio, magazzino digitale, annunci e sito web. Per <strong>aziende</strong>, <strong>privati</strong> ed <strong>enti</strong> — semplice come le app del telefono.') !!}</p>
             @error('registration')<p class="wl-err">{{ $message }}</p>@enderror
@@ -336,5 +341,21 @@
 @include('layouts.partials.app-footer')
 
 @include('partials.max-public-chat')
+<script>
+(function () {
+    var el = document.querySelector('[data-mj-msg]');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var msgs = JSON.parse(el.getAttribute('data-mj-msg') || '[]'), i = 0;
+    if (msgs.length < 2) return;
+    setInterval(function () {
+        el.classList.add('is-out');
+        setTimeout(function () { el.textContent = '•••'; el.classList.add('is-typing'); el.classList.remove('is-out'); }, 350);
+        setTimeout(function () {
+            el.classList.add('is-out');
+            setTimeout(function () { i = (i + 1) % msgs.length; el.textContent = msgs[i]; el.classList.remove('is-typing', 'is-out'); }, 350);
+        }, 1300);
+    }, 4200);
+})();
+</script>
 </body>
 </html>
