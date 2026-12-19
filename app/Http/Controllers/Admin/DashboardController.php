@@ -19,14 +19,20 @@ class DashboardController extends Controller
         abort_unless(auth()->user()?->isSuperAdmin(), 403);
 
         $tenants = Tenant::withCount('promos')
-            ->with(['promos' => fn ($q) => $q->latest()->limit(8)])
+            ->with(['promos' => fn ($q) => $q->latest()->limit(8), 'generatedSite'])
             ->orderBy('name')
             ->get();
 
         $openTicketsCount = Ticket::where('status', 'open')->count();
         $summaries = TenantOverview::summaries($tenants);
 
-        return view('admin.dashboard', compact('tenants', 'openTicketsCount', 'summaries'));
+        // Dashboard operativa (pezzo 4): cosa fare oggi, attività, soldi, consensi Max Junior
+        $oggi = \App\Support\AdminOggi::daFare();
+        $gruppi = \App\Support\AdminOggi::attivita($tenants);
+        $soldi = \App\Support\AdminOggi::soldi($tenants);
+        $consensi = \App\Support\AdminOggi::consensi($tenants);
+
+        return view('admin.dashboard', compact('tenants', 'openTicketsCount', 'summaries', 'oggi', 'gruppi', 'soldi', 'consensi'));
     }
 
     /** Scheda cliente: tutto il lavoro di un'attività in una pagina (solo super admin). */

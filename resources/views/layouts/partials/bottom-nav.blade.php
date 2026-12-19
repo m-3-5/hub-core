@@ -57,7 +57,7 @@
             ['Max Junior', 'check', route('admin.operatori.approvazioni'), request()->routeIs('admin.operatori.*'), (int) \App\Models\Operatore\OperatoreApprovazione::where('stato', 'in_attesa')->count()],
         ];
         $uiMore = [[__('Le mie attività'), 'home', route('app.index'), request()->routeIs('app.index')]];
-        $uiPublic = [[__('Listino prezzi'), 'tag', route('pricing.show'), false]];
+        $uiPublic = [[__('Listino prezzi'), 'external', route('pricing.show'), false]]; // si apre in un'altra scheda: l'admin resta aperto
         $uiTabs = array_slice($uiItems, 0, 4);
         $uiTabs[] = [__('Attività'), 'chart', route('admin.activity.index'), request()->routeIs('admin.activity.*')];
         $brandName = 'Hub Core';

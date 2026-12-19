@@ -7,6 +7,56 @@
     $typeLabel = ['azienda' => 'Azienda', 'privato' => 'Privato', 'ente' => 'Ente'];
     $logos = app(\App\Services\TenantBrandManager::class);
 @endphp
+@php $eurA = fn (int $c) => \App\Support\PayPerUse::euro($c); @endphp
+<div class="ad-oggi">
+    <h1>{{ __('Oggi') }}</h1>
+    @if (empty($oggi))
+        <p class="ad-ok">✅ {{ __('Niente di urgente: tutto in ordine.') }}</p>
+    @else
+        <div class="ad-todo">
+            @foreach ($oggi as [$ico, $label, $n, $url, $urgente])
+                @if ($url)<a href="{{ $url }}" class="{{ $urgente ? 'is-hot' : '' }}">@else<div class="{{ $urgente ? 'is-hot' : '' }}">@endif
+                    <span class="ad-todo__ico" aria-hidden="true">{{ $ico }}</span><b>{{ $n }}</b><span>{{ $label }}</span>
+                @if ($url)</a>@else</div>@endif
+            @endforeach
+        </div>
+    @endif
+
+    <div class="ad-cols">
+        <section class="ad-box">
+            <h2>💶 {{ __('Soldi') }}</h2>
+            <dl>
+                <div><dt>{{ __('Credito dei clienti') }}</dt><dd>{{ $eurA($soldi['credito']) }}</dd></div>
+                <div><dt>{{ __('Ricariche (30 giorni)') }}</dt><dd>{{ $eurA($soldi['ricariche_30']) }}</dd></div>
+                <div><dt>{{ __('Rimborsi (30 giorni)') }}</dt><dd>{{ $eurA($soldi['rimborsi_30']) }}</dd></div>
+                <div><dt>{{ __('«Te lo facciamo noi» da rinnovare (30 giorni)') }}</dt><dd>{{ $soldi['rinnovi_30'] }}</dd></div>
+                <div><dt>{{ __('Token Max Junior dei clienti') }}</dt><dd>{{ number_format($soldi['token'], 0, ',', '.') }}</dd></div>
+            </dl>
+            <p class="ad-links"><a href="{{ route('admin.commissions.index') }}">{{ __('Commissioni') }}</a> · <a href="{{ route('admin.protected-orders.index') }}">{{ __('Pagamenti protetti') }}</a></p>
+        </section>
+        <section class="ad-box">
+            <h2>🏪 {{ __('Attività') }}</h2>
+            @foreach (['nuove' => __('Nuove (7 giorni)'), 'da_completare' => __('Da completare'), 'ferme' => __('Ferme da 30 giorni')] as $k => $titolo)
+                <details @if ($k === 'nuove' && $gruppi[$k]->isNotEmpty()) open @endif>
+                    <summary><b>{{ $gruppi[$k]->count() }}</b> {{ $titolo }}</summary>
+                    <p>@forelse ($gruppi[$k]->take(20) as $t)<a href="{{ route('admin.tenants.show', $t) }}">{{ $t->name }}</a>@if (! $loop->last) · @endif @empty <span class="ad-muted">{{ __('Nessuna') }}</span> @endforelse</p>
+                </details>
+            @endforeach
+        </section>
+        <section class="ad-box">
+            <h2>🤖 {{ __('Consensi Max Junior') }}</h2>
+            <dl>
+                <div><dt>{{ __('Hanno dato il consenso') }}</dt><dd>{{ $consensi['attivi']->count() }}</dd></div>
+                <div><dt>{{ __('Hanno revocato') }}</dt><dd>{{ $consensi['revocati']->count() }}</dd></div>
+                <div><dt>{{ __('Senza consenso') }}</dt><dd>{{ $consensi['senza'] }}</dd></div>
+            </dl>
+            @if ($consensi['attivi']->isNotEmpty())<p class="ad-muted">✅ {{ $consensi['attivi']->pluck('name')->take(10)->implode(' · ') }}</p>@endif
+            @if ($consensi['revocati']->isNotEmpty())<p class="ad-muted">↩️ {{ $consensi['revocati']->pluck('name')->take(10)->implode(' · ') }}</p>@endif
+            <p class="ad-links"><a href="{{ route('admin.operatori.index') }}">{{ __('Operatori e chiavi') }}</a> · <a href="{{ route('admin.operatori.approvazioni') }}">{{ __('Bozze da approvare') }}</a></p>
+        </section>
+    </div>
+</div>
+
 <div class="card">
     <h1 style="margin:0 0 4px">Clienti</h1>
     <p style="color:#666;margin:0">Tocca un cliente per vedere tutto il suo lavoro: promo, servizi, prodotti, annunci, ordini e messaggi.</p>
