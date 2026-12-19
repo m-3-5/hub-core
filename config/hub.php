@@ -2,7 +2,7 @@
 
 return [
 
-  /*
+    /*
   |--------------------------------------------------------------------------
   | WordPress bridge (ponte SSO da sito cliente)
   |--------------------------------------------------------------------------
@@ -95,7 +95,6 @@ return [
     'promo_ai_images' => env('PROMO_AI_IMAGES', false),
 
     'promo_included_quota' => (int) env('PROMO_INCLUDED_QUOTA', 20),
-
 
     'workspace' => [
         'beauty-of-image' => [
@@ -223,6 +222,13 @@ return [
             'active' => true,
             'for_types' => ['azienda', 'privato', 'ente'],
         ],
+    ],
+
+    // Schede pubbliche delle attività trovate (Max 19/12/2026): elenco del paese e scheda con «Prendila» e «Toglila».
+    // Solo i paesi elencati; su Google vanno solo se Max accende HUB_SCHEDE_INDICIZZA (prima: controllo privacy).
+    'schede_pubbliche' => [
+        'comuni' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_SCHEDE_COMUNI', 'Senise'))))),
+        'indicizza' => (bool) env('HUB_SCHEDE_INDICIZZA', false),
     ],
 
     // Fase 7 (16/12/2026): magazzino live. Nome e foto dal codice a barre (Open Food Facts, libero, citato sotto la foto).

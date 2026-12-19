@@ -95,6 +95,13 @@ Route::view('/cosa-puoi-fare', 'guides.features')->name('guides.features');
 // Fase 2 (Max 16/12/2026): «Quanto ti cercano?» del paese e dell'attività non iscritta (link firmato mandato da Max)
 // Fase 4: il link privato della bozza del sito preparata da Max (scade dopo 30 giorni)
 Route::get('/bozza/{tenant}', [\App\Http\Controllers\BozzaSitoController::class, 'apri'])->middleware(['signed', 'throttle:20,1'])->name('bozza-sito.apri');
+// Schede pubbliche delle attività trovate (Max 19/12/2026): elenco del paese, scheda, «Prendila» e «Toglila».
+Route::controller(\App\Http\Controllers\SchedePubblicheController::class)->prefix('attivita')->name('schede.')->group(function () {
+    Route::get('/{comune}', 'comune')->where('comune', '[a-z0-9-]+')->middleware('throttle:120,1')->name('comune');
+    Route::get('/{comune}/{scheda}', 'show')->where(['comune' => '[a-z0-9-]+', 'scheda' => '[0-9]+(-[a-z0-9-]*)?'])->middleware('throttle:120,1')->name('show');
+    Route::post('/scheda/{id}/prendi', 'prendi')->whereNumber('id')->middleware('throttle:10,10')->name('prendi');
+    Route::post('/scheda/{id}/togli', 'togli')->whereNumber('id')->middleware('throttle:5,10')->name('togli');
+});
 Route::get('/quanto-ti-cercano/a/{attivita}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'show'])->middleware(['signed', 'throttle:60,1'])->whereNumber('attivita')->name('quanto-ti-cercano.show');
 Route::get('/quanto-ti-cercano/{paese}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'paese'])->where('paese', '[a-z0-9-]+')->name('quanto-ti-cercano.paese');
 Route::view('/guida/app', 'guides.app')->name('guides.app');

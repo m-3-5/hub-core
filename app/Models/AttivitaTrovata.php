@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\CatalogoGenerico;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /** Profilo nascosto: un'attività trovata fuori dall'app (mappa libera o web) quando un cittadino ha cercato nel suo paese. Mai pubblico. */
@@ -16,6 +18,39 @@ class AttivitaTrovata extends Model
     protected function casts(): array
     {
         return ['social' => 'array', 'fonti' => 'array', 'cose_cercate' => 'array', 'prodotti' => 'array'];
+    }
+
+    /** Stati che non escono mai: non esiste più, oppure il titolare (o chiunque) ha chiesto di toglierla. */
+    public const FUORI = ['non_esiste', 'rimossa'];
+
+    /** Le schede che si possono mostrare in pubblico: paese acceso in config, non tolte, non già di un'attività iscritta. */
+    public function scopePubbliche($q, ?string $comune = null)
+    {
+        $comuni = array_map('mb_strtolower', (array) config('hub.schede_pubbliche.comuni', []));
+
+        return $q->whereNotIn('stato', self::FUORI)->whereNull('tenant_id')
+            ->whereIn(DB::raw('LOWER(comune)'), $comune !== null ? array_intersect($comuni, [mb_strtolower($comune)]) : $comuni);
+    }
+
+    public function pubblica(): bool
+    {
+        return ! in_array($this->stato, self::FUORI, true) && $this->tenant_id === null
+            && in_array(mb_strtolower($this->comune), array_map('mb_strtolower', (array) config('hub.schede_pubbliche.comuni', [])), true);
+    }
+
+    public function urlPubblico(): string
+    {
+        return route('schede.show', ['comune' => Str::slug($this->comune), 'scheda' => $this->id.'-'.Str::slug($this->nome)]);
+    }
+
+    /** Le fonti da mostrare: «OpenStreetMap» o il sito web da cui viene il dato. */
+    public function fontiLeggibili(): array
+    {
+        return collect((array) $this->fonti)->map(fn ($f) => match (true) {
+            str_starts_with((string) $f, 'osm:') => ['nome' => 'OpenStreetMap', 'url' => 'https://www.openstreetmap.org/'.substr((string) $f, 4)],
+            str_starts_with((string) $f, 'web:http') => ['nome' => parse_url(substr((string) $f, 4), PHP_URL_HOST) ?: 'web', 'url' => substr((string) $f, 4)],
+            default => ['nome' => 'web', 'url' => null],
+        })->unique('nome')->values()->all();
     }
 
     public static function chiave(string $nome, string $comune): string
@@ -115,6 +150,6 @@ class AttivitaTrovata extends Model
     {
         return ['id' => $this->id, 'zona' => $zona, 'nome' => $this->nome, 'categoria' => $this->categoria, 'comune' => $this->comune, 'indirizzo' => $this->indirizzo,
             'telefono' => $this->telefono, 'link' => $this->link(), 'mappa' => $this->mappa(), 'fonte' => $fonte, 'da_verificare' => $this->stato !== 'esiste',
-            'reparto' => \App\Support\CatalogoGenerico::reparto($this->categoria_chiave, $radici)];
+            'reparto' => CatalogoGenerico::reparto($this->categoria_chiave, $radici)];
     }
 }
