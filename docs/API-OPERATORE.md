@@ -145,6 +145,17 @@ Se c'è già una richiesta in attesa per lo stesso oggetto, torna quella (`200`)
 ```
 `stato` può essere `in_attesa`, `approvata`, `rifiutata` o `scaduta`. Una richiesta scade dopo 14 giorni senza decisione.
 
+## Token Max Junior (dal 20/12/2026, Max 19/12/2026)
+
+Saldo separato dal credito in euro: «Token Max Junior per farti aiutare». Il titolare lo vede in «Pagamenti».
+- 100 token in regalo una volta per attività verificata, scadono dopo 90 giorni; i token pagati non scadono (le ricariche **non sono ancora in vendita**: prima IVA e fatturazione).
+- `GET /attivita/{slug}` dà `token_max_junior` (saldo).
+- `POST /attivita/{slug}/sito/bozza` e `POST /attivita/{slug}/promo` accettano, **facoltativi**: `token_stima`, `token_tetto` (≥ stima) e `token_usati`.
+  - Prima del lavoro: se il saldo è sotto il tetto (o la stima) → `402 token_finiti` con `token_saldo` e `token_tetto`, e non si crea niente.
+  - Alla consegna (bozza creata): si scalano `token_usati`, altrimenti la stima, mai oltre il tetto; la risposta ha `token: {scalati, saldo}`.
+  - Mai saldo negativo. Se i token finiscono si fermano solo i lavori nuovi: quello che è online resta online.
+- Senza `token_stima`/`token_tetto` le chiamate funzionano come prima (niente scalato): così non si rompe niente lato Muse.
+
 ## Il primo test
 
 1. La cliente finta «Claire» ha già scritto (lo crea `hub:operatore-prova`).

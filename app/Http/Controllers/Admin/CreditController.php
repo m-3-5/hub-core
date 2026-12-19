@@ -22,9 +22,11 @@ class CreditController extends Controller
     public function show(Tenant $tenant): View
     {
         $pending = PendingPublication::current($tenant);
+        \App\Support\TokenMaxJunior::assicuraRegalo($tenant);
 
         return view('admin.credit.show', [
             'tenant' => $tenant,
+            'token' => \App\Support\TokenMaxJunior::saldo($tenant),
             'hasCard' => PayPerUse::hasCard($tenant),
             'credit' => PayPerUse::spendableCents($tenant),
             'cardEnabled' => PayPerUse::cardEnabled(),

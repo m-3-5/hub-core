@@ -32,7 +32,7 @@
         <h1>🌍 {{ __('Traduci i tuoi contenuti') }}</h1>
         <p>{{ __('Promo, servizi, prodotti e articoli: scegli la lingua e premi Traduci.') }}</p>
         <div class="tr-due">
-            <div><b>⚡ {{ __('Subito con l\'IA') }}</b><br>{{ __(':primo + IVA per lingua, dal credito.', ['primo' => $prezzo]) }}</div>
+            <div><b>⚡ {{ __('Subito con l\'IA') }}</b><br>{{ __(':primo per lingua, dal credito.', ['primo' => $prezzo]) }}</div>
             <div><b>🙋 {{ __('Chiedi a Max') }}</b><br>{{ __('Gratis, arriva entro un giorno.') }}</div>
         </div>
     </div>
@@ -56,8 +56,8 @@
                         @elseif ($riga && $riga->stato === 'richiesta')
                             <span class="tr-attesa">⏳ {{ __('Chiesto a Max') }}</span>
                         @else
-                            @foreach (['traduci' => '⚡ '.__('Traduci').' · '.__(':primo + IVA', ['primo' => $prezzo]), 'chiedi' => '🙋 '.__('Gratis')] as $azione => $testo)
-                                <form method="POST" action="{{ route('admin.traduzioni.'.$azione, $tenant) }}">
+                            @foreach (['traduci' => '⚡ '.__('Traduci').' · '.$prezzo, 'chiedi' => '🙋 '.__('Gratis')] as $azione => $testo)
+                                <form method="POST" action="{{ route('admin.traduzioni.'.$azione, $tenant) }}" @if ($azione === 'traduci') onsubmit="return confirm({{ \Illuminate\Support\Js::from(__('Costa :prezzo dal tuo credito, una volta sola. Confermi?', ['prezzo' => $prezzo])) }})" @endif>
                                     @csrf
                                     <input type="hidden" name="tipo" value="{{ $tipo }}"><input type="hidden" name="oggetto" value="{{ $v['oggetto'] }}"><input type="hidden" name="lingua" value="{{ $lingua }}">
                                     <button class="btn {{ $azione === 'traduci' ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $testo }}</button>

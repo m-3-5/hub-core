@@ -582,3 +582,36 @@ body:is(.has-shell, .hub-app) input[type=file]::file-selector-button { min-heigh
 .mjh__stato u { color: #4c2fe0; font-weight: 800; }
 .mjh__stato.is-on { background: #ecfbf3; border-color: #bdeed3; }
 .mjh__stato.is-on i { background: #1fae6b; }
+
+/* Le due strade sotto «Sito web a 1 €» nella home dell'app (Max 19/12/2026) */
+.ah-paths { display: grid; gap: 8px; margin: 10px 0 0; }
+.ah-paths p, .ah-paths a { margin: 0; padding: 10px 13px; border-radius: 14px; background: #fff; border: 1px solid #e6e2fb; color: #15132b; font-size: .86rem; line-height: 1.45; text-decoration: none; }
+.ah-paths b { color: #4c2fe0; }
+.ah-paths u { color: #ff5a3c; font-weight: 800; }
+.sn-cosa { display: grid; gap: 8px; margin: 14px 0; }
+.sn-cosa p { margin: 0; padding: 11px 14px; border-radius: 14px; background: #fff; border: 1px solid #e6e2fb; line-height: 1.45; font-size: .92rem; }
+
+/* Pagamenti: due saldi separati (Max 19/12/2026) */
+.cr-label { margin: 14px 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #5d5a78; }
+.cr-token { display: grid; gap: 6px; padding: 16px 18px; border-radius: 22px; background: #15132b; color: #fff; margin: 0 0 8px; }
+.cr-token > b { font-size: 2rem; letter-spacing: -.02em; }
+.cr-token > b small { font-size: .95rem; font-weight: 700; color: #c9c3ff; }
+.cr-token > span { font-size: .9rem; color: #e2ddff; }
+.cr-token > small { font-size: .8rem; color: #b7b2d6; line-height: 1.45; }
+.cr-token__packs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.cr-token__packs span { padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.1); font-size: .82rem; }
+.cr-token__packs span.is-hot { background: #ff5a3c; }
+.cr-token__packs em { margin-left: 6px; font-style: normal; font-weight: 800; }
+
+/* Percorso in 3 passi nella home dell'app: il prossimo in evidenza (Max 19/12/2026) */
+.mjh__passi { list-style: none; display: grid; gap: 6px; margin: 10px 12px 0; padding: 0; }
+.mjh__passi li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: #fff; border: 1px solid #e6e2fb; color: #5d5a78; font-size: .88rem; font-weight: 700; }
+.mjh__passi i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f0edff; color: #4c2fe0; font-style: normal; font-weight: 800; flex: none; }
+.mjh__passi li.is-done { color: #1f8f5a; }
+.mjh__passi li.is-done i { background: #e3f8ec; color: #1f8f5a; }
+.mjh__passi li.is-next { padding: 0; border: 2px solid #ff5a3c; background: #fff4f1; }
+.mjh__passi li.is-next a { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; color: #15132b; text-decoration: none; }
+.mjh__passi li.is-next i { background: #ff5a3c; color: #fff; }
+.mjh__passi li.is-next small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: #ff5a3c; }
+.mjh__passi li.is-next span { flex: 1; }
+.mjh__passi li.is-next em { font-style: normal; font-weight: 800; color: #ff5a3c; }

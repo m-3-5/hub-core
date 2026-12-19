@@ -47,7 +47,7 @@ class TraduciContenutiTest extends TestCase
         $prima = PayPerUse::spendableCents($tenant);
 
         $this->actingAs($user)->get(route('admin.traduzioni.index', $tenant))->assertOk()
-            ->assertSee('Pane a metà prezzo')->assertSee('0,20 €')->assertSee('IVA');
+            ->assertSee('Pane a metà prezzo')->assertSee('0,20 €')->assertDontSee('+ IVA');
 
         $dati = ['tipo' => 'promo', 'oggetto' => (string) $promo->id, 'lingua' => 'en'];
         $this->from(route('admin.traduzioni.index', $tenant))->post(route('admin.traduzioni.traduci', $tenant), $dati)->assertSessionHas('success');

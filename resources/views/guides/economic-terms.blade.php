@@ -20,7 +20,7 @@
 @endphp
 <h2>{{ __('1. Quanto costa Hub Core') }}</h2>
 <ul>
-    <li>{!! __('<strong>Niente abbonamento:</strong> paghi solo quello che pubblichi.') !!}</li>
+    <li>{!! __('<strong>Nessun canone mensile obbligatorio:</strong> paghi solo quello che pubblichi.') !!}</li>
     <li>{!! __('<strong>Annunci:</strong> sempre gratis, per tutti.') !!}</li>
     <li>{!! __('<strong>Promo, prodotti e servizi:</strong> :primo. Si paga una volta sola: modificare o ripubblicare non costa.', ['primo' => e($stepsText)]) !!}</li>
     <li>{!! __('<strong>Con il sito web:</strong> i primi :primo promo, :secondo prodotti e :terzo servizi sono inclusi.', ['primo' => e($ppu['included_with_site']), 'secondo' => e($ppu['included_with_site']), 'terzo' => e($ppu['included_with_site'])]) !!}</li>

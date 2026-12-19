@@ -38,7 +38,7 @@
 
 <div class="qs-bar pv-bar">
     <button class="qs-btn" type="button" id="pv-open">🚀 {{ __('Pubblicalo gratis: registrati') }}</button>
-    <small>{{ __('Il sito costa 1 €: lo paghi con i 15 € che ti regaliamo. Niente carta, niente abbonamento.') }}</small>
+    <small>{{ __('Il sito costa 1 €: lo paghi con i 15 € che ti regaliamo. Niente carta, nessun canone mensile obbligatorio.') }}</small>
 </div>
 
 <div class="sheet-bg" id="pv-bg"></div>

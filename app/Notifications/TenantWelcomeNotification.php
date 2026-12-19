@@ -44,7 +44,7 @@ class TenantWelcomeNotification extends Notification
         } elseif (\App\Support\PayPerUse::enabled()) {
             $mail->subject(__('Benvenuto su Hub Core'))
                 ->line(__('Grazie per aver registrato **:nome** su Hub Core.', $nome))
-                ->line(__('Niente abbonamento: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi costano **1 €** l\'uno, e meno se ne pubblichi di più.'))
+                ->line(__('Nessun canone mensile obbligatorio: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi costano **1 €** l\'uno, e meno se ne pubblichi di più.'))
                 ->line(__('Ti regaliamo **15 € di credito**: quello che pubblichi si scala da lì. Poi ricarichi da 5 € (carta, bonifico o contanti) o vinci credito ai giochi di piramide35.com.'));
         } else {
             $launch = config('services.hub_billing.launch_offer_price_eur', 1);

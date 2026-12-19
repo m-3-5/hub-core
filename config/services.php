@@ -86,6 +86,14 @@ return [
         'key' => env('INDEXNOW_KEY'),
     ],
 
+    // Token Max Junior (Max 19/12/2026): saldo separato dal credito €. Ricariche spente finché IVA e fatturazione non sono verificate.
+    'token_max_junior' => [
+        'regalo' => (int) env('HUB_TOKEN_MJ_REGALO', 100),
+        'regalo_giorni' => (int) env('HUB_TOKEN_MJ_REGALO_GIORNI', 90),
+        'pacchetti' => [10 => 100, 20 => 220, 50 => 600],   // euro => token; 50 € la ricarica consigliata
+        'ricariche' => (bool) env('HUB_TOKEN_MJ_RICARICHE', false),
+    ],
+
     'hub_billing' => [
         'secret_key' => env('HUB_STRIPE_SECRET_KEY'),
         'api_base' => env('HUB_STRIPE_API_BASE', 'https://api.stripe.com'),

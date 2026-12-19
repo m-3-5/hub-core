@@ -45,6 +45,8 @@
     @if (session('success'))<p class="alert">{{ session('success') }}</p>@endif
     @error('credit')<p class="error">{{ $message }}</p>@enderror
 
+    {{-- Due saldi separati (Max 19/12/2026): euro per pubblicare, token per farsi aiutare da Max Junior --}}
+    <p class="cr-label">{{ __('Credito € per pubblicare') }}</p>
     <div class="cr-hero" style="{{ $credit < 0 ? 'background:linear-gradient(135deg,#dc2626,#f97316)' : '' }}">
         <b>{{ $eur($credit) }}</b>
         <small>
@@ -54,6 +56,26 @@
                 {{ __('Il tuo credito · ogni cosa a 1 € si scala da qui') }}
             @endif
         </small>
+    </div>
+
+    <p class="cr-note">{{ __('I 15 € in regalo non scadono. Quando il credito finisce ricarichi da 5 €: quello che è già online resta online.') }}</p>
+
+    <p class="cr-label">{{ __('Token Max Junior per farti aiutare') }}</p>
+    <div class="cr-token" id="token-max-junior">
+        <b>{{ number_format($token['totale'], 0, ',', '.') }} <small>{{ __('token') }}</small></b>
+        @if ($token['regalo'] > 0)
+            <span>🎁 {{ __(':n in regalo, scadono il :data', ['n' => $token['regalo'], 'data' => $token['scade_il']->translatedFormat('j F Y')]) }}</span>
+        @endif
+        @if ($token['pagati'] > 0)<span>{{ __(':n token pagati, senza scadenza', ['n' => $token['pagati']]) }}</span>@endif
+        <small>{{ __('Prima di ogni lavoro Max Junior ti mostra quanti token servono al massimo; li scala solo quando ti consegna la bozza. Se finiscono si ferma solo il lavoro nuovo: quello che è online resta online.') }}</small>
+        <div class="cr-token__packs">
+            @foreach (\App\Support\TokenMaxJunior::pacchetti() as $euro => $quanti)
+                <span class="{{ $euro === 50 ? 'is-hot' : '' }}"><b>{{ $quanti }}</b> {{ __('token') }} · {{ $euro }} €@if ($euro === 50)<em>{{ __('consigliata') }}</em>@endif</span>
+            @endforeach
+        </div>
+        @unless (\App\Support\TokenMaxJunior::ricaricheAttive())
+            <small>{{ __('Le ricariche dei token si apriranno dopo la verifica di IVA e fatturazione: per ora usi i token in regalo.') }}</small>
+        @endunless
     </div>
 
     @if ($gameLocked > 0)

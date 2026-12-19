@@ -154,6 +154,9 @@
         .wl-btn--main { background: #ff5a3c; box-shadow: 0 12px 28px rgba(255,90,60,.38); }
         .wl-hero .wl-btn:not(.wl-btn--main):not(.wl-btn--noi) { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.45); }
         .wl-btn--noi { background: #fff; color: #4c2fe0; border: 0; }
+        .wl-paths { display: grid; gap: 8px; margin: 18px 0 0; max-width: 560px; }
+        .wl-paths p { margin: 0; background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 13px; color: #fff; font-size: .9rem; line-height: 1.45; text-align: left; }
+        .wl-paths b { color: #ffd0c4; }
         .wl-plan--noi { text-decoration: none; color: inherit; border: 2px solid #4c2fe0 !important; }
         @media (max-width: 900px) { .wl-mj { justify-content: center; text-align: left; } }
         .wl-hero p.lead { color: #e2ddff !important; opacity: 1; }
@@ -193,11 +196,15 @@
                 <a class="wl-btn wl-btn--noi" href="{{ route('appuntamento.show') }}">{{ __('Te lo facciamo noi: 50 € + IVA/anno') }}</a>
                 <a class="wl-btn" href="{{ route('app.index') }}">{{ __('Apri l\'app') }}</a>
             </div>
+            <div class="wl-paths">
+                <p>{!! __('<b>Sito a 1 € con Max Junior</b>: ti fa domande, prepara il sito in bozza, tu approvi prima della pubblicazione.') !!} {{ __('Si paga una volta sola, senza rinnovo.') }}</p>
+                <p>{!! __('<b>Te lo facciamo noi</b>: Max di M 3.5 costruisce il tuo sito su inm35.it entro 3-5 giorni lavorativi dai materiali completi. Spazio, mantenimento e assistenza di base compresi. Dominio personale escluso.') !!}</p>
+            </div>
             @include('layouts.partials.install-app')
             <ul class="wl-trust">
                 <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) {{ __('Annunci gratis') }}</li>
                 <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) {{ __('Funziona da telefono') }}</li>
-                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) {{ __('Niente abbonamento') }}</li>
+                <li>@include('layouts.partials.icon', ['name' => 'check', 'size' => 16]) {{ __('Nessun canone mensile obbligatorio') }}</li>
             </ul>
         </div>
 

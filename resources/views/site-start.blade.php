@@ -96,7 +96,7 @@
         <h1>{{ __('Il tuo sito, scritto dall\'IA in 5 minuti') }}</h1>
         <p>{{ __('Racconti in due righe cosa fai. L\'IA scrive i testi, tu controlli e lo metti online.') }}</p>
         <a class="ss-btn" href="{{ $startUrl }}">{{ $loggedIn ? __('Crea il mio sito') : __('Crea il mio sito a 1 €') }} →</a>
-        <span class="ss-note">{{ $regalo > 0 ? __('Il sito costa 1 €, pagato dai :credito in regalo · niente carta · niente abbonamento', ['credito' => \App\Support\PayPerUse::euro($regalo)]) : __('1 € dal credito in regalo · niente carta · niente abbonamento') }}</span>
+        <span class="ss-note">{{ $regalo > 0 ? __('Il sito costa 1 €, pagato dai :credito in regalo · niente carta · nessun canone mensile obbligatorio', ['credito' => \App\Support\PayPerUse::euro($regalo)]) : __('1 € dal credito in regalo · niente carta · nessun canone mensile obbligatorio') }}</span>
 
         <div class="ss-phone" aria-hidden="true">
             <div class="ss-phone__hero"><small>{{ __('Salone Anna') }}</small><b>{{ __('Il tuo prossimo taglio, come lo hai sempre immaginato') }}</b><span>{{ __('Prenota ora') }}</span></div>
@@ -125,7 +125,7 @@
         <ul>
             <li>{{ __('🎁 15 € di credito in regalo: senza carta, il sito lo paghi con quelli') }}</li>
             <li>{{ __('Dentro :primo promo, :secondo prodotti e :terzo servizi', ['primo' => $ppuIncl, 'secondo' => $ppuIncl, 'terzo' => $ppuIncl]) }}</li>
-            <li>{{ __('Niente abbonamento') }}</li>
+            <li>{{ __('Nessun canone mensile obbligatorio') }}</li>
         </ul>
         <details class="ss-more">
             <summary>{{ __('Scopri di più') }}</summary>

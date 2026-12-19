@@ -92,7 +92,10 @@ class OperatoreApiController extends Controller
             'lingua' => ['required', 'string', 'in:'.implode(',', array_keys(SiteTranslations::LANGS))],
             'citta' => ['nullable', 'string', 'max:80'],
             'conferma_cambio_lingua' => ['nullable', 'boolean'],
-        ]);
+        ] + $this->regoleToken());
+        if ($stop = $this->tokenNonBastano($tenant, $dati)) {
+            return $stop;
+        }
 
         $site = $tenant->generatedSite;
         if ($site?->published_at) {
@@ -111,6 +114,7 @@ class OperatoreApiController extends Controller
         }
 
         $dopo = $this->presentaSito($tenant->refresh());
+        $dopo += $this->scalaToken($tenant, $dati, 'Bozza del sito', 'sito:'.$tenant->generatedSite?->id);
         $this->traccia($request, $tenant, $prima, $dopo, 'sito_bozza', $tenant->generatedSite);
 
         return Risposta::ok($dopo, 201);
@@ -177,7 +181,10 @@ class OperatoreApiController extends Controller
     public function creaPromo(Request $request, string $slug): JsonResponse
     {
         $tenant = $this->tenant($request, $slug);
-        $dati = $request->validate($this->regolePromo(required: true));
+        $dati = $request->validate($this->regolePromo(required: true) + $this->regoleToken());
+        if ($stop = $this->tokenNonBastano($tenant, $dati)) {
+            return $stop;
+        }
 
         $titolo = trim(strip_tags($dati['titolo']));
         $descrizione = filled($dati['descrizione'] ?? null) ? trim(strip_tags($dati['descrizione'])) : null;
@@ -197,6 +204,7 @@ class OperatoreApiController extends Controller
         ]);
 
         $dopo = $this->presentaPromo($tenant, $promo);
+        $dopo += $this->scalaToken($tenant, $dati, 'Bozza promo: '.$titolo, 'promo:'.$promo->id);
         $this->traccia($request, $tenant, null, $dopo, 'promo_bozza', $promo);
 
         return Risposta::ok($dopo, 201);
@@ -507,6 +515,52 @@ class OperatoreApiController extends Controller
         ];
     }
 
+    // ── Token Max Junior (Max 19/12/2026): stima e tetto prima, si scala solo a bozza consegnata, mai sotto zero ──
+
+    private function regoleToken(): array
+    {
+        return [
+            'token_stima' => ['nullable', 'integer', 'min:1', 'max:100000'],
+            'token_tetto' => ['nullable', 'integer', 'min:1', 'max:100000', 'gte:token_stima'],
+            'token_usati' => ['nullable', 'integer', 'min:0', 'max:100000'],
+        ];
+    }
+
+    private function tokenTetto(array $dati): int
+    {
+        return (int) ($dati['token_tetto'] ?? $dati['token_stima'] ?? 0);
+    }
+
+    private function tokenNonBastano(Tenant $tenant, array $dati): ?JsonResponse
+    {
+        $tetto = $this->tokenTetto($dati);
+        if ($tetto === 0) {
+            return null;
+        }
+        \App\Support\TokenMaxJunior::assicuraRegalo($tenant);
+        $saldo = \App\Support\TokenMaxJunior::saldo($tenant);
+        if ($saldo['totale'] < $tetto) {
+            return Risposta::errore('token_finiti', 'Token Max Junior non bastano per questo lavoro: niente è stato creato. Quello che è online resta online.', 402, [
+                'token_saldo' => $saldo['totale'], 'token_tetto' => $tetto,
+            ]);
+        }
+
+        return null;
+    }
+
+    /** Scala alla consegna: i token usati (se detti), altrimenti la stima, mai oltre il tetto. */
+    private function scalaToken(Tenant $tenant, array $dati, string $descrizione, string $riferimento): array
+    {
+        $tetto = $this->tokenTetto($dati);
+        if ($tetto === 0) {
+            return [];
+        }
+        $usati = min($tetto, (int) ($dati['token_usati'] ?? $dati['token_stima'] ?? $tetto));
+        $ok = \App\Support\TokenMaxJunior::scala($tenant, $usati, $descrizione, $riferimento);
+
+        return ['token' => ['scalati' => $ok ? $usati : 0, 'saldo' => \App\Support\TokenMaxJunior::saldo($tenant)['totale']]];
+    }
+
     private function presentaAttivita(Tenant $t, bool $completa = false): array
     {
         $site = $t->generatedSite;
@@ -525,6 +579,7 @@ class OperatoreApiController extends Controller
             'settore' => $t->settore,
             'promo' => ['bozze' => $t->promos()->where('status', 'draft')->count(), 'pubblicate' => $t->promos()->where('status', 'published')->count()],
             'ticket_nuovi' => $t->customerTickets()->where('status', 'new')->count(),
+            'token_max_junior' => (function () use ($t) { \App\Support\TokenMaxJunior::assicuraRegalo($t); return \App\Support\TokenMaxJunior::saldo($t)['totale']; })(),
         ];
     }
 

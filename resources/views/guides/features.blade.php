@@ -42,7 +42,7 @@
 <h2>{{ __('Quanto costa') }}</h2>
 <div class="box ok">
     <p>{!! __('📌 <strong>Annunci: gratis.</strong> 🎯 Promo, prodotti e servizi: <strong>1 € l\'uno</strong>, meno se ne pubblichi di più. 🌐 Sito: <strong>1 €</strong>.') !!}</p>
-    <p>{!! __('🎁 La prima volta hai <strong>15 € di credito in regalo</strong>, una volta per titolare. Poi ricarichi da 5 € (carta, bonifico o contanti) o vinci credito ai giochi di <a href="https://piramide35.com" target="_blank" rel="noopener">piramide35.com</a>. Niente abbonamento.') !!}</p>
+    <p>{!! __('🎁 La prima volta hai <strong>15 € di credito in regalo</strong>, una volta per titolare. Poi ricarichi da 5 € (carta, bonifico o contanti) o vinci credito ai giochi di <a href="https://piramide35.com" target="_blank" rel="noopener">piramide35.com</a>. Nessun canone mensile obbligatorio.') !!}</p>
     <p>{!! __('🤝 <strong>Invita un amico</strong>: dal tuo link, quando si fa il sito e ricarica, a te :n di credito.', ['n' => e(\App\Support\PayPerUse::euro(\App\Support\Invito::premioCents()))]) !!}</p>
     @if (\App\Support\Packages::enabled())<p>{!! __('⭐ Pubblichi tantissimo? Scegli un <strong>pacchetto</strong>: Base 9 €, Premium 19 €, Business 39 € al mese con credito ricaricato, con tante pubblicazioni incluse. Lo fermi quando vuoi.') !!}</p>@endif
     <p class="small">{!! __('<a href=":primo">Tutti i prezzi</a>', ['primo' => e(route('pricing.show'))]) !!}</p>

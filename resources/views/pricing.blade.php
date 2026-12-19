@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>{{ __('Prezzi — Hub Core') }}</title>
     @include('layouts.partials.favicon')
-    <meta name="description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.') }}">
+    <meta name="description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), nessun canone mensile obbligatorio. Sito web a 1 €.') }}">
     <link rel="canonical" href="{{ \App\Support\Lingua::canonica(route('pricing.show')) }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ __('Prezzi — Hub Core') }}">
-    <meta property="og:description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), niente abbonamento. Sito web a 1 €.') }}">
+    <meta property="og:description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), nessun canone mensile obbligatorio. Sito web a 1 €.') }}">
     <meta property="og:url" content="{{ route('pricing.show') }}">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
     <meta name="theme-color" content="#6366f1">
@@ -133,7 +133,7 @@
         </div>
         <div class="tap">
             <span class="ico">🎮</span>
-            <div><b>{{ __('3 · Ricarichi o giochi') }}</b><span>{{ __('Ricarichi da 5 € (carta, bonifico o contanti) oppure') }} <span class="big">{{ __('vinci credito') }}</span> {{ __('ai giochi di piramide35.com. Niente abbonamento.') }}</span></div>
+            <div><b>{{ __('3 · Ricarichi o giochi') }}</b><span>{{ __('Ricarichi da 5 € (carta, bonifico o contanti) oppure') }} <span class="big">{{ __('vinci credito') }}</span> {{ __('ai giochi di piramide35.com. Nessun canone mensile obbligatorio.') }}</span></div>
         </div>
     </div>
 
@@ -209,7 +209,7 @@
     <div class="group-title">{{ __('Domande frequenti') }}</div>
     <details><summary>{{ __('Devo pagare per registrarmi?') }}</summary><p>{{ __('No. Ti registri gratis e prepari tutto quello che vuoi. Paghi solo quando pubblichi una promo, un prodotto o un servizio.') }}</p></details>
     <details><summary>{{ __('Come pago?') }}</summary><p>{{ __('Solo con il credito: la prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 € con la carta, con bonifico o in contanti. Puoi anche vincere credito ai giochi di piramide35.com: i primi :primo si usano subito, il resto dopo la prima ricarica da 5 €. Se il credito finisce mentre lavori non ti blocchiamo: puoi andare avanti fino a 5 € e saldi con la ricarica. A ogni acquisto ricevi la ricevuta per email; nella pagina «Pagamenti» dell\'app vedi sempre credito e movimenti.', ['primo' => \App\Support\PayPerUse::euro(\App\Support\PayPerUse::gameFreeCents())]) }}</p></details>
-    <details><summary>{{ __('C\'è un abbonamento?') }}</summary><p>{!! __('No. Niente canone e niente da disdire: se un mese non pubblichi niente, non paghi niente. Solo se pubblichi tantissimo puoi scegliere un <b>pacchetto</b> (Base 9 €, Premium 19 €, Business 39 € al mese, con credito ricaricato) con tante pubblicazioni incluse; lo fermi quando vuoi.') !!}</p></details>
+    <details><summary>{{ __('C\'è un abbonamento?') }}</summary><p>{!! __('Nessun canone mensile obbligatorio: se un mese non pubblichi niente, non paghi niente. Il servizio «Te lo facciamo noi» costa 50 € + IVA all\'anno. Solo se pubblichi tantissimo puoi scegliere un <b>pacchetto facoltativo</b> (Base 9 €, Premium 19 €, Business 39 € al mese, con credito ricaricato): prima di comprarlo vedi prezzo e durata; si rinnova da solo finché non lo fermi, e lo fermi quando vuoi da «Pagamenti».') !!}</p></details>
     <details id="sito-fatto-da-noi"><summary>{{ __('E se il sito me lo fate voi?') }}</summary><p>{{ __('Sito fatto da noi su inm35.it: :prezzo + IVA, poi :prezzo + IVA ogni anno. Ti regaliamo :regalo di credito (in più dei 15 € di benvenuto) e per i primi :mesi mesi tutti i servizi sono gratis, sito compreso. Dopo il sito resta online e si rinnova a fine anno; promo, prodotti e servizi si pagano col credito, come per tutti. Puoi pagare anche a rate con Klarna o Scalapay. Lo chiedi dall\'app, in «Pagamenti».', ['prezzo' => $eur(\App\Support\SitoFattoDaNoi::nettoCents()), 'regalo' => $eur(\App\Support\SitoFattoDaNoi::regaloCents()), 'mesi' => \App\Support\SitoFattoDaNoi::mesiGratis()]) }}</p><p><a href="{{ route('appuntamento.show') }}">{{ __('📅 Prendi un appuntamento, anche in sede da te') }}</a></p></details>
     <details id="invita-un-amico"><summary>{{ __('Se invito un amico, cosa ricevo?') }}</summary><p>{{ __('Dal riquadro «Invita un amico» in «Pagamenti» mandi il tuo link. Quando l\'attività che hai invitato si fa il sito e fa una ricarica vera, ricevi :n di credito. Una volta per ogni amico.', ['n' => \App\Support\PayPerUse::euro(\App\Support\Invito::premioCents())]) }}</p></details>
     <details><summary>{{ __('Quanto costa il magazzino digitale?') }}</summary><p>{{ __('Magazzino digitale: si accende con 1 € una volta sola (fino a 300 prodotti, si trovano nella ricerca del paese); ogni 500 prodotti in più 1 €; la vetrina pubblica 1 €. Tutto una volta sola. Modifiche, carico e scarico, file Excel o CSV e prenotazioni sempre gratis. Nei pacchetti Premium e Business 5.000 prodotti e vetrina inclusi.') }}</p></details>

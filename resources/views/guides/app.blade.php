@@ -132,7 +132,7 @@
         {{ __('Per 3, 6 o 12 mesi costano meno (−10%, −15%, −20%). Oltre il tetto: :primo l\'una. Si rinnovano da soli; «Non rinnovare» quando vuoi. Dopo, per un mese paghi :secondo a pubblicazione, poi 1 €.', ['primo' => \App\Support\PayPerUse::euro(\App\Support\Packages::overCents()), 'secondo' => \App\Support\PayPerUse::euro(\App\Support\Packages::exitCents())]) }}</li>
     <li>{!! __('🛠️ <strong>Sito fatto da noi</strong> (in «Pagamenti»): :prezzo + IVA, poi :prezzo + IVA all\'anno, anche a rate con Klarna o Scalapay. Ti regaliamo :regalo di credito e per :mesi mesi tutti i servizi sono gratis. Dopo il sito resta online; il resto si paga col credito.', ['prezzo' => e(\App\Support\PayPerUse::euro(\App\Support\SitoFattoDaNoi::nettoCents())), 'regalo' => e(\App\Support\PayPerUse::euro(\App\Support\SitoFattoDaNoi::regaloCents())), 'mesi' => \App\Support\SitoFattoDaNoi::mesiGratis()]) !!}</li>
     <li>{!! __('🤝 <strong>Invita un amico</strong> (in «Pagamenti»): manda il tuo link su WhatsApp. Quando l\'amico si fa il sito e fa la prima ricarica, ricevi :n di credito.', ['n' => e(\App\Support\PayPerUse::euro(\App\Support\Invito::premioCents()))]) !!}</li>
-    <li>{{ __('Niente abbonamento obbligatorio: se un mese non pubblichi niente, non paghi niente.') }}</li>
+    <li>{{ __('Nessun canone mensile obbligatorio: se un mese non pubblichi niente, non paghi niente.') }}</li>
     <li>{{ __('🧾 A ogni acquisto e ricarica ti arriva la ricevuta per email.') }}</li>
 </ul>
 <p class="small">{!! __('<a href=":primo">Tutti i prezzi</a>', ['primo' => e(route('pricing.show'))]) !!}</p>

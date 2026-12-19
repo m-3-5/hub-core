@@ -372,7 +372,7 @@ class LingueTest extends TestCase
         config(['services.gemini.api_key' => null]); // senza IA: risposta di ripiego
 
         $this->postJson(route('max.chat'), ['message' => 'Combien ça coûte ?', 'lingua' => 'fr'])
-            ->assertOk()->assertJsonPath('reply', __('Niente abbonamento: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi 1 € l\'uno (meno se ne pubblichi di più), si pagano col credito. La prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 €.', [], 'fr'))
+            ->assertOk()->assertJsonPath('reply', __('Nessun canone mensile obbligatorio: paghi solo quello che pubblichi. Gli annunci sono gratis; promo, prodotti e servizi 1 € l\'uno (meno se ne pubblichi di più), si pagano col credito. La prima volta ti regaliamo 15 € (una volta per titolare), poi ricarichi da 5 €.', [], 'fr'))
             ->assertJsonPath('actions.0.label', '💶 Voir les prix');
 
         $this->postJson(route('max.chat'), ['message' => 'How much does it cost?', 'lingua' => 'en'])

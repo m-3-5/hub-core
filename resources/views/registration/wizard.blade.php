@@ -212,7 +212,7 @@
         $('note-offer').textContent = state.type === 'privato' && !FOR_SITE
             ? {{ \Illuminate\Support\Js::from(__('Registrarsi è gratis, come gli annunci. Paghi col credito solo se pubblichi altro o ti fai il sito.')) }}
             : FOR_SITE
-            ? {{ \Illuminate\Support\Js::from(__('Il sito costa 1 €, già coperto dai 15 € di credito in regalo. Niente carta, niente abbonamento.')) }}
+            ? {{ \Illuminate\Support\Js::from(__('Il sito costa 1 €, già coperto dai 15 € di credito in regalo. Niente carta, nessun canone mensile obbligatorio.')) }}
             : {{ \Illuminate\Support\Js::from(__('Registrarsi è gratis. Paghi col credito solo quello che pubblichi. Gli annunci sono gratis.')) }};
     }
 

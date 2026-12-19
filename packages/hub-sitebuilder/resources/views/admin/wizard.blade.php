@@ -199,7 +199,7 @@
                 <div class="lang-grid">
                     @foreach (array_intersect_key($Tr::LANGS, array_flip($Tr::others($site))) as $code => [$native, $flag, $itName])
                         @if (in_array($code, $activeLangs, true))
-                            <a class="lang on" href="{{ route('site.public.lang', [$tenant, $code]) }}" target="_blank" rel="noopener"><span>{{ $flag }}</span><b>{{ app()->getLocale() === 'it' ? ucfirst($itName) : $native }}</b><small>{{ __('✓ Online · Vedi') }}</small></a>
+                            <a class="lang on" href="{{ route('site.public.lang', [$tenant, $code]) }}" target="_blank" rel="noopener"><span>{{ $flag }}</span><b>{{ app()->getLocale() === 'it' ? ucfirst($itName) : $native }}</b><small>{{ $site?->published_at && ! $site->isOffline() ? __('✓ Online · Vedi') : __('✓ Pronta · online col sito') }}</small></a>
                         @else
                             <label class="lang"><input type="checkbox" name="langs[]" value="{{ $code }}" form="f-langs" data-lang><span>{{ $flag }}</span><b>{{ app()->getLocale() === 'it' ? ucfirst($itName) : $native }}</b><small>{{ $langEur }}</small></label>
                         @endif
@@ -454,7 +454,7 @@
     const LONG = ['describe', 'tagline', 'services', 'phone', 'photos', 'review'], SHORT = ['describe', 'phone', 'photos', 'review'];
     const PUBLISHED = @json((bool) $published), END = ['done', 'ready'];
     let ORDER = LONG, editing = false;
-    const TXT = {{ \Illuminate\Support\Js::from(['tagline' => __('Scrivi una frase (almeno 3 lettere).'), 'services' => __('Scrivi almeno un servizio o prodotto.'), 'phone' => __('Controlla il numero: usa solo cifre.'), 'photos6' => __('Al massimo 6 foto: togline qualcuna.'), 'daysNoTime' => __('Hai scelto i giorni: scrivi anche a che ora apri e chiudi.'), 'timeNoDays' => __('Hai scritto gli orari: scegli anche i giorni.'), 'vat' => __('Controlla la partita IVA: 11 cifre in Italia, oppure il numero IVA del tuo paese (es. FR12345678901).'), 'fb' => __('Scrivi l\'indirizzo della pagina Facebook (es. facebook.com/latuaattivita).'), 'keep6' => __('Ne tengo solo 6.'), 'chosen' => __(':n foto scelte'), 'why' => __('Perché sceglierci'), 'faq' => __(':n domande frequenti'), 'edit' => __('Modifica'), 'rTagline' => __('Frase'), 'rServices' => __('Offri'), 'rBrands' => __('Marchi'), 'rAbout' => __('Chi siete'), 'rCta' => __('Pulsante'), 'rPhone' => __('Telefono'), 'rPhotos' => __('Foto'), 'newPhotos' => __(':n nuove'), 'inSite' => __(':n già nel sito'), 'newLogo' => __('nuovo'), 'logoInSite' => __('già nel sito'), 'rAddress' => __('Indirizzo'), 'rHours' => __('Orari'), 'and' => __('e'), 'rVat' => __('P.IVA'), 'rReviews' => __('Frasi clienti'), 'days' => __('Lun,Mar,Mer,Gio,Ven,Sab,Dom'), 'moment' => __('Un attimo…'), 'describe' => __('Scrivi qualche parola in più (almeno 10 lettere).'), 'aiWriting' => __('L\'IA sta scrivendo…'), 'fewSecs' => __('Ci vogliono pochi secondi.'), 'aiDown' => __('L\'IA non risponde: scrivi tu i testi, oppure riprova.'), 'offline' => __('Connessione assente: riprova tra poco, oppure scrivi tu i testi.'), 'saving' => __('Salvo le modifiche…'), 'creating' => __('Sto creando la tua anteprima…'), 'checking' => __('Controllo testi e foto: fino a un minuto.'), 'copied' => __('Link copiato ✓'), 'copyLink' => __('Copia il link:'), 'chooseLangs' => __('Scegli una o più lingue'), 'add1' => __('Aggiungi 1 lingua'), 'addN' => __('Aggiungi :n lingue'), 'translating' => __('L\'IA sta traducendo…')]) }};
+    const TXT = {{ \Illuminate\Support\Js::from(['tagline' => __('Scrivi una frase (almeno 3 lettere).'), 'services' => __('Scrivi almeno un servizio o prodotto.'), 'phone' => __('Controlla il numero: usa solo cifre.'), 'photos6' => __('Al massimo 6 foto: togline qualcuna.'), 'daysNoTime' => __('Hai scelto i giorni: scrivi anche a che ora apri e chiudi.'), 'timeNoDays' => __('Hai scritto gli orari: scegli anche i giorni.'), 'vat' => __('Controlla la partita IVA: 11 cifre in Italia, oppure il numero IVA del tuo paese (es. FR12345678901).'), 'fb' => __('Scrivi l\'indirizzo della pagina Facebook (es. facebook.com/latuaattivita).'), 'keep6' => __('Ne tengo solo 6.'), 'chosen' => __(':n foto scelte'), 'why' => __('Perché sceglierci'), 'faq' => __(':n domande frequenti'), 'edit' => __('Modifica'), 'rTagline' => __('Frase'), 'rServices' => __('Offri'), 'rBrands' => __('Marchi'), 'rAbout' => __('Chi siete'), 'rCta' => __('Pulsante'), 'rPhone' => __('Telefono'), 'rPhotos' => __('Foto'), 'newPhotos' => __(':n nuove'), 'inSite' => __(':n già nel sito'), 'newLogo' => __('nuovo'), 'logoInSite' => __('già nel sito'), 'rAddress' => __('Indirizzo'), 'rHours' => __('Orari'), 'and' => __('e'), 'rVat' => __('P.IVA'), 'rReviews' => __('Frasi clienti'), 'days' => __('Lun,Mar,Mer,Gio,Ven,Sab,Dom'), 'moment' => __('Un attimo…'), 'describe' => __('Scrivi qualche parola in più (almeno 10 lettere).'), 'aiWriting' => __('L\'IA sta scrivendo…'), 'fewSecs' => __('Ci vogliono pochi secondi.'), 'aiDown' => __('L\'IA non risponde: scrivi tu i testi, oppure riprova.'), 'offline' => __('Connessione assente: riprova tra poco, oppure scrivi tu i testi.'), 'saving' => __('Salvo le modifiche…'), 'creating' => __('Sto creando la tua anteprima…'), 'checking' => __('Controllo testi e foto: fino a un minuto.'), 'copied' => __('Link copiato ✓'), 'copyLink' => __('Copia il link:'), 'chooseLangs' => __('Scegli una o più lingue'), 'add1' => __('Aggiungi 1 lingua'), 'addN' => __('Aggiungi :n lingue'), 'translating' => __('L\'IA sta traducendo…'), 'confLangs' => __('Aggiungi :n lingue: :prezzo dal tuo credito, una volta sola. Confermi?'), 'confAddon' => __('Costa :prezzo dal tuo credito, una volta sola. Confermi?')]) }};
     const LOC = {{ \Illuminate\Support\Js::from(str_replace('_', '-', app()->getLocale())) }};
     const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -710,10 +710,19 @@
         };
         document.querySelectorAll('[data-lang]').forEach((c) => c.addEventListener('change', sync));
     }
-    document.querySelectorAll('[data-addon]').forEach((b) => b.addEventListener('click', () => { setTimeout(() => { b.disabled = true; b.textContent = TXT.moment; }, 0); }));
+    // Prezzo sempre chiesto prima (segnalazione di Max Junior, 19/12/2026): niente costi scoperti dopo.
+    document.querySelectorAll('[data-addon]').forEach((b) => b.addEventListener('click', (e) => {
+        if (!window.confirm(TXT.confAddon.replace(':prezzo', b.textContent.trim()))) { e.preventDefault(); return; }
+        setTimeout(() => { b.disabled = true; b.textContent = TXT.moment; }, 0);
+    }));
     if (bLangs) {
         
-        $('f-langs').addEventListener('submit', () => { bLangs.disabled = true; bLangs.textContent = TXT.translating; });
+        $('f-langs').addEventListener('submit', (e) => {
+            const n = document.querySelectorAll('[data-lang]:checked').length;
+            const tot = ((n * (+bLangs.dataset.cents)) / 100).toLocaleString(LOC, { minimumFractionDigits: (n * (+bLangs.dataset.cents)) % 100 ? 2 : 0 }) + ' €';
+            if (!window.confirm(TXT.confLangs.replace(':n', n).replace(':prezzo', tot))) { e.preventDefault(); return; }
+            bLangs.disabled = true; bLangs.textContent = TXT.translating;
+        });
     }
     form.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); current === 'describe' ? askAi() : next(); }

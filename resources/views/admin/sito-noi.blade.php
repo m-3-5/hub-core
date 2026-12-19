@@ -40,6 +40,11 @@
         <b>{{ $eur($netto) }} + {{ __('IVA') }}</b>
         <small>{{ __('poi :prezzo + IVA all\'anno · anche a rate con Klarna o Scalapay', ['prezzo' => $eur($netto)]) }}</small>
     </div>
+    <div class="sn-cosa">
+        <p>{!! __('<b>Te lo facciamo noi</b>: Max di M 3.5 costruisce il tuo sito su inm35.it entro 3-5 giorni lavorativi dai materiali completi. Spazio, mantenimento e assistenza di base compresi. Dominio personale escluso.') !!}</p>
+        <p>✅ {{ __('Compresi: grafica iniziale e 2 giri di modifiche, fino a 5 promo, 10 prodotti e 5 servizi, magazzino digitale fino a 30 prodotti, assistenza di base.') }}</p>
+        <p>➖ {{ __('Non compreso: il dominio personale (è la strada da 300 € in 3 rate). Modifiche oltre i 2 giri e lavori speciali: con preventivo, sempre col prezzo prima.') }}</p>
+    </div>
 
     @if ($preso)
         <div class="sn-ok">

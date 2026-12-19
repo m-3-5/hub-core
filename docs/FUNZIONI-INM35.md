@@ -351,3 +351,16 @@ Scelta di Max tra 3 proposte (tavola su claude.ai «3 proposte home app Hub Core
 - Home pubblica: «Il tuo sito in 5 minuti. Lo scrive Max Junior.», tasto «Sito web a 1 €» (credito: **senza «+ IVA»**) e strada principale «Te lo facciamo noi: 50 € + IVA/anno» → `/appuntamento`; riga uguale nei prezzi.
 - Accesso (`admin/login`) e scelta dell'attività (`app/index`) con Max Junior; admin di Max con la voce «Max Junior» (bozze da approvare).
 - Nessun indirizzo cambiato: i collegamenti da piramide35.com e piramide35.com/app restano uguali.
+
+## Correzioni dopo il controllo di Max Junior (Max 19/12/2026)
+
+- **Lingua:** un account senza lingua salvata resta in italiano anche col browser in un'altra lingua (`Lingua::perRichiesta`); visitatori e ospiti appena creati usano la lingua del browser. Francese tutto col «vous».
+- **Accesso:** lingue in alto, «Ciao! Entra e ti aiuto io.», Mostra/Nascondi password, aiuto per chi entra col cellulare, Privacy, Cookie, Condizioni, dati M 3.5 S.R.L.
+- **Chat pubblica:** parte sempre chiusa (pillola «Max Junior»). Nell'app il tasto è «Aiuto» (guida + «Invia a Max»): **non** è Max Junior di Muse.
+- **Consenso:** nella home dell'app la riga «Max Junior attivo / non attivo» porta a `admin.assistente-ia.show`.
+- **Testi:** mai «Niente abbonamento» da solo: si scrive «Nessun canone mensile obbligatorio» e, vicino, che «Te lo facciamo noi» costa 50 € + IVA all'anno. Pacchetti: facoltativi, si rinnovano da soli finché non li fermi.
+- **Te lo facciamo noi (Max):** lo fa Max di M 3.5 col suo team (non l'IA); prima bozza entro 3-5 giorni lavorativi dai materiali completi; compresi sito su inm35.it, spazio e mantenimento, grafica iniziale e 2 giri di modifiche, fino a 5 promo, 10 prodotti e 5 servizi, magazzino fino a 30 prodotti, assistenza di base; escluso il dominio personale (strada da 300 € in 3 rate).
+- **Sito a 1 €:** si paga una volta sola, senza rinnovo. **I 15 € in regalo non scadono.**
+- **Costi prima, con conferma:** lingue del sito, «Fatti trovare» (1 €) e «Traduci» (0,20 €, **senza «+ IVA»**: è credito) chiedono conferma col prezzo. Le lingue del sito dicono «Pronta · online col sito» se il sito non è online.
+- **Token Max Junior:** saldo separato in «Pagamenti» (`App\Support\TokenMaxJunior`, tabella `token_max_junior`): 100 in regalo per attività verificata, 90 giorni; pacchetti 10 € = 100, 20 € = 220, 50 € = 600 (consigliata) **mostrati ma non in vendita** (`HUB_TOKEN_MJ_RICARICHE=false`) finché IVA e fatturazione non sono verificate. API: vedi `docs/API-OPERATORE.md`.
+- **Home dell'app:** percorso in 3 passi (sito online → prima promo/annuncio → attiva Max Junior), si evidenzia solo il prossimo; i prodotti del magazzino contano nel terzo numero.
