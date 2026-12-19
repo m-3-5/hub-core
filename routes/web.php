@@ -405,6 +405,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::post('/tenants/{tenant}/max/query', [MaxController::class, 'query'])->name('max.query');
 
+        // Consenso del titolare all'assistente IA Max Junior, con la spunta (19/12/2026)
+        Route::get('/tenants/{tenant}/assistente-ia', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'show'])->name('assistente-ia.show');
+        Route::post('/tenants/{tenant}/assistente-ia/accetta', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'accetta'])->middleware('throttle:10,1')->name('assistente-ia.accetta');
+        Route::post('/tenants/{tenant}/assistente-ia/revoca', [\App\Http\Controllers\Admin\AssistenteIaController::class, 'revoca'])->middleware('throttle:10,1')->name('assistente-ia.revoca');
+
         Route::get('/tenants/{tenant}/account', [\App\Http\Controllers\Admin\AccountController::class, 'show'])->name('account.show');
         Route::post('/tenants/{tenant}/account/elimina', [\App\Http\Controllers\Admin\AccountController::class, 'close'])->middleware('throttle:5,1')->name('account.close');
         Route::post('/tenants/{tenant}/account/annulla', [\App\Http\Controllers\Admin\AccountController::class, 'cancel'])->middleware('throttle:5,1')->name('account.cancel');

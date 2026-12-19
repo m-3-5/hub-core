@@ -70,6 +70,9 @@ class AutenticaOperatore
             $token->forceFill(['usato_il' => now()])->saveQuietly();
         }
 
+        // Senza il consenso valido del titolare l'attività non esiste per l'operatore (in memoria: la chiave non si salva più).
+        $token->tenant_ids = \App\Models\Operatore\OperatoreConsenso::filtra($token->tenant_ids ?? []);
+
         return null;
     }
 

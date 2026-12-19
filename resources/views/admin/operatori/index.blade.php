@@ -102,6 +102,20 @@
         </form>
     </div>
 
+    <h2>{{ __('Consensi dei titolari') }}</h2>
+    <div class="op-box">
+        <p class="op-piccolo">{{ __('Max Junior vede un\'attività solo se il titolare ha messo la spunta in «Assistente IA» (dal profilo dell\'attività).') }}</p>
+        @forelse ($consensi as $c)
+            <div class="op-riga">
+                <span><b>{{ $c->tenant?->name ?? '#'.$c->tenant_id }}</b> · {{ $c->nome_titolare }}@if ($c->prova) ({{ __('prova') }})@endif<br>
+                    <span class="op-piccolo">{{ $c->accettato_il->timezone('Europe/Rome')->format('d/m/Y H:i') }} · v{{ $c->versione }}</span></span>
+                <span class="{{ $c->revocato_il || $c->versione !== \App\Models\Operatore\OperatoreConsenso::VERSIONE ? 'op-no' : 'op-si' }}">{{ $c->revocato_il ? __('Revocato') : ($c->versione === \App\Models\Operatore\OperatoreConsenso::VERSIONE ? __('Valido') : __('Da rinnovare')) }}</span>
+            </div>
+        @empty
+            <p class="op-piccolo">{{ __('Nessun consenso ancora.') }}</p>
+        @endforelse
+    </div>
+
     <h2>{{ __('Registro delle chiamate') }}</h2>
     <div class="op-box" style="overflow-x:auto">
         @if ($registro->isEmpty())

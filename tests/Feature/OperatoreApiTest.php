@@ -47,6 +47,71 @@ class OperatoreApiTest extends TestCase
 
         $this->tenant = Tenant::create(['name' => 'Boulangerie Prova', 'type' => 'azienda', 'slug' => 'prova-max-junior']);
         $this->operatore = Operatore::create(['nome' => 'Max Junior']);
+        $this->consenso($this->tenant);
+    }
+
+    private function consenso(Tenant $tenant): \App\Models\Operatore\OperatoreConsenso
+    {
+        return \App\Models\Operatore\OperatoreConsenso::create([
+            'tenant_id' => $tenant->id, 'nome_titolare' => 'Prova', 'versione' => \App\Models\Operatore\OperatoreConsenso::VERSIONE,
+            'lingua' => 'it', 'testo' => 'prova', 'prova' => true, 'accettato_il' => now(),
+        ]);
+    }
+
+    public function test_senza_consenso_del_titolare_l_api_non_vede_l_attivita_e_max_non_approva(): void
+    {
+        $altra = Tenant::create(['name' => 'Senza consenso', 'type' => 'azienda', 'slug' => 'senza-consenso']);
+        [, $chiaro] = $this->chiave(tenantIds: [$this->tenant->id, $altra->id]);
+
+        $this->api($chiaro)->getJson('/api/operatore/v1/attivita')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', 'prova-max-junior');
+        $this->api($chiaro)->getJson('/api/operatore/v1/attivita/senza-consenso')->assertStatus(404)->assertJsonPath('error.code', 'non_trovato');
+
+        // il titolare revoca: da subito l'attività sparisce anche per la chiave
+        \App\Models\Operatore\OperatoreConsenso::revoca($this->tenant->id, null);
+        $this->api($chiaro)->getJson('/api/operatore/v1/attivita/prova-max-junior')->assertStatus(404);
+        $this->api($chiaro)->getJson('/api/operatore/v1/attivita')->assertOk()->assertJsonCount(0, 'data');
+        $this->assertDatabaseHas('operatore_token', ['id' => \App\Models\Operatore\OperatoreToken::first()->id]);
+        $this->assertSame([$this->tenant->id, $altra->id], \App\Models\Operatore\OperatoreToken::first()->fresh()->tenant_ids);
+
+        // un'approvazione in attesa non si può approvare dopo la revoca
+        $approvazione = \App\Models\Operatore\OperatoreApprovazione::create([
+            'tenant_id' => $this->tenant->id, 'operatore_id' => $this->operatore->id, 'tipo' => 'promo', 'oggetto_id' => 1, 'stato' => 'in_attesa',
+        ]);
+        $this->actingAs($this->max())->post(route('admin.operatori.approva', $approvazione))->assertSessionHasErrors('approva');
+        $this->assertSame('in_attesa', $approvazione->fresh()->stato);
+    }
+
+    public function test_il_titolare_mette_la_spunta_e_puo_revocare_max_no_al_suo_posto(): void
+    {
+        $tenant = Tenant::create(['name' => 'Fiori di Anna', 'type' => 'azienda', 'slug' => 'fiori-anna']);
+        $titolare = \App\Models\User::factory()->create(['name' => 'Anna Rossi']);
+        $tenant->users()->attach($titolare->id, ['role' => 'owner']);
+
+        $this->actingAs($titolare)->get(route('admin.assistente-ia.show', $tenant))->assertOk()
+            ->assertSee('Max Junior')->assertSee('mai email né telefono')->assertSee('Attiva Max Junior');
+
+        // senza spunta: niente
+        $this->actingAs($titolare)->post(route('admin.assistente-ia.accetta', $tenant), ['nome_titolare' => 'Anna Rossi'])->assertSessionHasErrors('accetto');
+        $this->assertFalse(\App\Models\Operatore\OperatoreConsenso::attivo($tenant->id));
+
+        // Max (amministratore, non titolare) non può dare il consenso al posto del titolare
+        $this->actingAs($this->max())->post(route('admin.assistente-ia.accetta', $tenant), ['nome_titolare' => 'Max', 'accetto' => '1'])->assertForbidden();
+
+        // con spunta e nome: consenso registrato col testo esatto
+        $this->actingAs($titolare)->post(route('admin.assistente-ia.accetta', $tenant), ['nome_titolare' => 'Anna Rossi', 'accetto' => '1'])->assertSessionHasNoErrors();
+        $c = \App\Models\Operatore\OperatoreConsenso::valido($tenant->id);
+        $this->assertNotNull($c);
+        $this->assertSame('Anna Rossi', $c->nome_titolare);
+        $this->assertSame($titolare->id, $c->user_id);
+        $this->assertStringContainsString('[x]', $c->testo);
+        $this->assertStringContainsString('Fiori di Anna', $c->testo);
+
+        // revoca dal titolare
+        $this->actingAs($titolare)->post(route('admin.assistente-ia.revoca', $tenant))->assertSessionHasNoErrors();
+        $this->assertFalse(\App\Models\Operatore\OperatoreConsenso::attivo($tenant->id));
+
+        // in francese la pagina è in francese
+        $this->actingAs($titolare)->get(route('admin.assistente-ia.show', $tenant).'?lingua=fr')->assertOk()->assertSee('jamais l', false);
     }
 
     private function chiave(array $scope = OperatoreToken::SCOPE, ?array $tenantIds = null, int $giorni = 90): array

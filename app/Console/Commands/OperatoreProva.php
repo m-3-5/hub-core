@@ -38,6 +38,19 @@ class OperatoreProva extends Command
             ]);
         }
 
+        // Consenso di prova: l'attività è finta, non c'è un titolare vero. Le attività vere lo danno con la spunta.
+        if (! \App\Models\Operatore\OperatoreConsenso::attivo($tenant->id)) {
+            \App\Models\Operatore\OperatoreConsenso::create([
+                'tenant_id' => $tenant->id,
+                'nome_titolare' => 'Attività di prova',
+                'versione' => \App\Models\Operatore\OperatoreConsenso::VERSIONE,
+                'lingua' => 'it',
+                'testo' => 'Consenso di prova per l\'attività finta '.$tenant->slug.'.',
+                'prova' => true,
+                'accettato_il' => now(),
+            ]);
+        }
+
         $operatore = Operatore::firstOrCreate(['nome' => (string) $this->option('operatore')]);
 
         $this->info('Attività di prova: '.$tenant->slug.' (id '.$tenant->id.')');

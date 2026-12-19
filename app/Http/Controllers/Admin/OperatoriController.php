@@ -33,6 +33,7 @@ class OperatoriController extends Controller
             'tenantNomi' => Tenant::whereIn('id', OperatoreToken::pluck('tenant_ids')->flatten()->unique()->all())->pluck('slug', 'id'),
             'registro' => OperatoreRegistro::latest('id')->limit(50)->get(),
             'inAttesa' => OperatoreApprovazione::where('stato', 'in_attesa')->count(),
+            'consensi' => \App\Models\Operatore\OperatoreConsenso::with('tenant')->latest('id')->limit(30)->get(),
             'tokenNuovo' => null,
         ]);
     }
@@ -81,6 +82,7 @@ class OperatoriController extends Controller
             'tenantNomi' => Tenant::whereIn('id', OperatoreToken::pluck('tenant_ids')->flatten()->unique()->all())->pluck('slug', 'id'),
             'registro' => OperatoreRegistro::latest('id')->limit(50)->get(),
             'inAttesa' => OperatoreApprovazione::where('stato', 'in_attesa')->count(),
+            'consensi' => \App\Models\Operatore\OperatoreConsenso::with('tenant')->latest('id')->limit(30)->get(),
             'tokenNuovo' => ['chiaro' => $chiaro, 'token' => $token, 'operatore' => $operatore],
         ]);
     }
@@ -112,6 +114,9 @@ class OperatoriController extends Controller
     public function approva(Request $request, OperatoreApprovazione $approvazione, Approvazioni $servizio): RedirectResponse
     {
         $this->soloMax($request);
+        if (! \App\Models\Operatore\OperatoreConsenso::attivo((int) $approvazione->tenant_id)) {
+            return back()->withErrors(['approva' => __('Il titolare non ha dato il consenso a Max Junior (o l\'ha revocato): non si può approvare.')]);
+        }
         $esito = $servizio->approva($approvazione, $request->user());
 
         return $esito['ok'] ? back()->with('success', $esito['message']) : back()->withErrors(['approva' => $esito['message']]);
