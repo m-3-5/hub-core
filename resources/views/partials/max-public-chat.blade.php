@@ -1,7 +1,8 @@
-{{-- Max: chat aperta in basso a destra per chi visita inm35.it (anche non registrato). Richiede --accent e --muted. --}}
+{{-- Max Junior (prima «Max»): chat informativa aperta in basso a destra per chi visita inm35.it (anche non registrato). Richiede --accent e --muted. --}}
 <style>
     :root { --pmax-lift: {{ (int) ($lift ?? 0) }}px; }
-    .pmax-fab { position: fixed; right: 16px; bottom: calc(18px + var(--pmax-lift) + env(safe-area-inset-bottom)); width: 60px; border: 0; background: none; padding: 0; cursor: pointer; z-index: 80; filter: drop-shadow(0 10px 22px rgba(15, 23, 42, .3)); }
+    .pmax-fab { position: fixed; right: 16px; bottom: calc(18px + var(--pmax-lift) + env(safe-area-inset-bottom)); width: 64px; height: 64px; border: 3px solid #fff; border-radius: 50%; background: #fff; padding: 0; cursor: pointer; z-index: 80; box-shadow: 0 10px 24px rgba(15, 23, 42, .3); }
+    .pmax-fab .mj-ava { width: 100% !important; height: 100% !important; }
     .pmax-fab .pmax-dot { position: absolute; top: -2px; right: -2px; width: 16px; height: 16px; border-radius: 50%; background: #ef4444; border: 2px solid #fff; }
     .max-mascot-body { animation: max-bounce 2.6s ease-in-out infinite; transform-origin: center; }
     @keyframes max-bounce { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-2.5deg); } }
@@ -37,20 +38,20 @@
     @media (max-width: 520px) { .pmax-panel { right: 8px; left: 8px; width: auto; bottom: calc(86px + var(--pmax-lift) + env(safe-area-inset-bottom)); } }
 </style>
 
-<button type="button" class="pmax-fab" id="pmax-fab" aria-label="{{ __('Chiedi aiuto a Max') }}">
-    @include('app.partials.max-avatar', ['size' => 60, 'animated' => true])
+<button type="button" class="pmax-fab" id="pmax-fab" aria-label="{{ __('Chiedi aiuto a Max Junior') }}">
+    @include('partials.max-junior-avatar', ['size' => 58])
     <span class="pmax-dot" id="pmax-dot" hidden></span>
 </button>
 
-<div class="pmax-panel" id="pmax-panel" role="dialog" aria-label="{{ __('Chat con Max') }}" hidden>
+<div class="pmax-panel" id="pmax-panel" role="dialog" aria-label="{{ __('Chat con Max Junior') }}" hidden>
     <div class="pmax-head">
-        <span class="pmax-ava">@include('app.partials.max-avatar', ['size' => 30, 'animated' => false])</span>
-        <span class="pmax-title">{!! __('<b>Max</b><small>Chiedimi pure, ti aiuto io</small>') !!}</span>
+        <span class="pmax-ava">@include('partials.max-junior-avatar', ['size' => 40])</span>
+        <span class="pmax-title">{!! __('<b>Max Junior</b><small>Chiedimi pure, ti aiuto io</small>') !!}</span>
         <button type="button" id="pmax-close" aria-label="{{ __('Chiudi') }}">✕</button>
     </div>
     <div class="pmax-log" id="pmax-log" aria-live="polite"></div>
     <form class="pmax-form" id="pmax-form" autocomplete="off">
-        <input type="text" id="pmax-input" maxlength="500" placeholder="{{ __('Scrivi qui la tua domanda…') }}" aria-label="{{ __('Scrivi a Max') }}">
+        <input type="text" id="pmax-input" maxlength="500" placeholder="{{ __('Scrivi qui la tua domanda…') }}" aria-label="{{ __('Scrivi a Max Junior') }}">
         <button type="submit" id="pmax-send" aria-label="{{ __('Invia') }}">➤</button>
     </form>
 </div>
@@ -134,7 +135,7 @@
     function greet() {
         if (started) return;
         started = true;
-        bubble({{ \Illuminate\Support\Js::from(__('Ciao! Sono Max 👋 Ti aiuto a orientarti su Hub Core. Cosa vuoi fare?')) }}, 'max');
+        bubble({{ \Illuminate\Support\Js::from(__('Ciao! Sono Max Junior 👋 Ti aiuto a orientarti su inm35.it. Cosa vuoi fare?')) }}, 'max');
         chips([
             { label: {{ \Illuminate\Support\Js::from(__('👋 Prova come ospite')) }}, run: startGuest },
             { label: {{ \Illuminate\Support\Js::from(__('📝 Registrati')) }}, url: URL_REGISTER },
@@ -150,8 +151,9 @@
         bubble(text, 'me');
         const wait = document.createElement('div');
         wait.className = 'pmax-typing';
-        wait.textContent = {{ \Illuminate\Support\Js::from(__('Max sta scrivendo…')) }};
+        wait.textContent = {{ \Illuminate\Support\Js::from(__('Max Junior sta scrivendo…')) }};
         log.appendChild(wait); scroll();
+        if (window.maxJuniorMovimento) window.maxJuniorMovimento('lavora');
         try {
             const res = await fetch(URL_CHAT, {
                 method: 'POST',
@@ -167,6 +169,7 @@
             wait.remove();
             bubble({{ \Illuminate\Support\Js::from(__('Ops, non riesco a rispondere ora. Riprova tra poco!')) }}, 'max');
         }
+        if (window.maxJuniorMovimento) window.maxJuniorMovimento('idle');
         busy = false; send.disabled = false; input.focus();
     }
 

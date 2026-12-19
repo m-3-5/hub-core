@@ -62,6 +62,24 @@ class MaxChatAndRegistrationWizardTest extends TestCase
         $this->assertStringNotContainsString('gmax-overlay', $html);
     }
 
+    public function test_la_chat_si_chiama_max_junior_con_l_avatar_animato_e_non_legge_le_attivita(): void
+    {
+        $html = $this->get('/?lingua=it')->assertOk()->getContent();
+        $this->assertStringContainsString('Max Junior', $html);
+        $this->assertStringContainsString('images/max-junior/max-junior-idle.mp4', $html);
+        $this->assertStringContainsString('images/max-junior/max-junior-lavora-pc.mp4', $html);
+        $this->assertStringContainsString('preload="none"', $html);
+
+        $this->fakeGemini(['reply' => 'Ciao!', 'action' => 'none']);
+        $this->postJson(route('max.chat'), ['message' => 'Cambia il prezzo della mia promo'])->assertOk();
+        Http::assertSent(fn ($r) => str_contains($r['systemInstruction']['parts'][0]['text'], 'Sei Max Junior')
+            && str_contains($r['systemInstruction']['parts'][0]['text'], 'non vedi né modifichi i dati di nessuna attività'));
+
+        foreach (['max-junior-idle.mp4', 'max-junior-lavora-pc.mp4', 'max-junior-idle.jpg'] as $file) {
+            $this->assertFileExists(public_path('images/max-junior/'.$file));
+        }
+    }
+
     public function test_max_answers_with_ai_and_suggests_the_next_step(): void
     {
         $this->fakeGemini(['reply' => 'I privati usano Hub Core gratis.', 'action' => 'prices']);
