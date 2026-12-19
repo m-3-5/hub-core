@@ -10,7 +10,7 @@
     @if ($ticket->subjectLabel())<p style="color:#666;margin:4px 0">{{ $ticket->subjectLabel() }}</p>@endif
     <p style="font-size:14px;color:#444;margin:8px 0">
         {{ __('Cliente') }}: {{ $ticket->email ?: '—' }} {{ $ticket->phone ? '· '.$ticket->phone : '' }}<br>
-        @if ($ticket->reported_at)🚩 {{ __('Segnalata da :chi', ['chi' => $ticket->reported_by === 'cliente' ? __('cliente') : __('venditore')]) }} · {{ $ticket->reported_at->format('d/m/Y H:i') }}@if ($ticket->report_reason): «{{ $ticket->report_reason }}»@endif<br>@endif
+        @if ($ticket->reported_at)🚩 {{ __('Segnalata da :chi', ['chi' => $ticket->reported_by === 'cliente' ? __('cliente') : __('venditore')]) }} · {{ $ticket->reported_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}@if ($ticket->report_reason): «{{ $ticket->report_reason }}»@endif<br>@endif
         @if ($ticket->suspicious_reasons)⚠️ {{ collect($ticket->suspicious_reasons)->map(fn ($k) => \App\Support\ScamCheck::shortName($k))->implode(', ') }}@endif
     </p>
     <p style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px">

@@ -92,8 +92,10 @@
                     <div class="neg">
                         <b>@if ($at['link'])<a href="{{ $at['link'] }}" target="_blank" rel="noopener">{{ $at['nome'] }} ›</a>@else{{ $at['nome'] }}@endif</b>
                         <small>{{ __('Ha') }}: {{ $at['cosa'] }}@if ($at['prezzo']) · <strong>{{ $at['prezzo'] }}</strong>@endif @if ($at['comune'])· {{ $at['comune'] }}@endif</small>
+                        @if (! empty($at['orario']))<small class="orario">{{ ($at['aperto'] ?? null) === true ? '🟢' : (($at['aperto'] ?? null) === false ? '⚪' : '🕒') }} {{ $at['orario'] }}</small>@endif
                         <div class="t">
                             @if ($tel)<a href="tel:{{ $tel }}">📞 {{ __('Chiama') }}</a>@endif
+                            @if (! empty($at['mappa']))<a href="{{ $at['mappa'] }}" target="_blank" rel="noopener">📍 {{ __('Portami lì') }}</a>@endif
                             @if ($at['link'])<a href="{{ $at['link'] }}" target="_blank" rel="noopener">🌐 {{ __('Sito') }}</a>@endif
                         </div>
                     </div>

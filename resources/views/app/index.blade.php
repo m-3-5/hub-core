@@ -58,7 +58,8 @@
         @foreach ($tenants as $tenant)
             <a class="tenant-card" href="{{ route('app.home', $tenant) }}">
                 <div style="display:flex;align-items:center;gap:14px">
-                    <span class="dot" style="background:{{ $tenant->primary_color ?: '#4c2fe0' }}">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                    @php($logoAttivita = app(\App\Services\TenantBrandManager::class)->logoUrl($tenant))
+                    <span class="dot" style="background:{{ $logoAttivita ? '#fff' : ($tenant->primary_color ?: '#4c2fe0') }};overflow:hidden">@if ($logoAttivita)<img src="{{ $logoAttivita }}" alt="" style="width:100%;height:100%;object-fit:contain">@else{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}@endif</span>
                     <div>
                         <strong>{{ $tenant->name }}</strong>
                         <small>{{ $tenant->website }}</small>

@@ -110,6 +110,9 @@ class RicercaLocale
                     'anche_qui' => $comune !== null && ! str_starts_with(Str::lower((string) $t->comune), rtrim(self::prefisso($comune), '%')),
                     'telefono' => $t->phone,
                     'sito' => $t->website,
+                    // Collaudo 19/12/2026: «Portami lì» anche per chi è iscritto (prima solo per le schede non iscritte)
+                    'indirizzo' => $t->address ?: null,
+                    'mappa' => $t->address ? 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode(trim($t->name.', '.$t->address.(str_contains(Str::lower($t->address), Str::lower((string) $t->comune)) ? '' : ', '.$t->comune), ', ')) : null,
                     // Dove porta il nome della scheda: il sito suo, il sito IA online o la vetrina del magazzino
                     'link' => self::link($t),
                     // La scheda su inm35.it, aperta sul servizio cercato se c'è (Max 16/12/2026: «Sito» di M 3.5 riapriva l'app di piramide)
@@ -206,7 +209,9 @@ class RicercaLocale
             ->orderByRaw('case when quantita = 0 then 1 else 0 end')
             // Fase 7: non confermato da 60 giorni = scende (prima chi il negozio ha confermato di recente)
             ->orderByRaw('case when confermato_il is null or confermato_il < ? then 1 else 0 end', [now()->subDays(\App\Models\ProdottoMagazzino::GIORNI_CONFERMA)])->orderBy('id')->limit(200)->get(['id', 'nome', 'testo', 'prezzo_centesimi'])
-            ->sortByDesc(fn ($p) => count(array_filter($radici, fn ($r) => str_contains($p->testo, $r))))->first();
+            // a parità vince chi ha la parola quasi intera («tasselli» → i tasselli, non il tassellatore; «8» → «8 mm», non «800W»)
+            ->sortByDesc(fn ($p) => count(array_filter($radici, fn ($r) => str_contains($p->testo, $r))) * 100
+                + count(array_filter($radici, fn ($r) => preg_match('/(?<![\pL\pN])'.preg_quote($r, '/').'[\pL\pN]{0,3}(?![\pL\pN])/u', $p->testo))))->first();
         if ($prodotto) {
             self::$ultimoProdotto = (int) $prodotto->id;
             self::$ultimoPrezzo = $prodotto->prezzo_centesimi > 0 ? (int) $prodotto->prezzo_centesimi : null;

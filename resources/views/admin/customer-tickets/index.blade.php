@@ -39,7 +39,7 @@
             @elseif ($customerTicket->payableService)
                 <p style="font-size:12px;color:#888;margin:0 0 10px">🛍️ {{ $customerTicket->payableService->title }}</p>
             @endif
-            <p style="font-size:12px;color:#888;margin:0 0 12px">{{ ($customerTicket->last_message_at ?? $customerTicket->created_at)->format('d/m/Y H:i') }}</p>
+            <p style="font-size:12px;color:#888;margin:0 0 12px">{{ ($customerTicket->last_message_at ?? $customerTicket->created_at)->timezone('Europe/Rome')->format('d/m/Y H:i') }}</p>
 
             <form method="POST" action="{{ route('admin.customer-tickets.toggle-status', [$tenant, $customerTicket]) }}">
                 @csrf

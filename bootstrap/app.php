@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'tenant.access' => \App\Http\Middleware\EnsureTenantAccess::class,
             'tenant.module' => \App\Http\Middleware\EnsureTenantModuleAccess::class,
+            // Un contatore per indirizzo: prima tutti i «throttle:N,M» dello stesso utente si sommavano (429 sulla ricarica)
+            'throttle' => \App\Http\Middleware\LimitePerIndirizzo::class,
         ]);
 
         // Stripe chiama questo indirizzo (impostato nella Dashboard prima di /api/stripe/webhook): niente token CSRF, la firma basta.

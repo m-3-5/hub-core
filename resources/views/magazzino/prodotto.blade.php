@@ -97,7 +97,7 @@
                 <h2>{{ __('Storico') }}</h2>
                 <ul class="mg-mov">
                     @foreach ($movimenti as $m)
-                        <li><span>{{ $m->created_at?->format('d/m/Y H:i') }} · {{ $m->nota ?: ($m->variazione > 0 ? 'Carico' : 'Scarico') }}@if ($m->chi) <small class="m-muted">({{ $m->chi }})</small>@endif</span><b style="color:{{ $m->variazione > 0 ? '#4c2fe0' : '#9b1c1c' }}">{{ $m->variazione > 0 ? '+' : '' }}{{ $m->variazione }} → {{ $m->quantita_dopo }}</b></li>
+                        <li><span>{{ $m->created_at?->timezone('Europe/Rome')->format('d/m/Y H:i') }} · {{ $m->nota ?: ($m->variazione > 0 ? 'Carico' : 'Scarico') }}@if ($m->chi) <small class="m-muted">({{ $m->chi }})</small>@endif</span><b style="color:{{ $m->variazione > 0 ? '#4c2fe0' : '#9b1c1c' }}">{{ $m->variazione > 0 ? '+' : '' }}{{ $m->variazione }} → {{ $m->quantita_dopo }}</b></li>
                     @endforeach
                 </ul>
             </div>

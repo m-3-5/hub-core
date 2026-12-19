@@ -28,7 +28,7 @@
                 <b>{{ $log->tenant?->name ?? '—' }}</b>
                 <span class="rg-tipo">{{ str_replace('_', ' ', $log->event) }}</span>
                 @if ($err)<span class="rg-err">⚠️ {{ __('Errore') }}</span>@endif
-                <time>{{ $log->created_at->format('d/m/Y H:i') }}</time>
+                <time>{{ $log->created_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}</time>
             </header>
             <div class="rg-cols">
                 <div><small>{{ __('Cosa ha scritto/fatto') }}</small>

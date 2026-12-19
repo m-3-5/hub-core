@@ -13,6 +13,9 @@ return [
     'giorni_avanti' => (int) env('HUB_AGENDA_GIORNI', 21),  // fin dove si può prenotare
     'preavviso_ore' => (int) env('HUB_AGENDA_PREAVVISO', 12),
     'fuso' => 'Europe/Rome',
+    // Feste nazionali chiuse (MM-GG; anche Pasquetta, calcolata). Collaudo 19/12/2026: prima si poteva prenotare a Natale.
+    'feste' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_AGENDA_FESTE', '01-01,01-06,04-25,05-01,06-02,08-15,11-01,12-08,12-25,12-26'))))),
+    'pasquetta' => (bool) env('HUB_AGENDA_PASQUETTA', true),
     'ics_token' => env('HUB_AGENDA_ICS_TOKEN'),          // segreto del link .ics; vuoto = link spento
     'richieste_aperte_per_email' => 3,
 ];

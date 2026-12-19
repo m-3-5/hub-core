@@ -33,7 +33,7 @@
             @elseif ($ticket->context_type)
                 <p style="font-size:12px;color:#888;margin:0 0 10px">Contesto: {{ $ticket->context_type }} #{{ $ticket->context_id }}</p>
             @endif
-            <p style="font-size:12px;color:#888;margin:0 0 12px">{{ $ticket->created_at->format('d/m/Y H:i') }} ({{ $ticket->hoursOld() }}h fa)</p>
+            <p style="font-size:12px;color:#888;margin:0 0 12px">{{ $ticket->created_at->timezone('Europe/Rome')->format('d/m/Y H:i') }} ({{ $ticket->hoursOld() }}h fa)</p>
 
             @if ($ticket->isAnswered())
                 <div style="background:#f0f9ff;border-radius:8px;padding:10px 12px;font-size:14px">

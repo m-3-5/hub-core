@@ -125,7 +125,7 @@ class Agenda
     /** @return list<Carbon> le ore di inizio di quel giorno (vuoto se è un giorno chiuso) */
     private static function oreDelGiorno(Carbon $giorno): array
     {
-        if (! in_array($giorno->dayOfWeekIso, config('agenda.giorni'), true)) {
+        if (! in_array($giorno->dayOfWeekIso, config('agenda.giorni'), true) || self::festa($giorno)) {
             return [];
         }
         [$h1, $m1] = array_map('intval', explode(':', config('agenda.dalle')));
@@ -140,6 +140,24 @@ class Agenda
         }
 
         return $ore;
+    }
+
+    /** Festa nazionale (Natale, Capodanno, Pasquetta...): niente appuntamenti. */
+    public static function festa(Carbon $giorno): bool
+    {
+        if (in_array($giorno->format('m-d'), (array) config('agenda.feste', []), true)) {
+            return true;
+        }
+        if (! config('agenda.pasquetta', true)) {
+            return false;
+        }
+        // Pasqua (calendario gregoriano, metodo di Meeus) + 1 giorno = Pasquetta
+        $y = $giorno->year;
+        $a = $y % 19; $b = intdiv($y, 100); $c = $y % 100; $d = intdiv($b, 4); $e = $b % 4; $f = intdiv($b + 8, 25); $g = intdiv($b - $f + 1, 3);
+        $h = (19 * $a + $b - $d - $g + 15) % 30; $i = intdiv($c, 4); $k = $c % 4; $l = (32 + 2 * $e + 2 * $i - $h - $k) % 7; $m = intdiv($a + 11 * $h + 22 * $l, 451);
+        $mese = intdiv($h + $l - 7 * $m + 114, 31); $giornoPasqua = (($h + $l - 7 * $m + 114) % 31) + 1;
+
+        return $giorno->format('Y-m-d') === Carbon::create($y, $mese, $giornoPasqua)->addDay()->format('Y-m-d');
     }
 
     private static function prenotabile(Carbon $inizio): bool

@@ -15,7 +15,7 @@
         <div style="border:1px solid #eee;border-radius:12px;padding:16px;margin-bottom:14px">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:10px">
                 <strong>{{ $response->tenant->name }}</strong>
-                <span style="font-size:12px;color:#888">{{ $response->campaign }} · {{ $response->created_at->format('d/m/Y H:i') }}</span>
+                <span style="font-size:12px;color:#888">{{ $response->campaign }} · {{ $response->created_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}</span>
             </div>
             @foreach ($response->answers as $key => $value)
                 <div style="margin-bottom:8px;font-size:14px">

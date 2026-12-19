@@ -12,8 +12,14 @@ class TenantBrandManager
     public function logoPath(Tenant $tenant): ?string
     {
         $path = $tenant->settings['brand']['logo_path'] ?? null;
+        if (is_string($path) && Storage::disk('public')->exists($path)) {
+            return $path;
+        }
 
-        return is_string($path) && Storage::disk('public')->exists($path) ? $path : null;
+        // Collaudo 19/12/2026: il logo dato nel sito a 1 € (o in «Completa il tuo sito») vale anche per l'app e i volantini
+        $dalSito = $tenant->generatedSite?->answers['media']['logo'] ?? null;
+
+        return is_string($dalSito) && $dalSito !== '' && Storage::disk('public')->exists($dalSito) ? $dalSito : null;
     }
 
     public function logoUrl(Tenant $tenant): ?string

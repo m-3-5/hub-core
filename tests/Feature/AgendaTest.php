@@ -43,7 +43,10 @@ class AgendaTest extends TestCase
         $this->assertArrayNotHasKey('2026-12-19', $giorni->all(), 'Oggi alle 9: con 12 ore di preavviso le 17 sono troppo vicine');
         $this->assertArrayNotHasKey('2026-12-20', $giorni->all(), 'Domenica è chiuso');
         $this->assertSame(['17:00', '18:00', '19:00'], $giorni['2026-12-21']);
-        $this->assertSame(['17:00', '18:00', '19:00'], $giorni['2026-12-26']);
+        // 25 e 26 dicembre sono festa (config agenda.feste, collaudo 19/12/2026)
+        $this->assertArrayNotHasKey('2026-12-25', $giorni->all());
+        $this->assertArrayNotHasKey('2026-12-26', $giorni->all());
+        $this->assertSame(['17:00', '18:00', '19:00'], $giorni['2026-12-24']);
         $this->assertArrayNotHasKey('2026-12-27', $giorni->all());
     }
 

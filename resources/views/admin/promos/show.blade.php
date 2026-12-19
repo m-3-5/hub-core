@@ -59,7 +59,8 @@
     </div>
 </div>
 
-@if ($promo->isPublished() && ! $tenant->hasAutoSiteSync())
+{{-- Collaudo 19/12/2026: chi ha il sito fatto con l'IA vede già la promo sul suo sito: niente domanda «Non ho un sito» --}}
+@if ($promo->isPublished() && ! $tenant->hasAutoSiteSync() && ! $tenant->generatedSite?->isLive())
     <div class="card" style="margin-bottom:20px">
         <h3 style="margin:0 0 8px;font-size:1rem">{{ __('🌐 Vuoi questa promo anche sul tuo sito web?') }}</h3>
         @if ($ownSiteTicket && ! $ownSiteTicket->isAnswered())
@@ -191,10 +192,13 @@
     </div>
 @endif
 
+{{-- Codice per siti WordPress esterni: serve a Max o al tecnico, non al cliente --}}
+@if (auth()->user()?->isSuperAdmin() || $tenant->hasAutoSiteSync())
 <div class="card" style="margin-top:20px">
     <h3>{{ __('Integrazione WordPress') }}</h3>
     <p style="font-size:14px;color:#666">{{ __('Popup footer:') }}</p>
     <pre style="background:#1a1a2e;color:#fff;padding:12px;border-radius:8px;overflow:auto;font-size:13px">&lt;script src="{{ route('embed.script', ['tenantSlug' => $tenant->slug]) }}" defer&gt;&lt;/script&gt;</pre>
     <p style="font-size:14px;color:#666;margin-top:16px">{!! __('API sync: <code>:primo</code>', ['primo' => e(route('api.promos.index', ['tenantSlug' => $tenant->slug]))]) !!}</p>
 </div>
+@endif
 @endsection

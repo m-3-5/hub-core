@@ -23,7 +23,7 @@
     $sitoOnline = (bool) ($tenant->generatedSite?->published_at && ! $tenant->generatedSite->isOffline());
     $passi = [
         [__('Metti online il sito'), $sitoOnline, route('admin.sitebuilder.show', $tenant)],
-        [$tenant->type === 'privato' ? __('Pubblica il primo annuncio') : __('Pubblica la prima promo'), $tenant->type === 'privato' ? ($overview['ads_published'] ?? 0) > 0 : ($overview['promos_active'] ?? 0) > 0, $tenant->type === 'privato' ? route('admin.classifieds.index', $tenant) : route('admin.promos.create', $tenant)],
+        [$tenant->type === 'privato' ? __('Pubblica il primo annuncio') : __('Pubblica la prima promo'), $tenant->type === 'privato' ? ($overview['ads_published'] ?? 0) > 0 : ($overview['promos_active'] ?? 0) > 0, $tenant->type === 'privato' ? route('admin.classifieds.index', $tenant) : route('admin.wizard.show', [$tenant, 'promo'])],
         [__('Attiva Max Junior'), null, route('admin.assistente-ia.show', $tenant)],
     ];
     // Max Junior (l'assistente di Muse) lavora sui dati dell'attività SOLO col consenso del titolare: lo stato si vede sempre

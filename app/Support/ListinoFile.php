@@ -59,10 +59,19 @@ class ListinoFile
             }
         }
         // Intestazioni «quasi» uguali (es. «Descrizione articolo» → nome se manca)
-        foreach ($norm as $i => $h) {
-            if ($mappa['nome'] === null && $h !== '' && ! in_array($i, $mappa, true) && preg_match('/prodott|articol|descriz|nome/', $h)) {
-                $mappa['nome'] = $i;
+        // Collaudo 19/12/2026: «Cod. Articolo» non è il nome; tra le altre vince «descrizione…»/«nome…» su «articolo»
+        $nonNome = fn (string $h) => (bool) preg_match('/^(cod|sku|ean|rif|id\b|n\.|num)/', $h);
+        if ($mappa['nome'] === null) {
+            foreach (['/descriz|nome|prodott/', '/articol/'] as $parola) {
+                foreach ($norm as $i => $h) {
+                    if ($h !== '' && ! $nonNome($h) && ! in_array($i, $mappa, true) && preg_match($parola, $h)) {
+                        $mappa['nome'] = $i;
+                        break 2;
+                    }
+                }
             }
+        }
+        foreach ($norm as $i => $h) {
             if ($mappa['prezzo'] === null && ! in_array($i, $mappa, true) && str_contains($h, 'prezzo')) {
                 $mappa['prezzo'] = $i;
             }
