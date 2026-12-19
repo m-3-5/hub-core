@@ -300,11 +300,17 @@ body footer.ui-foot { max-width: 1120px; margin: 36px auto 0; padding: 0 16px ca
     .ui-pub__links a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .ui-pub__ico { font-size: 1.2rem; line-height: 1.1; }
     .ui-pub__cta { padding: 8px 11px; font-size: .8rem; }
+    /* Lo script delle frecce avvolge le sezioni in .ui-scroll-wrap: sul telefono anche l'involucro va a capo, a tutta larghezza
+       (prima restava sulla prima riga e le scritte venivano tagliate: «P… A… M…»). Max 19/12/2026 */
+    .ui-pub > .ui-scroll-wrap { order: 3; flex: 1 1 100% !important; min-width: 0; }
+    .ui-pub > .ui-scroll-wrap .ui-scroll__btn { display: none !important; }
+    /* Scritte lunghe (tedesco, francese) vanno su due righe invece di essere tagliate */
+    .ui-pub__links a > span:last-child { white-space: normal; text-overflow: clip; text-align: center; line-height: 1.1; hyphens: auto; overflow-wrap: anywhere; max-height: 2.2em; }
 }
 
-/* Intestazioni proprie delle pagine che restano sotto la barra pubblica quando si scorre */
-.ui-pub ~ header.top { top: 49px; }
-@media (max-width: 700px) { .ui-pub ~ header.top { top: 96px; } }
+/* Intestazioni proprie delle pagine che restano sotto la barra pubblica quando si scorre:
+   l'altezza vera della barra la misura ui.blade.php (--ui-pub-h), così il titolo della pagina non finisce mai sotto */
+.ui-pub ~ header.top { top: var(--ui-pub-h, 49px); }
 
 /* Il vecchio menu in basso è sostituito da .ui-tabbar */
 .bottom-nav { display: none !important; }

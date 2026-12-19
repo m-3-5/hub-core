@@ -14,6 +14,13 @@
 <script src="{{ asset('js/hub-busy.js') }}?v={{ @filemtime(public_path('js/hub-busy.js')) }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // Altezza vera della barra in alto (cambia con lingua e larghezza): la usano le intestazioni che le stanno sotto
+    var pub = document.querySelector('.ui-pub');
+    if (pub) {
+        var misura = function () { document.documentElement.style.setProperty('--ui-pub-h', pub.offsetHeight + 'px'); };
+        misura();
+        if (window.ResizeObserver) { new ResizeObserver(misura).observe(pub); } else { window.addEventListener('resize', misura); }
+    }
     document.querySelectorAll('[data-ui-scroll]').forEach(function (row) {
         var wrap = document.createElement('div');
         wrap.className = 'ui-scroll-wrap';

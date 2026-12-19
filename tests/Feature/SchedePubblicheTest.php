@@ -64,6 +64,10 @@ class SchedePubblicheTest extends TestCase
 
         config(['hub.schede_pubbliche.indicizza' => true]);
         $this->get($a->urlPubblico())->assertOk()->assertDontSee('noindex', false);
+        $this->get(route('sitemap'))->assertOk()->assertSee($a->urlPubblico(), false)->assertSee(url('/attivita/senise'), false);
+        config(['hub.schede_pubbliche.indicizza' => false]);
+        \Illuminate\Support\Facades\Cache::forget('sitemap.xml');
+        $this->get(route('sitemap'))->assertOk()->assertDontSee($a->urlPubblico(), false);
     }
 
     public function test_paesi_non_accesi_e_schede_gia_prese_non_si_vedono(): void

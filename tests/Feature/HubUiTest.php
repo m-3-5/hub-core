@@ -28,16 +28,18 @@ class HubUiTest extends TestCase
         $this->get(route('classifieds.board'))->assertOk()->assertSee('ui-pub', false);
     }
 
-    public function test_home_shows_live_promos_and_ads_with_the_same_photo_frame(): void
+    /** Max 19/12/2026: la home non mostra più promo e annunci (restano nelle loro pagine); in alto c'è «Cosa cerchi? / Dove?». */
+    public function test_home_has_the_search_by_town_and_no_live_promos_or_ads(): void
     {
         $tenant = $this->tenant();
         $tenant->promos()->create(['title' => 'Offerta viva', 'slug' => 'offerta-viva', 'status' => 'published', 'image_path' => 'promos/demo/a.jpg', 'always_active' => true, 'offers' => [], 'published_at' => now()]);
         $tenant->classifiedAds()->create(['slug' => 'bici', 'category' => 'oggetti', 'title' => 'Bici elettrica', 'zone' => 'Corigliano', 'price' => 500, 'description' => 'x', 'status' => 'published', 'published_at' => now()]);
 
         $this->get(route('welcome'))->assertOk()
-            ->assertSee('Promozioni attive adesso')->assertSee('Offerta viva')
-            ->assertSee('Ultimi annunci')->assertSee('Bici elettrica')
-            ->assertSee('class="ui-media"', false);
+            ->assertDontSee('Offerta viva')->assertDontSee('Bici elettrica')
+            ->assertSee('Cosa cerchi?')->assertSee('name="paese"', false)
+            ->assertSee(route('schede.comune', 'senise'), false);
+        $this->get(route('promo.hub-archive'))->assertOk()->assertSee('Offerta viva');
     }
 
     public function test_every_public_page_of_a_client_also_has_the_platform_bar_and_footer(): void
@@ -60,6 +62,7 @@ class HubUiTest extends TestCase
                 ->assertSee(route('welcome'), false);
         }
     }
+
     public function test_tenant_owner_sees_the_whole_menu_at_once(): void
     {
         $tenant = $this->tenant();

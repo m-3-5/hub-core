@@ -32,6 +32,15 @@
         .wl-flash--warn { background: #fff3e0; color: #e65100; }
 
         /* ── Hero ── */
+        .wl-cerca { max-width: 1120px; margin: -18px auto 8px; padding: 0 20px; position: relative; z-index: 2; }
+        .wl-cerca form { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 10px; background: #fff; border: 1px solid #e6e3f3; border-radius: 22px; padding: 12px; box-shadow: 0 14px 40px rgba(79, 70, 229, .14); }
+        .wl-cerca label { display: grid; gap: 2px; min-width: 0; }
+        .wl-cerca label span { font-size: .78rem; font-weight: 800; color: var(--muted); padding-left: 4px; }
+        .wl-cerca input { min-height: 48px; border: 1px solid #e6e3f3; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 1rem; min-width: 0; width: 100%; }
+        .wl-cerca button { align-self: end; min-height: 48px; border: 0; border-radius: 14px; padding: 0 20px; background: linear-gradient(135deg, var(--accent), #ec4899); color: #fff; font: inherit; font-weight: 800; display: inline-flex; gap: 6px; align-items: center; justify-content: center; cursor: pointer; }
+        .wl-cerca p { margin: 10px 4px 0; color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .wl-cerca p a { background: #fff; border: 1px solid #e6e3f3; border-radius: 999px; padding: 6px 12px; font-weight: 800; text-decoration: none; color: var(--accent); }
+        @media (max-width: 640px) { .wl-cerca form { grid-template-columns: 1fr; } .wl-cerca { margin-top: -10px; } }
         .wl-hero { position: relative; overflow: hidden; background: radial-gradient(60% 90% at 88% 0%, #c7d2fe 0, transparent 62%), radial-gradient(50% 70% at 0% 40%, #fbcfe8 0, transparent 60%), #f6f7ff; }
         .wl-hero__in { max-width: 1120px; margin: 0 auto; padding: 56px 20px 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
         .wl-chip { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 8px; font-size: .84rem; font-weight: 700; color: #4338ca; box-shadow: 0 4px 14px rgba(99,102,241,.12); }
@@ -242,6 +251,19 @@
     </div>
 </section>
 
+{{-- «Cosa cerchi? / Dove?» (proposta grafica, Max 19/12/2026): la stessa ricerca di /cerca, col paese --}}
+<section class="wl-cerca" aria-label="{{ __('Cerca') }}">
+    <form method="GET" action="{{ route('search') }}" role="search">
+        <label><span>{{ __('Cosa cerchi?') }}</span><input type="search" name="q" placeholder="{{ __('pizza, farmacia, idraulico…') }}" maxlength="80"></label>
+        <label><span>{{ __('Dove?') }}</span><input type="text" name="paese" placeholder="{{ __('Il tuo paese') }}" maxlength="60" autocomplete="address-level2"></label>
+        <button type="submit">@include('layouts.partials.icon', ['name' => 'search', 'size' => 18]) {{ __('Cerca') }}</button>
+    </form>
+    @php $paesiSchede = (array) config('hub.schede_pubbliche.comuni'); @endphp
+    @if ($paesiSchede)
+        <p>🏘️ {{ __('Attività per paese') }}: @foreach ($paesiSchede as $c)<a href="{{ route('schede.comune', \Illuminate\Support\Str::slug($c)) }}">{{ $c }}</a>@endforeach</p>
+    @endif
+</section>
+
 <section class="wl-sec" id="funzioni">
     <h2>{{ __('Tutto sotto mano') }}</h2>
     <p>{{ __('Tocca una voce per iniziare: ogni attività vede solo ciò che le serve.') }}</p>
@@ -271,46 +293,7 @@
     </div>
 </section>
 
-@if ($livePromos->isNotEmpty())
-<section class="wl-sec">
-    <div class="wl-head">
-        <h2>{{ __('Promozioni attive adesso') }}</h2>
-        <a class="wl-more" href="{{ route('promo.hub-archive') }}">{{ __('Vedi tutte') }} @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 16])</a>
-    </div>
-    <div class="wl-cards">
-        @foreach ($livePromos as $promo)
-            <a class="wl-card" href="{{ route('promo.show', [$promo->tenant, $promo]) }}">
-                <span class="ui-media"><img src="{{ $promo->imageUrl() }}" alt="{{ $promo->title }}" loading="lazy"></span>
-                <span class="wl-card__b"><small>{{ $promo->tenant->name }}</small><b>{{ $promo->title }}</b></span>
-            </a>
-        @endforeach
-    </div>
-</section>
-@endif
-
-@if ($liveAds->isNotEmpty())
-<section class="wl-sec">
-    <div class="wl-head">
-        <h2>{{ __('Ultimi annunci') }}</h2>
-        <a class="wl-more" href="{{ route('classifieds.board') }}">{{ __('Vedi tutti') }} @include('layouts.partials.icon', ['name' => 'arrow', 'size' => 16])</a>
-    </div>
-    <div class="wl-cards">
-        @foreach ($liveAds as $ad)
-            <a class="wl-card" href="{{ $ad->publicUrl() }}">
-                <span class="ui-media">
-                    @if ($ad->coverUrl())<img src="{{ $ad->coverUrl() }}" alt="{{ $ad->title }}" loading="lazy">@else<span class="ui-media__ph">{{ $ad->categoryIcon() }}</span>@endif
-                    <span class="wl-tag">{{ $ad->categoryLabel() }}</span>
-                </span>
-                <span class="wl-card__b">
-                    @if ($ad->priceLabel())<small>{{ $ad->priceLabel() }}</small>@endif
-                    <b>{{ $ad->title }}</b>
-                    <span>{{ $ad->zone }}</span>
-                </span>
-            </a>
-        @endforeach
-    </div>
-</section>
-@endif
+{{-- Promo attive e ultimi annunci tolti dalla home (Max 19/12/2026): restano in /promo e /annunci dal menu. --}}
 
 <section class="wl-sec">
     <h2>{{ __('Come funziona') }}</h2>
