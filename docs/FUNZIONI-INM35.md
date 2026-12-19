@@ -172,7 +172,7 @@ Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/
 - Ogni scheda: «Da verificare»/«Verificata», fonte con data, «Portami lì», nessuna email, foto o recensione. Righe in privacy, sezione `#schede` (6-ter).
 - **«Sei il titolare? Prendila»** porta al sito veloce (`ref=campagna-scheda`) già compilato con nome, paese, indirizzo e telefono; Max riceve un avviso.
 - **«Toglila»**: chiunque, senza domande. Stato `rimossa` (`AttivitaTrovata::FUORI`): sparisce subito da schede, ricerche e «Quanto ti cercano?», e resta tolta anche se una ricerca la ritrova. Max riceve un avviso. Non si cancella niente.
-- Dati: `database/data/schede/{paese}.json` (57 attività di Senise da pagine pubbliche e schede delle imprese, con fonte, raccolte il 19/12/2026; mai dati di bilancio) caricati con `php artisan schede:importa senise` (si può ripetere, niente doppioni). Più quelle della mappa: `php artisan ricerca:popola Senise`.
+- Dati: `database/data/schede/{paese}.json` (63 attività di Senise da pagine pubbliche e schede delle imprese, con fonte, raccolte il 19/12/2026; mai dati di bilancio) caricati con `php artisan schede:importa senise` (si può ripetere, niente doppioni). Più quelle della mappa: `php artisan ricerca:popola Senise`.
 - Mai: copiare Google Maps o Facebook in massa, foto o recensioni altrui, email di pubblicità senza consenso.
 - Test: `tests/Feature/SchedePubblicheTest.php`.
 

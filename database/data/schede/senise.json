@@ -59,6 +59,12 @@
     {"nome": "Tutto Piaggio", "categoria": "Officina meccanica", "categoria_chiave": "car_repair", "tipo": "shop", "indirizzo": "Via A. Moro 13, Senise", "fonte": "https://www.companyreports.it/tutto-piaggio-di-amendolara-vincenzo-ed-elefante-cesare-00919940767"},
     {"nome": "Commerciale Lucana", "categoria": "Ingrosso ricambi auto", "categoria_chiave": "car_parts", "tipo": "shop", "indirizzo": "Zona Industriale, Senise", "fonte": "https://m.companyreports.it/commerciale_lucana_lamiere_e_paraurti_srl-01595280767"},
     {"nome": "Automeccanica Lucana", "categoria": "Ingrosso ricambi auto", "categoria_chiave": "car_parts", "tipo": "shop", "fonte": "https://www.companyreports.it/automeccanica_lucana_srl-01504040765"},
-    {"nome": "Futura Group Service", "categoria": "Cooperativa sociale", "categoria_chiave": "company", "tipo": "office", "indirizzo": "Via Rocco Pizzo, Senise", "fonte": "https://m.companyreports.it/futura_group_service_societa_cooperativa_sociale-01616940761"}
+    {"nome": "Futura Group Service", "categoria": "Cooperativa sociale", "categoria_chiave": "company", "tipo": "office", "indirizzo": "Via Rocco Pizzo, Senise", "fonte": "https://m.companyreports.it/futura_group_service_societa_cooperativa_sociale-01616940761"},
+    {"nome": "Fisiosinni", "categoria": "Fisioterapia", "categoria_chiave": "physiotherapist", "tipo": "healthcare", "indirizzo": "Contrada Rotalupo, Senise", "fonte": "https://registroaziende.it/azienda/fisiosinni-srl-senise"},
+    {"nome": "Emmebi Power", "categoria": "Computer e ufficio", "categoria_chiave": "computer", "tipo": "shop", "fonte": "https://registroaziende.it/azienda/emmebi-power-srl-senise"},
+    {"nome": "Commerciale Lucana Illuminazione", "categoria": "Ricambi e accessori auto", "categoria_chiave": "car_parts", "tipo": "shop", "indirizzo": "Zona Industriale, Senise", "fonte": "https://registroaziende.it/azienda/commerciale-lucana-illuminazione-srl-senise"},
+    {"nome": "Ydor M.I.A.", "categoria": "Ingrosso prodotti chimici", "categoria_chiave": "wholesale", "tipo": "shop", "fonte": "https://registroaziende.it/azienda/ydor-mia-srl-senise"},
+    {"nome": "Agoraut", "categoria": "Comunicazione e pubbliche relazioni", "categoria_chiave": "company", "tipo": "office", "fonte": "https://registroaziende.it/azienda/agoraut-senise"},
+    {"nome": "Azienda Agricola Gazzaneo", "categoria": "Azienda agricola", "categoria_chiave": "farm", "tipo": "shop", "fonte": "https://registroaziende.it/azienda/gazzaneo-azienda-agricola-di-gazzaneo-giuseppe-luca-senise"}
   ]
 }
