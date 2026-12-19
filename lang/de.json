@@ -3720,5 +3720,10 @@
     "pizza, farmacia, idraulico…": "Pizza, Apotheke, Klempner…",
     "Dove?": "Wo?",
     "Il tuo paese": "Dein Ort",
-    "Attività per paese": "Betriebe nach Ort"
+    "Attività per paese": "Betriebe nach Ort",
+    "Vista cliente": "Kundenansicht",
+    "Torna al tuo admin": "Zurück zu deinem Admin",
+    "Passa alla tua attività": "Zu deinem Unternehmen wechseln",
+    "Prova come azienda": "Als Unternehmen testen",
+    "Non trovo la tua attività: controlla HUB_ATTIVITA_DI_MAX.": "Ich finde dein Unternehmen nicht: prüfe HUB_ATTIVITA_DI_MAX."
 }

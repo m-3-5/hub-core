@@ -9,7 +9,15 @@
 @endphp
 @php $eurA = fn (int $c) => \App\Support\PayPerUse::euro($c); @endphp
 <div class="ad-oggi">
-    <h1>{{ __('Oggi') }}</h1>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h1>{{ __('Oggi') }}</h1>
+        @if (auth()->user()?->isSuperAdmin())
+            <form method="POST" action="{{ route('admin.vista-cliente.entra') }}">
+                @csrf
+                <button type="submit" class="btn" style="min-height:48px">👀 {{ __('Passa alla tua attività') }}</button>
+            </form>
+        @endif
+    </div>
     @if (empty($oggi))
         <p class="ad-ok">✅ {{ __('Niente di urgente: tutto in ordine.') }}</p>
     @else

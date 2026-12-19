@@ -3720,5 +3720,10 @@
     "pizza, farmacia, idraulico…": "pizza, farmacia, fontanero…",
     "Dove?": "¿Dónde?",
     "Il tuo paese": "Tu pueblo",
-    "Attività per paese": "Negocios por pueblo"
+    "Attività per paese": "Negocios por pueblo",
+    "Vista cliente": "Vista de cliente",
+    "Torna al tuo admin": "Volver a tu admin",
+    "Passa alla tua attività": "Ir a tu negocio",
+    "Prova come azienda": "Probar como la empresa",
+    "Non trovo la tua attività: controlla HUB_ATTIVITA_DI_MAX.": "No encuentro tu negocio: revisa HUB_ATTIVITA_DI_MAX."
 }

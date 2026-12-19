@@ -390,3 +390,10 @@ Scelta di Max tra 3 proposte (tavola su claude.ai «3 proposte home app Hub Core
 - Home dell'app: «Pubblica la prima promo» apre la creazione guidata. Pagina della promo: niente «crea il sito» se il sito è già online; il codice WordPress/API solo per l'amministratore o chi ha il collegamento automatico.
 - Ore nelle liste (attività, ticket, segnalazioni, feedback, prodotto del magazzino) in ora italiana.
 
+
+## Vista cliente: «Passa alla tua attività» e «Prova come azienda» (19/12/2026, Max)
+
+- Nell'admin, pagina «Oggi»: tasto **«👀 Passa alla tua attività»** → apre l'app di M 3.5 (slug in `HUB_ATTIVITA_DI_MAX`, di base `piramide35`) come la vede il titolare. Nella scheda di ogni cliente: **«👀 Prova come azienda»** fa lo stesso per quell'attività.
+- In alto una striscia scura «Vista cliente · nome» con **«Torna al tuo admin»**, che riporta alla scheda del cliente.
+- Non si cambia account: è sempre l'amministratore, con i poteri da amministratore in pausa solo nella sua sessione (`App\Support\VistaCliente`; `User::isSuperAdmin()` è falso, `belongsToTenant()` vero solo per quell'attività). Quello che fa lì (promo, prodotti…) è vero, come lo farebbe il titolare.
+- Rotte: `POST /admin/vista-cliente/{tenant?}` (solo amministratore), `POST /vista-cliente/esci`. Test `VistaClienteTest`.

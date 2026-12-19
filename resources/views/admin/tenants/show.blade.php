@@ -33,6 +33,10 @@
     <div class="fab-bar" style="margin-top:16px">
         <a class="btn" href="{{ route('app.home', $tenant) }}">Apri l'app di {{ $tenant->name }}</a>
     </div>
+    <form method="POST" action="{{ route('admin.vista-cliente.entra', $tenant) }}" style="margin-top:10px">
+        @csrf
+        <button type="submit" class="btn btn-secondary" style="min-height:48px">👀 {{ __('Prova come azienda') }}</button>
+    </form>
     <div class="chips" style="margin-top:12px">
         <a class="btn btn-secondary" href="{{ route('admin.wizard.show', [$tenant, 'promo']) }}">＋ Nuova promo</a>
         <a class="btn btn-secondary" href="{{ route('admin.credit.show', $tenant) }}">Credito e Premium</a>

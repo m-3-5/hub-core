@@ -29,6 +29,7 @@
 @include('layouts.partials.ui')
 </head>
 <body class="hub-app">
+@include('layouts.partials.vista-cliente')
 <div class="wrap">
     <div class="top">
         <div>

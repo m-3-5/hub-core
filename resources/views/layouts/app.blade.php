@@ -141,6 +141,7 @@
 @include('layouts.partials.ui')
 </head>
 <body class="hub-app @if (auth()->check() && (isset($tenant) || auth()->user()->isSuperAdmin())) has-shell has-bottom-nav @endif">
+@include('layouts.partials.vista-cliente')
 <div class="app-shell">
     @if (session('success'))
         <div class="alert">{{ session('success') }}</div>

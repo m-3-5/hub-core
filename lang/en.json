@@ -3720,5 +3720,10 @@
     "pizza, farmacia, idraulico…": "pizza, pharmacy, plumber…",
     "Dove?": "Where?",
     "Il tuo paese": "Your town",
-    "Attività per paese": "Businesses by town"
+    "Attività per paese": "Businesses by town",
+    "Vista cliente": "Customer view",
+    "Torna al tuo admin": "Back to your admin",
+    "Passa alla tua attività": "Switch to your business",
+    "Prova come azienda": "Try as the business",
+    "Non trovo la tua attività: controlla HUB_ATTIVITA_DI_MAX.": "I can't find your business: check HUB_ATTIVITA_DI_MAX."
 }

@@ -64,6 +64,7 @@
 @include('layouts.partials.ui')
 </head>
 <body class="hub-app @if (auth()->check() && (isset($tenant) || auth()->user()->isSuperAdmin())) has-shell has-bottom-nav @endif">
+@include('layouts.partials.vista-cliente')
 <header class="hdr">
     <div>
         <span style="background:#fff;border-radius:10px;padding:3px 7px;display:inline-flex;vertical-align:middle;margin-right:8px"><img src="{{ asset('images/logo-m35.png') }}" alt="M 3.5" height="28" style="height:28px;width:auto;display:block"></span><strong>Hub Core</strong>

@@ -42,18 +42,26 @@ class User extends Authenticatable implements HasLocalePreference
             ->withTimestamps();
     }
 
+    /** In «vista cliente» (App\Support\VistaCliente) i poteri da amministratore sono in pausa. */
     public function isSuperAdmin(): bool
     {
-        return (bool) $this->is_super_admin;
+        return (bool) $this->is_super_admin && ! \App\Support\VistaCliente::tenantId($this);
     }
 
     public function belongsToTenant(Tenant $tenant): bool
     {
+        if (\App\Support\VistaCliente::tenantId($this) === (int) $tenant->id) {
+            return true;
+        }
+
         return $this->tenants()->where('tenants.id', $tenant->id)->exists();
     }
 
     public function tenantRole(Tenant $tenant): ?string
     {
+        if (\App\Support\VistaCliente::tenantId($this) === (int) $tenant->id) {
+            return 'owner';
+        }
         $pivot = $this->tenants()->where('tenants.id', $tenant->id)->first();
 
         return $pivot?->pivot?->role;
@@ -62,6 +70,9 @@ class User extends Authenticatable implements HasLocalePreference
     /** @return Collection<int, Tenant> */
     public function accessibleTenants(): Collection
     {
+        if ($vista = \App\Support\VistaCliente::tenant($this)) {
+            return collect([$vista]);
+        }
         if ($this->isSuperAdmin()) {
             return Tenant::orderBy('name')->get();
         }

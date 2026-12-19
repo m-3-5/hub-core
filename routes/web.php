@@ -284,6 +284,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(['auth', 'tenant.access'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        // Vista cliente: l'amministratore vede l'app di un'attività come il titolare (App\Support\VistaCliente)
+        Route::post('/vista-cliente/{tenant?}', [\App\Http\Controllers\Admin\VistaClienteController::class, 'entra'])->name('vista-cliente.entra');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/tenants/{tenant}', [DashboardController::class, 'show'])->name('tenants.show');
         Route::delete('/tenants/{tenant}', [DashboardController::class, 'destroy'])->name('tenants.destroy');
@@ -451,6 +453,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/tenants/{tenant}/profile', [ProfileController::class, 'update'])->name('profile.update');
     });
 });
+
+Route::post('/vista-cliente/esci', [\App\Http\Controllers\Admin\VistaClienteController::class, 'esci'])->middleware('auth')->name('vista-cliente.esci');
 
 // /app è aperta anche senza account: chi non è entrato vede tutti i servizi e prova da ospite.
 Route::get('/app', [AppController::class, 'index'])->name('app.index');

@@ -62,6 +62,8 @@ return [
 
     // Elenco pubblico di piramide35.com: piramide:sync lo legge e porta tra le promo di inm35.it SOLO le voci scelte qui
     // (slug delle pagine paese, "settore-..." per i tipi di attività, "servizio-..." per i servizi). Si cambia con PIRAMIDE_SELEZIONE.
+    // «Passa alla tua attività» nell'admin (vista cliente, 19/12/2026): lo slug dell'attività di Max (M 3.5).
+    'attivita_di_max' => env('HUB_ATTIVITA_DI_MAX', 'piramide35'),
     'piramide_feed' => env('PIRAMIDE_FEED_URL', 'https://piramide35.com/feed/inm35.json'),
     'piramide_selezione' => array_filter(array_map('trim', explode(',', (string) env(
         'PIRAMIDE_SELEZIONE',
