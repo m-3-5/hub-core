@@ -145,6 +145,14 @@
         <a href="{{ route('admin.classifieds.index', $tenant) }}" class="btn btn-secondary" style="margin-left:8px">{{ __('← Annunci') }}</a>
     </form>
 
+    @if ($isEdit && ! $ad->isPublished())
+        {{-- Collaudo 19/12/2026: il messaggio diceva «pubblicalo» ma qui il tasto non c'era (solo nella lista) --}}
+        <form method="POST" action="{{ route('admin.classifieds.publish', [$tenant, $ad]) }}" style="margin-top:16px">
+            @csrf
+            <button type="submit" class="btn" style="width:100%;min-height:52px;background:#16a34a">🚀 {{ __('Pubblica annuncio') }}</button>
+        </form>
+    @endif
+
     @if ($isEdit)
         <form method="POST" action="{{ route('admin.classifieds.destroy', [$tenant, $ad]) }}" style="margin-top:24px"
               onsubmit="return confirm('Eliminare definitivamente questo annuncio?')">

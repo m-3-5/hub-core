@@ -1,5 +1,5 @@
 {{-- inm35.it come app (PWA): manifest, icone, service worker con pagina «Sei offline».
-     Sulle pagine col marchio di un cliente (promo, servizi, sito, ordini) niente manifest: lì non si installa Hub Core. --}}
+     Sulle pagine col marchio di un cliente (promo, servizi, sito, ordini) niente manifest: lì non si installa inm35.it. --}}
 @php
     $pwaClientPage = request()->routeIs('promo.show', 'promo.archive', 'services.public.*', 'site.public.*', 'site.edit.*', 'client.*', 'protected.order.show', 'embed.*');
 @endphp
@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Hub Core">
+<meta name="apple-mobile-web-app-title" content="inm35.it">
 @endunless
 @unless (request()->routeIs('client.*'))
 <script>

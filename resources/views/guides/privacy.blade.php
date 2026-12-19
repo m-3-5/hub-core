@@ -74,6 +74,7 @@
     <li>{{ __('Teniamo solo i dati di fatture e ricevute per 10 anni, come chiede la legge. Una chat segnalata resta finché la segnalazione non è chiusa.') }}</li>
     <li>{{ __('Prima di eliminare devono chiudersi i pagamenti protetti in corso e va pagato il credito già usato.') }}</li>
 </ul>
+<p><a href="{{ route('account.delete.info') }}">{{ __('Come eliminare l\'account, passo per passo') }} →</a></p>
 
 <h2 id="facebook">{{ __('6-bis. Collegamento a Facebook e cancellazione dei dati') }}</h2>
 <p>{{ __('Se scegli «Collega Facebook», riceviamo da Facebook (Meta) solo quello che serve a trasformare i tuoi post in promo, prodotti, servizi, novità ed eventi del tuo sito o foto della galleria:') }}</p>

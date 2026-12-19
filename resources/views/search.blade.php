@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, follow">
-    <title>{{ __(':primo — Hub Core', ['primo' => $q !== '' ? __('Cerca «:testo»', ['testo' => $q]) : __('Cerca')]) }}</title>
+    <title>{{ __(':primo — inm35.it', ['primo' => $q !== '' ? __('Cerca «:testo»', ['testo' => $q]) : __('Cerca')]) }}</title>
     <meta name="theme-color" content="#4f46e5">
-    <link rel="search" type="application/opensearchdescription+xml" title="Hub Core" href="{{ route('opensearch') }}">
+    <link rel="search" type="application/opensearchdescription+xml" title="inm35.it" href="{{ route('opensearch') }}">
     @include('layouts.partials.favicon')
     <style>
         :root { --c: #4f46e5; --ink: #17171f; --muted: #6a6a7a; --line: #e8e8f0; --bg: #f6f6fa; }
@@ -40,7 +40,7 @@
 @include('layouts.partials.public-nav')
 <header>
     <div class="wrap">
-        <a href="{{ route('welcome') }}">{{ __('← Hub Core') }}</a>
+        <a href="{{ route('welcome') }}">{{ __('← inm35.it') }}</a>
         <form method="GET" action="{{ route('search') }}" role="search">
             <input type="search" name="q" value="{{ $q }}" placeholder="{{ __('Cerca promo, servizi, prodotti, annunci…') }}" autofocus maxlength="80">
             <input type="text" name="paese" value="{{ $paese }}" placeholder="{{ __('Paese') }}" maxlength="60" class="paese" aria-label="{{ __('Paese (per cercare nei negozi)') }}">

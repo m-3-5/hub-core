@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{{ __('Prezzi — Hub Core') }}</title>
+    <title>{{ __('Prezzi — inm35.it') }}</title>
     @include('layouts.partials.favicon')
-    <meta name="description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), nessun canone mensile obbligatorio. Sito web a 1 €.') }}">
+    <meta name="description" content="{{ __('Prezzi di inm35.it: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), nessun canone mensile obbligatorio. Sito web a 1 €.') }}">
     <link rel="canonical" href="{{ \App\Support\Lingua::canonica(route('pricing.show')) }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ __('Prezzi — Hub Core') }}">
-    <meta property="og:description" content="{{ __('Prezzi di Hub Core: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), nessun canone mensile obbligatorio. Sito web a 1 €.') }}">
+    <meta property="og:title" content="{{ __('Prezzi — inm35.it') }}">
+    <meta property="og:description" content="{{ __('Prezzi di inm35.it: annunci gratis; promo, prodotti e servizi 1 € l\'uno, meno se pubblichi di più; paghi col credito (15 € in regalo), nessun canone mensile obbligatorio. Sito web a 1 €.') }}">
     <meta property="og:url" content="{{ route('pricing.show') }}">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
     <meta name="theme-color" content="#6366f1">
@@ -187,7 +187,7 @@
     @php $feeEx = \M35\HubPayments\Support\StripeFees::example(); @endphp
     <div class="group-title">{{ __('Se vendi: pagamenti protetti e trattenute') }}</div>
     <div class="journey">
-        <div class="tap"><span class="ico">🛍️</span><div><b>{{ __('Il cliente paga tramite Hub Core') }}</b><span>{{ __('I soldi sono al sicuro: chi compra è tutelato e chi vende sa di essere pagato.') }}</span></div></div>
+        <div class="tap"><span class="ico">🛍️</span><div><b>{{ __('Il cliente paga tramite inm35.it') }}</b><span>{{ __('I soldi sono al sicuro: chi compra è tutelato e chi vende sa di essere pagato.') }}</span></div></div>
         <div class="tap"><span class="ico">📦</span><div><b>{{ __('Dopo la consegna ti arrivano') }}</b><span>{{ __('Quando il cliente conferma, o dopo') }} <span class="big">{{ __('7 giorni') }}</span> {{ __('senza problemi, i soldi vanno sul tuo conto.') }}</span></div></div>
         <div class="tap"><span class="ico">💶</span><div><b>{{ __('Trattenute di Stripe') }}</b><span>{{ __('Stripe trattiene circa') }} <span class="big">{{ \M35\HubPayments\Support\StripeFees::rateLabel() }}</span> {{ __('su ogni pagamento con carta: è un suo costo, sottratto dall\'incasso.') }}</span></div></div>
     </div>
@@ -214,11 +214,11 @@
     <details id="invita-un-amico"><summary>{{ __('Se invito un amico, cosa ricevo?') }}</summary><p>{{ __('Dal riquadro «Invita un amico» in «Pagamenti» mandi il tuo link. Quando l\'attività che hai invitato si fa il sito e fa una ricarica vera, ricevi :n di credito. Una volta per ogni amico.', ['n' => \App\Support\PayPerUse::euro(\App\Support\Invito::premioCents())]) }}</p></details>
     <details><summary>{{ __('Quanto costa il magazzino digitale?') }}</summary><p>{{ __('Magazzino digitale: si accende con 1 € una volta sola (fino a 300 prodotti, si trovano nella ricerca del paese); ogni 500 prodotti in più 1 €; la vetrina pubblica 1 €. Tutto una volta sola. Modifiche, carico e scarico, file Excel o CSV e prenotazioni sempre gratis. Nei pacchetti Premium e Business 5.000 prodotti e vetrina inclusi.') }}</p></details>
     <details><summary>{{ __('Quanto mi trattiene Stripe quando vendo?') }}</summary><p>{{ __('Su ogni pagamento con carta Stripe applica una commissione, indicativamente :primo (di più per carte extra-UE). È un costo di Stripe e viene sottratto dall\'incasso: nel pannello vedi sempre quanto ricevi netto.', ['primo' => \M35\HubPayments\Support\StripeFees::rateLabel()]) }}</p></details>
-    <details><summary>{{ __('Posso vendere anche direttamente, senza Hub Core?') }}</summary><p>{{ __('Sì. Sul tuo sito puoi continuare a incassare con il tuo conto Stripe. I pagamenti protetti valgono per le vendite fatte tramite inm35.it, dove chi compra e chi vende sono tutelati.') }}</p></details>
+    <details><summary>{{ __('Posso vendere anche direttamente, senza inm35.it?') }}</summary><p>{{ __('Sì. Sul tuo sito puoi continuare a incassare con il tuo conto Stripe. I pagamenti protetti valgono per le vendite fatte tramite inm35.it, dove chi compra e chi vende sono tutelati.') }}</p></details>
     <details><summary>{{ __('Sono un privato: pago qualcosa?') }}</summary><p>{{ __('Gli annunci sono sempre gratis. Puoi farti anche il sito (1 €) e pubblicare promo (:primo): paghi col credito, come tutti.', ['primo' => $eur($steps[1] ?? 100)]) }}</p></details>
 </div>
 
-@include('layouts.partials.share-bar', ['shareTitle' => 'Prezzi — Hub Core', 'shareUrl' => route('pricing.show'), 'shareSection' => true, 'shareLabel' => 'Condividi questa pagina'])
+@include('layouts.partials.share-bar', ['shareTitle' => 'Prezzi — inm35.it', 'shareUrl' => route('pricing.show'), 'shareSection' => true, 'shareLabel' => 'Condividi questa pagina'])
 
 @include('layouts.partials.app-footer')
 

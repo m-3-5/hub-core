@@ -33,7 +33,7 @@ class PayPerUse
         return (bool) config('services.hub_billing.pay_per_use.enabled', true);
     }
 
-    /** Non paga: sistema spento, abbonamento attivo (vecchi clienti) o staff di Hub Core. */
+    /** Non paga: sistema spento, abbonamento attivo (vecchi clienti) o staff di inm35.it. */
     public static function exempt(Tenant $tenant): bool
     {
         return ! self::enabled()
@@ -259,7 +259,7 @@ class PayPerUse
 
     /* ---------- Credito prepagato ---------- */
 
-    /** Credito regalato a ogni attività la prima volta (lo finanzia Hub Core). */
+    /** Credito regalato a ogni attività la prima volta (lo finanzia inm35.it). */
     public static function welcomeCents(): int
     {
         return max(0, (int) config('services.hub_billing.pay_per_use.welcome_credit_cents', 1500));
@@ -387,7 +387,7 @@ class PayPerUse
             'amount_cents' => self::welcomeCents(),
             'reason' => 'gift',
             'status' => 'topup',
-            'description' => 'Credito di benvenuto offerto da Hub Core',
+            'description' => 'Credito di benvenuto offerto da inm35.it',
         ]);
     }
 

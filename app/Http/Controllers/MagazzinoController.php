@@ -365,8 +365,34 @@ class MagazzinoController extends Controller
         if (! Magazzino::compraVetrina($tenant)) {
             return $this->creditoFinito($tenant);
         }
+        // Collaudo 19/12/2026: la vetrina pagata restava vuota (404) finché non si sceglievano i prodotti uno per uno.
+        // Se non c'è ancora niente in vetrina, ci vanno subito tutti quelli che si trovano: poi si tolgono quelli che non si vogliono.
+        $prodotti = ProdottoMagazzino::where('tenant_id', $tenant->id);
+        if (! (clone $prodotti)->where('in_vetrina', true)->exists()) {
+            $n = (clone $prodotti)->where('trovabile', true)->update(['in_vetrina' => true]);
+            if ($n > 0) {
+                return back()->with('ok', __('Vetrina accesa con i tuoi :n prodotti. Togli quelli che non vuoi mostrare.', ['n' => $n]));
+            }
+        }
 
         return back()->with('ok', __('Vetrina accesa: ora scegli i prodotti «in vetrina».'));
+    }
+
+    /** «Metti tutti in vetrina» / «Togli tutti dalla vetrina» (collaudo 19/12/2026). */
+    public function vetrinaTutti(Request $request, Tenant $tenant, string $azione): RedirectResponse
+    {
+        $this->consenti($request, $tenant);
+        if ($azione === 'metti' && ! Magazzino::vetrinaAttiva($tenant)) {
+            return back()->withErrors(['vetrina' => __('La vetrina pubblica non è ancora attiva: accendetela dal magazzino (:prezzo una volta sola).', ['prezzo' => PayPerUse::euro(Magazzino::prezzo($tenant, 'vetrina'))])]);
+        }
+        $q = ProdottoMagazzino::where('tenant_id', $tenant->id);
+        $n = $azione === 'metti'
+            ? $q->where('trovabile', true)->where('in_vetrina', false)->update(['in_vetrina' => true])
+            : $q->where('in_vetrina', true)->update(['in_vetrina' => false]);
+
+        return back()->with('ok', $azione === 'metti'
+            ? __('Messi in vetrina: :n prodotti.', ['n' => $n])
+            : __('Tolti dalla vetrina: :n prodotti.', ['n' => $n]));
     }
 
     private function creditoFinito(Tenant $tenant): RedirectResponse

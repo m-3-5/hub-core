@@ -35,16 +35,27 @@
         @else
             <button type="button" class="btn btn-ghost ah-aiuto" data-max-open aria-label="{{ __('Apri aiuto e assistenza') }}">❓ {{ __('Aiuto') }}</button>
         @endif
-        <a class="btn btn-ghost" href="{{ route('admin.profile.edit', $tenant) }}">{{ __('Profilo') }}</a>
+        {{-- Collaudo 19/12/2026: a 320-360 px Profilo ed Esci finivano fuori schermo; ora stanno in «Altro» --}}
+        <button type="button" class="btn btn-ghost" aria-expanded="false" aria-controls="ah-altro"
+            onclick="var m=document.getElementById('ah-altro');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden))">⋯ {{ __('Altro') }}</button>
+    </div>
+    <div id="ah-altro" class="ah-altro only-mobile" hidden>
+        <a class="btn btn-ghost" href="{{ route('admin.profile.edit', $tenant) }}">👤 {{ __('Profilo') }}</a>
         @if (auth()->user()->isSuperAdmin())
-            <a class="btn btn-ghost" href="{{ route('app.index') }}">{{ __('Attività') }}</a>
-            <a class="btn btn-ghost" href="{{ route('admin.dashboard') }}">Admin</a>
+            <a class="btn btn-ghost" href="{{ route('app.index') }}">🏪 {{ __('Attività') }}</a>
+            <a class="btn btn-ghost" href="{{ route('admin.dashboard') }}">🛠️ Admin</a>
         @endif
         <form method="POST" action="{{ route('admin.logout') }}">
             @csrf
-            <button type="submit" class="btn btn-ghost">{{ __('Esci') }}</button>
+            <button type="submit" class="btn btn-ghost">🚪 {{ __('Esci') }}</button>
         </form>
     </div>
+    <style>
+        .ah-top .app-actions { flex-wrap: wrap; overflow: visible; margin: 0; width: 100%; padding: 0; }
+        .ah-altro { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+        .ah-altro[hidden] { display: none; }
+        .ah-altro .btn, .ah-altro form, .ah-altro form .btn { width: 100%; min-height: 48px; justify-content: center; }
+    </style>
 </header>
 
 @include('app.partials.home-max-junior', ['daFare' => count($todo)])

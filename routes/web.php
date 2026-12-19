@@ -89,6 +89,7 @@ Route::get('/guide/pagamenti/{slug}', [\App\Http\Controllers\GuideController::cl
 Route::get('/condizioni-economiche', [\App\Http\Controllers\GuideController::class, 'economicTerms'])->name('terms.economic');
 Route::get('/condizioni-acquisto', [\App\Http\Controllers\GuideController::class, 'buyerTerms'])->name('terms.buyer');
 Route::view('/privacy', 'guides.privacy')->name('privacy');
+Route::view('/elimina-account', 'guides.elimina-account')->name('account.delete.info'); // pagina pubblica per Google Play (collaudo 19/12/2026)
 Route::view('/guida/facebook', 'guides.facebook')->name('guides.facebook');
 // «Cosa puoi fare con inm35.it» (solo le cose già attive) e la guida passo passo dell'app. Promemoria per chi lavora sul codice: docs/FUNZIONI-INM35.md
 Route::view('/cosa-puoi-fare', 'guides.features')->name('guides.features');
@@ -225,6 +226,7 @@ Route::controller(\App\Http\Controllers\MagazzinoController::class)->prefix('mag
     Route::post('/ponte', 'chiavePonte')->middleware('throttle:10,10')->name('ponte');             // fase 8: chiave per il gestionale
     Route::delete('/ponte', 'spegniPonte')->name('ponte.togli');
     Route::post('/vetrina/compra', 'compraVetrina')->middleware('throttle:10,1')->name('vetrina.compra');
+    Route::post('/vetrina/tutti/{azione}', 'vetrinaTutti')->whereIn('azione', ['metti', 'togli'])->middleware('throttle:20,1')->name('vetrina.tutti');
     Route::get('/{prodotto}', 'modifica')->whereNumber('prodotto')->name('modifica');
     Route::put('/{prodotto}', 'aggiorna')->whereNumber('prodotto')->middleware('throttle:60,1')->name('aggiorna');
     Route::post('/{prodotto}/muovi', 'muovi')->whereNumber('prodotto')->middleware('throttle:120,1')->name('muovi');

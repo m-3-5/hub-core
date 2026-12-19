@@ -16,7 +16,7 @@ use M35\HubSitebuilder\Models\GeneratedSite;
 
 class AppController extends Controller
 {
-    public function index(AppHomeTiles $tiles): View
+    public function index(AppHomeTiles $tiles): View|\Illuminate\Http\RedirectResponse
     {
         $user = auth()->user();
 
@@ -29,6 +29,10 @@ class AppController extends Controller
         }
 
         $tenants = $user->accessibleTenants();
+        // Collaudo 19/12/2026: con una sola attività non si chiede di sceglierla, si entra
+        if ($tenants->count() === 1 && ! $user->isSuperAdmin()) {
+            return redirect()->route('app.home', $tenants->first());
+        }
 
         return view('app.index', compact('tenants', 'user'));
     }

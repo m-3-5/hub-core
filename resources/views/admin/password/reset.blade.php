@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('Imposta password — Hub Core') }}</title>
+    <title>{{ __('Imposta password — inm35.it') }}</title>
     <style>
         body {
             font-family: "Segoe UI", system-ui, sans-serif;
@@ -35,7 +35,7 @@
 <body>
 <div class="card">
     <h1>{{ __('Imposta la password') }}</h1>
-    <p class="sub">{{ __('Scegli una password sicura per accedere a Hub Core.') }}</p>
+    <p class="sub">{{ __('Scegli una password sicura per accedere a inm35.it.') }}</p>
 
     @error('email')
         <p class="error">{{ $message }}</p>

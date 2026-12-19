@@ -5,7 +5,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     @include('layouts.partials.favicon')
-    <title>{{ __('Ultimo passo — Hub Core') }}</title>
+    <title>{{ __('Ultimo passo — inm35.it') }}</title>
     <style>
         body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f5fb; color: #12122b; }
         .gc-top { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: #fff; border-bottom: 1px solid rgba(18,18,43,.09); }

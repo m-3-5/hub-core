@@ -40,6 +40,8 @@
     .pmax-guest { display: flex; flex-direction: column; gap: 8px; align-self: stretch; }
     .pmax-guest input[type=text] { font: inherit; font-size: 1rem; padding: 11px 14px; border: 2px solid #e6e7ee; border-radius: 14px; outline: none; }
     .pmax-guest .pmax-go { border: 0; border-radius: 14px; padding: 12px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    /* Collaudo 19/12/2026: sul telefono la bolla copriva testi e tasti: più piccola, e spazio in fondo alla pagina */
+    @media (max-width: 400px) { .pmax-fab { width: 52px; height: 52px; right: 12px; } body { padding-bottom: 76px; } }
     @media (max-width: 520px) { .pmax-panel { right: 8px; left: 8px; width: auto; bottom: calc(86px + var(--pmax-lift) + env(safe-area-inset-bottom)); } }
 </style>
 
@@ -146,7 +148,7 @@
             { label: {{ \Illuminate\Support\Js::from(__('👋 Prova come ospite')) }}, run: startGuest },
             { label: {{ \Illuminate\Support\Js::from(__('📝 Registrati')) }}, url: URL_REGISTER },
             { label: {{ \Illuminate\Support\Js::from(__('🔑 Accedi')) }}, url: URL_LOGIN },
-            { label: {{ \Illuminate\Support\Js::from(__('💶 Quanto costa?')) }}, run: () => ask({{ \Illuminate\Support\Js::from(__('Quanto costa Hub Core?')) }}) },
+            { label: {{ \Illuminate\Support\Js::from(__('💶 Quanto costa?')) }}, run: () => ask({{ \Illuminate\Support\Js::from(__('Quanto costa inm35.it?')) }}) },
             { label: {{ \Illuminate\Support\Js::from(__('🌐 Sito web a 1 €')) }}, url: URL_WEB },
         ]);
     }

@@ -66,7 +66,7 @@
     @if ($service->published_to_site)
         <div style="background:#f6f7fb;border-radius:12px;padding:20px;margin:24px 0">
             <label style="font-size:.85rem;color:#666">{{ __('Pubblicato sul sito') }}</label>
-            <p style="margin:8px 0 12px;font-size:.9rem;color:#666">{{ __('Visibile su inm35.it e sincronizzato automaticamente su :primo (nessuna azione manuale necessaria).', ['primo' => $tenant->website ? preg_replace('#^https?://#', '', $tenant->website) : __('il tuo sito')]) }}</p>
+            <p style="margin:8px 0 12px;font-size:.9rem;color:#666">{{ $tenant->website ? __('Visibile su inm35.it e sincronizzato automaticamente su :primo (nessuna azione manuale necessaria).', ['primo' => preg_replace('#^https?://#', '', $tenant->website)]) : __('Visibile su inm35.it e sincronizzato automaticamente sul tuo sito (nessuna azione manuale necessaria).') }}</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">{!! __('<a class="btn btn-secondary" target="_blank" rel="noopener" href=":primo">Vedi pagina pubblica</a> <a class="btn btn-secondary" target="_blank" rel="noopener" href=":secondo">Apri snippet da incollare sul sito</a>', ['primo' => e(route('services.public.show', [$tenant, $service])), 'secondo' => e(route('client.services.iframe', [$tenant, $service]))]) !!}</div>
         </div>
     @endif

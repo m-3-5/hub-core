@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('Accedi — Hub Core') }}</title>
+    <title>{{ __('Accedi — inm35.it') }}</title>
     <style>
         body {
             font-family: "Segoe UI", system-ui, sans-serif;
@@ -72,7 +72,7 @@
     <p>{{ __('Ciao! Entra e ti aiuto io.') }}</p>
 </div>
 <div class="card">
-    <h1>Hub Core</h1>
+    <h1>inm35.it</h1>
     <p class="sub">{{ __('Accedi alla tua attività') }}</p>
     <nav class="seg" aria-label="{{ __('Accedi o registrati') }}"><span aria-current="page">{{ __('Accedi') }}</span><a href="{{ route('registration.create') }}">{{ __('Registrati') }}</a></nav>
 

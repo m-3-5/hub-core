@@ -242,7 +242,7 @@ class LingueTest extends TestCase
             '/admin/login' => ['Accedi alla tua attività', 'Log in to your business', 'Accédez à votre activité'],
             '/admin/password/dimenticata' => ['Recupera accesso', 'Recover access', 'Récupérer'],
             '/entra' => ['Mandami il link', 'Send me the link', 'Envoyez-moi le lien'],
-            '/registrati' => ['Come vuoi usare Hub Core?', 'How do you want to use Hub Core?', 'Comment voulez-vous utiliser Hub Core ?'],
+            '/registrati' => ['Come vuoi usare inm35.it?', 'How do you want to use inm35.it?', 'Comment voulez-vous utiliser inm35.it ?'],
             '/buono' => ['Hai un codice buono?', 'Have a voucher code?', 'Vous avez un code bon ?'],
         ];
         foreach ($pagine as $url => [$it, $en, $fr]) {

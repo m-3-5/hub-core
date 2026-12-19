@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#1a1a2e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     @include('layouts.partials.favicon')
-    <title>@yield('title', 'Hub Core Admin')</title>
+    <title>@yield('title', 'inm35.it · Admin')</title>
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7fb; color: #1a1a2e; animation: app-fade-in .18s ease; }
@@ -67,7 +67,7 @@
 @include('layouts.partials.vista-cliente')
 <header class="hdr">
     <div>
-        <span style="background:#fff;border-radius:10px;padding:3px 7px;display:inline-flex;vertical-align:middle;margin-right:8px"><img src="{{ asset('images/logo-m35.png') }}" alt="M 3.5" height="28" style="height:28px;width:auto;display:block"></span><strong>Hub Core</strong>
+        <span style="background:#fff;border-radius:10px;padding:3px 7px;display:inline-flex;vertical-align:middle;margin-right:8px"><img src="{{ asset('images/logo-m35.png') }}" alt="M 3.5" height="28" style="height:28px;width:auto;display:block"></span><strong>inm35.it</strong>
         @auth
             <span class="hdr-name" style="opacity:.75;font-size:14px;margin-left:12px">{{ auth()->user()->name }}</span>
         @endauth

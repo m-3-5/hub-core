@@ -12,8 +12,8 @@
     ];
 @endphp
 <nav class="ui-pub" aria-label="{{ __('Menu del sito') }}">
-    <a class="ui-pub__brand" href="{{ route('welcome') }}" aria-label="Hub Core - Home">
-        <span class="ui-pub__logo ui-pub__logo--img"><img src="{{ asset('images/logo-piramide-128.png') }}" alt="M 3.5" width="32" height="32"></span><span class="ui-pub__name">Hub Core</span>
+    <a class="ui-pub__brand" href="{{ route('welcome') }}" aria-label="inm35.it - Home">
+        <span class="ui-pub__logo ui-pub__logo--img"><img src="{{ asset('images/logo-piramide-128.png') }}" alt="M 3.5" width="32" height="32"></span><span class="ui-pub__name">inm35.it</span>
     </a>
     <div class="ui-pub__links" data-ui-scroll>
         @foreach ($pubItems as $it)

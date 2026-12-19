@@ -192,7 +192,9 @@ class AppHomeTest extends TestCase
     {
         $this->post(route('guest.start'), ['type' => 'azienda', 'company_name' => 'X', 'vai' => 'billing'])->assertSessionHasErrors('vai');
 
-        [, $user] = $this->tenant();
-        $this->actingAs($user)->get(route('app.index'))->assertOk()->assertSee('Ferramenta Rossi')->assertDontSee('data-guest-start', false);
+        [$tenant, $user] = $this->tenant();
+        // con una sola attività /app entra subito nella sua home (collaudo 19/12/2026)
+        $this->actingAs($user)->get(route('app.index'))->assertRedirect(route('app.home', $tenant));
+        $this->get(route('app.home', $tenant))->assertOk()->assertSee('Ferramenta Rossi')->assertDontSee('data-guest-start', false);
     }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('Il tuo feedback — Hub Core') }}</title>
+    <title>{{ __('Il tuo feedback — inm35.it') }}</title>
     <meta name="robots" content="noindex">
     <style>
         :root { --primary: {{ $tenant->primary_color ?: '#6366f1' }}; }
@@ -27,13 +27,13 @@
 <div class="wrap">
     @if (session('feedback_sent'))
         <h1>{{ __('Grazie! 🙏') }}</h1>
-        <p class="success">{{ __('Il tuo feedback ci aiuta a migliorare Hub Core — grazie del tempo che ci hai dedicato.') }}</p>
+        <p class="success">{{ __('Il tuo feedback ci aiuta a migliorare inm35.it — grazie del tempo che ci hai dedicato.') }}</p>
     @elseif ($already)
         <h1>{{ __('Grazie, ci hai già risposto!') }}</h1>
         <p class="intro">{{ __('Il tuo feedback è già stato registrato per questa richiesta. Se vuoi aggiungere altro, scrivici da Max nella tua area.') }}</p>
     @else
         <h1>{{ __('Ciao :primo 👋', ['primo' => $tenant->name]) }}</h1>
-        <p class="intro">{{ __('Qualche domanda veloce per capire come migliorare Hub Core in base a quello che hai già creato — bastano due minuti.') }}</p>
+        <p class="intro">{{ __('Qualche domanda veloce per capire come migliorare inm35.it in base a quello che hai già creato — bastano due minuti.') }}</p>
 
         @error('answers')<p style="color:#c62828;font-size:.9rem;margin-bottom:16px">{{ $message }}</p>@enderror
 

@@ -6,7 +6,7 @@
     @php
         $ppuDays = (int) config('services.hub_billing.pay_per_use.bill_after_days', 30);
         $ppuIncl = (int) config('services.hub_billing.pay_per_use.included_with_site', 3);
-        $title = __('Crea il tuo sito con l\'IA a 1 € | Hub Core');
+        $title = __('Crea il tuo sito con l\'IA a 1 € | inm35.it');
         $desc = __('Scrivi in due righe cosa fa la tua attività: l\'intelligenza artificiale prepara il sito, pronto per il telefono, con pulsante per chiamare e WhatsApp. Costa 1 € e lo paghi con i 15 € di credito che ti regaliamo.');
     @endphp
     <title>{{ $title }}</title>

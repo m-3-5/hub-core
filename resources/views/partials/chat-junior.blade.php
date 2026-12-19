@@ -132,7 +132,11 @@
         .jc-fab { bottom: calc(72px + env(safe-area-inset-bottom)); width: 60px; height: 60px; }
         .jc-panel { right: 0; left: 0; bottom: 0; width: auto; height: min(78dvh, 640px); border-radius: 24px 24px 0 0; }
         .jc.is-full .jc-panel { height: 100dvh; }
+        /* Collaudo 19/12/2026: la bolla copriva i tasti fissi in basso e la fine delle pagine */
+        body:has(.fab-bar) .jc-fab { bottom: calc(144px + env(safe-area-inset-bottom)); }
+        body:has(#jc-fab) .app-shell, body:has(#jc-fab) main { padding-bottom: 84px; }
     }
+    @media (max-width: 400px) { .jc-fab { width: 52px; height: 52px; right: 12px; } }
     @media (prefers-reduced-motion: reduce) { .jc-mic.is-on { animation: none; } }
 </style>
 <script>

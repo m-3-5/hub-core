@@ -3,20 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('Tutte le promozioni — Hub Core') }}</title>
+    <title>{{ __('Tutte le promozioni — inm35.it') }}</title>
     @include('layouts.partials.favicon')
-    <meta name="description" content="{{ __('Le promozioni attive di tutte le attività su Hub Core.') }}">
+    <meta name="description" content="{{ __('Le promozioni attive di tutte le attività su inm35.it.') }}">
     <meta name="theme-color" content="#6366f1">
     <link rel="canonical" href="{{ \App\Support\Lingua::canonica(route('promo.hub-archive')) }}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Hub Core">
-    <meta property="og:title" content="{{ __('Tutte le promozioni — Hub Core') }}">
-    <meta property="og:description" content="{{ __('Le promozioni attive di tutte le attività su Hub Core, in un unico posto.') }}">
+    <meta property="og:site_name" content="inm35.it">
+    <meta property="og:title" content="{{ __('Tutte le promozioni — inm35.it') }}">
+    <meta property="og:description" content="{{ __('Le promozioni attive di tutte le attività su inm35.it, in un unico posto.') }}">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
     <meta property="og:url" content="{{ route('promo.hub-archive') }}">
     <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ __('Tutte le promozioni — Hub Core') }}">
+    <meta name="twitter:title" content="{{ __('Tutte le promozioni — inm35.it') }}">
     <meta name="twitter:image" content="{{ asset('images/og-hub-core.png') }}">
     <style>
         :root { --primary: #6366f1; --text: #1f1a24; --muted: #5c5563; }
@@ -48,7 +48,7 @@
 @include('layouts.partials.public-nav')
 <div class="wrap">
     <h1>{{ __('Tutte le promozioni') }}</h1>
-    <p class="lead">{{ __('Le offerte attive di tutte le attività su Hub Core, in un unico posto.') }}</p>
+    <p class="lead">{{ __('Le offerte attive di tutte le attività su inm35.it, in un unico posto.') }}</p>
 
     @if ($promos->isEmpty())
         <p class="empty">{{ __('Nessuna promozione attiva al momento.') }}</p>

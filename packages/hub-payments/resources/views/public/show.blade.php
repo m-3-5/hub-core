@@ -163,7 +163,7 @@
                     <a class="btn-primary btn-info" style="background:linear-gradient(135deg, var(--primary), var(--primary-dark));color:#fff;border:0" href="#bonifico">{{ __('🏦 Paga con bonifico') }}</a>
                 @endif
                 @if ($showcase && $infoUrl)
-                    <a class="btn-info" href="{{ $infoUrl }}" @if ($wa) target="_blank" rel="noopener" @endif>{{ __('💬 Chiedi info') }}</a>
+                    <a class="btn-info" href="{{ $infoUrl }}" @if ($wa) target="_blank" rel="noopener" @endif>{{ $wa ? __('💬 Chiedi info su WhatsApp') : __('📞 Chiama per info') }}</a>
                 @elseif ($wa)
                     <a class="btn-whatsapp" target="_blank" rel="noopener" href="{{ $infoUrl }}">WhatsApp</a>
                 @endif

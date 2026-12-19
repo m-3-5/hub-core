@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6366f1">
-    <title>Hub Core — {{ __('La tua attività online, semplice') }}</title>
+    <title>inm35.it — {{ __('La tua attività online, semplice') }}</title>
     <meta name="description" content="{{ __('Promo, servizi, negozio, agenda, affitti e sito web in un\'unica app. Per aziende, privati ed enti — provalo gratis, nessuna carta richiesta.') }}">
     <link rel="canonical" href="{{ \App\Support\Lingua::canonica(url('/')) }}">
-    <link rel="search" type="application/opensearchdescription+xml" title="Hub Core" href="{{ route('opensearch') }}">
+    <link rel="search" type="application/opensearchdescription+xml" title="inm35.it" href="{{ route('opensearch') }}">
     @include('layouts.partials.favicon')
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Hub Core">
-    <meta property="og:title" content="Hub Core — {{ __('Tutto per la tua attività, in un\'unica app') }}">
+    <meta property="og:site_name" content="inm35.it">
+    <meta property="og:title" content="inm35.it — {{ __('Tutto per la tua attività, in un\'unica app') }}">
     <meta property="og:description" content="{{ __('Promo, servizi, negozio, agenda, affitti e sito web in un\'unica app. Provalo gratis, nessuna carta richiesta.') }}">
     <meta property="og:image" content="{{ asset('images/og-hub-core.png') }}">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:locale" content="{{ \App\Support\Lingua::og() }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Hub Core — {{ __('Tutto per la tua attività, in un\'unica app') }}">
+    <meta name="twitter:title" content="inm35.it — {{ __('Tutto per la tua attività, in un\'unica app') }}">
     <meta name="twitter:description" content="{{ __('Promo, servizi, negozio, agenda, affitti e sito web in un\'unica app.') }}">
     <meta name="twitter:image" content="{{ asset('images/og-hub-core.png') }}">
     <style>
@@ -319,7 +319,7 @@
 </section>
 
 
-@include('layouts.partials.share-bar', ['shareTitle' => 'Hub Core — '.__('piattaforma multiservizi per aziende e privati'), 'shareUrl' => \App\Support\Lingua::canonica(route('welcome')), 'shareSection' => true, 'shareLabel' => __('Condividi Hub Core')])
+@include('layouts.partials.share-bar', ['shareTitle' => 'inm35.it — '.__('piattaforma multiservizi per aziende e privati'), 'shareUrl' => \App\Support\Lingua::canonica(route('welcome')), 'shareSection' => true, 'shareLabel' => __('Condividi inm35.it')])
 
 @include('layouts.partials.app-footer')
 

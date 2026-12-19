@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#6366f1">
     <meta name="robots" content="noindex">
-    <title>{{ __(':primo — Hub Core', ['primo' => $forSite ? __('Crea il tuo sito') : __('Registrati')]) }}</title>
+    <title>{{ __(':primo — inm35.it', ['primo' => $forSite ? __('Crea il tuo sito') : __('Registrati')]) }}</title>
     @include('layouts.partials.favicon')
     @include('layouts.partials.wizard-css', ['color' => '#4c2fe0'])
     <style>

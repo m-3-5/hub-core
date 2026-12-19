@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="{{ __('Hub Core: sito web, promo, annunci, servizi e prodotti della tua attività in un\'app.') }}">
+    <meta name="description" content="{{ __('inm35.it: sito web, promo, annunci, servizi e prodotti della tua attività in un\'app.') }}">
     @include('layouts.partials.favicon')
-    <title>Hub Core — {{ __('La tua attività in un\'app') }}</title>
+    <title>inm35.it — {{ __('La tua attività in un\'app') }}</title>
     <style>
         body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f5fb; color: #12122b; min-height: 100dvh; }
         .gw { max-width: 720px; margin: 0 auto; padding: 18px 16px calc(110px + env(safe-area-inset-bottom)); }

@@ -86,4 +86,37 @@ class CollaudoTest extends TestCase
 
         $this->assertSame('sites/ferramenta/logo.png', app(TenantBrandManager::class)->logoPath($t->fresh()));
     }
+
+    public function test_vetrina_tutti_insieme(): void
+    {
+        $t = \App\Models\Tenant::create(['name' => 'Ferramenta PROVA', 'slug' => 'ferramenta-prova', 'type' => 'azienda', 'settings' => ['vetrina' => true]]);
+        foreach (['Trapano', 'Martello', 'Viti'] as $n) {
+            ProdottoMagazzino::create(['tenant_id' => $t->id, 'nome' => $n, 'quantita' => 5, 'trovabile' => true]);
+        }
+        $u = \App\Models\User::factory()->create();
+        $u->tenants()->attach($t, ['role' => 'owner']);
+        $this->actingAs($u)->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
+
+        $this->get('/vetrina/ferramenta-prova')->assertNotFound();
+        $this->post('/magazzino/ferramenta-prova/vetrina/tutti/metti')->assertSessionHas('ok');
+        $this->assertSame(3, ProdottoMagazzino::where('in_vetrina', true)->count());
+        $this->get('/vetrina/ferramenta-prova')->assertOk()->assertSee('Martello');
+        $this->post('/magazzino/ferramenta-prova/vetrina/tutti/togli');
+        $this->assertSame(0, ProdottoMagazzino::where('in_vetrina', true)->count());
+    }
+
+    public function test_pagine_di_errore_e_elimina_account_pubblica(): void
+    {
+        $this->get('/questa-pagina-non-esiste')->assertNotFound()->assertSee('Pagina non trovata')->assertSee('Vai alla home');
+        $this->get('/elimina-account')->assertOk()->assertSee('Elimina l&#039;account', false)->assertSee('info@inm35.net');
+        $this->get('/elimina-account?lingua=en')->assertOk()->assertSee('Delete your account');
+    }
+
+    public function test_con_una_sola_attivita_l_app_entra_subito(): void
+    {
+        $t = \App\Models\Tenant::create(['name' => 'Bar PROVA', 'slug' => 'bar-prova']);
+        $u = \App\Models\User::factory()->create();
+        $u->tenants()->attach($t, ['role' => 'owner']);
+        $this->actingAs($u)->get('/app')->assertRedirect(route('app.home', $t));
+    }
 }

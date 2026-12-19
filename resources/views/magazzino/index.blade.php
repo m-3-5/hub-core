@@ -172,6 +172,10 @@ Content-Type: application/json
         <h2>{{ __('🛍️ Vetrina pubblica') }}</h2>
         @if ($vetrina)
             <p class="m-small" style="margin-top:0">{!! __('Attiva. I prodotti «in vetrina» si vedono qui, con prezzo e foto: <a href=":primo" target="_blank" rel="noopener">:secondo</a>', ['primo' => e(route('vetrina.show', $t)), 'secondo' => e(route('vetrina.show', $t))]) !!}</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <form method="POST" action="{{ route('magazzino.vetrina.tutti', [$t, 'metti']) }}">@csrf<button class="mg-b mg-b--pieno" type="submit" style="width:100%">{{ __('Metti tutti in vetrina') }}</button></form>
+                <form method="POST" action="{{ route('magazzino.vetrina.tutti', [$t, 'togli']) }}" data-conferma="{{ __('Togliere tutti i prodotti dalla vetrina?') }}">@csrf<button class="mg-b" type="submit" style="width:100%">{{ __('Togli tutti') }}</button></form>
+            </div>
         @else
             <p class="m-small m-muted" style="margin-top:0">{{ __('Per ora i tuoi prodotti non si vedono da nessuna parte: chi cerca trova solo te e i tuoi contatti.') }}</p>
             <p class="m-small">{{ __('Con la vetrina i prodotti che scegli «in vetrina» si vedono in una pagina tua, con prezzo e foto, anche su Google.') }}</p>

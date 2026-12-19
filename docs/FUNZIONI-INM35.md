@@ -397,3 +397,12 @@ Scelta di Max tra 3 proposte (tavola su claude.ai «3 proposte home app Hub Core
 - In alto una striscia scura «Vista cliente · nome» con **«Torna al tuo admin»**, che riporta alla scheda del cliente.
 - Non si cambia account: è sempre l'amministratore, con i poteri da amministratore in pausa solo nella sua sessione (`App\Support\VistaCliente`; `User::isSuperAdmin()` è falso, `belongsToTenant()` vero solo per quell'attività). Quello che fa lì (promo, prodotti…) è vero, come lo farebbe il titolare.
 - Rotte: `POST /admin/vista-cliente/{tenant?}` (solo amministratore), `POST /vista-cliente/esci`. Test `VistaClienteTest`.
+
+## Sistemazioni dopo il collaudo (19/12/2026, sera)
+
+- **Vetrina**: accendendola, se non c'è ancora niente in vetrina ci vanno subito tutti i prodotti che si trovano (prima restava vuota, 404). Nel magazzino tasti «Metti tutti in vetrina» e «Togli tutti» (`POST /magazzino/{tenant}/vetrina/tutti/{metti|togli}`, `MagazzinoController::vetrinaTutti`).
+- **Pagine di errore** proprie e tradotte: `resources/views/errors/` (403, 404, 419, 429, 500, 503) con Max Junior e i tasti «Vai alla home» / «Torna indietro». Pagina da sola, senza database.
+- **App sul telefono**: nella testata della home restano lingua, «Messaggi clienti», «Aiuto»; Profilo, Attività, Admin ed Esci stanno in «⋯ Altro» (prima finivano fuori schermo). La bolla della chat e quella di Max Junior sono più piccole sotto i 400 px, salgono sopra i tasti fissi in basso e lasciano spazio in fondo alla pagina. La slitta di Natale passa sotto il menu.
+- **Marchio**: dove lo vedono i clienti (menu, titoli delle pagine, piè del sito «Sito creato con l'IA di inm35.it», app installata, credito di benvenuto) si legge **inm35.it** invece di «Hub Core». Restano «Hub Core» le email, la privacy, le condizioni e le guide sui pagamenti: da decidere con Max.
+- **`/elimina-account`**: pagina pubblica (Google Play) con i passi, il tasto per entrare e l'email per chi non riesce a entrare. Collegata dalla privacy.
+- Piccole cose: tasto «🚀 Pubblica annuncio» nella pagina dell'annuncio in bozza; nei servizi il tasto dice «💬 Chiedi info su WhatsApp» o «📞 Chiama per info»; «sincronizzato automaticamente sul tuo sito»; con una sola attività `/app` entra subito nella sua home.

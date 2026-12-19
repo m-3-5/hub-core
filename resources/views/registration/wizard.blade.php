@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#6366f1">
-    <title>{{ (($forSite ?? false) || old('first_module') === 'website') ? __('Crea il tuo sito — Hub Core') : __('Registrati — Hub Core') }}</title>
+    <title>{{ (($forSite ?? false) || old('first_module') === 'website') ? __('Crea il tuo sito — inm35.it') : __('Registrati — inm35.it') }}</title>
     <meta name="robots" content="noindex">
     @include('layouts.partials.favicon')
     @include('layouts.partials.wizard-css', ['color' => '#4c2fe0'])
@@ -45,7 +45,7 @@
             <h1>{{ __('Per chi è il sito?') }}</h1>
             <p class="sub">{{ __('Registrati gratis: poi l\'IA scrive il sito per te.') }}</p>
             @else
-            <h1>{{ __('Come vuoi usare Hub Core?') }}</h1>
+            <h1>{{ __('Come vuoi usare inm35.it?') }}</h1>
             <p class="sub">{{ __('Scegli: ti preparo lo spazio giusto.') }}</p>
             @endif
             <div class="choices">

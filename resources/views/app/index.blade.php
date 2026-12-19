@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('Le tue attività') }} — Hub Core</title>
+    <title>{{ __('Le tue attività') }} — inm35.it</title>
     <style>
         body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f6f5ff; color: #15132b; min-height: 100dvh; }
         .wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px; }

@@ -9,7 +9,7 @@
     @keyframes nt-fall { to { transform: translate(40px, 108vh) rotate(220deg); } }
     .ui-pub__brand .ui-pub__logo, .ui-foot__brand .ui-pub__logo { position: relative; overflow: visible; }
     .ui-pub__brand .ui-pub__logo::after, .ui-foot__brand .ui-pub__logo::after { content: ""; position: absolute; left: -2px; top: -5px; width: 24px; height: 21px; transform: rotate(-16deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 42'%3E%3Cpath d='M8 32C10 12 24 2 46 14c-6 2-6 8-2 18z' fill='%23dc2626'/%3E%3Crect x='4' y='29' width='44' height='11' rx='5.5' fill='%23fff' stroke='%23d5dae6'/%3E%3Ccircle cx='47' cy='15' r='6' fill='%23fff' stroke='%23d5dae6'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
-    @media (max-width: 600px) { .nt-sleigh { width: 140px; top: calc(62px + env(safe-area-inset-top)); } }
+    @media (max-width: 600px) { .nt-sleigh { width: 110px; top: calc(132px + env(safe-area-inset-top)); opacity: .9; } } /* sotto il menu: prima copriva le etichette (collaudo 19/12/2026) */
     @media (prefers-reduced-motion: reduce) { .nt-flake, .nt-sleigh { display: none; } }
     @media print { .nt-sleigh, .nt-flake { display: none; } }
 </style>

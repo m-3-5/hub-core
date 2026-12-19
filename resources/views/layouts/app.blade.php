@@ -7,9 +7,9 @@
     <meta name="theme-color" content="{{ $tenant->primary_color ?? '#6366f1' }}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Hub Core">
+    <meta name="apple-mobile-web-app-title" content="inm35.it">
     @include('layouts.partials.favicon')
-    <title>@yield('title', 'Hub') — {{ $tenant->name ?? 'Hub Core' }}</title>
+    <title>@yield('title', 'Hub') — {{ $tenant->name ?? 'inm35.it' }}</title>
     <style>
         :root {
             --accent: {{ $tenant->primary_color ?? '#6366f1' }};

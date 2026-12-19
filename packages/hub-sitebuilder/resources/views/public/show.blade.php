@@ -82,7 +82,7 @@
         }, $shapes);
         $schedule = $info['schedule'] ?? null;
         $hoursText = trim(implode(' · ', array_filter([\M35\HubSitebuilder\Services\SiteContent::scheduleText($schedule, $lang), $hours])));
-        // Quello che l'attività pubblica già su Hub Core entra da solo nel sito.
+        // Quello che l'attività pubblica già su inm35.it entra da solo nel sito.
         $promos = \App\Models\Promo::query()->where('tenant_id', $tenant->id)->active()->latest('published_at')->take(6)->get();
         $shop = class_exists(\M35\HubPayments\Models\PayableService::class)
             ? \M35\HubPayments\Models\PayableService::query()->where('tenant_id', $tenant->id)->where('status', 'active')->where('published_to_site', true)->latest()->take(6)->get()
@@ -120,7 +120,7 @@
         if (mb_strlen($description) > 158) {
             $description = rtrim(mb_substr($description, 0, mb_strrpos(mb_substr($description, 0, 156), ' ') ?: 156), ' ,;:—-').'…';
         }
-        // Immagine quando si condivide il sito (WhatsApp, Facebook): la foto, se no il logo; mai quella di Hub Core se c'è altro.
+        // Immagine quando si condivide il sito (WhatsApp, Facebook): la foto, se no il logo; mai quella di inm35.it se c'è altro.
         $shareImage = $photos[0] ?? $logo ?? asset('images/og-hub-core.png');
         $favicon = $logo ?: 'data:image/svg+xml,'.rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="'.$primary.'"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">'.e($initial).'</text></svg>');
     @endphp
@@ -407,7 +407,7 @@
         .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 14px; }
         .lightbox button { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 1.4rem; cursor: pointer; }
 
-        /* Offerte e acquisti (promo e servizi già pubblicati su Hub Core) */
+        /* Offerte e acquisti (promo e servizi già pubblicati su inm35.it) */
         /* Schede di misura fissa e centrate: anche con una sola offerta non diventano enormi. */
         .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 320px)); justify-content: center; }
         .card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; transition: transform .2s, box-shadow .2s; }
@@ -765,7 +765,7 @@
         </div>
         <div class="legal">
             <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('site.public.privacy', $lang === $base ? [$tenant] : [$tenant, 'lingua' => $lang]) }}">{{ $t('Privacy') }}</a> · <a href="{{ route('site.public.privacy', $lang === $base ? [$tenant] : [$tenant, 'lingua' => $lang]) }}#cookie">{{ $t('Cookie') }}</a> · <a href="{{ route('content-report.create', ['tipo' => 'sito', 'id' => $tenant->slug]) }}" rel="nofollow">{{ $t('Segnala') }}</a></span>
-            <a class="made" href="{{ route('site.start', ['ref' => 'sito-'.$tenant->slug]) }}">{{ $t("Sito creato con l'IA di") }} <b>Hub Core</b> · {{ $t('crea il tuo') }}</a>
+            <a class="made" href="{{ route('site.start', ['ref' => 'sito-'.$tenant->slug]) }}">{{ $t("Sito creato con l'IA di") }} <b>inm35.it</b> · {{ $t('crea il tuo') }}</a>
         </div>
     </div>
 </footer>

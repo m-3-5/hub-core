@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('Recupera accesso — Hub Core') }}</title>
+    <title>{{ __('Recupera accesso — inm35.it') }}</title>
     <style>
         body {
             font-family: "Segoe UI", system-ui, sans-serif;
