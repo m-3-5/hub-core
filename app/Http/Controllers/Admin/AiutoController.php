@@ -34,7 +34,7 @@ class AiutoController extends Controller
         return view('admin.aiuto.show', [
             'tenant' => $tenant,
             'mj' => MaxJuniorStato::per($tenant),
-            'titolare' => $request->user()->belongsToTenant($tenant),
+            'titolare' => $request->user()->lavoraPer($tenant),
             'richieste' => RichiestaMaxJunior::where('tenant_id', $tenant->id)->latest('id')->limit(10)->get(),
             'daApprovare' => $daApprovare,
             'anteprime' => $daApprovare->mapWithKeys(fn ($a) => [$a->id => $this->anteprima($tenant, $a)]),
@@ -44,7 +44,7 @@ class AiutoController extends Controller
     /** Il titolare chiede a Max Junior. Se Max Junior non può (niente consenso o token finiti) il messaggio va a Max. */
     public function richiesta(Request $request, Tenant $tenant): RedirectResponse
     {
-        abort_unless($request->user()->belongsToTenant($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
+        abort_unless($request->user()->lavoraPer($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
         $dati = $request->validate([
             'tipo' => ['required', 'in:'.implode(',', RichiestaMaxJunior::TIPI)],
             'testo' => ['required', 'string', 'min:5', 'max:2000'],
@@ -92,7 +92,7 @@ class AiutoController extends Controller
 
     private function suaBozza(Request $request, Tenant $tenant, OperatoreApprovazione $a): void
     {
-        abort_unless($request->user()->belongsToTenant($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
+        abort_unless($request->user()->lavoraPer($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
         abort_unless((int) $a->tenant_id === (int) $tenant->id && in_array($a->tipo, ['promo', 'sito', 'prodotto', 'servizio'], true), 404);
     }
 

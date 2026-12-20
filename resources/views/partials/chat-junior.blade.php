@@ -6,7 +6,7 @@
     Si apre con [data-junior-apri] (la fascia in alto della home) e con i tasti «Crea con Max Junior» se Junior non è spento.
     Voce: dettatura col microfono e risposte lette ad alta voce (se il telefono lo permette).
 --}}
-@if (isset($tenant) && $tenant instanceof \App\Models\Tenant && auth()->check() && auth()->user()->belongsToTenant($tenant) && ! $tenant->isGuestPending())
+@if (isset($tenant) && $tenant instanceof \App\Models\Tenant && auth()->check() && auth()->user()->lavoraPer($tenant) && ! $tenant->isGuestPending())
 @once
 @php
     $jcStato = \App\Support\MaxJuniorStato::per($tenant);

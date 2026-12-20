@@ -54,6 +54,25 @@ class ChatJuniorTest extends TestCase
             ->assertSee('class="mjh__band" role="button" tabindex="0" data-junior-apri', false);
     }
 
+    public function test_max_super_admin_ha_la_chat_nelle_sue_attivita_ma_non_in_quelle_dei_clienti(): void
+    {
+        config(['hub.attivita_titolare_max' => ['m-35-srl']]);
+        $m35 = Tenant::create(['name' => 'M 3.5 S.R.L.', 'type' => 'azienda', 'slug' => 'm-35-srl']);
+        $m35->forceFill(['guest_verified_at' => now()])->save();
+        $max = User::factory()->create(['is_super_admin' => true]);
+        OperatoreConsenso::create(['tenant_id' => $m35->id, 'user_id' => $max->id, 'nome_titolare' => 'Max', 'versione' => OperatoreConsenso::VERSIONE, 'lingua' => 'it', 'testo' => 'x', 'accettato_il' => now()]);
+        $this->gemini(['reply' => 'Ciao Max, cosa preparo?', 'azione' => 'none', 'tipo' => 'altro', 'richiesta' => '']);
+
+        // Su tutte le pagine della sua attività: chat e «Crea con Max Junior»
+        $this->actingAs($max)->get(route('app.home', $m35).'?lingua=it')->assertOk()->assertSee('id="jc"', false)->assertSee('data-stato="attivo"', false);
+        $this->get(route('admin.promos.index', $m35).'?lingua=it')->assertOk()->assertSee('id="jc"', false)->assertSee('Crea con Max Junior');
+        $this->postJson(route('admin.chat-junior.scrivi', $m35), ['testo' => 'Fammi una promo'])->assertOk()->assertJsonPath('messaggi.1.ruolo', 'junior');
+
+        // Nell'attività di un cliente no
+        $this->get(route('app.home', $this->t).'?lingua=it')->assertOk()->assertDontSee('id="jc"', false);
+        $this->postJson(route('admin.chat-junior.scrivi', $this->t), ['testo' => 'ciao'])->assertForbidden();
+    }
+
     public function test_junior_risponde_subito_e_propone_muse(): void
     {
         $this->consenso();

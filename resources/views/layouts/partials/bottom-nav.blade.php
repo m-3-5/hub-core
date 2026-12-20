@@ -73,7 +73,7 @@
         <span><b>{{ $brandName }}</b><small>{{ $brandSub }}</small></span>
     </a>
 
-    @if ($uiTenant && $uiUser->belongsToTenant($uiTenant) && ! $uiTenant->isGuestPending())
+    @if ($uiTenant && $uiUser->lavoraPer($uiTenant) && ! $uiTenant->isGuestPending())
         <a class="ui-side__crea" href="{{ route('admin.aiuto.show', $uiTenant) }}" data-mj-crea>✨ {{ __('Crea con Max Junior') }}</a>
     @endif
     @foreach ($uiItems as $it)

@@ -121,7 +121,7 @@ class ChatJuniorController extends Controller
 
     private function titolare(Request $request, Tenant $tenant): void
     {
-        abort_unless($request->user()->belongsToTenant($tenant) && ! $tenant->isGuestPending(), 403, __('Lo fa solo il titolare dell\'attività.'));
+        abort_unless($request->user()->lavoraPer($tenant) && ! $tenant->isGuestPending(), 403, __('Lo fa solo il titolare dell\'attività.'));
     }
 
     /** @return array{stato: string, token: int, muse: bool} */

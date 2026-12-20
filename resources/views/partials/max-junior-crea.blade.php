@@ -1,5 +1,5 @@
 {{-- Finestra «Crea con Max Junior» (Max 19/12/2026): si apre con ogni elemento [data-mj-crea]. Solo per chi fa parte dell'attività. --}}
-@if (isset($tenant) && $tenant instanceof \App\Models\Tenant && auth()->check() && auth()->user()->belongsToTenant($tenant) && ! $tenant->isGuestPending())
+@if (isset($tenant) && $tenant instanceof \App\Models\Tenant && auth()->check() && auth()->user()->lavoraPer($tenant) && ! $tenant->isGuestPending())
 @once
 @php $mj = \App\Support\MaxJuniorStato::per($tenant); $titolare = true; @endphp
 <dialog id="mj-crea" class="mjd" aria-labelledby="mj-crea-t">

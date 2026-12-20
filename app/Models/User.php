@@ -70,6 +70,15 @@ class User extends Authenticatable implements HasLocalePreference
         return $this->tenants()->where('tenants.id', $tenant->id)->exists();
     }
 
+    /**
+     * Lavora per questa attività come il titolare (chat di Junior, «Crea con Max Junior», bozze da approvare):
+     * chi ne fa parte, oppure Max super admin nelle attività di M 3.5 (20/12/2026). Mai per i clienti.
+     */
+    public function lavoraPer(Tenant $tenant): bool
+    {
+        return $this->belongsToTenant($tenant) || $this->puoFirmarePer($tenant);
+    }
+
     public function tenantRole(Tenant $tenant): ?string
     {
         if (\App\Support\VistaCliente::tenantId($this) === (int) $tenant->id) {
