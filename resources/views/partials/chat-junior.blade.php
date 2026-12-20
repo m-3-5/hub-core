@@ -135,6 +135,7 @@
     .jc-m--pensa { color: #6b6890; font-style: italic; }
     .jc-az { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .jc-az a, .jc-az button, .jc-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--jc); background: #fff; color: var(--jc); font: inherit; font-size: .88rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .jc-img { display: block; width: 100%; max-width: 260px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin: 8px 0 0; }
     .jc-az .is-muse { background: var(--jc); color: #fff; }
     .jc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .jc-form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid #eee; background: #fff; }
@@ -187,6 +188,12 @@
             var az = el('div', 'jc-az');
             m.azioni.forEach(function (a) {
                 var x;
+                if (a.immagine) {
+                    // solo immagini del nostro sito (le salva inm35.it), mai indirizzi esterni
+                    if (a.immagine.indexOf(location.origin + '/') !== 0 && a.immagine.charAt(0) !== '/') return;
+                    x = el('img', 'jc-img'); x.src = a.immagine; x.alt = ''; x.loading = 'lazy';
+                    b.insertBefore(x, az.parentNode ? az : null); return;
+                }
                 if (a.url) { x = el('a', null, a.etichetta); x.href = a.url; }
                 else {
                     x = el('button', a.muse ? 'is-muse' : null, a.etichetta); x.type = 'button';

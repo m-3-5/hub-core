@@ -30,7 +30,16 @@ class ChatJuniorMessaggio extends Model
         if ($r->nota) {
             $testo .= "\n".$r->nota;
         }
-        $azioni = $r->stato === 'pronta' ? [['etichetta' => __('Guarda la bozza'), 'url' => route('admin.aiuto.show', $r->tenant)]] : null;
+        $azioni = null;
+        if ($r->stato === 'pronta') {
+            // la foto della bozza in chat, se c'è (20/12/2026)
+            $a = $r->approvazione_id ? \App\Models\Operatore\OperatoreApprovazione::where('tenant_id', $r->tenant_id)->find($r->approvazione_id) : null;
+            $img = $a ? \App\Support\Operatore\Approvazioni::immagineUrl($a) : null;
+            $azioni = array_values(array_filter([
+                $img ? ['immagine' => $img] : null,
+                ['etichetta' => __('Guarda la bozza'), 'url' => route('admin.aiuto.show', $r->tenant)],
+            ]));
+        }
         static::create(['tenant_id' => $r->tenant_id, 'ruolo' => 'muse', 'testo' => $testo, 'azioni' => $azioni, 'richiesta_id' => $r->id]);
     }
 }

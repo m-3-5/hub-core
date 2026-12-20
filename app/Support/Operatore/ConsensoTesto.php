@@ -20,7 +20,8 @@ class ConsensoTesto
                 __('legge i dati della mia attività su inm35.it (sito, promo) e i messaggi che i clienti mandano alla mia attività;'),
                 __('dei clienti legge solo il nome di battesimo e il testo del messaggio, mai email né telefono;'),
                 __('prepara bozze di testi del sito, promo, prodotti, servizi e risposte ai clienti;'),
-                __('per i prodotti e i servizi nuovi propone un prezzo, che vedo e decido io prima di approvare.'),
+                __('per i prodotti e i servizi nuovi propone un prezzo, che vedo e decido io prima di approvare;'),
+                __('per le bozze prepara anche foto, immagini, video e il logo, che vedo prima di approvare.'),
             ],
             'non_fa' => [
                 __('niente viene pubblicato né inviato ai clienti senza la mia approvazione nell\'app o quella di M 3.5 S.R.L.;'),
@@ -29,7 +30,7 @@ class ConsensoTesto
             'altro' => [
                 __('I dati passano dal servizio Muse di Meta e dagli altri fornitori indicati nella privacy di inm35.it. Il registro di quello che Max Junior legge e fa si cancella dopo 12 mesi.'),
                 __('Posso revocare il consenso quando voglio da questa pagina o scrivendo a info@inm35.net: Max Junior si ferma subito per la mia attività. I contenuti già approvati e pubblicati restano, finché non chiedo di toglierli.'),
-                __('Nuove funzioni (per esempio annunci, foto o loghi) solo con un nuovo consenso.'),
+                __('Nuove funzioni (per esempio gli annunci) solo con un nuovo consenso.'),
             ],
             'spunta' => __('Ho letto e accetto: autorizzo l\'assistente IA Max Junior per la mia attività.'),
         ];

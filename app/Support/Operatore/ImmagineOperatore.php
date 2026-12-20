@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Support\Operatore;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use M35\HubPayments\Support\ImageOptimizer;
+use RuntimeException;
+
+/**
+ * Immagini mandate da un operatore (Max Junior, 20/12/2026): file in multipart («immagine») oppure testo base64
+ * («immagine_base64», anche «data:image/png;base64,…»). Mai un indirizzo web da scaricare.
+ * Solo JPG, PNG o WebP fino a 5 MB, almeno 200×200 px: si ricodifica in WebP (così nel file resta solo l'immagine).
+ */
+class ImmagineOperatore
+{
+    public const MAX_BYTE = 5 * 1024 * 1024;
+
+    public const TIPI = ['image/jpeg', 'image/png', 'image/webp'];
+
+    /** C'è un'immagine per questo campo (file o base64)? */
+    public static function presente(Request $request, string $campo): bool
+    {
+        return $request->hasFile($campo) || filled($request->input($campo.'_base64'));
+    }
+
+    /**
+     * Salva l'immagine del campo e torna il percorso sul disco «public».
+     *
+     * @throws RuntimeException con un messaggio per l'operatore
+     */
+    public static function salva(Request $request, string $campo, string $cartella, int $larghezzaMax = 1600): string
+    {
+        return self::salvaUna($request->file($campo), $request->input($campo.'_base64'), $cartella, $larghezzaMax);
+    }
+
+    /** @return list<string> percorsi salvati, al massimo $max (file «foto[]» oppure «foto_base64[]») */
+    public static function salvaTante(Request $request, string $campo, string $cartella, int $max): array
+    {
+        $file = array_values(array_filter((array) $request->file($campo, [])));
+        $b64 = array_values(array_filter((array) $request->input($campo.'_base64', []), 'is_string'));
+        if (count($file) + count($b64) > $max) {
+            throw new RuntimeException("Al massimo {$max} immagini.");
+        }
+        $percorsi = [];
+        foreach ($file as $f) {
+            $percorsi[] = self::salvaUna($f, null, $cartella, 1600);
+        }
+        foreach ($b64 as $s) {
+            $percorsi[] = self::salvaUna(null, $s, $cartella, 1600);
+        }
+
+        return $percorsi;
+    }
+
+    private static function salvaUna(?UploadedFile $file, ?string $base64, string $cartella, int $larghezzaMax): string
+    {
+        $temp = null;
+        if ($file) {
+            if (! $file->isValid()) {
+                throw new RuntimeException('Il file dell\'immagine non è arrivato intero.');
+            }
+            $percorso = $file->getRealPath();
+            $byte = (int) $file->getSize();
+        } else {
+            $s = (string) $base64;
+            if (str_starts_with($s, 'data:')) {
+                $s = substr($s, (int) strpos($s, ',') + 1);
+            }
+            if (strlen($s) > (int) ceil(self::MAX_BYTE * 4 / 3) + 8) {
+                throw new RuntimeException('Immagine troppo grande: al massimo 5 MB.');
+            }
+            $dati = base64_decode(preg_replace('/\s+/', '', $s), true);
+            if ($dati === false || $dati === '') {
+                throw new RuntimeException('Il testo base64 dell\'immagine non è valido.');
+            }
+            $temp = tempnam(sys_get_temp_dir(), 'opimg');
+            file_put_contents($temp, $dati);
+            $percorso = $temp;
+            $byte = strlen($dati);
+        }
+
+        try {
+            if ($byte > self::MAX_BYTE) {
+                throw new RuntimeException('Immagine troppo grande: al massimo 5 MB.');
+            }
+            $info = @getimagesize($percorso);
+            if (! $info || ! in_array($info['mime'] ?? '', self::TIPI, true)) {
+                throw new RuntimeException('Serve un\'immagine JPG, PNG o WebP.');
+            }
+            if ($info[0] < 200 || $info[1] < 200 || $info[0] > 10000 || $info[1] > 10000) {
+                throw new RuntimeException('L\'immagine deve essere almeno 200×200 pixel (e al massimo 10000).');
+            }
+
+            return ImageOptimizer::toWebp($percorso, $info['mime'], $cartella, $larghezzaMax);
+        } finally {
+            if ($temp) {
+                @unlink($temp);
+            }
+        }
+    }
+}

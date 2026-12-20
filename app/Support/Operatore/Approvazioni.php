@@ -22,6 +22,24 @@ class Approvazioni
 {
     public function __construct(private readonly WordPressWebhookDispatcher $webhook) {}
 
+    /** L'immagine da mostrare accanto alla bozza, dove si approva (promo, prodotto/servizio, sito). */
+    public static function immagineUrl(OperatoreApprovazione $a): ?string
+    {
+        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        $path = match ($a->tipo) {
+            'promo' => Promo::where('tenant_id', $a->tenant_id)->find($a->oggetto_id)?->image_path,
+            'prodotto', 'servizio' => $a->dati['immagine_path'] ?? null,
+            'sito' => (function () use ($a) {
+                $m = GeneratedSite::where('tenant_id', $a->tenant_id)->find($a->oggetto_id)?->answers['media'] ?? [];
+
+                return $m['photos'][0] ?? $m['logo'] ?? null;
+            })(),
+            default => null,
+        };
+
+        return filled($path) ? $disk->url($path) : null;
+    }
+
     /** «📦 Pane casereccio · 3,50 €» per le pagine dove si approva una bozza di prodotto o servizio. */
     public static function riassunto(OperatoreApprovazione $a): string
     {
@@ -125,6 +143,7 @@ class Approvazioni
             'title' => $b['titolo'],
             'slug' => \M35\HubPayments\Models\PayableService::uniqueSlugForTenant($tenant->id, $b['titolo']),
             'description' => $b['descrizione'] ?? null,
+            'cover_image_path' => $b['immagine_path'] ?? null,
             'amount_cents' => max(50, (int) ($b['prezzo_cents'] ?? 0)),
             'currency' => config('hub-payments.currency', 'eur'),
             'status' => 'active',

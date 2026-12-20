@@ -14,6 +14,8 @@
             @foreach ($daApprovare as $a)
                 @php $o = $anteprime[$a->id]; @endphp
                 <div class="aiu-bozza">
+                    @php $img = \App\Support\Operatore\Approvazioni::immagineUrl($a); @endphp
+                    @if ($img)<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 8px">@endif
                     <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b>@if ($o['link']) · <a href="{{ $o['link'] }}">{{ __('Guarda la bozza') }}</a>@endif</p>
                     @if ($titolare)
                         <div class="aiu-azioni">

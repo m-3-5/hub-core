@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class OperatoreConsenso extends Model
 {
-    public const VERSIONE = '2026-12-20'; // 20/12: anche prodotti e servizi, approvazione del titolare in app
+    public const VERSIONE = '2026-12-20b'; // 20/12: prodotti e servizi, approvazione del titolare in app; poi (b) foto, immagini, video e logo
 
     protected $table = 'operatore_consensi';
 

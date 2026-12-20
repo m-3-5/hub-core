@@ -32,6 +32,8 @@
             @if ($a->nota)<p><i>«{{ $a->nota }}»</i></p>@endif
 
             @if ($o)
+                @php $img = \App\Support\Operatore\Approvazioni::immagineUrl($a); @endphp
+                @if ($img)<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:10px 0 0">@endif
                 <p style="margin:10px 0 0"><b>{{ $o['titolo'] }}</b></p>
                 @if ($o['testo'])<div class="ap-testo">{{ $o['testo'] }}</div>@endif
                 @foreach ($o['righe'] as $riga)<div class="ap-piccolo">{{ $riga }}</div>@endforeach

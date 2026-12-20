@@ -70,7 +70,8 @@ class ConsensoProfiloMuseTest extends TestCase
         $this->assertStringContainsString('prodotti, servizi', $testo);
         $this->assertStringContainsString('propone un prezzo', $testo);
         $this->assertStringContainsString('la mia approvazione nell\'app', $testo);
-        $this->assertSame('2026-12-20', substr(OperatoreConsenso::VERSIONE, 0, 10));
+        $this->assertStringContainsString('foto, immagini, video e il logo', $testo);
+        $this->assertSame('2026-12-20b', OperatoreConsenso::VERSIONE);
     }
 
     public function test_profilo_piu_completo_e_contatti_per_muse(): void

@@ -207,3 +207,13 @@ Il titolare può creare da solo una chiave in Profilo attività → Collegamenti
 - Le promo dell'API hanno `immagine_url`.
 - In chat il titolare vede la barra Ricevuta → Sto creando → Bozza pronta, aggiornata da sola: `nuova` = ricevuta, `in_lavoro` = sto creando, `pronta` = bozza pronta, `annullata` = errore. Una richiesta `nuova` da più di 15 minuti risulta in errore («Junior è in ritardo»): Max Junior deve controllare `/richieste` ogni 5 minuti e passarla subito a `in_lavoro`.
 - La chat non va più a schermo intero da sola (Max 20/12/2026): solo col tasto ⤢.
+
+## Immagini nelle bozze (20/12/2026)
+
+Ogni immagine arriva come **file** (multipart) oppure come **testo base64** (`…_base64`, va bene anche `data:image/png;base64,…`). Mai un indirizzo web da scaricare. Solo JPG, PNG o WebP, al massimo 5 MB, almeno 200×200 pixel: inm35.it la ricodifica in WebP. Errore: `422 immagine_non_valida` con il motivo, e non si crea niente.
+
+- **Promo**: `immagine` / `immagine_base64` in `POST …/promo` e `PATCH …/promo/{id}` (solo bozze). Nella risposta c'è `immagine_url`.
+- **Prodotto / servizio**: `immagine` / `immagine_base64` in `POST …/prodotti/bozza`; nella risposta `bozza.immagine_url`. Col sì diventa la foto del prodotto.
+- **Sito**: `POST /attivita/{slug}/sito/immagini` (scope `sito:bozza`, `Idempotency-Key`): `foto[]` / `foto_base64[]` (al massimo 6, sostituiscono quelle della bozza) e `logo` / `logo_base64`. Solo sulla bozza: con il sito già online risponde `409 sito_pubblicato`. `GET …/sito` dà `logo_url` e `foto_url`.
+- La foto si vede dove il titolare approva (Aiuto, Collegamenti) e nel pannello di Max. Quando la richiesta passa a `pronta` con `approvazione_id`, la foto compare anche nella chat di Junior.
+- **Consenso versione `2026-12-20b`**: aggiunge foto, immagini, video e logo. Il titolare rimette la spunta.

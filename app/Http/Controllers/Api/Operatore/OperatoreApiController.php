@@ -10,6 +10,7 @@ use App\Models\Operatore\OperatoreToken;
 use App\Models\Promo;
 use App\Models\Tenant;
 use App\Notifications\AvvisoPrenotazioneNotification;
+use App\Support\Operatore\ImmagineOperatore;
 use App\Support\Operatore\Risposta;
 use App\Support\Operatore\SitoBozza;
 use Illuminate\Database\Eloquent\Model;
@@ -163,6 +164,62 @@ class OperatoreApiController extends Controller
         return Risposta::ok($dopo);
     }
 
+    /**
+     * Foto del sito (al massimo 6) e logo nella bozza del sito (20/12/2026). Solo sulla bozza: il sito online non si tocca.
+     * «foto[]» / «foto_base64[]» sostituiscono le foto della bozza; «logo» / «logo_base64» cambia il logo.
+     */
+    public function immaginiSito(Request $request, string $slug): JsonResponse
+    {
+        $tenant = $this->tenant($request, $slug);
+        $site = $tenant->generatedSite;
+        if (! $site) {
+            return Risposta::errore('sito_assente', 'Questa attività non ha ancora una bozza di sito.', 404);
+        }
+        if ($site->published_at) {
+            return Risposta::errore('sito_pubblicato', 'Il sito è già online: l\'API non lo modifica.', 409);
+        }
+        $haFoto = $request->hasFile('foto') || filled($request->input('foto_base64'));
+        $haLogo = ImmagineOperatore::presente($request, 'logo');
+        if (! $haFoto && ! $haLogo) {
+            return Risposta::errore('dati_non_validi', 'Manda almeno «foto» (fino a 6) o «logo».', 422);
+        }
+
+        $prima = $this->presentaSito($tenant);
+        $cartella = 'sites/'.$tenant->slug.'/media';
+        try {
+            $foto = $haFoto ? ImmagineOperatore::salvaTante($request, 'foto', $cartella, 6) : null;
+            $logo = $haLogo ? ImmagineOperatore::salva($request, 'logo', $cartella, 800) : null;
+        } catch (\RuntimeException $e) {
+            return Risposta::errore('immagine_non_valida', $e->getMessage(), 422);
+        }
+
+        $answers = $site->answers ?? [];
+        $media = $answers['media'] ?? [];
+        $answers['media'] = [
+            'logo' => $logo ?? ($media['logo'] ?? null),
+            'photos' => $foto ?? array_values($media['photos'] ?? []),
+        ];
+        $site->update(['answers' => $answers, 'last_edited_at' => now()]);
+
+        $dopo = $this->presentaSito($tenant->refresh());
+        $this->traccia($request, $tenant, $prima, $dopo, 'sito_immagini', $site);
+
+        return Risposta::ok($dopo);
+    }
+
+    /** Salva l'immagine del campo per una bozza, oppure risponde 422 con il motivo. */
+    private function immagine(Request $request, string $campo, string $cartella, int $larghezza = 1600): string|JsonResponse|null
+    {
+        if (! ImmagineOperatore::presente($request, $campo)) {
+            return null;
+        }
+        try {
+            return ImmagineOperatore::salva($request, $campo, $cartella, $larghezza);
+        } catch (\RuntimeException $e) {
+            return Risposta::errore('immagine_non_valida', $e->getMessage(), 422);
+        }
+    }
+
     // ── Promo ───────────────────────────────────────────────────────────────
 
     public function promo(Request $request, string $slug): JsonResponse
@@ -186,9 +243,15 @@ class OperatoreApiController extends Controller
             return $stop;
         }
 
+        $foto = $this->immagine($request, 'immagine', 'promos/'.$tenant->slug);
+        if ($foto instanceof JsonResponse) {
+            return $foto;
+        }
+
         $titolo = trim(strip_tags($dati['titolo']));
         $descrizione = filled($dati['descrizione'] ?? null) ? trim(strip_tags($dati['descrizione'])) : null;
         $promo = $tenant->promos()->create([
+            'image_path' => $foto,
             'title' => $titolo,
             'slug' => $this->slugUnico($tenant, Str::slug($titolo) ?: 'promo'),
             'description' => $descrizione,
@@ -232,7 +295,13 @@ class OperatoreApiController extends Controller
             return $stop;
         }
 
+        $foto = $this->immagine($request, 'immagine', ($dati['tipo'] === 'prodotto' ? 'products' : 'services').'/'.$tenant->slug);
+        if ($foto instanceof JsonResponse) {
+            return $foto;
+        }
+
         $bozza = [
+            'immagine_path' => $foto,
             'titolo' => trim(strip_tags($dati['titolo'])),
             'descrizione' => filled($dati['descrizione'] ?? null) ? trim(strip_tags($dati['descrizione'])) : null,
             'prezzo_cents' => (int) round(((float) $dati['prezzo']) * 100),
@@ -272,6 +341,14 @@ class OperatoreApiController extends Controller
         if (array_key_exists('scade_il', $dati)) {
             $cambi['ends_at'] = $dati['scade_il'];
             $cambi['always_active'] = empty($dati['scade_il']);
+        }
+        $foto = $this->immagine($request, 'immagine', 'promos/'.$tenant->slug);
+        if ($foto instanceof JsonResponse) {
+            return $foto;
+        }
+        if ($foto) {
+            $cambi['image_path'] = $foto;
+            $cambi['image_variants'] = null; // le varianti vecchie erano della foto di prima
         }
         $promo->update($cambi);
 
@@ -761,6 +838,8 @@ class OperatoreApiController extends Controller
             'chi_siamo' => $a['extra'] ?? null,
             'cta' => $a['cta_label'] ?? null,
             'servizi' => array_values(array_map(fn ($s) => is_array($s) ? ['name' => $s['name'] ?? '', 'line' => $s['line'] ?? '', 'icon' => $s['icon'] ?? ''] : ['name' => (string) $s, 'line' => '', 'icon' => ''], (array) ($a['services'] ?? []))),
+            'logo_url' => filled($a['media']['logo'] ?? null) ? \Illuminate\Support\Facades\Storage::disk('public')->url($a['media']['logo']) : null,
+            'foto_url' => array_values(array_map(fn ($f) => \Illuminate\Support\Facades\Storage::disk('public')->url($f), array_filter((array) ($a['media']['photos'] ?? []), 'is_string'))),
             'url_pubblico' => $site?->published_at ? route('site.public.show', $tenant) : null,
             'aggiornato_il' => Risposta::data($site?->last_edited_at ?? $site?->updated_at),
         ];
@@ -824,7 +903,9 @@ class OperatoreApiController extends Controller
             'deciso_da' => $a->decisoDa?->name,
             'deciso_il' => Risposta::data($a->deciso_il),
             'pubblicato' => $a->stato === 'approvata',
-            'bozza' => in_array($a->tipo, ['prodotto', 'servizio'], true) ? $a->dati : null,
+            'bozza' => in_array($a->tipo, ['prodotto', 'servizio'], true) ? array_merge((array) $a->dati, [
+                'immagine_url' => filled($a->dati['immagine_path'] ?? null) ? \Illuminate\Support\Facades\Storage::disk('public')->url($a->dati['immagine_path']) : null,
+            ]) : null,
             'url_pubblicato' => $a->url_pubblicato,
             'link_pannello' => route('admin.operatori.approvazioni'),
             'creato_il' => Risposta::data($a->created_at),
