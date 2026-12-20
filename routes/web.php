@@ -404,6 +404,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::prefix('operatori')->name('operatori.')->controller(\App\Http\Controllers\Admin\OperatoriController::class)->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'creaOperatore')->name('store');
+            Route::post('/interruttore', 'interruttore')->name('interruttore');
             Route::post('/{operatore}/attiva', 'attivaDisattiva')->whereNumber('operatore')->name('attiva');
             Route::post('/{operatore}/chiave', 'creaToken')->whereNumber('operatore')->middleware('throttle:10,1')->name('token');
             Route::post('/chiavi/{token}/revoca', 'revocaToken')->whereNumber('token')->name('revoca');

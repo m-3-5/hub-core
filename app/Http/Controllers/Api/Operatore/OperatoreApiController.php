@@ -493,7 +493,9 @@ class OperatoreApiController extends Controller
         ]);
         $limit = (int) ($dati['limit'] ?? self::PAGINA);
 
-        $righe = \App\Models\RichiestaMaxJunior::with('tenant')->whereIn('tenant_id', $token->tenant_ids ?? [])
+        // Se il titolare ha collegato il suo assistente e lavora adesso, le sue richieste le prende lui (niente lavoro doppio).
+        $loFaIlSuo = $token->operatore?->delTitolare() ? [] : $this->tenantColSuoAssistente();
+        $righe = \App\Models\RichiestaMaxJunior::with('tenant')->whereIn('tenant_id', array_diff($token->tenant_ids ?? [], $loFaIlSuo))
             ->when($dati['stato'] ?? null, fn ($q, $v) => $q->where('stato', $v), fn ($q) => $q->whereIn('stato', ['nuova', 'in_lavoro']))
             ->when($this->cursore($dati['cursor'] ?? null), fn ($q, $dopo) => $q->where('id', '>', $dopo))
             ->orderBy('id')->limit($limit + 1)->get();
@@ -501,6 +503,18 @@ class OperatoreApiController extends Controller
         $conContesto = $request->boolean('contesto');
 
         return $this->pagina($righe, $limit, fn ($r) => $this->presentaRichiesta($r) + ($conContesto && $r->tenant ? ['contesto' => $this->contesto($r->tenant)] : []));
+    }
+
+    /** @return list<int> attività dove l'assistente del titolare ha letto le richieste negli ultimi minuti */
+    private function tenantColSuoAssistente(): array
+    {
+        return OperatoreToken::query()
+            ->whereNull('revocato_il')->where('scade_il', '>', now())
+            ->where('usato_il', '>', now()->subMinutes(\App\Support\JuniorPresenza::MINUTI))
+            ->whereHas('operatore', fn ($q) => $q->whereNotNull('tenant_id')->where('attivo', true))
+            ->with('operatore:id,tenant_id')->get()
+            ->filter(fn (OperatoreToken $k) => $k->puo('richieste:leggi'))
+            ->map(fn (OperatoreToken $k) => (int) $k->operatore->tenant_id)->unique()->values()->all();
     }
 
     /** Una richiesta con tutto il contesto dell'attività, per preparare una bozza migliore (20/12/2026). */

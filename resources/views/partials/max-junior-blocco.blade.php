@@ -8,10 +8,12 @@
     <div class="mjb__top">
         <img src="{{ asset('images/max-junior/max-junior-idle.jpg') }}" alt="" width="56" height="56" onerror="this.remove()">
         <div>
-            <b>{{ $mj['stato'] === 'finiti' ? __('Max automatico') : __('Max Junior') }}</b>
+            <b>{{ in_array($mj['stato'], ['finiti', 'assente'], true) ? __('Max automatico') : __('Max Junior') }}</b>
             <span class="mjb__st mjb__st--{{ $mj['stato'] }}">
-                @if ($mj['stato'] === 'attivo') ● {{ __('Attivo · :n token', ['n' => $mj['token']]) }}
+                @if ($mj['stato'] === 'attivo' && ! empty($mj['suo'])) ● {{ __('Il tuo assistente è collegato') }}
+                @elseif ($mj['stato'] === 'attivo') ● {{ __('Attivo · :n token', ['n' => $mj['token']]) }}
                 @elseif ($mj['stato'] === 'finiti') ● {{ __('Token di Max Junior finiti') }}
+                @elseif ($mj['stato'] === 'assente') ● {{ __('Max Junior adesso non è collegato: risponde Max automatico') }}
                 @else ○ {{ __('Non attivo') }}
                 @endif
             </span>

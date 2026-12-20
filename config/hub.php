@@ -65,6 +65,9 @@ return [
     // «Passa alla tua attività» nell'admin (vista cliente, 19/12/2026): lo slug dell'attività di Max (M 3.5).
     'attivita_di_max' => env('HUB_ATTIVITA_DI_MAX', 'piramide35'),
     // Attività di cui Max (super admin) è anche titolare: solo per queste può dare il consenso a Max Junior dal suo account (20/12/2026).
+    // Max Junior risulta assente se non legge le richieste da 15 minuti: allora risponde Max automatico (20/12/2026)
+    'junior_presenza' => (bool) env('HUB_JUNIOR_PRESENZA', true),
+
     'attivita_titolare_max' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_ATTIVITA_TITOLARE_MAX', 'm-35-srl,piramide35'))))),
     'piramide_feed' => env('PIRAMIDE_FEED_URL', 'https://piramide35.com/feed/inm35.json'),
     'piramide_selezione' => array_filter(array_map('trim', explode(',', (string) env(

@@ -10,6 +10,9 @@
         'sito:bozza' => __('Preparare bozze del sito'),
         'promo:leggi' => __('Leggere le promo'),
         'promo:bozza' => __('Preparare bozze di promo'),
+        'prodotti:bozza' => __('Preparare bozze di prodotti e servizi'),
+        'richieste:leggi' => __('Leggere le richieste che fai a Junior'),
+        'richieste:aggiorna' => __('Dirti a che punto è il lavoro (Ricevuta, Sto creando, Bozza pronta)'),
         'approvazioni:richiedi' => __('Chiederti di approvare una bozza'),
         'approvazioni:leggi' => __('Sapere se hai approvato o rifiutato'),
     ];
@@ -30,10 +33,31 @@
         <h2>🧩 {{ __('Collega il tuo assistente IA') }} <span class="cl-tag">{{ __('Per esperti') }}</span></h2>
         <p>{{ __('Se usi già un tuo assistente IA (per esempio ChatGPT, Claude o un tuo programma), puoi dargli una chiave che vale solo per questa attività.') }}</p>
         <div class="cl-due">
-            <div class="cl-si"><b>✅ {{ __('Può') }}</b><ul><li>{{ __('leggere i dati pubblici della tua attività') }}</li><li>{{ __('preparare bozze di sito e promo') }}</li></ul></div>
+            <div class="cl-si"><b>✅ {{ __('Può') }}</b><ul><li>{{ __('leggere i dati pubblici della tua attività') }}</li><li>{{ __('preparare bozze di sito e promo') }}</li><li>{{ __('fare le richieste che chiedi a Junior') }}</li></ul></div>
             <div class="cl-no"><b>⛔ {{ __('Non può mai') }}</b><ul><li>{{ __('pubblicare senza il tuo sì') }}</li><li>{{ __('pagamenti, prezzi o cancellazioni') }}</li><li>{{ __('scrivere ai tuoi clienti') }}</li><li>{{ __('vedere altre attività') }}</li></ul></div>
         </div>
         <p class="cl-small">{{ __('Ogni cosa che fa resta nel registro qui sotto. Puoi revocare la chiave quando vuoi: smette di funzionare subito. Non consuma i token di Max Junior.') }} {{ __('Puoi avere fino a 3 chiavi attive.') }}</p>
+    </section>
+
+    @php $suo = \App\Support\JuniorPresenza::assistenteDelTitolare($tenant); @endphp
+    <section class="cl-box" id="muse">
+        <h2>🤝 {{ __('Il tuo Muse (o un altro agente) al posto di Max Junior') }}</h2>
+        <p class="cl-stato {{ $suo ? 'cl-ok' : '' }}">
+            @if ($suo) 🟢 {{ __('Il tuo assistente è collegato: le richieste a Junior le prepara lui (ultima lettura alle :ora). Non consuma token.', ['ora' => $suo->usato_il->timezone('Europe/Rome')->format('H:i')]) }}
+            @else ⚪ {{ __('Nessun tuo assistente collegato: le richieste le prepara Max Junior. Se anche lui non c\'è, risponde Max automatico.') }}
+            @endif
+        </p>
+        <p>{{ __('Nell\'app lo chiami sempre «Junior»: cambia solo chi lavora dietro. Collegarlo è facoltativo e ci vogliono 5 minuti.') }}</p>
+        <ol class="cl-passi">
+            <li>{{ __('Crea una chiave qui sotto e spunta anche «Leggere le richieste che fai a Junior» e «Dirti a che punto è il lavoro».') }}</li>
+            <li>{{ __('Nel tuo assistente incolla la chiave nel posto sicuro per le password (mai nella chat).') }}</li>
+            <li>{{ __('Copia le istruzioni qui sotto e dalle al tuo assistente.') }}</li>
+            <li>{{ __('Fai una richiesta a Junior dalla chat: entro 5 minuti qui compare il pallino verde.') }}</li>
+        </ol>
+        @php
+            $istruzioni = __('Sei Junior, l\'assistente di «:nome» su inm35.it. Indirizzo: :url. Usa la chiave nell\'intestazione Authorization: Bearer. Ogni 5 minuti leggi GET /richieste?contesto=1. Per ogni richiesta «nuova» metti subito PATCH /richieste/{id} con stato in_lavoro. Prepara la bozza: POST /attivita/:slug/promo, /prodotti/bozza, /sito/bozza oppure /promo/{id}/proposta e /sito/proposta per migliorare quello che è online (con immagine se serve). Poi POST /approvazioni se serve e PATCH /richieste/{id} con stato pronta e approvazione_id. Ogni POST e PATCH vuole l\'intestazione Idempotency-Key. Non pubblicare mai: decide il titolare.', ['nome' => $tenant->name, 'url' => url('/api/operatore/v1'), 'slug' => $tenant->slug]);
+        @endphp
+        <div class="cl-chiave"><code id="cl-istr" style="white-space:pre-wrap">{{ $istruzioni }}</code><button type="button" class="btn btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('cl-istr').textContent);this.textContent='{{ __('Copiata ✓') }}'">{{ __('Copia') }}</button></div>
     </section>
 
     @if ($chiaveNuova)
@@ -56,6 +80,11 @@ GET   /attivita/{{ $tenant->slug }}/sito
 POST  /attivita/{{ $tenant->slug }}/sito/bozza
 GET   /attivita/{{ $tenant->slug }}/promo
 POST  /attivita/{{ $tenant->slug }}/promo
+POST  /attivita/{{ $tenant->slug }}/prodotti/bozza
+POST  /attivita/{{ $tenant->slug }}/promo/{id}/proposta
+POST  /attivita/{{ $tenant->slug }}/sito/proposta
+GET   /richieste?contesto=1
+PATCH /richieste/{id}
 POST  /approvazioni
 GET   /approvazioni</pre>
         <p class="cl-small">{{ __('Le richieste POST e PATCH vogliono anche l\'intestazione Idempotency-Key (un codice diverso per ogni richiesta). Al massimo 60 richieste al minuto.') }}</p>

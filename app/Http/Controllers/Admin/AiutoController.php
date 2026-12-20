@@ -59,9 +59,11 @@ class AiutoController extends Controller
         $mj = MaxJuniorStato::per($tenant);
 
         if ($mj['stato'] !== 'attivo') {
-            $this->messaggioAMax($request, $tenant, $mj['stato'] === 'finiti'
-                ? __('Richiesta per Max (token di Max Junior finiti) — :tipo: :testo', ['tipo' => $dati['tipo'], 'testo' => $testo])
-                : __('Richiesta per Max (Max Junior non attivo) — :tipo: :testo', ['tipo' => $dati['tipo'], 'testo' => $testo]));
+            $this->messaggioAMax($request, $tenant, match ($mj['stato']) {
+                'finiti' => __('Richiesta per Max (token di Max Junior finiti) — :tipo: :testo', ['tipo' => $dati['tipo'], 'testo' => $testo]),
+                'assente' => __('Richiesta per Max (Max Junior non collegato) — :tipo: :testo', ['tipo' => $dati['tipo'], 'testo' => $testo]),
+                default => __('Richiesta per Max (Max Junior non attivo) — :tipo: :testo', ['tipo' => $dati['tipo'], 'testo' => $testo]),
+            });
 
             return back()->with('success', __('Messaggio inviato a Max: ti rispondiamo entro 24 ore.'));
         }

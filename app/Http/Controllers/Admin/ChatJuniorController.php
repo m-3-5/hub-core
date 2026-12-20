@@ -225,7 +225,7 @@ class ChatJuniorController extends Controller
         $sito = (bool) ($tenant->generatedSite?->published_at && ! $tenant->generatedSite->isOffline());
         $chi = $stato === 'attivo'
             ? 'Sei Junior, l\'assistente IA dell\'app inm35.it per l\'attività «'.$nome.'». Parli col titolare in chat: fai TU le domande giuste, una alla volta, per capire cosa vuole fare e poi lo porti a farlo.'
-            : 'Sei Max, il risponditore automatico dell\'app inm35.it per l\'attività «'.$nome.'». Junior (l\'assistente che crea al posto del titolare) adesso non è disponibile'.($stato === 'finiti' ? ' perché i suoi token sono finiti' : ' perché il titolare non lo ha attivato').': aiuti il titolare a fare da solo con le pagine guidate, oppure gli proponi di mandare il messaggio a Max (una persona, risponde entro 24 ore).';
+            : 'Sei Max, il risponditore automatico dell\'app inm35.it per l\'attività «'.$nome.'». Junior (l\'assistente che crea al posto del titolare) adesso non è disponibile'.($stato === 'finiti' ? ' perché i suoi token sono finiti' : ($stato === 'assente' ? ' perché in questo momento non è collegato' : ' perché il titolare non lo ha attivato')).': aiuti il titolare a fare da solo con le pagine guidate, oppure gli proponi di mandare il messaggio a Max (una persona, risponde entro 24 ore).';
         $prezzi = $this->senzaPrezzi()
             ? 'Non dire mai prezzi, costi, euro, credito o token: se te li chiede, rispondi che li trova sul sito inm35.it.'
             : 'Non inventare prezzi: se te li chiede, di\' che prima di pubblicare l\'app mostra sempre quanto costa e chiede conferma.';

@@ -12,7 +12,7 @@
     $jcStato = \App\Support\MaxJuniorStato::per($tenant);
     $jcTxt = [
         'junior' => __('Junior'), 'max' => __('Max automatico'), 'muse' => __('Junior'), 'tu' => __('Tu'),
-        'attivo' => __('Ti rispondo subito'), 'finiti' => __('Risponditore automatico'), 'spento' => __('Risponditore automatico'),
+        'attivo' => __('Ti rispondo subito'), 'finiti' => __('Risponditore automatico'), 'spento' => __('Risponditore automatico'), 'assente' => __('Risponditore automatico'),
         'ciaoJ' => __('Ciao! Sono Junior: creo al posto tuo. Dimmi cosa vuoi fare e mi metto all\'opera.'),
         'ciaoM' => __('Ciao! Sono Max, il risponditore automatico. Ti aiuto a farlo da solo, oppure giro il messaggio a Max.'),
         'scrivi' => __('Scrivi a Junior…'), 'scriviM' => __('Scrivi a Max…'), 'invia' => __('Invia'),
@@ -55,6 +55,9 @@
         <div class="jc-avviso jc-avviso--finiti" data-se="finiti">
             <b>{{ __('Token finiti') }}:</b> <a href="{{ route('admin.credit.show', $tenant) }}#token-max-junior">{{ __('ricarica qui') }}</a>.
             {{ __('Ora parlerai con il risponditore automatico Max.') }}
+        </div>
+        <div class="jc-avviso jc-avviso--assente" data-se="assente">
+            {{ __('Junior adesso non è collegato: ti risponde Max automatico. Se serve una persona, il messaggio arriva a Max.') }}
         </div>
         <div class="jc-avviso jc-avviso--spento" data-se="spento">
             {{ __('Junior non è attivo: con il tuo consenso crea lui al posto tuo.') }}
@@ -105,7 +108,7 @@
     #jc-voce { width: auto; padding: 0 10px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
     #jc-voce[aria-pressed="true"] { background: #fff; color: var(--jc); }
     .jc-avviso { display: none; padding: 10px 14px; font-size: .86rem; line-height: 1.35; border-bottom: 1px solid #eee; }
-    .jc[data-stato="finiti"] .jc-avviso--finiti, .jc[data-stato="spento"] .jc-avviso--spento { display: block; }
+    .jc[data-stato="finiti"] .jc-avviso--finiti, .jc[data-stato="spento"] .jc-avviso--spento, .jc[data-stato="assente"] .jc-avviso--assente { display: block; }
     .jc-avviso--finiti { background: #fff4e5; }
     .jc-avviso--finiti a { color: #b45309; font-weight: 800; }
     .jc-avviso--spento { background: #f6f5ff; }

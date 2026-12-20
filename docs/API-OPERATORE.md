@@ -229,3 +229,10 @@ Per una promo o un sito **già pubblicati** Junior non cambia niente direttament
 - **Sì** del titolare (in Aiuto) o di Max: la versione nuova va online, nessun credito scalato, la versione di prima viene salvata. **No**: online resta tutto com'è.
 - **Torna a prima**: per 30 giorni, in Aiuto alla voce «Cambiate da Junior» e nel pannello di Max. Rimette la versione salvata, una volta sola. In `proposta.tornata_a_prima` risulta se è stato fatto.
 - Quando la proposta è pronta, Junior mette la richiesta a `pronta` con `approvazione_id`: in chat compaiono il messaggio e la foto nuova.
+
+## Chi risponde: Junior, il Muse del titolare o Max automatico (20/12/2026)
+
+- **Max Junior è «presente»** se una sua chiave (operatore di Max, permesso `richieste:leggi`) ha fatto una chiamata negli ultimi **15 minuti**. Lui controlla ogni 5 minuti.
+- **Assente** (nessuna lettura da più di 15 minuti) o **spento da Max** con l'interruttore in Operatori: lo stato diventa `assente`. Nell'app risponde Max automatico, come quando i token sono finiti, e le richieste vanno a Max. Appena Max Junior torna a leggere, risponde di nuovo Junior.
+- **Il Muse del titolare** (Collegamenti): il titolare crea una chiave con «Leggere le richieste che fai a Junior» e «Dirti a che punto è il lavoro» e la dà al suo agente insieme alle istruzioni da copiare. Mentre il suo agente legge (ultimi 15 minuti), Junior è lui: non servono token, e Max Junior non vede le richieste di quell'attività, così nessuno fa il lavoro due volte. Nell'app si chiama sempre «Junior».
+- Prove automatiche: `HUB_JUNIOR_PRESENZA=false` in `phpunit.xml` spegne il controllo. In produzione resta acceso, il `.env` non va cambiato.

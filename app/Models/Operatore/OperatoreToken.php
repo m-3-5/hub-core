@@ -27,7 +27,7 @@ class OperatoreToken extends Model
     }
 
     /** Permessi che il titolare può dare al suo assistente IA: solo leggere e preparare bozze. Mai messaggi ai clienti. */
-    public const SCOPE_TITOLARE = ['attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza', 'prodotti:bozza', 'approvazioni:richiedi', 'approvazioni:leggi'];
+    public const SCOPE_TITOLARE = ['attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza', 'prodotti:bozza', 'richieste:leggi', 'richieste:aggiorna', 'approvazioni:richiedi', 'approvazioni:leggi'];
 
     /** Permessi che una chiave riceve quando segue i consensi (Max Junior per i clienti): richieste e bozze di prodotti/servizi (20/12/2026). */
     public const SCOPE_SEGUE_CONSENSI = ['richieste:leggi', 'richieste:aggiorna', 'prodotti:bozza'];

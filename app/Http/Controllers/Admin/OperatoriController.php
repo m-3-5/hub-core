@@ -51,8 +51,21 @@ class OperatoriController extends Controller
     {
         $this->soloMax($request);
         $operatore->update(['attivo' => ! $operatore->attivo]);
+        \App\Support\JuniorPresenza::dimentica();
 
         return back()->with('success', $operatore->attivo ? __('Operatore riattivato.') : __('Operatore disattivato: le sue chiavi non funzionano più.'));
+    }
+
+    /** Interruttore di Max (20/12/2026): spegne o accende tutti gli operatori di Max. Spento → per tutti risponde Max automatico. */
+    public function interruttore(Request $request): RedirectResponse
+    {
+        $this->soloMax($request);
+        $accendi = \App\Support\JuniorPresenza::spentoDaMax();
+        Operatore::whereNull('tenant_id')->update(['attivo' => $accendi]);
+        \App\Support\JuniorPresenza::dimentica();
+        \Illuminate\Support\Facades\Log::info('Interruttore Max Junior', ['acceso' => $accendi, 'da' => $request->user()->email]);
+
+        return back()->with('success', $accendi ? __('Max Junior acceso: risponde lui quando è collegato.') : __('Max Junior spento: per tutti risponde Max automatico.'));
     }
 
     /** Mostra la chiave in questa pagina e basta: non passa dalla sessione e non si salva in chiaro. */

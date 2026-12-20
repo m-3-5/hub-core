@@ -30,6 +30,27 @@
     <p class="op-piccolo">{{ __('Un operatore (es. Max Junior) lavora con una chiave sua: solo le attività che scegli, solo bozze. Pubblicare e rispondere ai clienti lo approvi tu.') }}</p>
     <p><a class="btn btn-primary" href="{{ route('admin.operatori.approvazioni') }}">{{ __('Da approvare') }} ({{ $inAttesa }})</a></p>
 
+    @php
+        $mjSpento = \App\Support\JuniorPresenza::spentoDaMax();
+        $mjLettura = \App\Support\JuniorPresenza::ultimaLetturaMaxJunior();
+        $mjPresente = ! $mjSpento && $mjLettura && $mjLettura->gt(now()->subMinutes(\App\Support\JuniorPresenza::MINUTI));
+    @endphp
+    <div class="op-box" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:2px solid {{ $mjPresente ? '#10b981' : '#f59e0b' }}">
+        <div>
+            <b>🔀 {{ __('Interruttore Max Junior') }}</b><br>
+            <span class="op-piccolo">
+                @if ($mjSpento) ⚫ {{ __('Spento da te: per tutti risponde Max automatico.') }}
+                @elseif ($mjPresente) 🟢 {{ __('Collegato: ultima lettura alle :ora. Con consenso e token risponde Junior.', ['ora' => $mjLettura->timezone('Europe/Rome')->format('H:i')]) }}
+                @else 🟠 {{ __('Non collegato da più di :n minuti: risponde Max automatico finché non torna.', ['n' => \App\Support\JuniorPresenza::MINUTI]) }}@if ($mjLettura) {{ __('Ultima lettura: :data.', ['data' => $mjLettura->timezone('Europe/Rome')->format('d/m H:i')]) }}@endif
+                @endif
+                {{ __('Senza token risponde sempre Max automatico.') }}
+            </span>
+        </div>
+        <form method="post" action="{{ route('admin.operatori.interruttore') }}">@csrf
+            <button class="btn {{ $mjSpento ? 'btn-primary' : 'btn-secondary' }}">{{ $mjSpento ? '🟢 '.__('Accendi Max Junior') : '⚫ '.__('Spegni Max Junior') }}</button>
+        </form>
+    </div>
+
     @if ($tokenNuovo)
         <div class="op-chiave">
             <b>🔑 {{ __('Chiave per :nome', ['nome' => $tokenNuovo['operatore']->nome]) }}</b>
