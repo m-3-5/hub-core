@@ -1,0 +1,216 @@
+{
+    "comune": "Francavilla in Sinni",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Sergio Distributori Srl",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "indirizzo": "Via Luigi Ciminelli 27, Francavilla in Sinni",
+            "servizi": [
+                "carburanti",
+                "distributori",
+                "stazionidiservizio",
+                "energia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "C & P Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Luigi Ciminelli 55, Francavilla in Sinni",
+            "telefono": "0973 642261",
+            "servizi": [
+                "calcestruzzo",
+                "materialiedili",
+                "prefabbricati",
+                "edilizia",
+                "costruzioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Commerciale Lucana Cristalli Srl",
+            "categoria": "Ricambi auto",
+            "categoria_chiave": "car_parts",
+            "indirizzo": "Via Claudio Pezzuto 51/A, Francavilla in Sinni",
+            "telefono": "0973 577984",
+            "servizi": [
+                "ricambiauto",
+                "cristalliauto",
+                "automotive",
+                "ingrossoricambi"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Design And Construction Of Machinieries And Planst Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Giuseppe Garibaldi 83, Francavilla in Sinni",
+            "servizi": [
+                "ingegneriaindustriale",
+                "impiantiindustriali",
+                "progettazione",
+                "macchinari",
+                "engineering"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Planet Car Srl",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "indirizzo": "Via Luigi Ciminelli 154 / Contrada S. Elania, Francavilla in Sinni",
+            "telefono": "0973 577461",
+            "sito": "https://www.planetcar.net/",
+            "servizi": [
+                "autousate",
+                "concessionariaauto",
+                "venditaauto",
+                "automotive"
+            ],
+            "fonte": "https://www.planetcar.net/"
+        },
+        {
+            "nome": "Mele Fashion Srl",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Luigi Ciminelli 23, Francavilla in Sinni",
+            "servizi": [
+                "moda",
+                "abbigliamento",
+                "fashion",
+                "shopping",
+                "boutique"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Abilegno Strutture Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Palombara 18, Francavilla in Sinni",
+            "servizi": [
+                "struttureinlegno",
+                "legnolamellare",
+                "carpenteria",
+                "bioedilizia",
+                "tettiinlegno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sanigest Srl",
+            "categoria": "Servizi Sociali e Cooperazione",
+            "indirizzo": "Contrada Petto del Fico, Francavilla in Sinni",
+            "servizi": [
+                "centroanziani",
+                "casadiriposo",
+                "assistenzaanziani",
+                "sanita",
+                "servizisociali"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agriturismo Il Bel Vedere (Famiglia Fittipaldi)",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Mazzarella, Francavilla in Sinni",
+            "telefono": "327 5394813",
+            "sito": "https://ilbelvedereagriturismo.it/",
+            "servizi": [
+                "agriturismo",
+                "parcodelpollino",
+                "ospitalita",
+                "vacanzenatura"
+            ],
+            "fonte": "https://ilbelvedereagriturismo.it/"
+        },
+        {
+            "nome": "Agriturismo Il Crepuscolo",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Piano Rivitale 1, Francavilla in Sinni",
+            "telefono": "333 3146682",
+            "servizi": [
+                "agriturismo",
+                "ristorante",
+                "cucinatradizionale",
+                "pollino"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agriturismo L'Agrifoglio",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Bruscata, Francavilla in Sinni",
+            "telefono": "340 5840407",
+            "servizi": [
+                "agriturismo",
+                "cucinalucana",
+                "ospitalita",
+                "pollino"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agrituristica La Fontana del Tasso",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada San Biase, Francavilla in Sinni",
+            "telefono": "0973 644566",
+            "servizi": [
+                "agriturismo",
+                "turismorurale",
+                "pollino"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Technical Services & Great Work Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Emanuele Gianturco 25/C, Francavilla in Sinni",
+            "telefono": "0973 644071",
+            "servizi": [
+                "informatica",
+                "elaborazionedati",
+                "consulenzait",
+                "serviziaziendali"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agriturismo Acqua Bianca - Funghi e Tartufi",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Bruscata, Francavilla in Sinni",
+            "servizi": [
+                "agriturismo",
+                "funghietartufi",
+                "cucinalucana",
+                "pollino",
+                "ristorante"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Auto Giordano",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "indirizzo": "SS Sinnica Km 30, Francavilla in Sinni",
+            "servizi": [
+                "autousate",
+                "autosalone",
+                "venditaauto",
+                "automotive"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

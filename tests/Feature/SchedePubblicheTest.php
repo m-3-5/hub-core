@@ -54,7 +54,9 @@ class SchedePubblicheTest extends TestCase
     {
         $a = $this->scheda();
 
-        $this->get('/attivita/senise')->assertOk()->assertSee('Panificio Prova')->assertSee('Panificio')->assertSee('noindex', false);
+        // La pagina del paese non è un elenco: la scheda esce solo se la cerchi
+        $this->get('/attivita/senise')->assertOk()->assertDontSee('Panificio Prova')->assertSee('noindex', false);
+        $this->get('/attivita/senise?q=panificio')->assertOk()->assertSee('Panificio Prova')->assertSee('Via Roma 1, Senise');
         $this->get($a->urlPubblico())->assertOk()
             ->assertSee('Panificio Prova')->assertSee('Da verificare')->assertSee('esempio.it')
             ->assertSee('Sei il titolare? Prendila')->assertSee('Toglila')->assertSee('noindex', false);
@@ -64,7 +66,7 @@ class SchedePubblicheTest extends TestCase
 
         config(['hub.schede_pubbliche.indicizza' => true]);
         $this->get($a->urlPubblico())->assertOk()->assertDontSee('noindex', false);
-        $this->get(route('sitemap'))->assertOk()->assertSee($a->urlPubblico(), false)->assertSee(url('/attivita/senise'), false);
+        $this->get(route('sitemap'))->assertOk()->assertSee($a->urlPubblico(), false)->assertDontSee('<loc>'.url('/attivita/senise').'</loc>', false);
         config(['hub.schede_pubbliche.indicizza' => false]);
         \Illuminate\Support\Facades\Cache::forget('sitemap.xml');
         $this->get(route('sitemap'))->assertOk()->assertDontSee($a->urlPubblico(), false);
@@ -89,7 +91,7 @@ class SchedePubblicheTest extends TestCase
         $this->post(route('schede.togli', $a->id), ['motivo' => 'Ho chiuso'])->assertRedirect('/attivita/senise');
         $this->assertSame('rimossa', $a->fresh()->stato);
         $this->get($a->urlPubblico())->assertNotFound();
-        $this->get('/attivita/senise')->assertOk()->assertDontSee('Panificio Prova')->assertSee('Altra Bottega');
+        $this->get('/attivita/senise?q=panificio bottega')->assertOk()->assertDontSee('Panificio Prova')->assertSee('Altra Bottega');
         $this->assertFalse(AttivitaTrovata::pubbliche()->whereKey($a->id)->exists());
         Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
 
@@ -174,22 +176,23 @@ class SchedePubblicheTest extends TestCase
         $this->assertArrayNotHasKey('telephone', $this->datiGoogle($html)['@graph'][0]);
     }
 
-    public function test_la_pagina_del_paese_ha_l_elenco_per_google(): void
+    public function test_la_pagina_del_paese_e_una_ricerca_non_un_elenco(): void
     {
-        $a = $this->scheda();
-        $b = $this->scheda(['nome' => 'Bar Centrale', 'categoria' => 'Bar']);
-        $this->scheda(['nome' => 'Bar Tolto'])->update(['stato' => 'rimossa']);
+        config(['hub.schede_pubbliche.indicizza' => true]);
+        $this->scheda();
+        $this->scheda(['nome' => 'Bar Centrale', 'categoria' => 'Bar', 'servizi' => ['caffe', 'aperitivo']]);
+        $this->scheda(['nome' => 'Bar Tolto', 'categoria' => 'Bar'])->update(['stato' => 'rimossa']);
 
+        // Anche con Google acceso la pagina del paese resta fuori (noindex) e non ha l'elenco per Google
         $html = $this->get('/attivita/senise')->assertOk()
-            ->assertSee('<title>Attività a Senise: negozi, artigiani e servizi — inm35.it</title>', false)
-            ->assertSee('2 attività a Senise', false)->getContent();
+            ->assertSee('<title>Cerca attività a Senise — inm35.it</title>', false)->assertSee('noindex, follow', false)
+            ->assertSee('Cosa cerchi a Senise?')->assertDontSee('Panificio Prova')->assertDontSee('Bar Centrale')->getContent();
+        $this->assertStringNotContainsString('ItemList', $html);
 
-        [$elenco, $briciole] = $this->datiGoogle($html)['@graph'];
-        $this->assertSame('ItemList', $elenco['@type']);
-        $this->assertSame(2, $elenco['numberOfItems']);
-        $this->assertEqualsCanonicalizing([$a->urlPubblico(), $b->urlPubblico()], array_column($elenco['itemListElement'], 'url'));
-        $this->assertSame([1, 2], array_column($elenco['itemListElement'], 'position'));
-        $this->assertSame('BreadcrumbList', $briciole['@type']);
+        $this->get('/attivita/senise?q=bar')->assertOk()->assertSee('Bar Centrale')->assertDontSee('Bar Tolto')->assertDontSee('Panificio Prova');
+        $this->get('/attivita/senise?q=aperitivo')->assertOk()->assertSee('Bar Centrale');
+        $this->get('/attivita/senise?q=dentista')->assertOk()->assertSee('Nessuna attività trovata per «dentista».', false)
+            ->assertSee(route('search', ['q' => 'dentista', 'paese' => 'Senise']));
     }
 
     public function test_la_privacy_spiega_le_schede(): void

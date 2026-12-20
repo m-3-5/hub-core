@@ -1,0 +1,68 @@
+{
+    "comune": "Fardella",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Ma.co.cem Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Corso Vittorio Emanuele 38, Fardella",
+            "telefono": "0973 687905",
+            "servizi": [
+                "materialiedili",
+                "ingrossoedilizia",
+                "sanitari",
+                "legname",
+                "costruzioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar-Pizzeria Novecento",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Corso Vittorio Emanuele 64, Fardella",
+            "telefono": "0973 572192",
+            "servizi": [
+                "pizzeria",
+                "bar",
+                "ristorazione",
+                "pizza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edilmarmi Caldararo",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "sito": "https://www.edilmarmicaldararo.it/",
+            "servizi": [
+                "marmi",
+                "graniti",
+                "lavorazionemarmo",
+                "artigianato",
+                "edilizia"
+            ],
+            "fonte": "https://www.edilmarmicaldararo.it/"
+        },
+        {
+            "nome": "Macelleria Salumeria - Salumi Lucani",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "indirizzo": "Via Michelangelo 5, Fardella",
+            "telefono": "327 0969410",
+            "sito": "https://salumilucani.com/",
+            "servizi": [
+                "salumilucani",
+                "macelleria",
+                "soppressata",
+                "prodottitipici",
+                "ecommercefood",
+                "pollino"
+            ],
+            "fonte": "https://salumilucani.com/"
+        }
+    ]
+}

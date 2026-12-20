@@ -1,0 +1,58 @@
+{
+    "comune": "Colobraro",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Valzoo Srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "indirizzo": "Contrada Valle del Creato, Colobraro",
+            "servizi": [
+                "immobiliare",
+                "realestate",
+                "gestioneimmobili",
+                "investimentiimmobiliari"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sogedor Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Privata Amedeo 24, Colobraro",
+            "servizi": [
+                "ingegneria",
+                "architettura",
+                "consulenzatecnica",
+                "progettazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Violante Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Vico Papa Giovanni Paolo II 1C, Colobraro",
+            "servizi": [
+                "costruzioni",
+                "edilizia",
+                "edifici",
+                "appaltiedili"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gea Group Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Corso Vittorio Emanuele III 73, Colobraro",
+            "servizi": [
+                "pulizieindustriali",
+                "puliziaedifici",
+                "facilitymanagement",
+                "servizialleimprese"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

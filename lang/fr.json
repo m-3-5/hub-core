@@ -3860,5 +3860,11 @@
     "Rimettere la versione di prima?": "Rétablir la version précédente ?",
     "Torna a prima": "Revenir à l'ancienne",
     "Promo migliorata": "Promo améliorée",
-    "Sito migliorato": "Site amélioré"
+    "Sito migliorato": "Site amélioré",
+    "Nelle pagine «Attività a…» mostriamo negozi, artigiani e servizi di un paese anche se non sono iscritti a Hub Core, come fanno gli elenchi delle attività sul web. Usiamo solo dati di lavoro già pubblici: nome dell'attività, tipo, indirizzo, telefono, sito o pagina social. Le fonti sono OpenStreetMap, le pagine pubbliche dell'attività e gli elenchi pubblici delle imprese, indicate su ogni scheda con la data. Non usiamo foto né recensioni altrui e non mandiamo pubblicità.": "Sur les pages «Entreprises à…» nous montrons les commerces, artisans et services d'une ville même s'ils ne sont pas inscrits sur Hub Core, comme le font les annuaires d'entreprises sur le web. Nous utilisons uniquement des données professionnelles déjà publiques : nom de l'entreprise, type, adresse, téléphone, site ou page sociale. Les sources sont OpenStreetMap, les pages publiques de l'entreprise et les registres publics des entreprises, indiquées sur chaque fiche avec la date. Nous n'utilisons pas les photos ni les avis d'autrui et nous n'envoyons pas de publicité.",
+    "Cerca attività a :comune": "Trouver des entreprises à :comune",
+    "Cerca negozi, artigiani e servizi a :comune: indirizzo, telefono e mappa.": "Trouvez commerces, artisans et services à :comune : adresse, téléphone et carte.",
+    "Cosa cerchi a :comune?": "Que cherchez-vous à :comune ?",
+    "Nessuna attività trovata per «:q».": "Aucune entreprise trouvée pour « :q ».",
+    "Cerca anche tra le attività iscritte e gli annunci": "Chercher aussi parmi les entreprises inscrites et les annonces"
 }
