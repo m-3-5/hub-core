@@ -124,6 +124,9 @@ class OperatoreApiController extends Controller
     public function modificaBozzaSito(Request $request, string $slug): JsonResponse
     {
         $tenant = $this->tenant($request, $slug);
+        if ($stop = $this->tokenNonBastano($tenant, [])) {
+            return $stop;
+        }
         $dati = $request->validate([
             'tagline' => ['nullable', 'string', 'max:160'],
             'chi_siamo' => ['nullable', 'string', 'max:1500'],
@@ -171,6 +174,9 @@ class OperatoreApiController extends Controller
     public function immaginiSito(Request $request, string $slug): JsonResponse
     {
         $tenant = $this->tenant($request, $slug);
+        if ($stop = $this->tokenNonBastano($tenant, [])) {
+            return $stop;
+        }
         $site = $tenant->generatedSite;
         if (! $site) {
             return Risposta::errore('sito_assente', 'Questa attività non ha ancora una bozza di sito.', 404);
@@ -319,6 +325,9 @@ class OperatoreApiController extends Controller
         $promo = $tenant->promos()->whereKey($id)->first();
         if (! $promo) {
             return Risposta::errore('non_trovato', 'Promo non trovata.', 404);
+        }
+        if ($stop = $this->tokenNonBastano($tenant, [])) {
+            return $stop;
         }
         if (! $promo->isDraft()) {
             return Risposta::errore('promo_non_bozza', 'Questa promo non è una bozza: l\'API cambia solo le bozze.', 409);
@@ -896,13 +905,15 @@ class OperatoreApiController extends Controller
 
     private function tokenNonBastano(Tenant $tenant, array $dati): ?JsonResponse
     {
-        $tetto = $this->tokenTetto($dati);
-        if ($tetto === 0) {
+        // L'assistente del titolare usa la sua IA: niente token di Max Junior.
+        if (request()->attributes->get('operatore_token')?->operatore?->delTitolare()) {
             return null;
         }
+        $tetto = $this->tokenTetto($dati);
         \App\Support\TokenMaxJunior::assicuraRegalo($tenant);
         $saldo = \App\Support\TokenMaxJunior::saldo($tenant);
-        if ($saldo['totale'] < $tetto) {
+        // (20/12) Con zero token niente bozze, anche se Max Junior non dice la stima.
+        if ($saldo['totale'] <= 0 || $saldo['totale'] < $tetto) {
             return Risposta::errore('token_finiti', 'Token Max Junior non bastano per questo lavoro: niente è stato creato. Quello che è online resta online.', 402, [
                 'token_saldo' => $saldo['totale'], 'token_tetto' => $tetto,
             ]);

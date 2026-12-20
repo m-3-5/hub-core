@@ -20,6 +20,15 @@ class ProposteOnlineTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Attività verificata: riceve i token di benvenuto di Max Junior (con zero token niente bozze, 20/12/2026). */
+    private static function verificata(array $dati): Tenant
+    {
+        $t = Tenant::create($dati);
+        $t->forceFill(['guest_verified_at' => now()])->save();
+
+        return $t;
+    }
+
     private Tenant $t;
 
     private string $chiaro;
@@ -31,7 +40,7 @@ class ProposteOnlineTest extends TestCase
         parent::setUp();
         Storage::fake('public');
         Notification::fake();
-        $this->t = Tenant::create(['name' => 'Oggetti fatti a mano', 'type' => 'azienda', 'slug' => 'oggetti-fatti-a-mano']);
+        $this->t = self::verificata(['name' => 'Oggetti fatti a mano', 'type' => 'azienda', 'slug' => 'oggetti-fatti-a-mano']);
         OperatoreConsenso::create(['tenant_id' => $this->t->id, 'nome_titolare' => 'Prova', 'versione' => OperatoreConsenso::VERSIONE, 'lingua' => 'it', 'testo' => 'x', 'prova' => true, 'accettato_il' => now()]);
         $op = Operatore::create(['nome' => 'Max Junior']);
         [, $this->chiaro] = OperatoreToken::emetti($op, 'Muse', OperatoreToken::SCOPE, [OperatoreToken::TUTTE_COL_CONSENSO], 90);
@@ -141,7 +150,7 @@ class ProposteOnlineTest extends TestCase
         $id = $this->api('x1')->postJson("/api/operatore/v1/attivita/oggetti-fatti-a-mano/promo/{$promo->id}/proposta", ['titolo' => 'Nuovo titolo'])->json('id');
         $this->actingAs($this->titolare)->post(route('admin.aiuto.approva', [$this->t, $id]));
 
-        $altro = Tenant::create(['name' => 'Altro', 'type' => 'azienda', 'slug' => 'altro']);
+        $altro = self::verificata(['name' => 'Altro', 'type' => 'azienda', 'slug' => 'altro']);
         $u = User::factory()->create();
         $altro->users()->attach($u->id, ['role' => 'owner']);
         $this->actingAs($u)->post(route('admin.aiuto.ripristina', [$altro, $id]))->assertNotFound();

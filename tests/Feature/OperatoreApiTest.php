@@ -29,6 +29,15 @@ class OperatoreApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Attività verificata: riceve i token di benvenuto di Max Junior (con zero token niente bozze, 20/12/2026). */
+    private static function verificata(array $dati): Tenant
+    {
+        $t = Tenant::create($dati);
+        $t->forceFill(['guest_verified_at' => now()])->save();
+
+        return $t;
+    }
+
     private Tenant $tenant;
 
     private Operatore $operatore;
@@ -45,7 +54,7 @@ class OperatoreApiTest extends TestCase
         Notification::fake();
         Cache::put('gemini.model_catalog', ['text_models' => ['gemini-test'], 'text_best' => 'gemini-test']);
 
-        $this->tenant = Tenant::create(['name' => 'Boulangerie Prova', 'type' => 'azienda', 'slug' => 'prova-max-junior']);
+        $this->tenant = self::verificata(['name' => 'Boulangerie Prova', 'type' => 'azienda', 'slug' => 'prova-max-junior']);
         $this->operatore = Operatore::create(['nome' => 'Max Junior']);
         $this->consenso($this->tenant);
     }
@@ -60,7 +69,7 @@ class OperatoreApiTest extends TestCase
 
     public function test_senza_consenso_del_titolare_l_api_non_vede_l_attivita_e_max_non_approva(): void
     {
-        $altra = Tenant::create(['name' => 'Senza consenso', 'type' => 'azienda', 'slug' => 'senza-consenso']);
+        $altra = self::verificata(['name' => 'Senza consenso', 'type' => 'azienda', 'slug' => 'senza-consenso']);
         [, $chiaro] = $this->chiave(tenantIds: [$this->tenant->id, $altra->id]);
 
         $this->api($chiaro)->getJson('/api/operatore/v1/attivita')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', 'prova-max-junior');
@@ -83,7 +92,7 @@ class OperatoreApiTest extends TestCase
 
     public function test_il_titolare_mette_la_spunta_e_puo_revocare_max_no_al_suo_posto(): void
     {
-        $tenant = Tenant::create(['name' => 'Fiori di Anna', 'type' => 'azienda', 'slug' => 'fiori-anna']);
+        $tenant = self::verificata(['name' => 'Fiori di Anna', 'type' => 'azienda', 'slug' => 'fiori-anna']);
         $titolare = \App\Models\User::factory()->create(['name' => 'Anna Rossi']);
         $tenant->users()->attach($titolare->id, ['role' => 'owner']);
 
@@ -158,7 +167,7 @@ class OperatoreApiTest extends TestCase
 
     public function test_scope_mancante_e_attivita_non_sua_sono_rifiutate(): void
     {
-        $altra = Tenant::create(['name' => 'Altra', 'type' => 'azienda', 'slug' => 'altra']);
+        $altra = self::verificata(['name' => 'Altra', 'type' => 'azienda', 'slug' => 'altra']);
         [, $chiaro] = $this->chiave(['attivita:leggi']);
 
         $this->api($chiaro)->getJson('/api/operatore/v1/attivita/prova-max-junior')->assertOk()->assertJsonPath('slug', 'prova-max-junior');

@@ -168,4 +168,20 @@ class JuniorCompletoTest extends TestCase
         $this->assertCount(1, $this->api('m2', $suaChiave)->getJson('/api/operatore/v1/richieste')->json('data'));
         $this->assertCount(0, $this->maxJuniorLegge());
     }
+
+    public function test_con_zero_token_max_junior_non_crea_bozze_anche_senza_stima(): void
+    {
+        config(['services.token_max_junior.regalo' => 0]);
+        $this->api('z1')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/promo', ['titolo' => 'Centrini di Natale'])
+            ->assertStatus(402)->assertJsonPath('error.code', 'token_finiti');
+        $this->api('z2')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/prodotti/bozza', ['tipo' => 'prodotto', 'titolo' => 'Centrino', 'prezzo' => 5])
+            ->assertStatus(402);
+        $this->assertSame(0, $this->t->promos()->count());
+        $this->assertSame(0, OperatoreApprovazione::count());
+
+        // Il Muse del titolare usa la sua IA: lui può
+        $suo = Operatore::delTitolareDi($this->t, $this->titolare->id);
+        [, $suaChiave] = OperatoreToken::emetti($suo, 'Il mio Muse', ['promo:bozza'], [$this->t->id], 30, $this->titolare->id);
+        $this->api('z3', $suaChiave)->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/promo', ['titolo' => 'Centrini di Natale'])->assertStatus(201);
+    }
 }

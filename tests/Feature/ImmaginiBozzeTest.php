@@ -24,6 +24,15 @@ class ImmaginiBozzeTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Attività verificata: riceve i token di benvenuto di Max Junior (con zero token niente bozze, 20/12/2026). */
+    private static function verificata(array $dati): Tenant
+    {
+        $t = Tenant::create($dati);
+        $t->forceFill(['guest_verified_at' => now()])->save();
+
+        return $t;
+    }
+
     private Tenant $t;
 
     private string $chiaro;
@@ -34,7 +43,7 @@ class ImmaginiBozzeTest extends TestCase
         config(['services.hub_billing.pay_per_use.enabled' => true]);
         Storage::fake('public');
         Notification::fake();
-        $this->t = Tenant::create(['name' => 'Oggetti fatti a mano', 'type' => 'azienda', 'slug' => 'oggetti-fatti-a-mano']);
+        $this->t = self::verificata(['name' => 'Oggetti fatti a mano', 'type' => 'azienda', 'slug' => 'oggetti-fatti-a-mano']);
         OperatoreConsenso::create(['tenant_id' => $this->t->id, 'nome_titolare' => 'Prova', 'versione' => OperatoreConsenso::VERSIONE, 'lingua' => 'it', 'testo' => 'x', 'prova' => true, 'accettato_il' => now()]);
         $op = Operatore::create(['nome' => 'Max Junior']);
         [, $this->chiaro] = OperatoreToken::emetti($op, 'Muse', OperatoreToken::SCOPE, [OperatoreToken::TUTTE_COL_CONSENSO], 90);

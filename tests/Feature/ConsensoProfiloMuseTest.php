@@ -22,6 +22,15 @@ class ConsensoProfiloMuseTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Attività verificata: riceve i token di benvenuto di Max Junior (con zero token niente bozze, 20/12/2026). */
+    private static function verificata(array $dati): Tenant
+    {
+        $t = Tenant::create($dati);
+        $t->forceFill(['guest_verified_at' => now()])->save();
+
+        return $t;
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -39,8 +48,8 @@ class ConsensoProfiloMuseTest extends TestCase
 
     public function test_max_da_il_consenso_per_m35_ma_non_per_un_cliente_nemmeno_in_vista_cliente(): void
     {
-        $m35 = Tenant::create(['name' => 'M 3.5 S.R.L.', 'type' => 'azienda', 'slug' => 'm-35-srl']);
-        $cliente = Tenant::create(['name' => 'Fiori di Anna', 'type' => 'azienda', 'slug' => 'fiori-anna']);
+        $m35 = self::verificata(['name' => 'M 3.5 S.R.L.', 'type' => 'azienda', 'slug' => 'm-35-srl']);
+        $cliente = self::verificata(['name' => 'Fiori di Anna', 'type' => 'azienda', 'slug' => 'fiori-anna']);
         $max = User::factory()->create(['is_super_admin' => true, 'name' => 'Super']);
 
         // M 3.5: spunta e tasto ci sono, il consenso si registra con chi e quando
@@ -65,7 +74,7 @@ class ConsensoProfiloMuseTest extends TestCase
 
     public function test_il_testo_del_consenso_nuovo_dice_prodotti_servizi_e_prezzo_proposto(): void
     {
-        $t = Tenant::create(['name' => 'Bottega', 'type' => 'azienda', 'slug' => 'bottega']);
+        $t = self::verificata(['name' => 'Bottega', 'type' => 'azienda', 'slug' => 'bottega']);
         $testo = \App\Support\Operatore\ConsensoTesto::comeTesto($t);
         $this->assertStringContainsString('prodotti, servizi', $testo);
         $this->assertStringContainsString('propone un prezzo', $testo);
@@ -76,7 +85,7 @@ class ConsensoProfiloMuseTest extends TestCase
 
     public function test_profilo_piu_completo_e_contatti_per_muse(): void
     {
-        $t = Tenant::create(['name' => 'Studio Bianchi', 'type' => 'azienda', 'slug' => 'studio-bianchi']);
+        $t = self::verificata(['name' => 'Studio Bianchi', 'type' => 'azienda', 'slug' => 'studio-bianchi']);
         $u = User::factory()->create(['email' => 'titolare@example.com']);
         $t->users()->attach($u->id, ['role' => 'owner']);
 
@@ -103,7 +112,7 @@ class ConsensoProfiloMuseTest extends TestCase
 
     public function test_cambio_email_di_accesso_con_codice_senza_perdere_l_attivita(): void
     {
-        $t = Tenant::create(['name' => 'Bottega', 'type' => 'azienda', 'slug' => 'bottega']);
+        $t = self::verificata(['name' => 'Bottega', 'type' => 'azienda', 'slug' => 'bottega']);
         $u = User::factory()->create(['email' => 'vecchia@example.com']);
         $t->users()->attach($u->id, ['role' => 'owner']);
         User::factory()->create(['email' => 'presa@example.com']);
@@ -130,7 +139,7 @@ class ConsensoProfiloMuseTest extends TestCase
 
     public function test_max_junior_prepara_un_prodotto_che_nasce_solo_col_si(): void
     {
-        $t = Tenant::create(['name' => 'Forno Prova', 'type' => 'azienda', 'slug' => 'forno-prova']);
+        $t = self::verificata(['name' => 'Forno Prova', 'type' => 'azienda', 'slug' => 'forno-prova']);
         $this->consenso($t);
         $op = Operatore::create(['nome' => 'Max Junior']);
         [, $chiaro] = OperatoreToken::emetti($op, 'Prova', OperatoreToken::SCOPE, [OperatoreToken::TUTTE_COL_CONSENSO], 90);
@@ -158,7 +167,7 @@ class ConsensoProfiloMuseTest extends TestCase
         $this->assertSame($p->id, (int) OperatoreApprovazione::find($a['id'])->oggetto_id);
 
         // Un privato non ha prodotti
-        $privato = Tenant::create(['name' => 'Mario', 'type' => 'privato', 'slug' => 'mario-privato']);
+        $privato = self::verificata(['name' => 'Mario', 'type' => 'privato', 'slug' => 'mario-privato']);
         $this->consenso($privato);
         $this->app['auth']->forgetGuards();
         $api()->withHeader('Idempotency-Key', 'pr-2')->postJson('/api/operatore/v1/attivita/mario-privato/prodotti/bozza', [
