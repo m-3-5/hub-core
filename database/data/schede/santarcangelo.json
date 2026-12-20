@@ -1,0 +1,233 @@
+{
+    "comune": "Sant'Arcangelo",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Transar Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Piazza Carlo Levi 43 / Corso XX Settembre 69, Sant'Arcangelo",
+            "telefono": "0973 611002",
+            "sito": "https://www.transarsrl.com/",
+            "servizi": [
+                "trasporti",
+                "spedizioni",
+                "logistica",
+                "magazzinaggio",
+                "autotrasporto"
+            ],
+            "fonte": "https://www.transarsrl.com/"
+        },
+        {
+            "nome": "Iocoli Srl",
+            "categoria": "Falegnameria e infissi",
+            "categoria_chiave": "carpenter",
+            "indirizzo": "Via delle Fornaci, Sant'Arcangelo",
+            "telefono": "0973 618117",
+            "servizi": [
+                "porteefinestre",
+                "infissi",
+                "serramenti",
+                "falegnameria",
+                "arredocasa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Castelluccio Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Contrada Fiumarella - Zona PIP, Sant'Arcangelo",
+            "telefono": "347 4325887",
+            "servizi": [
+                "cashandcarry",
+                "ingrosso",
+                "commercio",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Geb Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Piazza Alcide De Gasperi, Sant'Arcangelo",
+            "servizi": [
+                "supermercati",
+                "gdo",
+                "alimentari",
+                "grandedistribuzione",
+                "spesa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mel Distribuzione Srl",
+            "categoria": "Ferramenta",
+            "categoria_chiave": "hardware",
+            "indirizzo": "Piazza Alcide De Gasperi / Via del Mulino 4, Sant'Arcangelo",
+            "servizi": [
+                "brico",
+                "faidate",
+                "ferramenta",
+                "gdo",
+                "commercio",
+                "casaegiardino"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gi.ca.ro. Eredi Cudemo Srl",
+            "categoria": "Commercio e GDO",
+            "indirizzo": "Viale Italia 4, San Brancato, Sant'Arcangelo",
+            "telefono": "0973 618217",
+            "servizi": [
+                "commercio",
+                "distribuzione",
+                "forniture",
+                "sanbrancato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Val D'Agri Spa",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Località Frontoni snc, Sant'Arcangelo",
+            "sito": "https://www.valdagrispa.it/",
+            "servizi": [
+                "operepubbliche",
+                "infrastrutture",
+                "retiidriche",
+                "trasportofluidi",
+                "costruzioni",
+                "valdagri"
+            ],
+            "fonte": "https://www.valdagrispa.it/"
+        },
+        {
+            "nome": "Alifood Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Papa Giovanni XXIII, Sant'Arcangelo",
+            "servizi": [
+                "supermercato",
+                "alimentari",
+                "gdo",
+                "bevande",
+                "spesaquotidiana"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pacal Srl",
+            "categoria": "Commercio e GDO",
+            "indirizzo": "Zona PIP Contrada Fiumarella, Sant'Arcangelo",
+            "servizi": [
+                "ingrosso",
+                "distribuzione",
+                "commerciob2b",
+                "zonapip"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "China World Srls",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Zona PIP, Sant'Arcangelo",
+            "servizi": [
+                "bazar",
+                "articoliperlacasa",
+                "shopping",
+                "commercioaldettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autocarrozzeria Briamonte Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona PIP Lotto n. 4, Sant'Arcangelo",
+            "telefono": "0973 611835",
+            "servizi": [
+                "autocarrozzeria",
+                "riparazioneauto",
+                "automotive",
+                "officina"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Romalcos Spa",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada S. Croce, Sant'Arcangelo",
+            "telefono": "0973 619818",
+            "servizi": [
+                "costruzioni",
+                "edilizia",
+                "impresa",
+                "infrastrutture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Calcestruzzi di Miccio Antonio & C. S.a.s.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Pisacane snc, Sant'Arcangelo",
+            "servizi": [
+                "calcestruzzo",
+                "materialiedili",
+                "edilizia",
+                "costruzioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia Giordano Nicola",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Corso Umberto I 2, Sant'Arcangelo",
+            "servizi": [
+                "farmacia",
+                "salute",
+                "medicinali",
+                "benessere"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia Sansanelli Simone",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Viale Europa snc, Sant'Arcangelo",
+            "servizi": [
+                "farmacia",
+                "salute",
+                "farmaci",
+                "benessere",
+                "sanita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Officina del Gusto di Virgilio",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via delle Fornaci 18, Sant'Arcangelo",
+            "servizi": [
+                "ristorante",
+                "cucinalucana",
+                "food",
+                "enogastronomia",
+                "cena"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

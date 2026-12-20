@@ -3835,5 +3835,11 @@
     "Portami lì con la mappa.": "Route auf der Karte.",
     "Attività a :comune: negozi, artigiani e servizi": "Betriebe in :comune: Geschäfte, Handwerker und Dienstleistungen",
     ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Geschäfte, Handwerker und Dienstleistungen in :comune: :n Einträge mit Adresse, Telefon und Karte.",
-    ":n attività trovate su fonti pubbliche.": ":n Einträge aus öffentlichen Quellen."
+    ":n attività trovate su fonti pubbliche.": ":n Einträge aus öffentlichen Quellen.",
+    "Nelle pagine «Attività a…» mostriamo negozi, artigiani e servizi di un paese anche se non sono iscritti a Hub Core, come fanno gli elenchi delle attività sul web. Usiamo solo dati di lavoro già pubblici: nome dell'attività, tipo, indirizzo, telefono, sito o pagina social. Le fonti sono OpenStreetMap, le pagine pubbliche dell'attività e gli elenchi pubblici delle imprese, indicate su ogni scheda con la data. Non usiamo foto né recensioni altrui e non mandiamo pubblicità.": "Auf den Seiten «Betriebe in…» zeigen wir Geschäfte, Handwerker und Dienstleister eines Ortes, auch wenn sie nicht bei Hub Core registriert sind, so wie es Branchenverzeichnisse im Web tun. Wir verwenden nur bereits öffentliche Geschäftsdaten: Name des Betriebs, Art, Adresse, Telefon, Website oder Social-Media-Seite. Die Quellen sind OpenStreetMap, die öffentlichen Seiten des Betriebs und öffentliche Unternehmensverzeichnisse, auf jedem Eintrag mit Datum angegeben. Wir verwenden keine fremden Fotos oder Bewertungen und schicken keine Werbung.",
+    "Cerca attività a :comune": "Betriebe in :comune finden",
+    "Cerca negozi, artigiani e servizi a :comune: indirizzo, telefono e mappa.": "Finde Geschäfte, Handwerker und Dienstleistungen in :comune: Adresse, Telefon und Karte.",
+    "Cosa cerchi a :comune?": "Was suchst du in :comune?",
+    "Nessuna attività trovata per «:q».": "Kein Betrieb gefunden für „:q“.",
+    "Cerca anche tra le attività iscritte e gli annunci": "Auch unter registrierten Betrieben und Anzeigen suchen"
 }

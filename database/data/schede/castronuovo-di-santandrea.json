@@ -1,0 +1,51 @@
+{
+    "comune": "Castronuovo di Sant'Andrea",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Bulfaro Calcestruzzi Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Viale della Libertà 14, Castronuovo di Sant'Andrea",
+            "telefono": "0973 835372",
+            "sito": "https://www.bulfarocalcestruzzi.it/",
+            "servizi": [
+                "calcestruzzo",
+                "conglomeraticementizi",
+                "edilizia",
+                "materialidacostruzione"
+            ],
+            "fonte": "https://www.bulfarocalcestruzzi.it/"
+        },
+        {
+            "nome": "Azienda Agricola De Biase - Societa' Agricola Semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "telefono": "348 2581730",
+            "servizi": [
+                "cantinedebiase",
+                "vinobiologico",
+                "vinovegano",
+                "viticoltura",
+                "pollino"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mulinificio e Biscottificio Padre Covile di Arleo Antonio & C. S.n.c.",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Contrada Spadarea, Castronuovo di Sant'Andrea",
+            "servizi": [
+                "mulino",
+                "farine",
+                "biscottificio",
+                "prodottitipici",
+                "agroalimentare"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

@@ -1,0 +1,121 @@
+{
+    "comune": "Episcopia",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Epifarma Srl",
+            "categoria": "Farmaceutica e Sanità",
+            "indirizzo": "Via San Rocco 6 / Via dei Giardini 34, Episcopia",
+            "telefono": "0973 655200",
+            "sito": "https://epifarma.it/",
+            "servizi": [
+                "farmaceutica",
+                "medicinali",
+                "integratori",
+                "salute",
+                "lifescience"
+            ],
+            "fonte": "https://epifarma.it/"
+        },
+        {
+            "nome": "Vecchione Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Siris 36, Episcopia",
+            "servizi": [
+                "impresaedile",
+                "costruzioni",
+                "appaltipubblici",
+                "edilizia",
+                "soa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pharmeg Srl",
+            "categoria": "Farmaceutica e Sanità",
+            "indirizzo": "Via dei Giardini 34, Episcopia",
+            "servizi": [
+                "farmaceutica",
+                "medicinali",
+                "preparatifarmaceutici",
+                "salute"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ipso Pharma Srl",
+            "categoria": "Farmaceutica e Sanità",
+            "indirizzo": "Via San Rocco 6, Episcopia",
+            "servizi": [
+                "farmaceutica",
+                "medicinali",
+                "industriafarmaceutica",
+                "salute"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pasta Pasta Srl",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Contrada Demanio Zona PIP, Episcopia",
+            "telefono": "334 3891639",
+            "sito": "https://pastapastasrl.com/",
+            "servizi": [
+                "pastificioartigianale",
+                "pastatrafilataalbronzo",
+                "agroalimentare",
+                "pollino"
+            ],
+            "fonte": "https://pastapastasrl.com/"
+        },
+        {
+            "nome": "Sirisalumi Srl",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "indirizzo": "Contrada Pianicolella, Episcopia",
+            "telefono": "351 4065777",
+            "sito": "https://sirisalumi.com/",
+            "servizi": [
+                "salumificio",
+                "salumitipici",
+                "norcineria",
+                "prodottitipicilucani",
+                "pollino"
+            ],
+            "fonte": "https://sirisalumi.com/"
+        },
+        {
+            "nome": "Lab Studio Design",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Siris 40, Episcopia",
+            "telefono": "342 1544826",
+            "servizi": [
+                "design",
+                "grafica",
+                "comunicazione",
+                "studiocreativo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Locanda Rurale San Nicola - Azienda Agricola Rossato Sira",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada Demanio SS Sinnica Km 653, Episcopia",
+            "telefono": "0973 259103",
+            "sito": "https://www.locandaruralesannicola.it/",
+            "servizi": [
+                "locandarurale",
+                "agriturismo",
+                "ospitalita",
+                "camere",
+                "pollino"
+            ],
+            "fonte": "https://www.locandaruralesannicola.it/"
+        }
+    ]
+}

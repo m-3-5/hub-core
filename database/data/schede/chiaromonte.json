@@ -1,0 +1,181 @@
+{
+    "comune": "Chiaromonte",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Sergio Petroli Srl",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "indirizzo": "Contrada Foresta, Chiaromonte",
+            "telefono": "0973 571195",
+            "sito": "https://www.sergiopetroli.it/",
+            "servizi": [
+                "carburanti",
+                "combustibili",
+                "lubrificanti",
+                "prodottipetroliferi",
+                "energia"
+            ],
+            "fonte": "https://www.sergiopetroli.it/"
+        },
+        {
+            "nome": "Bulfaro Spa",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Isca, Chiaromonte",
+            "telefono": "0973 584141",
+            "sito": "https://bulfaro.com/",
+            "servizi": [
+                "grandiopere",
+                "infrastrutture",
+                "costruzioni",
+                "ingegneriacivile",
+                "edilizia"
+            ],
+            "fonte": "https://bulfaro.com/"
+        },
+        {
+            "nome": "Progetto Legno Srl",
+            "categoria": "Falegnameria e infissi",
+            "categoria_chiave": "carpenter",
+            "indirizzo": "Contrada Grottole 2, Chiaromonte",
+            "servizi": [
+                "carpenteriainlegno",
+                "falegnameria",
+                "struttureinlegno",
+                "bioedilizia",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Malfio Srl",
+            "categoria": "Elettricista",
+            "categoria_chiave": "electrician",
+            "indirizzo": "Via Eraclea 2 / Via dell'Area Sacra, Chiaromonte",
+            "telefono": "349 8850639",
+            "servizi": [
+                "impiantielettrici",
+                "fotovoltaico",
+                "illuminazione",
+                "energierinnovabili",
+                "impiantistica"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucanella Srl",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Contrada Pietrapica snc, Chiaromonte",
+            "telefono": "0973 644073",
+            "sito": "https://www.lucanellapasta.com/",
+            "servizi": [
+                "pastificio",
+                "pastaartigianale",
+                "pastalucana",
+                "agroalimentare",
+                "pollino"
+            ],
+            "fonte": "https://www.lucanellapasta.com/"
+        },
+        {
+            "nome": "Azienda Agricola Torre Albineta",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Battifarano / Torre Albineta, Chiaromonte",
+            "sito": "https://www.torrealbineta.com/",
+            "servizi": [
+                "agricolturabiologica",
+                "aziendaagricola",
+                "bio",
+                "prodottitipici"
+            ],
+            "fonte": "https://www.torrealbineta.com/"
+        },
+        {
+            "nome": "Azienda Agricola Viola Rosanna",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Sant'Uopo snc, Chiaromonte",
+            "telefono": "379 1515707",
+            "sito": "https://www.agricolaviola.it/",
+            "servizi": [
+                "aziendaagricola",
+                "conserveartigianali",
+                "sottoli",
+                "confetture",
+                "km0",
+                "pollino"
+            ],
+            "fonte": "https://www.agricolaviola.it/"
+        },
+        {
+            "nome": "Azienda Agrituristica Costacasale di Germano Tiziana",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Vito snc, Chiaromonte",
+            "telefono": "0973 252339",
+            "servizi": [
+                "agriturismo",
+                "cucinalucana",
+                "ospitalitarurale",
+                "turismo",
+                "pollino"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucania Shire Srl - Impresa Sociale",
+            "categoria": "Servizi Sociali e Cooperazione",
+            "indirizzo": "Contrada Sagittario, Chiaromonte",
+            "servizi": [
+                "impresasociale",
+                "terzosettore",
+                "innovazionesociale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Vozzi Vini",
+            "categoria": "Cantina e vini",
+            "categoria_chiave": "wine",
+            "telefono": "337 906680",
+            "servizi": [
+                "vinilucani",
+                "cantina",
+                "enologia",
+                "viticoltura"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agriturismo Stellato",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Battifarano, Chiaromonte",
+            "servizi": [
+                "agriturismo",
+                "ristorantetipico",
+                "pollino",
+                "cucinatradizionale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cantina 600 Grotte",
+            "categoria": "Cantina e vini",
+            "categoria_chiave": "wine",
+            "indirizzo": "Contrada Capriccio 23, Chiaromonte",
+            "servizi": [
+                "cantina",
+                "vino",
+                "grottedichiaromonte",
+                "enoturismo"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

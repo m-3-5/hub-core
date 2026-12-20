@@ -1,0 +1,117 @@
+{
+    "comune": "Roccanova",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Edilia Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Strada Provinciale 89 Km 8+850, Roccanova",
+            "telefono": "0973 833561",
+            "sito": "https://www.ediliacostruzionisrl.it/",
+            "servizi": [
+                "costruzionigenerali",
+                "urbanizzazione",
+                "retiidriche",
+                "gasdotti",
+                "operepubbliche",
+                "edilizia"
+            ],
+            "fonte": "https://www.ediliacostruzionisrl.it/"
+        },
+        {
+            "nome": "Eurocogen Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via San Nilo 5, Roccanova",
+            "telefono": "0973 833700",
+            "sito": "https://www.eurocogen.it/",
+            "servizi": [
+                "costruzionigenerali",
+                "cantieriedili",
+                "edilizia",
+                "movimentoterra",
+                "appalti"
+            ],
+            "fonte": "https://www.eurocogen.it/"
+        },
+        {
+            "nome": "Societa' Agricola Vitivinicola Torre Rosano Srls Sb",
+            "categoria": "Cantina e vini",
+            "categoria_chiave": "wine",
+            "indirizzo": "Via Vittorio Emanuele 28, Roccanova",
+            "telefono": "0973 833427",
+            "sito": "https://www.torrerosano.it/",
+            "servizi": [
+                "cantina",
+                "vino",
+                "grottinodiroccanova",
+                "vinilucani",
+                "agricoltura",
+                "societabenefit"
+            ],
+            "fonte": "https://www.torrerosano.it/"
+        },
+        {
+            "nome": "Lagaria Societa' Cooperativa Agricola",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Via Belgio / Via Vittorio Emanuele 92, Roccanova",
+            "telefono": "347 1151761",
+            "sito": "https://www.cantinelagaria.it/",
+            "servizi": [
+                "cantinabiologica",
+                "grottinodiroccanova",
+                "vinodop",
+                "cooperativaagricola",
+                "enogastronomia"
+            ],
+            "fonte": "https://www.cantinelagaria.it/"
+        },
+        {
+            "nome": "Cantine De Biase (Sede Roccanova)",
+            "categoria": "Cantina e vini",
+            "categoria_chiave": "wine",
+            "indirizzo": "Contrada Calvello, Roccanova",
+            "telefono": "348 2581730",
+            "servizi": [
+                "cantina",
+                "vinobiologico",
+                "grottinodiroccanova",
+                "enoturismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Graziano Srls Societa' Agricola",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Sant'Iorio SP 7 Km 72, Roccanova",
+            "telefono": "348 6951612",
+            "sito": "https://www.cantinegraziano.com/",
+            "servizi": [
+                "cantinegraziano",
+                "grottinodiroccanova",
+                "vinolucano",
+                "viticoltura",
+                "degustazionevini"
+            ],
+            "fonte": "https://www.cantinegraziano.com/"
+        },
+        {
+            "nome": "Nixum Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via San Nilo 5, Roccanova",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "edificiresidenziali",
+                "ristrutturazioni"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "comune": "Noepoli",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "G.c. - Gestione Comunita Srl",
+            "categoria": "Servizi Sociali e Cooperazione",
+            "indirizzo": "Via Manche, Noepoli",
+            "telefono": "0973 92037",
+            "servizi": [
+                "casadiriposo",
+                "assistenzaanziani",
+                "comunitaalloggio",
+                "servizisociali",
+                "sanita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mar.pi.va. Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Carlo Levi 39, Noepoli",
+            "servizi": [
+                "impresaedile",
+                "movimentoterra",
+                "cementoarmato",
+                "costruzioni",
+                "edilizia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola Salomone Federico",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Via Pandosia 1, Noepoli",
+            "servizi": [
+                "agricoltura",
+                "cereali",
+                "legumi",
+                "semioleosi",
+                "aziendaagricola"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

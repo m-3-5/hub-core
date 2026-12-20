@@ -258,10 +258,7 @@
         <label><span>{{ __('Dove?') }}</span><input type="text" name="paese" placeholder="{{ __('Il tuo paese') }}" maxlength="60" autocomplete="address-level2"></label>
         <button type="submit">@include('layouts.partials.icon', ['name' => 'search', 'size' => 18]) {{ __('Cerca') }}</button>
     </form>
-    @php $paesiSchede = (array) config('hub.schede_pubbliche.comuni'); @endphp
-    @if ($paesiSchede)
-        <p>🏘️ {{ __('Attività per paese') }}: @foreach ($paesiSchede as $c)<a href="{{ route('schede.comune', \Illuminate\Support\Str::slug($c)) }}">{{ $c }}</a>@endforeach</p>
-    @endif
+    {{-- Niente elenco delle schede per paese (Max 20/12/2026): le schede escono solo quando qualcuno cerca --}}
 </section>
 
 <section class="wl-sec" id="funzioni">
