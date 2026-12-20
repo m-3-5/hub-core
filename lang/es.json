@@ -3841,5 +3841,7 @@
     "Cerca negozi, artigiani e servizi a :comune: indirizzo, telefono e mappa.": "Busca tiendas, artesanos y servicios en :comune: dirección, teléfono y mapa.",
     "Cosa cerchi a :comune?": "¿Qué buscas en :comune?",
     "Nessuna attività trovata per «:q».": "Ningún negocio encontrado para «:q».",
-    "Cerca anche tra le attività iscritte e gli annunci": "Buscar también entre los negocios registrados y los anuncios"
+    "Cerca anche tra le attività iscritte e gli annunci": "Buscar también entre los negocios registrados y los anuncios",
+    "Forse cercavi «:parola»: ecco cosa abbiamo trovato.": "¿Quisiste decir «:parola»? Esto es lo que encontramos.",
+    "Altre attività a :paese": "Otros negocios en :paese"
 }

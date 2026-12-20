@@ -70,6 +70,7 @@ class RicercaLocale
      */
     public static function cerca(string $testo, ?string $comune, bool $registra = false, bool $varianti = true): array
     {
+        self::$corretta = null;
         $risultati = self::cercaFrase($testo, $comune, $registra);
         // Niente con le parole scritte: si prova la stessa frase nelle altre lingue (pharmacie → farmacia, farmacia → pharmacie). Senza IA.
         if ($varianti && ! $risultati['attivita'] && ! $risultati['annunci']) {
@@ -79,9 +80,25 @@ class RicercaLocale
                     return $trovati;
                 }
             }
+            // Ancora niente: errori di battitura («farmaca» → farmacia). La frase corretta resta in $corretta anche se non trova
+            // niente qui, così la ricerca sulla mappa e nelle schede (RicercaWeb) usa quella.
+            if ($corretta = Correttore::correggi($testo, $comune)) {
+                self::$corretta = $corretta;
+
+                return self::cercaFrase($corretta, $comune, $registra);
+            }
         }
 
         return $risultati;
+    }
+
+    /** Se l'ultima cerca() ha corretto un errore di battitura: la frase corretta («Forse cercavi…»), altrimenti null. */
+    public static ?string $corretta = null;
+
+    /** Vero per le parole che non dicono cosa si cerca («vorrei», «cerco», «senise»…): il Correttore non le tocca. */
+    public static function parolaVuota(string $parola): bool
+    {
+        return in_array($parola, self::VUOTE, true) || in_array($parola, Orari::PAROLE_APERTO, true);
     }
 
     /** @return array{attivita: array<int, array>, annunci: array<int, array>} */

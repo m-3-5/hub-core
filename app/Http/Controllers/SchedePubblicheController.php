@@ -4,10 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\AttivitaTrovata;
 use App\Notifications\AvvisoPrenotazioneNotification;
-use App\Support\RicercaLocale;
+use App\Support\RicercaWeb;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -27,33 +26,19 @@ class SchedePubblicheController extends Controller
     {
         // Dall'indirizzo al nome vero del paese: «santarcangelo» → «Sant'Arcangelo», «san-giorgio-lucano» → «San Giorgio Lucano»
         $nome = collect((array) config('hub.schede_pubbliche.comuni'))->first(fn ($c) => Str::slug($c) === $comune) ?? str_replace('-', ' ', $comune);
-        $schede = AttivitaTrovata::pubbliche($nome)->get();
-        abort_if($schede->isEmpty(), 404);
+        $prima = AttivitaTrovata::pubbliche($nome)->first();
+        abort_unless($prima, 404);
 
         $q = Str::limit(trim(strip_tags((string) $request->query('q', ''))), 80, '');
+        // La stessa ricerca di piramide35 e di /cerca: sinonimi («pane» → panificio) ed errori di battitura (20/12/2026)
+        $trovate = $q === '' ? ['schede' => collect(), 'corretta' => null] : RicercaWeb::schedePubbliche($q, $prima->comune);
 
         return view('schede.comune', [
-            'comune' => $schede->first()->comune,
+            'comune' => $prima->comune,
             'q' => $q,
-            'trovate' => $q === '' ? collect() : self::cerca($schede, $q),
+            'trovate' => $trovate['schede'],
+            'corretta' => $trovate['corretta'],
         ]);
-    }
-
-    /** Le schede che contengono la parola più precisa cercata e almeno metà delle altre, le più vicine prima (al massimo 20). */
-    private static function cerca(Collection $schede, string $q): Collection
-    {
-        $radici = RicercaLocale::radici($q);
-        if ($radici === []) {
-            return collect();
-        }
-        $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
-
-        return $schede->map(function (AttivitaTrovata $a) use ($radici, $principale) {
-            $testo = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.$a->paroleProdotti()));
-            $dentro = count(array_filter($radici, fn ($r) => str_contains($testo, $r)));
-
-            return str_contains($testo, $principale) && $dentro >= max(1, (int) ceil(count($radici) / 2)) ? ['a' => $a, 'punti' => $dentro] : null;
-        })->filter()->sortByDesc('punti')->take(20)->pluck('a')->values();
     }
 
     public function show(string $comune, string $scheda): View|RedirectResponse

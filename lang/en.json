@@ -3841,5 +3841,7 @@
     "Cerca negozi, artigiani e servizi a :comune: indirizzo, telefono e mappa.": "Find shops, craftsmen and services in :comune: address, phone and map.",
     "Cosa cerchi a :comune?": "What are you looking for in :comune?",
     "Nessuna attività trovata per «:q».": "No business found for “:q”.",
-    "Cerca anche tra le attività iscritte e gli annunci": "Also search registered businesses and listings"
+    "Cerca anche tra le attività iscritte e gli annunci": "Also search registered businesses and listings",
+    "Forse cercavi «:parola»: ecco cosa abbiamo trovato.": "Did you mean “:parola”? Here is what we found.",
+    "Altre attività a :paese": "Other businesses in :paese"
 }
