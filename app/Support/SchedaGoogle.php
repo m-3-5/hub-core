@@ -3,12 +3,11 @@
 namespace App\Support;
 
 use App\Models\AttivitaTrovata;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
  * Cosa leggono Google e gli altri motori nelle schede pubbliche (Max 20/12/2026): dati strutturati schema.org
- * (attività locale, elenco del paese, briciole di pane), titolo e descrizione. Solo dati già visibili nella pagina:
+ * (attività locale, briciole di pane), titolo e descrizione. Solo dati già visibili nella pagina:
  * niente email, recensioni, orari o voti inventati.
  */
 class SchedaGoogle
@@ -84,20 +83,6 @@ class SchedaGoogle
             [__('Attività a :comune', ['comune' => $a->comune]), route('schede.comune', Str::slug($a->comune))],
             [$a->nome, $a->urlPubblico()],
         ])]];
-    }
-
-    /** Dati strutturati della pagina del paese: l'elenco delle schede (con il loro tipo) e le briciole di pane. */
-    public static function perPaese(string $comune, Collection $schede): array
-    {
-        $url = route('schede.comune', Str::slug($comune));
-        $elenco = $schede->values()->map(fn (AttivitaTrovata $a, int $i) => [
-            '@type' => 'ListItem', 'position' => $i + 1, 'url' => $a->urlPubblico(), 'name' => $a->nome,
-        ])->all();
-
-        return ['@context' => 'https://schema.org', '@graph' => [
-            ['@type' => 'ItemList', '@id' => $url.'#elenco', 'name' => __('Attività a :comune', ['comune' => $comune]), 'numberOfItems' => count($elenco), 'itemListElement' => $elenco],
-            self::briciole([[__('Attività a :comune', ['comune' => $comune]), $url]]),
-        ]];
     }
 
     /** JSON sicuro dentro <script> (niente «</script>» che chiude il tag). */

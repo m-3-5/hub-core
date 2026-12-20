@@ -139,8 +139,8 @@ class SchedeElenchiTest extends TestCase
         }
 
         // Paesi con l'apostrofo e con più parole
-        $this->get('/attivita/santarcangelo')->assertOk()->assertSee("Attività a Sant&#039;Arcangelo", false);
-        $this->get('/attivita/san-giorgio-lucano')->assertOk()->assertSee('Hotel San Giorgio');
+        $this->get('/attivita/santarcangelo')->assertOk()->assertSee("Cosa cerchi a Sant&#039;Arcangelo?", false);
+        $this->get('/attivita/san-giorgio-lucano?q=hotel')->assertOk()->assertSee('Hotel San Giorgio');
         $this->get('/attivita/castronuovo-di-santandrea')->assertOk();
         $hotel = AttivitaTrovata::where('nome', 'Hotel San Giorgio')->first();
         $this->get($hotel->urlPubblico())->assertOk()->assertSee('Hotel San Giorgio a San Giorgio Lucano');

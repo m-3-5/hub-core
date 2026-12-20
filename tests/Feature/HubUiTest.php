@@ -38,7 +38,7 @@ class HubUiTest extends TestCase
         $this->get(route('welcome'))->assertOk()
             ->assertDontSee('Offerta viva')->assertDontSee('Bici elettrica')
             ->assertSee('Cosa cerchi?')->assertSee('name="paese"', false)
-            ->assertSee(route('schede.comune', 'senise'), false);
+            ->assertDontSee(route('schede.comune', 'senise'), false); // niente elenco delle schede per paese (Max 20/12/2026)
         $this->get(route('promo.hub-archive'))->assertOk()->assertSee('Offerta viva');
     }
 

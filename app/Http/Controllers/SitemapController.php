@@ -50,14 +50,14 @@ class SitemapController extends Controller
         foreach (array_keys((array) config('domanda_paesi')) as $paese) {   // fase 2: «Quanto ti cercano?» dei paesi studiati
             $urls[] = ['loc' => route('quanto-ti-cercano.paese', $paese), 'lastmod' => null, 'priority' => '0.5'];
         }
-        // Schede pubbliche delle attività (Max 19/12/2026): solo se Max le ha aperte a Google (hub.schede_pubbliche.indicizza)
+        // Schede pubbliche delle attività (Max 19/12/2026): solo se Max le ha aperte a Google (hub.schede_pubbliche.indicizza).
+        // Una per una: la pagina del paese è solo una ricerca, non un elenco (Max 20/12/2026), e non entra nella sitemap.
         if (config('hub.schede_pubbliche.indicizza')) {
             foreach ((array) config('hub.schede_pubbliche.comuni') as $comune) {
                 $schede = AttivitaTrovata::pubbliche($comune)->get(['id', 'nome', 'comune', 'updated_at']);
                 if ($schede->isEmpty()) {
                     continue;
                 }
-                $urls[] = ['loc' => route('schede.comune', Str::slug($comune)), 'lastmod' => $schede->max('updated_at'), 'priority' => '0.5'];
                 foreach ($schede as $a) {
                     $urls[] = ['loc' => $a->urlPubblico(), 'lastmod' => $a->updated_at, 'priority' => '0.4'];
                 }
