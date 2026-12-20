@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ClassifiedAd;
 use App\Models\Promo;
 use App\Support\RicercaLocale;
+use App\Support\RicercaWeb;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -23,7 +24,8 @@ class SearchController extends Controller
         $q = trim(mb_substr((string) $request->query('q'), 0, 80));
         // Col paese cerca anche nei negozi e nelle attività di quel paese (magazzino, servizi, scheda), come su piramide35
         $paese = trim(mb_substr(strip_tags((string) $request->query('paese')), 0, 60));
-        $results = ['promos' => collect(), 'offers' => collect(), 'ads' => collect(), 'negozi' => []];
+        $results = ['promos' => collect(), 'offers' => collect(), 'ads' => collect(), 'negozi' => [], 'schede' => collect()];
+        $corretta = null;
 
         if (mb_strlen($q) >= 2) {
             $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q).'%';
@@ -44,6 +46,11 @@ class SearchController extends Controller
 
             if ($paese !== '') {
                 $results['negozi'] = RicercaLocale::cerca($q, $paese)['attivita'];
+                $corretta = RicercaLocale::$corretta;
+                // Le schede delle attività del paese non iscritte (Max 20/12/2026): solo qui, quando qualcuno cerca, mai in elenco
+                $schede = RicercaWeb::schedePubbliche($corretta ?? $q, $paese, 8);
+                $results['schede'] = $schede['schede'];
+                $corretta ??= $schede['corretta'];
             }
         }
 
@@ -51,7 +58,8 @@ class SearchController extends Controller
             'q' => $q,
             'paese' => $paese,
             'results' => $results,
-            'total' => $results['promos']->count() + $results['offers']->count() + $results['ads']->count() + count($results['negozi']),
+            'corretta' => $corretta,
+            'total' => $results['promos']->count() + $results['offers']->count() + $results['ads']->count() + count($results['negozi']) + $results['schede']->count(),
         ]);
     }
 

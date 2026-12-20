@@ -8,6 +8,7 @@ use App\Services\GeminiModelResolver;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -127,6 +128,26 @@ class RicercaWeb
     /** @var array<string, array<int, string>>|null le parole di ogni tipo di attività (mappa + magazzino generico + sinonimi), pronte */
     private static ?array $voci = null;
 
+    /** @return array<string, array<int, string>> le parole di ogni tipo di attività, preparate una volta sola */
+    private static function voci(): array
+    {
+        return self::$voci ??= collect(array_unique(array_merge(array_keys(self::PAROLE), array_keys((array) config('ricerca_sinonimi', [])), array_keys((array) config('catalogo_generico', [])), array_keys(CatalogoGenerico::MESTIERI))))
+            ->mapWithKeys(fn ($k) => [$k => array_values(array_unique(preg_split('/[^a-z0-9&]+/', Str::lower(Str::ascii(
+                (self::PAROLE[$k] ?? '').' '.config('ricerca_sinonimi.'.$k, '').' '.self::senzaGeneriche(CatalogoGenerico::parole($k)).' '.str_replace('_', ' ', $k))), -1, PREG_SPLIT_NO_EMPTY)))])
+            ->all();
+    }
+
+    /**
+     * Tutte le parole che la ricerca conosce (nomi dei tipi, sinonimi, magazzino generico, altre lingue): il vocabolario
+     * con cui il Correttore sistema gli errori di battitura (20/12/2026).
+     *
+     * @return array<int, string>
+     */
+    public static function vocabolario(): array
+    {
+        return array_values(array_unique(array_merge(...array_values(self::voci()))));
+    }
+
     /**
      * I tipi di attività che una ricerca chiama in causa, «come fa Google» (Max 13/12/2026): anche le parole vicine e le altre lingue.
      * «elettricista», «corrente saltata», «électricien» → electrician (e il negozio di materiale elettrico). Tengo i tipi col punteggio più alto.
@@ -135,12 +156,8 @@ class RicercaWeb
      */
     public static function categorie(array $radici): array
     {
-        self::$voci ??= collect(array_unique(array_merge(array_keys(self::PAROLE), array_keys((array) config('ricerca_sinonimi', [])), array_keys((array) config('catalogo_generico', [])), array_keys(CatalogoGenerico::MESTIERI))))
-            ->mapWithKeys(fn ($k) => [$k => array_values(array_unique(preg_split('/[^a-z0-9&]+/', Str::lower(Str::ascii(
-                (self::PAROLE[$k] ?? '').' '.config('ricerca_sinonimi.'.$k, '').' '.self::senzaGeneriche(CatalogoGenerico::parole($k)).' '.str_replace('_', ' ', $k))), -1, PREG_SPLIT_NO_EMPTY)))])
-            ->all();
         $punti = [];
-        foreach (self::$voci as $chiave => $parole) {
+        foreach (self::voci() as $chiave => $parole) {
             $n = 0;
             foreach ($radici as $r) {
                 // la parola deve somigliare davvero: stesso inizio e al massimo 3 lettere in più («pres» → presa, prese; non pressione, prestito)
@@ -303,27 +320,66 @@ class RicercaWeb
             ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
             // Punteggio (Max 19/12/2026: per «idraulico» uscivano prima le ferramenta): la parola nel nome, nella categoria
             // o nei servizi della scheda vale di più delle parole simili della categoria; a parità resta l'ordine di prima.
-            ->map(function (AttivitaTrovata $a) use ($radici, $principale, $tipi) {
-                $diretto = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.$a->paroleProdotti()));
-                $simili = Str::lower(Str::ascii(implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.config('ricerca_sinonimi.'.$a->categoria_chiave, '')));
-                $quante = fn (string $t) => count(array_filter($radici, fn ($r) => str_contains($t, $r)));
-                $punti = match (true) {
-                    str_contains(Str::lower(Str::ascii($a->nome.' '.$a->categoria)), $principale) => 12 + $quante($diretto),
-                    str_contains($diretto, $principale) => 10 + $quante($diretto),
-                    $quante($diretto) >= 2 => 8 + $quante($diretto),
-                    $a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true) => 6,
-                    str_contains($simili, $principale) || $quante($diretto.' '.$simili) >= 2 => 3 + $quante($simili),
-                    default => 0,
-                };
-
-                return ['a' => $a, 'punti' => $punti];
-            })->filter(fn (array $x) => $x['punti'] > 0)->sortByDesc('punti')->pluck('a')->take($aperto || $da !== null ? 40 : 5)
+            ->map(fn (AttivitaTrovata $a) => ['a' => $a, 'punti' => self::punteggio($a, $radici, $tipi, $principale)])->filter(fn (array $x) => $x['punti'] > 0)->sortByDesc('punti')->pluck('a')->take($aperto || $da !== null ? 40 : 5)
             ->map(fn (AttivitaTrovata $a) => ['a' => $a] + Orari::stato(Orari::daOsm($orari[Str::slug($a->nome)] ?? null))
                 + ($da !== null && $a->lat !== null && $a->lon !== null ? ['metri' => MappaLocale::metri($da[0], $da[1], (float) $a->lat, (float) $a->lon)] : []))
             ->pipe(fn ($c) => collect($aperto || $da !== null ? Orari::ordina($c->all(), $aperto) : $c->all()))->take(5)
             ->map(fn (array $x) => AttivitaTrovata::registra(['nome' => $x['a']->nome], $x['a']->comune, 'ricerca', $testo)->perRisposta($x['a']->fonte(), 'paese', $radici)
                 + ['aperto' => $x['aperto'], 'orario' => $x['orario']] + self::distanza($x['metri'] ?? null))
             ->values()->all();
+    }
+
+    /**
+     * Quanto una scheda corrisponde alla ricerca (Max 19/12/2026: per «idraulico» uscivano prima le ferramenta): la parola nel nome,
+     * nella categoria o nei servizi vale di più delle parole simili della categoria; il tipo cercato («pane» → panificio) vale 6. 0 = no.
+     */
+    public static function punteggio(AttivitaTrovata $a, array $radici, array $tipi, ?string $principale = null): int
+    {
+        $principale ??= collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
+        if ($principale === null) {
+            return 0;
+        }
+        $diretto = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.$a->paroleProdotti()));
+        $simili = Str::lower(Str::ascii(implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.config('ricerca_sinonimi.'.$a->categoria_chiave, '')));
+        $quante = fn (string $t) => count(array_filter($radici, fn ($r) => str_contains($t, $r)));
+
+        return match (true) {
+            str_contains(Str::lower(Str::ascii($a->nome.' '.$a->categoria)), $principale) => 12 + $quante($diretto),
+            str_contains($diretto, $principale) => 10 + $quante($diretto),
+            $quante($diretto) >= 2 => 8 + $quante($diretto),
+            $a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true) => 6,
+            str_contains($simili, $principale) || $quante($diretto.' '.$simili) >= 2 => 3 + $quante($simili),
+            default => 0,
+        };
+    }
+
+    /**
+     * Le schede pubbliche del paese che corrispondono alla ricerca, le migliori prima (pagina del paese e /cerca di inm35.it).
+     * Niente effetti: non conta le ricerche e non chiama mappa o IA. Se con le parole scritte non trova niente, prova la frase
+     * corretta dal Correttore («farmaca» → farmacia) e lo dice in «corretta».
+     *
+     * @return array{schede: Collection<int, AttivitaTrovata>, corretta: ?string}
+     */
+    public static function schedePubbliche(string $testo, string $comune, int $quante = 20): array
+    {
+        $schede = AttivitaTrovata::pubbliche($comune)->get();
+        $trova = function (string $t) use ($schede, $quante) {
+            $radici = RicercaLocale::radici($t);
+            if (! $radici) {
+                return collect();
+            }
+            $tipi = self::categorie($radici);
+
+            return $schede->map(fn (AttivitaTrovata $a) => ['a' => $a, 'punti' => self::punteggio($a, $radici, $tipi)])
+                ->filter(fn ($x) => $x['punti'] > 0)->sortByDesc('punti')->take($quante)->pluck('a')->values();
+        };
+
+        $trovate = $trova($testo);
+        if ($trovate->isEmpty() && $schede->isNotEmpty() && ($corretta = Correttore::correggi($testo, $comune))) {
+            return ['schede' => $trova($corretta), 'corretta' => $corretta];
+        }
+
+        return ['schede' => $trovate, 'corretta' => null];
     }
 
     /** @return array{distanza?: string} «350 m», «2,4 km» */

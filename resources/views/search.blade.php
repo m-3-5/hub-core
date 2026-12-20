@@ -60,6 +60,7 @@
             <p class="empty">🏘️ {{ __('Cerchi un prodotto in un negozio? Scrivi anche il paese: cerchiamo nei magazzini delle attività di quel paese.') }}</p>
         @endif
     @else
+        @if ($corretta)<p class="empty">{{ __('Forse cercavi «:parola»: ecco cosa abbiamo trovato.', ['parola' => $corretta]) }}</p>@endif
         @if ($results['promos']->isNotEmpty())
             <h2>{{ __('✨ Promozioni') }}</h2>
             <div class="grid">
@@ -101,7 +102,27 @@
                     </div>
                 @endforeach
             </div>
-        @elseif ($paese === '' && $total > 0)
+        @endif
+
+        {{-- Le schede delle attività del paese non ancora iscritte: escono solo qui, quando qualcuno cerca (Max 20/12/2026) --}}
+        @if ($results['schede']->isNotEmpty())
+            <h2>📍 {{ __('Altre attività a :paese', ['paese' => $paese]) }}</h2>
+            <div class="grid">
+                @foreach ($results['schede'] as $sc)
+                    @php($tel = preg_replace('/[^0-9+]/', '', (string) $sc->telefono))
+                    <div class="neg">
+                        <b><a href="{{ $sc->urlPubblico() }}">{{ $sc->nome }} ›</a></b>
+                        <small>{{ implode(' · ', array_filter([$sc->categoria, $sc->indirizzo ?: $sc->comune])) }} · {{ __('Da verificare') }}</small>
+                        <div class="t">
+                            @if ($tel)<a href="tel:{{ $tel }}">📞 {{ __('Chiama') }}</a>@endif
+                            <a href="{{ $sc->mappa() }}" target="_blank" rel="noopener nofollow">📍 {{ __('Portami lì') }}</a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+
+        @if ($paese === '' && $total > 0)
             <p class="empty">🏘️ {{ __('Cerchi un prodotto in un negozio? Scrivi anche il paese: cerchiamo nei magazzini delle attività di quel paese.') }}</p>
         @endif
 

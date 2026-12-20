@@ -47,11 +47,13 @@ class RicercaLocaleController extends Controller
         $trovati = count($risultati['attivita']) + count($risultati['annunci']);
         $risposta = $risultati + ['trovato' => $trovati > 0, 'chiesto_a' => 0, 'richiesta_id' => null, 'trovate' => [], 'google' => null,
             // «aperto ora», «di turno», «orari»: i risultati sono in ordine «prima chi è aperto» e ognuno ha aperto/orario
-            'aperto_ora' => \App\Support\Orari::vuoleAperto($testo)];
+            'aperto_ora' => \App\Support\Orari::vuoleAperto($testo),
+            // Errore di battitura corretto («farmaca» → «farmacia»): piramide35 può dire «Forse cercavi…» (20/12/2026)
+            'corretta' => RicercaLocale::$corretta];
 
         // Niente nell'app: la mappa libera e poi Gemini sul web (RicercaWeb). Le attività trovate sono profili nascosti, «da verificare».
         if (! $risultati['attivita'] && $comune) {
-            $risposta = array_merge($risposta, RicercaWeb::trova($testo, $comune,
+            $risposta = array_merge($risposta, RicercaWeb::trova(RicercaLocale::$corretta ?? $testo, $comune,
                 isset($d['lat'], $d['lon']) ? (float) $d['lat'] : null, isset($d['lat'], $d['lon']) ? (float) $d['lon'] : null, isset($d['km']) ? (float) $d['km'] : null));
         }
 
