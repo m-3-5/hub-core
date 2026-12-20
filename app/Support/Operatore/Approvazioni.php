@@ -29,6 +29,8 @@ class Approvazioni
         $path = match ($a->tipo) {
             'promo' => Promo::where('tenant_id', $a->tenant_id)->find($a->oggetto_id)?->image_path,
             'prodotto', 'servizio' => $a->dati['immagine_path'] ?? null,
+            'promo_modifica' => $a->dati['dopo']['immagine'] ?? null,
+            'sito_modifica' => $a->dati['dopo']['foto'][0] ?? $a->dati['dopo']['logo'] ?? null,
             'sito' => (function () use ($a) {
                 $m = GeneratedSite::where('tenant_id', $a->tenant_id)->find($a->oggetto_id)?->answers['media'] ?? [];
 
@@ -62,6 +64,7 @@ class Approvazioni
             'promo' => $this->pubblicaPromo($a),
             'risposta_ticket' => $this->mandaRisposta($a, $max),
             'prodotto', 'servizio' => $this->creaProdotto($a),
+            'promo_modifica', 'sito_modifica' => $this->applicaProposta($a),
             default => ['ok' => false, 'message' => __('Tipo sconosciuto.')],
         };
         if (! $esito['ok']) {
@@ -125,6 +128,56 @@ class Approvazioni
         }
 
         return ['ok' => true, 'message' => __('Promo pubblicata.'), 'url' => $promo->publicUrl()];
+    }
+
+    /** Versione migliorata di una promo o di un sito online: si salva quella di prima, poi si mette la nuova. Niente credito: è già online. */
+    private function applicaProposta(OperatoreApprovazione $a): array
+    {
+        $o = Proposte::oggetto($a);
+        if (! $o) {
+            return ['ok' => false, 'message' => $a->tipo === 'promo_modifica' ? __('La promo non c\'è più.') : __('Il sito non c\'è più.')];
+        }
+        if ($o instanceof GeneratedSite && $o->isWithMax()) {
+            return ['ok' => false, 'message' => __('Su questo sito stai già facendo modifiche: finisci prima quelle.')];
+        }
+        $dopo = (array) ($a->dati['dopo'] ?? []);
+        $prima = array_intersect_key(Proposte::leggi($o), $dopo);
+        Proposte::scrivi($o, $dopo);
+        $a->update(['dati' => array_merge((array) $a->dati, ['prima' => $prima])]);
+
+        if ($o instanceof Promo) {
+            if ($o->isPublished()) {
+                $this->webhook->promoPublished($a->tenant, $o->fresh());
+            }
+
+            return ['ok' => true, 'message' => __('Promo aggiornata. La versione di prima è salvata: puoi tornare indietro.'), 'url' => $o->isPublished() ? $o->publicUrl() : null];
+        }
+
+        return ['ok' => true, 'message' => __('Sito aggiornato. La versione di prima è salvata: puoi tornare indietro.'), 'url' => $o->published_at ? route('site.public.show', $a->tenant) : null];
+    }
+
+    /** «Torna a prima»: rimette la versione salvata al momento del sì. */
+    public function ripristina(OperatoreApprovazione $a, User $chi): array
+    {
+        if (! Proposte::puoTornare($a)) {
+            return ['ok' => false, 'message' => __('Qui non c\'è una versione di prima da rimettere.')];
+        }
+        $o = Proposte::oggetto($a);
+        if (! $o) {
+            return ['ok' => false, 'message' => __('Non c\'è più.')];
+        }
+        Proposte::scrivi($o, (array) $a->dati['prima']);
+        $a->update(['dati' => array_merge((array) $a->dati, ['ripristinata_il' => now()->toIso8601String(), 'ripristinata_da' => $chi->id])]);
+        if ($o instanceof Promo && $o->isPublished()) {
+            $this->webhook->promoPublished($a->tenant, $o->fresh());
+        }
+        ActivityLog::create([
+            'tenant_id' => $a->tenant_id, 'user_id' => $chi->id, 'event' => 'operatore.ripristinata',
+            'subject_type' => OperatoreApprovazione::class, 'subject_id' => $a->id,
+            'input' => ['tipo' => $a->tipo, 'oggetto_id' => $a->oggetto_id], 'output' => ['prima' => $a->dati['prima']],
+        ]);
+
+        return ['ok' => true, 'message' => __('Fatto: è tornata la versione di prima.')];
     }
 
     /** Bozza di prodotto/servizio di Max Junior: col sì nasce nel catalogo e va in vetrina (si paga come pubblicarlo a mano). */

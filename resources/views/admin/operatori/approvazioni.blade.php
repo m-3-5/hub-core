@@ -26,15 +26,16 @@
     @forelse ($inAttesa as $a)
         @php $o = $oggetti[$a->id] ?? null; @endphp
         <div class="ap-box">
-            <span class="ap-tipo">{{ ['sito' => __('Sito'), 'promo' => __('Promo'), 'risposta_ticket' => __('Risposta a un cliente'), 'prodotto' => __('Prodotto'), 'servizio' => __('Servizio')][$a->tipo] ?? $a->tipo }}</span>
+            <span class="ap-tipo">{{ ['sito' => __('Sito'), 'promo' => __('Promo'), 'risposta_ticket' => __('Risposta a un cliente'), 'prodotto' => __('Prodotto'), 'servizio' => __('Servizio'), 'promo_modifica' => __('Promo migliorata'), 'sito_modifica' => __('Sito migliorato')][$a->tipo] ?? $a->tipo }}</span>
             <b>{{ $a->tenant?->name }}</b>
             <div class="ap-piccolo">{{ __('Da :operatore, :quando', ['operatore' => $a->operatore?->nome, 'quando' => $a->created_at->timezone('Europe/Rome')->format('d/m/Y H:i')]) }}@if ($o && $o['lingua']) · {{ strtoupper($o['lingua']) }}@endif</div>
             @if ($a->nota)<p><i>«{{ $a->nota }}»</i></p>@endif
 
             @if ($o)
                 @php $img = \App\Support\Operatore\Approvazioni::immagineUrl($a); @endphp
-                @if ($img)<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:10px 0 0">@endif
+                @if ($img && ! in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true))<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:10px 0 0">@endif
                 <p style="margin:10px 0 0"><b>{{ $o['titolo'] }}</b></p>
+                @include('partials.operatore-prima-dopo', ['a' => $a])
                 @if ($o['testo'])<div class="ap-testo">{{ $o['testo'] }}</div>@endif
                 @foreach ($o['righe'] as $riga)<div class="ap-piccolo">{{ $riga }}</div>@endforeach
                 <p><a href="{{ $o['link'] }}" target="_blank" rel="noopener">{{ __('Apri e guarda bene') }} ↗</a></p>
@@ -67,6 +68,11 @@
                 · {{ $a->updated_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}
                 @if ($a->motivo) · «{{ $a->motivo }}»@endif
                 @if ($a->url_pubblicato) · <a href="{{ $a->url_pubblicato }}" target="_blank" rel="noopener">{{ __('apri') }}</a>@endif
+                @if (\App\Support\Operatore\Proposte::puoTornare($a))
+                    <form method="post" action="{{ route('admin.operatori.ripristina', $a) }}" style="display:inline" onsubmit="return confirm(@js(__('Rimettere la versione di prima?')))">@csrf
+                        <button class="btn btn-secondary btn-sm">↩️ {{ __('Torna a prima') }}</button>
+                    </form>
+                @elseif (filled($a->dati['ripristinata_il'] ?? null)) · ↩️ {{ __('tornata a prima') }}@endif
             </div>
         @endforeach
     @endif

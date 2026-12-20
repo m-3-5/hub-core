@@ -411,6 +411,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/approvazioni', 'approvazioni')->name('approvazioni');
             Route::post('/approvazioni/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
             Route::post('/approvazioni/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
+            Route::post('/approvazioni/{approvazione}/torna-a-prima', 'ripristina')->whereNumber('approvazione')->middleware('throttle:20,1')->name('ripristina');
         });
 
         Route::get('/feedback', [\App\Http\Controllers\Admin\FeedbackAdminController::class, 'index'])->name('feedback.index');
@@ -428,6 +429,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/max-junior', 'richiesta')->middleware('throttle:10,1')->name('richiesta');
             Route::post('/bozze/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
             Route::post('/bozze/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
+            Route::post('/bozze/{approvazione}/torna-a-prima', 'ripristina')->whereNumber('approvazione')->middleware('throttle:20,1')->name('ripristina');
         });
 
         // Chat di Junior nell'app: Gemini risponde subito, Muse per i lavori grossi, Max automatico se i token finiscono (Max 19/12/2026)
@@ -445,6 +447,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/chiavi/{token}/revoca', 'revoca')->whereNumber('token')->middleware('throttle:20,1')->name('revoca');
             Route::post('/bozze/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
             Route::post('/bozze/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
+            Route::post('/bozze/{approvazione}/torna-a-prima', 'ripristina')->whereNumber('approvazione')->middleware('throttle:20,1')->name('ripristina');
         });
 
         Route::get('/tenants/{tenant}/account', [\App\Http\Controllers\Admin\AccountController::class, 'show'])->name('account.show');

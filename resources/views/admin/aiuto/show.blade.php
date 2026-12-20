@@ -15,15 +15,35 @@
                 @php $o = $anteprime[$a->id]; @endphp
                 <div class="aiu-bozza">
                     @php $img = \App\Support\Operatore\Approvazioni::immagineUrl($a); @endphp
-                    @if ($img)<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 8px">@endif
+                    @if ($img && ! in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true))<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 8px">@endif
                     <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b>@if ($o['link']) · <a href="{{ $o['link'] }}">{{ __('Guarda la bozza') }}</a>@endif</p>
+                    @include('partials.operatore-prima-dopo', ['a' => $a])
                     @if ($titolare)
                         <div class="aiu-azioni">
-                            <form method="POST" action="{{ route('admin.aiuto.approva', [$tenant, $a]) }}" data-conferma="{{ $o['conferma'] }}">@csrf<button class="btn btn-primary">✅ {{ __('Approva e pubblica') }}</button></form>
-                            <form method="POST" action="{{ route('admin.aiuto.rifiuta', [$tenant, $a]) }}">@csrf<button class="btn btn-secondary">{{ __('Rifiuta') }}</button></form>
+                            <form method="POST" action="{{ route('admin.aiuto.approva', [$tenant, $a]) }}" data-conferma="{{ $o['conferma'] }}">@csrf<button class="btn btn-primary">✅ {{ in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true) ? __('Sì, metti la nuova') : __('Approva e pubblica') }}</button></form>
+                            <form method="POST" action="{{ route('admin.aiuto.rifiuta', [$tenant, $a]) }}">@csrf<button class="btn btn-secondary">{{ in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true) ? __('No, tieni quella di prima') : __('Rifiuta') }}</button></form>
                         </div>
                     @endif
                 </div>
+            @endforeach
+        </section>
+    @endif
+
+    @if ($cambiate->isNotEmpty())
+        <section class="aiu-box">
+            <h2>↩️ {{ __('Cambiate da Junior') }}</h2>
+            <p class="aiu-r">{{ __('Se la versione nuova non ti piace, rimetti quella di prima con un tasto.') }}</p>
+            @foreach ($cambiate as $a)
+                <details class="aiu-bozza">
+                    <summary><b>{{ $a->tipo === 'sito_modifica' ? '🌐 '.__('Sito') : '📣 '.__('Promo') }}</b> · {{ $a->deciso_il?->timezone('Europe/Rome')->format('d/m H:i') }}
+                        @if (filled($a->dati['ripristinata_il'] ?? null)) · <em>{{ __('tornata a prima') }}</em>@endif</summary>
+                    @include('partials.operatore-prima-dopo', ['a' => $a])
+                    @if ($titolare && \App\Support\Operatore\Proposte::puoTornare($a))
+                        <form method="POST" action="{{ route('admin.aiuto.ripristina', [$tenant, $a]) }}" onsubmit="return confirm(@js(__('Rimettere la versione di prima?')))">@csrf
+                            <button class="btn btn-secondary">↩️ {{ __('Torna a prima') }}</button>
+                        </form>
+                    @endif
+                </details>
             @endforeach
         </section>
     @endif

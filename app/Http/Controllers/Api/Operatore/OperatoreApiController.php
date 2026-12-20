@@ -358,6 +358,128 @@ class OperatoreApiController extends Controller
         return Risposta::ok($dopo);
     }
 
+    // ── Versione migliorata di quello che è già online (20/12/2026) ──────────
+
+    /**
+     * Proposta per una promo già pubblicata: resta a parte, online non cambia niente finché il titolare non dice sì.
+     * Una sola proposta in attesa per promo: una nuova chiamata la aggiorna (niente doppioni).
+     */
+    public function proponiPromo(Request $request, string $slug, int $id): JsonResponse
+    {
+        $tenant = $this->tenant($request, $slug);
+        $promo = $tenant->promos()->whereKey($id)->first();
+        if (! $promo) {
+            return Risposta::errore('non_trovato', 'Promo non trovata.', 404);
+        }
+        if ($promo->isDraft()) {
+            return Risposta::errore('promo_bozza', 'Questa promo è ancora una bozza: cambiala con PATCH /promo/{id}.', 409);
+        }
+        $dati = $request->validate($this->regolePromo(required: false) + ['nota' => ['nullable', 'string', 'max:1000']] + $this->regoleToken());
+        if ($stop = $this->tokenNonBastano($tenant, $dati)) {
+            return $stop;
+        }
+        $foto = $this->immagine($request, 'immagine', 'promos/'.$tenant->slug);
+        if ($foto instanceof JsonResponse) {
+            return $foto;
+        }
+
+        $dopo = [];
+        foreach (['titolo', 'descrizione', 'cta'] as $campo) {
+            if (filled($dati[$campo] ?? null)) {
+                $dopo[$campo] = trim(strip_tags($dati[$campo]));
+            }
+        }
+        if (array_key_exists('scade_il', $dati)) {
+            $dopo['scade_il'] = $dati['scade_il'] ? Carbon::parse($dati['scade_il'])->toIso8601String() : null;
+        }
+        if ($foto) {
+            $dopo['immagine'] = $foto;
+        }
+
+        return $this->salvaProposta($request, $tenant, 'promo_modifica', $promo->id, $dopo, $dati, 'Proposta promo: '.$promo->title);
+    }
+
+    /** Proposta per il sito già online: testi, servizi, foto (max 6) e logo. Il sito online resta com'è fino al sì. */
+    public function proponiSito(Request $request, string $slug): JsonResponse
+    {
+        $tenant = $this->tenant($request, $slug);
+        $site = $tenant->generatedSite;
+        if (! $site) {
+            return Risposta::errore('sito_assente', 'Questa attività non ha ancora un sito.', 404);
+        }
+        if (! $site->published_at) {
+            return Risposta::errore('sito_bozza', 'Il sito non è ancora online: cambia la bozza con PATCH /sito/bozza.', 409);
+        }
+        $dati = $request->validate([
+            'tagline' => ['nullable', 'string', 'max:160'],
+            'chi_siamo' => ['nullable', 'string', 'max:1500'],
+            'cta' => ['nullable', 'string', 'max:40'],
+            'servizi' => ['nullable', 'array', 'min:1', 'max:8'],
+            'servizi.*.name' => ['required_with:servizi', 'string', 'max:60'],
+            'servizi.*.line' => ['nullable', 'string', 'max:160'],
+            'servizi.*.icon' => ['nullable', 'string', 'max:8'],
+            'nota' => ['nullable', 'string', 'max:1000'],
+        ] + $this->regoleToken());
+        if ($stop = $this->tokenNonBastano($tenant, $dati)) {
+            return $stop;
+        }
+
+        $dopo = [];
+        foreach (['tagline', 'chi_siamo', 'cta'] as $campo) {
+            if (filled($dati[$campo] ?? null)) {
+                $dopo[$campo] = trim(strip_tags($dati[$campo]));
+            }
+        }
+        if (! empty($dati['servizi'])) {
+            $dopo['servizi'] = array_map(fn ($x) => [
+                'name' => trim(strip_tags($x['name'])),
+                'line' => trim(strip_tags($x['line'] ?? '')),
+                'icon' => $x['icon'] ?? '',
+            ], array_values($dati['servizi']));
+        }
+        $cartella = 'sites/'.$tenant->slug.'/media';
+        try {
+            if ($request->hasFile('foto') || filled($request->input('foto_base64'))) {
+                $dopo['foto'] = ImmagineOperatore::salvaTante($request, 'foto', $cartella, 6);
+            }
+            if (ImmagineOperatore::presente($request, 'logo')) {
+                $dopo['logo'] = ImmagineOperatore::salva($request, 'logo', $cartella, 800);
+            }
+        } catch (\RuntimeException $e) {
+            return Risposta::errore('immagine_non_valida', $e->getMessage(), 422);
+        }
+
+        return $this->salvaProposta($request, $tenant, 'sito_modifica', $site->id, $dopo, $dati, 'Proposta sito');
+    }
+
+    private function salvaProposta(Request $request, Tenant $tenant, string $tipo, int $oggettoId, array $dopo, array $dati, string $descrizione): JsonResponse
+    {
+        if (! $dopo) {
+            return Risposta::errore('dati_non_validi', 'Manda almeno un campo da cambiare.', 422);
+        }
+        $nota = filled($dati['nota'] ?? null) ? $dati['nota'] : null;
+        $gia = OperatoreApprovazione::where('tenant_id', $tenant->id)->where('tipo', $tipo)->where('oggetto_id', $oggettoId)->where('stato', 'in_attesa')->first();
+        if ($gia) {
+            $prima = $this->presentaApprovazione($gia);
+            $gia->update([
+                'dati' => ['dopo' => array_merge((array) ($gia->dati['dopo'] ?? []), $dopo)],
+                'nota' => $nota ? trim(strip_tags($nota)) : $gia->nota,
+                'operatore_id' => $this->token($request)->operatore_id,
+            ]);
+            $risposta = $this->presentaApprovazione($gia->refresh());
+            $this->traccia($request, $tenant, $prima, $risposta, 'proposta_aggiornata', $gia);
+            $risposta += $this->scalaToken($tenant, $dati, $descrizione, $tipo.':'.$gia->id.':'.now()->timestamp);
+
+            return Risposta::ok($risposta);
+        }
+
+        $a = $this->nuovaApprovazione($request, $tenant, $tipo, $oggettoId, ['dopo' => $dopo], $nota);
+        $risposta = $this->presentaApprovazione($a);
+        $risposta += $this->scalaToken($tenant, $dati, $descrizione, $tipo.':'.$a->id);
+
+        return Risposta::ok($risposta, 201);
+    }
+
     // ── Messaggi dei clienti ────────────────────────────────────────────────
 
     /** Le richieste dei titolari («Crea con Max Junior»): nuove e in lavoro, solo delle attività col consenso. */
@@ -903,6 +1025,10 @@ class OperatoreApiController extends Controller
             'deciso_da' => $a->decisoDa?->name,
             'deciso_il' => Risposta::data($a->deciso_il),
             'pubblicato' => $a->stato === 'approvata',
+            'proposta' => in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true) ? [
+                'cambi' => \App\Support\Operatore\Proposte::differenze($a),
+                'tornata_a_prima' => filled($a->dati['ripristinata_il'] ?? null),
+            ] : null,
             'bozza' => in_array($a->tipo, ['prodotto', 'servizio'], true) ? array_merge((array) $a->dati, [
                 'immagine_url' => filled($a->dati['immagine_path'] ?? null) ? \Illuminate\Support\Facades\Storage::disk('public')->url($a->dati['immagine_path']) : null,
             ]) : null,
