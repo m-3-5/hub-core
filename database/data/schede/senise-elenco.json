@@ -1,0 +1,2654 @@
+{
+    "comune": "Senise",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [
+        "M 3.5 srl (è già su inm35.it come attività)"
+    ],
+    "attivita": [
+        {
+            "nome": "Sirmec S.r.l. - Distrigo",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona Industriale snc, Senise",
+            "telefono": "0973 584315",
+            "sito": "https://www.sirmec.eu",
+            "servizi": [
+                "autoricambi",
+                "automotive",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "https://www.sirmec.eu"
+        },
+        {
+            "nome": "Azzurra SRL",
+            "categoria": "Agenzia viaggi",
+            "categoria_chiave": "travel_agency",
+            "indirizzo": "Corso Garibaldi 11, Senise",
+            "telefono": "0973 585735",
+            "sito": "https://www.azzurramultiserviceviaggi.it/",
+            "servizi": [
+                "agenziaviaggi",
+                "turismo",
+                "viaggi",
+                "tempolibero",
+                "sport"
+            ],
+            "fonte": "https://www.azzurramultiserviceviaggi.it/"
+        },
+        {
+            "nome": "K.g.building innovation srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Chianizzi Zona Industriale / Contrada Codicino, Senise",
+            "telefono": "333 9676008",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Logiservices srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "indirizzo": "Largo Martiri Ungheresi, Senise",
+            "servizi": [
+                "immobiliare",
+                "case",
+                "compravendita",
+                "affitti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "R.g.s. pneumatici srl",
+            "categoria": "Gommista",
+            "categoria_chiave": "tyres",
+            "indirizzo": "Zona Industriale, Senise",
+            "telefono": "0973 584318",
+            "sito": "http://www.rgspneumatici.it/",
+            "servizi": [
+                "pneumatici",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "http://www.rgspneumatici.it/"
+        },
+        {
+            "nome": "Se.Di.Ca. S.r.l.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Servino - Mulino del Sole snc, Senise",
+            "telefono": "0973 585183",
+            "servizi": [
+                "tabaccheria",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Denval S.r.l. - Forniture Dentali",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Via Don Luigi Sturzo, Senise",
+            "telefono": "0973 686565",
+            "sito": "https://www.denvalfornituredentali.it/",
+            "servizi": [
+                "dentista",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "https://www.denvalfornituredentali.it/"
+        },
+        {
+            "nome": "V.F.M. Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Bisciglieta snc, Senise",
+            "telefono": "335 8377606",
+            "servizi": [
+                "olioextravergine",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Galnec S.r.l.",
+            "categoria": "Elettricista",
+            "categoria_chiave": "electrician",
+            "indirizzo": "Contrada Bisciglieta snc, Senise",
+            "servizi": [
+                "fotovoltaico",
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio San Sebastiano Soc. Coop. Sociale Consortile",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Contrada Chianizzi, Senise",
+            "servizi": [
+                "assistenzasociale",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Global Legno S.r.l.",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Sicileo, Senise",
+            "sito": "https://globallegno.it/",
+            "servizi": [
+                "lavorazionelegno",
+                "legno",
+                "arredamento",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "https://globallegno.it/"
+        },
+        {
+            "nome": "Denval2m S.r.l.",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Contrada Mercato, Senise",
+            "servizi": [
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Eurolegno Rossi e Guerriero S.r.l. Gruppo R&G",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Chianizzi, Senise",
+            "telefono": "0973 585469",
+            "sito": "https://www.rossieguerriero.com/",
+            "servizi": [
+                "lavorazionelegno",
+                "legno",
+                "arredamento",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "https://www.rossieguerriero.com/"
+        },
+        {
+            "nome": "Villa del Lago Srl",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada Chianizzi snc, Senise",
+            "telefono": "0973 252462",
+            "sito": "http://www.residenzavilladellago.it/",
+            "servizi": [
+                "assistenzasociale",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza",
+                "ospitalita",
+                "ristorazione",
+                "bar"
+            ],
+            "fonte": "http://www.residenzavilladellago.it/"
+        },
+        {
+            "nome": "Tecno Servizi Agro Industriali S.r.l.",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona Industriale snc, Senise",
+            "telefono": "0973 585016",
+            "sito": "https://www.tecnoserviziagroindustriali.com",
+            "servizi": [
+                "olioextravergine",
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "https://www.tecnoserviziagroindustriali.com"
+        },
+        {
+            "nome": "La sinnica carni srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "indirizzo": "Strada S.S. Sinnica km 40+300 snc, Senise",
+            "telefono": "0973 585823",
+            "servizi": [
+                "carniesalumi",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fly Holding S.p.A.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Largo Martiri Ungheresi snc, Senise",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Blink SRL",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "indirizzo": "Corso Garibaldi 261, Senise",
+            "sito": "https://www.blinksrl.it",
+            "servizi": [
+                "cartoleria",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "https://www.blinksrl.it"
+        },
+        {
+            "nome": "Corizzo Appalti S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Viale Giorgio Amendola 91, Senise",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Medicea srl",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Contrada Chianizzi 180, Senise",
+            "telefono": "0973 683528",
+            "servizi": [
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Global Pontec S.r.l.s.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Visciglio, Senise",
+            "telefono": "339 5342049",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edera Soc. Coop. Sociale",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Via Bastanzio, Senise",
+            "servizi": [
+                "assistenzasociale",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sinterart S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Viale Giorgio Amendola 29, Senise",
+            "sito": "https://www.sinterart.it",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "https://www.sinterart.it"
+        },
+        {
+            "nome": "Casata del lago Lolivia",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Contrada Pianizzi, Lago di Monte Cotugno, Senise",
+            "telefono": "0973 585870",
+            "sito": "https://casatadellago.com/masseria-sul-lago-con-piscina/",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "bar",
+                "enogastronomia",
+                "ortofrutta",
+                "peperonediseniseigp",
+                "olioextravergine",
+                "cerealielegumi"
+            ],
+            "fonte": "https://casatadellago.com/masseria-sul-lago-con-piscina/"
+        },
+        {
+            "nome": "C. e G. Arredi SRL",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Zona Mercato Area PIP, lotto 7, Senise",
+            "telefono": "0973 584092",
+            "servizi": [
+                "arredamento",
+                "legno",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Vinip Srl",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Via Madonna d'Anglona snc, Senise",
+            "servizi": [
+                "assistenzasociale",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "San.Id.Af. S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Sicileo 8, SS 653 km 40, Senise",
+            "telefono": "0973 585156",
+            "servizi": [
+                "impresaedile",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio Revisud - Centro Revisione Autoveicoli e Motoveicoli",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Chianizzi, Zona Industriale, Senise",
+            "telefono": "0973 686621",
+            "sito": "https://www.revisud.it/",
+            "servizi": [
+                "revisioniauto",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "https://www.revisud.it/"
+        },
+        {
+            "nome": "Odontoiatria funzionale dott.tartaglione srl",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Via Fortunato 67 / Via Capitano Sole, Senise",
+            "telefono": "320 7651862",
+            "servizi": [
+                "dentista",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ar.gi.ni. S.r.l.",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "indirizzo": "Contrada Mercato 12/B, Senise",
+            "servizi": [
+                "fotovoltaico",
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pangaro srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona Industriale snc, Senise",
+            "telefono": "0973 686430",
+            "sito": "https://www.pangaro.it/",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato",
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni"
+            ],
+            "fonte": "https://www.pangaro.it/"
+        },
+        {
+            "nome": "Delta Progettazioni S.r.l.s.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Corso Garibaldi 294, Senise",
+            "telefono": "0973 258326",
+            "servizi": [
+                "studiotecnico",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gi.esse S.r.l.s.",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Mercato 26, Senise",
+            "servizi": [
+                "infissi",
+                "lavorazionelegno",
+                "legno",
+                "arredamento",
+                "falegnameria"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tenute Lista Societa' Agricola S.r.l.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Corso Giuseppe Garibaldi 277, Senise",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio di Tutela del Peperone di Senise I.G.P.",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "sito": "https://peperonediseniseigp.it/",
+            "servizi": [
+                "alimentari",
+                "peperonediseniseigp",
+                "agroalimentare",
+                "prodottitipici",
+                "food"
+            ],
+            "fonte": "https://peperonediseniseigp.it/"
+        },
+        {
+            "nome": "Sogin S.r.l. Societa' Gestione Investimenti",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Zona Industriale snc, Senise",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.g.m.a. S.n.c. di amendolara giuseppe & mastrosimone angela",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Orazio 68, Senise",
+            "telefono": "0973 584656",
+            "servizi": [
+                "pizzeria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agenzia san rocco di calcagno nicola",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Corso Guglielmo Marconi 107, Senise",
+            "telefono": "0973 686397",
+            "sito": "https://aciautoscuolasanroccosenise.webnode.it/",
+            "servizi": [
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "https://aciautoscuolasanroccosenise.webnode.it/"
+        },
+        {
+            "nome": "Andreotta ceramiche e marmi S.a.s. di andreotta antonio salvatore",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Zona Mercato 19, Senise",
+            "telefono": "0973 584313",
+            "servizi": [
+                "pavimentierivestimenti",
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Antonio fiore S.a.s. di maria rosa fiore & c.",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Zona Mercato 15, Senise",
+            "telefono": "0973 584023",
+            "servizi": [
+                "pavimentierivestimenti",
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Aule' S.r.l.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Zona Industriale snc, Senise",
+            "telefono": "393 3313708",
+            "sito": "https://aule.webnode.it/",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "https://aule.webnode.it/"
+        },
+        {
+            "nome": "Auto Spaltro (Spaltro Giuseppe)",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Metuoio, Senise",
+            "telefono": "392 739 6796",
+            "servizi": [
+                "arredamento",
+                "legno",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autocarrozzeria di tuzio rocco",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona Mercato (Area PIP), Senise",
+            "telefono": "0973 686472",
+            "servizi": [
+                "carrozzeria",
+                "autofficina",
+                "automotive",
+                "autoricambi",
+                "officina"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autodemolizioni Rossi S.r.l.",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Visciglio snc, Senise",
+            "telefono": "0973 585071",
+            "servizi": [
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autofficina Corizzo Alessandro Salvatore",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Biscilieta, Senise",
+            "telefono": "338 4626771",
+            "servizi": [
+                "autofficina",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autogril Siris di Perretta Francesco & C. Sas",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Contrada Sicileo, SS 653 km 38+100, Senise",
+            "telefono": "392 1950357",
+            "sito": "https://autonoleggiosiris.com/",
+            "servizi": [
+                "carburanti",
+                "barecaffetteria",
+                "automotive",
+                "autoricambi",
+                "officina"
+            ],
+            "fonte": "https://autonoleggiosiris.com/"
+        },
+        {
+            "nome": "Autoricambi e autoaccessori di vincenzo ambrosino S.r.l.",
+            "categoria": "Ricambi auto",
+            "categoria_chiave": "car_parts",
+            "indirizzo": "Viale Giorgio Amendola 52/54, Senise",
+            "telefono": "0973 584536",
+            "servizi": [
+                "autoricambi",
+                "automotive",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autotrasporti fratelli capalbo di capalbo giuseppe & c. S.n.c.",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Via Rocco Scotellaro 21, Senise",
+            "telefono": "393 6289632",
+            "servizi": [
+                "trasporti",
+                "sportefitness",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autotrasporti spagnuolo S.r.l.",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Via Agosto di Danzica 36, Senise",
+            "telefono": "0973 584915",
+            "servizi": [
+                "trasporti",
+                "sportefitness",
+                "alimentari",
+                "logistica",
+                "spedizioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Auxilium societa' cooperativa sociale",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Contrada Chianizzi, Senise",
+            "telefono": "0973 683908",
+            "sito": "https://coopauxilium.it/",
+            "servizi": [
+                "assistenzasociale",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "https://coopauxilium.it/"
+        },
+        {
+            "nome": "Azienda agricola cardoncello lucano di azzollini giuseppe",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Massanova snc, Senise",
+            "telefono": "333 1487179",
+            "sito": "https://www.cardoncellolucano.it/",
+            "servizi": [
+                "trasporti",
+                "sportefitness",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "https://www.cardoncellolucano.it/"
+        },
+        {
+            "nome": "Azienda agricola dr.mario castelluccio",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Massanova snc, Senise",
+            "telefono": "0973 584945",
+            "sito": "https://www.castellucciofunghi.it/",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "https://www.castellucciofunghi.it/"
+        },
+        {
+            "nome": "Azienda Agricola Gazzaneo Egidio - Sole Rosso",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Cappuccini, Senise",
+            "telefono": "0973 585000",
+            "sito": "https://www.agricolagazzaneosolerosso.it",
+            "servizi": [
+                "peperonediseniseigp",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "https://www.agricolagazzaneosolerosso.it"
+        },
+        {
+            "nome": "Azienda Agricola Vivai di Pennella Giuseppe",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Contrada Sicileo, Senise",
+            "telefono": "0973 584053",
+            "sito": "https://www.peperonipennella.it/",
+            "servizi": [
+                "peperonediseniseigp",
+                "fioriepiante",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "https://www.peperonipennella.it/"
+        },
+        {
+            "nome": "B&B Senise Rosso Paprika",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Cesare Donnaperna 33, Senise",
+            "telefono": "347 7481199",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar - Ristorante - Gelateria Al Papillon",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "0973 584014",
+            "servizi": [
+                "barecaffetteria",
+                "pasticceriaegelateria",
+                "ristorante",
+                "ristorazione",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Eurobar di Bellusci Rocco",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Viale Europa 13, Senise",
+            "telefono": "338 1042797",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Italia",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "telefono": "0973 584522",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Pizzeria Tavola Calda",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "0973 584162",
+            "servizi": [
+                "pizzeria",
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Primo Pino",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "telefono": "0973 686588",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Tabacchi Palermo Nicola",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Madonna D'Anglona 157, Senise",
+            "telefono": "0973 585218",
+            "servizi": [
+                "barecaffetteria",
+                "tabaccheria",
+                "ristorazione",
+                "ospitalita",
+                "bar"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Beauty of Image",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Corso Garibaldi 7, Senise",
+            "telefono": "0973 686734",
+            "sito": "https://beautyofimage.com/",
+            "servizi": [
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato",
+                "parrucchiere",
+                "centroestetico"
+            ],
+            "fonte": "https://beautyofimage.com/"
+        },
+        {
+            "nome": "Biomedical Center S.A.S. di Giuseppe Roseti",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Via Kennedy 39, Senise",
+            "telefono": "0973 683511",
+            "sito": "https://biomedicalcentersenise.it/",
+            "servizi": [
+                "analisicliniche",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "https://biomedicalcentersenise.it/"
+        },
+        {
+            "nome": "Brock SRL",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona Industriale, Senise",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Capibara Store SRLS",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "indirizzo": "Corso Vittorio Emanuele 151, Senise",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Car Service & Vendita Auto Mario Guaragnone",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "indirizzo": "Zona Mercato / Zona Artigianale Area PIP snc, Senise",
+            "telefono": "329 6169034",
+            "servizi": [
+                "pneumatici",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centro Carni di Paolo e Pietro Manieri S.N.C.",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "indirizzo": "Largo della Libertà 6, Senise",
+            "telefono": "0973 585590",
+            "sito": "https://www.manierigroup.it/",
+            "servizi": [
+                "carniesalumi",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "https://www.manierigroup.it/"
+        },
+        {
+            "nome": "Centro Carni Tricarico di Tricarico Giuseppe Nicola e C. SAS",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Orazio 78, Senise",
+            "telefono": "349 106 9658",
+            "servizi": [
+                "carniesalumi",
+                "alimentari",
+                "agroalimentare",
+                "prodottitipici",
+                "food"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centro Estetico Theswan di De Lillo Roberta",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Corso Garibaldi 383, Senise",
+            "telefono": "0973 686463",
+            "servizi": [
+                "centroestetico",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centro Scuola di Falcone Angela Maria Rosaria",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "indirizzo": "Via Alcide De Gasperi 6, Senise",
+            "telefono": "0973 585353",
+            "sito": "https://www.centroscuola.net",
+            "servizi": [
+                "cartoleria",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "https://www.centroscuola.net"
+        },
+        {
+            "nome": "Confin S.r.l.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Viale della Repubblica, Senise",
+            "telefono": "0973 585785",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D'Ammaro Pasquale - Agenzia Assicurativa Sara",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "indirizzo": "Corso Guglielmo Marconi 107, Senise",
+            "telefono": "0835 536290",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D.R.A.M. S.n.c. Distribuzione Ricambi Auto Messuti",
+            "categoria": "Ricambi auto",
+            "categoria_chiave": "car_parts",
+            "indirizzo": "Contrada Chianizzi, Zona Industriale, Senise",
+            "telefono": "0973 686252",
+            "servizi": [
+                "autofficina",
+                "autoricambi",
+                "automotive",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Di Serio Antonio - L'Angolo del Caffè",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Rotalupo 60, Senise",
+            "telefono": "349 5175910",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Doron Tech S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "indirizzo": "Via Bastanzio Antonio 7, Senise",
+            "telefono": "0973 259274",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Center S.a.s. di Cirigliano Umberto & C.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Zona Mercato 15, Senise",
+            "telefono": "0973 686640",
+            "sito": "http://www.edilcentersas.it/",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "http://www.edilcentersas.it/"
+        },
+        {
+            "nome": "Edil Ferro di Roseti Egidio & C. S.n.c.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Pianizzi, Senise",
+            "telefono": "0973 683530",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Star Pro S.r.l. Semplificata",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Pianizzi, Senise",
+            "telefono": "370 142 3780",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "El.sa Ced S.r.l.s.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Madonna D'Anglona 128, Senise",
+            "telefono": "0973 256694",
+            "servizi": [
+                "consulenzacontabile",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Eldorado Pub (Eldorado S.r.l.s.)",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Amendola 51, Senise",
+            "telefono": "349 4153527",
+            "servizi": [
+                "ristorante",
+                "pub",
+                "peperonediseniseigp",
+                "ristorazione",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Elektra Impianti di Cranco Andrea",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "indirizzo": "Via Antonio Bastanzio 7, Senise",
+            "telefono": "348 9549753",
+            "servizi": [
+                "fotovoltaico",
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Elettronica Rossi di Carmine Rossi",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "indirizzo": "Via Dr. Anzilotta 10, Senise",
+            "telefono": "0973 585302",
+            "sito": "https://www.elettronicarossi.it/",
+            "servizi": [
+                "fotovoltaico",
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione"
+            ],
+            "fonte": "https://www.elettronicarossi.it/"
+        },
+        {
+            "nome": "Emporio di Valentino Rodolfo",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "indirizzo": "Viale Europa 33, Senise",
+            "telefono": "329 4150111",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Erboristeria Cosmesi - Riccio Fiorella Annamaria",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Via Madonna D'Anglona 181, Senise",
+            "telefono": "0973 585431",
+            "servizi": [
+                "erboristeria",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Erre Emme Impianti di Rossi Michele",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "indirizzo": "Contrada Portello snc, Senise",
+            "telefono": "389 5836322",
+            "servizi": [
+                "termoidraulica",
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Euro Fer Sud Senise dei F.lli Scarpino E. & G. S.n.c.",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Mercato 25, Senise",
+            "telefono": "0973 683911",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Marino tech srl",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "categoria_chiave": "wine",
+            "indirizzo": "Via Orazio 7, Senise",
+            "telefono": "377 3949257",
+            "sito": "http://www.vinifratellimarino.it/",
+            "servizi": [
+                "informaticaetelefonia",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio",
+                "vinoecantine",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "http://www.vinifratellimarino.it/"
+        },
+        {
+            "nome": "Fiori e Piante Garden Flowers",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Via Giovanni Anzilotta 15, Senise",
+            "telefono": "339 2108440",
+            "servizi": [
+                "fioriepiante",
+                "bomboniereeregali",
+                "commercio",
+                "negozi",
+                "shopping"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fiori e Piante Pennella di Bellusci Angela",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Via Cavour 20, Senise",
+            "telefono": "0973 585415",
+            "servizi": [
+                "fioriepiante",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Foto-Ottica Santa Lucia di Carluccio Pasquale e C. S.a.s.",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "indirizzo": "Viale Giorgio Amendola 7, Senise",
+            "telefono": "0973 585432",
+            "servizi": [
+                "ottica",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Frama Ponteggi S.r.l.s.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Pettirosso, Senise",
+            "telefono": "377 3930860",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "FT Calzature & Accessori di Francesca Terracina",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Corso Vittorio Emanuele, Senise",
+            "telefono": "0973 584085",
+            "servizi": [
+                "calzature",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G Eventi Food S.r.l.s.",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Sant'Antonio 108, Senise",
+            "telefono": "333 3103206",
+            "servizi": [
+                "ristorante",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G.F. S.a.s. di Focaraccio Giuseppe",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Zona Mercato snc, Senise",
+            "telefono": "0973 642364",
+            "sito": "https://www.gustofantastico.it",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "https://www.gustofantastico.it"
+        },
+        {
+            "nome": "Gieffe Services di Fucci Gerardo Maria",
+            "categoria": "Agenzia viaggi",
+            "categoria_chiave": "travel_agency",
+            "indirizzo": "Corso Vittorio Emanuele 151, Senise",
+            "telefono": "0973 585228",
+            "sito": "https://www.gieffeservices.com",
+            "servizi": [
+                "informaticaetelefonia",
+                "agenziaviaggi",
+                "turismo",
+                "viaggi",
+                "tempolibero"
+            ],
+            "fonte": "https://www.gieffeservices.com"
+        },
+        {
+            "nome": "Gioielleria Lo Smeraldo",
+            "categoria": "Gioielleria",
+            "categoria_chiave": "jewelry",
+            "indirizzo": "Corso Vittorio Emanuele 125, Senise",
+            "telefono": "0973 444118",
+            "servizi": [
+                "gioielleria",
+                "bomboniereeregali",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gran Bar Tuzio",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Corso Garibaldi 256, Senise",
+            "telefono": "0973 686572 (da riverificare: stesso num",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ingeotest sas di le rose luigi de donato giuseppe & c.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Corso Garibaldi 3, Senise",
+            "telefono": "0973 302519",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ingetec service srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Zona Mercato 17, Senise",
+            "telefono": "0973 1951057",
+            "sito": "https://ingetecservice.education",
+            "servizi": [
+                "studiotecnico",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "https://ingetecservice.education"
+        },
+        {
+            "nome": "Italgraniti snc dei fratelli latronico giancarlo e francesco p.",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Zona Industriale, Senise",
+            "telefono": "0973 584081",
+            "sito": "https://www.italgranitisrl.com/",
+            "servizi": [
+                "lavorazionelegno",
+                "legno",
+                "arredamento",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "https://www.italgranitisrl.com/"
+        },
+        {
+            "nome": "Jonica cementi armati soc coop di produzione e lavoro",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Chianizzi snc, Zona Industriale, Senise",
+            "telefono": "0973 584400",
+            "sito": "https://www.jonicacementiarmati.com/contatti",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "https://www.jonicacementiarmati.com/contatti"
+        },
+        {
+            "nome": "La digagomme sas di cuccarese pasquale",
+            "categoria": "Gommista",
+            "categoria_chiave": "tyres",
+            "indirizzo": "Contrada Chianizzi 88, Senise",
+            "telefono": "0973 030913",
+            "servizi": [
+                "pneumatici",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La lanterna sas di pietro antonio ciancia",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Pettirosso 3 / Contrada Pettirosso, Senise",
+            "telefono": "0973 686572",
+            "sito": "https://ristorantelalanter6.wixsite.com/ristorante-la-lanter",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "https://ristorantelalanter6.wixsite.com/ristorante-la-lanter"
+        },
+        {
+            "nome": "Lavanderia caputo di caputo egidio",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Via Mercato, Senise",
+            "telefono": "0973 686064",
+            "servizi": [
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucio Lab",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Corso Garibaldi 339, Senise",
+            "telefono": "0973 686530",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Masseria Casa Arleo (Arleo Giuseppe)",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Metuoio, Senise",
+            "telefono": "338 8598687",
+            "servizi": [
+                "peperonediseniseigp",
+                "allevamento",
+                "agricoltura",
+                "aziendaagricola"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Max Auto - Tortorelli Rosario Massimiliano",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Mercato, Senise",
+            "telefono": "0973 782028",
+            "servizi": [
+                "arredamento",
+                "legno",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mediasinni s.r.l.s.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Contrada Fengasi - S.S. 104, Senise",
+            "telefono": "338 8589135",
+            "sito": "https://www.tastiereadesive.it/",
+            "servizi": [
+                "stampaeeditoria",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "https://www.tastiereadesive.it/"
+        },
+        {
+            "nome": "Medigma srl",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Zona Industriale, Senise",
+            "telefono": "0973 256824",
+            "servizi": [
+                "analisicliniche",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mini Market Discount",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Madonna di Viggiano 48, Senise",
+            "telefono": "339 1810405",
+            "servizi": [
+                "alimentari",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "My car di lista francesco & c. sas",
+            "categoria": "Gommista",
+            "categoria_chiave": "tyres",
+            "indirizzo": "Zona Mercato 29, Senise",
+            "telefono": "0973 584355",
+            "servizi": [
+                "pneumatici",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita",
+                "olioextravergine",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nautilus Christmas & Garden",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "telefono": "347 572 7608",
+            "social": [
+                "https://www.facebook.com/nautilusmusic.agenziaspettacoli"
+            ],
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "tempolibero",
+                "sport"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Officina Bellusci Pasquale",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Rotalupo 1, Senise",
+            "telefono": "0973 585715",
+            "servizi": [
+                "autofficina",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Officina FIAT Roseti di Vincenzo Roseti",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Viale Giorgio Amendola 66, Senise",
+            "telefono": "0973 584205",
+            "servizi": [
+                "autofficina",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ottica e gioielleria marilu' di puppo maria lucia & c. snc",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "indirizzo": "Corso Vittorio Emanuele 70, Senise",
+            "telefono": "0973 584297",
+            "servizi": [
+                "gioielleria",
+                "ottica",
+                "salute",
+                "sanita",
+                "benessere"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ottica ziella srl",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "indirizzo": "Zona Industriale, Senise",
+            "telefono": "0973 686688",
+            "servizi": [
+                "gioielleria",
+                "ottica",
+                "salute",
+                "sanita",
+                "benessere"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Panificio Germano (Germano Alessandro Antonio)",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Capalbo 28, Senise",
+            "telefono": "377 5459507",
+            "servizi": [
+                "panificio",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parafarmacia de marco di marta de marco",
+            "categoria": "Parafarmacia",
+            "categoria_chiave": "chemist",
+            "indirizzo": "Via Amendola 21, Senise",
+            "telefono": "0973 444294",
+            "servizi": [
+                "farmacia",
+                "ottica",
+                "salute",
+                "sanita",
+                "benessere"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parrucchiera Pina",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "telefono": "344 2881884",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parrucchiere hair fashion dattoli pino",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Via Rocco Scotellaro 23, Senise",
+            "telefono": "333 5970323",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parrucchiere Immagine Donna Haico",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Via Agosto di Danzica 32, Senise",
+            "telefono": "0973 030641",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parrucchiere Uomo Andrea Amendolara",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Via Madonna D'Anglona 191, Senise",
+            "telefono": "347 8962491",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parrucchiere Uomo Francesco",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "telefono": "328 8443129",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parrucchiere Uomo Vincenzo Sassone",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Corso Garibaldi 278, Senise",
+            "telefono": "338 3739161",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pasticceria Giulia",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "indirizzo": "Via Rotalupo 551, Senise",
+            "telefono": "0973 584160",
+            "sito": "https://www.pasticceriagiulia.it/",
+            "servizi": [
+                "pasticceriaegelateria",
+                "peperonediseniseigp",
+                "agroalimentare",
+                "prodottitipici",
+                "food"
+            ],
+            "fonte": "https://www.pasticceriagiulia.it/"
+        },
+        {
+            "nome": "Pasticceria Tuzio - Gelateria",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "indirizzo": "Corso Garibaldi 285, Senise",
+            "telefono": "0973 585411",
+            "servizi": [
+                "pasticceriaegelateria",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pastificio Gusto Fantastico",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Zona Industriale snc, Senise",
+            "telefono": "0973 252675",
+            "sito": "https://www.pepecrusco.it/contatti",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale",
+                "peperonediseniseigp"
+            ],
+            "fonte": "https://www.pepecrusco.it/contatti"
+        },
+        {
+            "nome": "Patrizia's Bar Stop",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Giorgio Amendola 1, Senise",
+            "telefono": "375 8519881",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pc93 ict srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via 2 Agosto 1980 snc, Senise",
+            "telefono": "0973 252863",
+            "sito": "https://www.pc93ict.com/",
+            "servizi": [
+                "informaticaetelefonia",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "https://www.pc93ict.com/"
+        },
+        {
+            "nome": "Peperoni Gazzaneo - Gazzaneo Azienda Agricola di Giuseppe Luca",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Cappuccini, Senise",
+            "telefono": "348 6759067",
+            "sito": "https://peperonigazzaneo.it",
+            "servizi": [
+                "peperonediseniseigp",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "https://peperonigazzaneo.it"
+        },
+        {
+            "nome": "Petruzzi sas di onofrio petruzzi & c. in breve petruzzi & c.",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Zona Mercato Area Artigianale, Senise",
+            "telefono": "0973 584069",
+            "servizi": [
+                "alimentari",
+                "tabaccheria",
+                "agroalimentare",
+                "prodottitipici",
+                "food"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pizzeria santa rita di iannotta antonio",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Caduti sul Lavoro, Senise",
+            "telefono": "377 3800691",
+            "servizi": [
+                "ristorante",
+                "pizzeria",
+                "pasticceriaegelateria",
+                "ristorazione",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Polimedical s.r.l.s.",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Via Antonio Gramsci 1, Senise",
+            "telefono": "388 1221611",
+            "sito": "https://www.centropolimedical.it/",
+            "servizi": [
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "https://www.centropolimedical.it/"
+        },
+        {
+            "nome": "Poste mediterranee b&l services srl semplificata",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Corso Vittorio Emanuele 81, Senise",
+            "telefono": "0973 585645",
+            "sito": "https://www.fermopoint.it/punto-di-ritiro-e-di-spedizione-pacchi/poste-mediterranee-senise-2400",
+            "servizi": [
+                "stampaeeditoria",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "https://www.fermopoint.it/punto-di-ritiro-e-di-spedizione-pacchi/poste-mediterranee-senise-2400"
+        },
+        {
+            "nome": "Power training studio di accattato valentino",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "indirizzo": "Via Rocco Pizzo 24, Senise",
+            "telefono": "347 9471104",
+            "sito": "https://powertrainingstudio.my.canva.site/",
+            "servizi": [
+                "sportefitness",
+                "turismo",
+                "viaggi",
+                "tempolibero",
+                "sport"
+            ],
+            "fonte": "https://powertrainingstudio.my.canva.site/"
+        },
+        {
+            "nome": "Raimondi Calzature",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Alcide De Gasperi 10, Senise",
+            "telefono": "0973 584994",
+            "servizi": [
+                "calzature",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Retta Domenico E C. Sas",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Professore De Grazia 38, Senise",
+            "telefono": "0973 584808",
+            "servizi": [
+                "calzature",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ristorante-Pizzeria da Vincenzo A Bomb (Amendolara Vincenzo)",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada Lanzerna, Senise",
+            "telefono": "347 3724870",
+            "servizi": [
+                "ristorante",
+                "pizzeria",
+                "ristorazione",
+                "ospitalita",
+                "bar"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Senise Carni di Tricarico Giuseppe Nicola Egidio e C. S.n.c.",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "indirizzo": "Contrada Rotalupo 6, Senise",
+            "telefono": "0973 584988",
+            "servizi": [
+                "carniesalumi",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sindiam S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "indirizzo": "Contrada Mercato 12, Senise",
+            "telefono": "0973 584874",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sinnica Carburanti",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "indirizzo": "Contrada Pianizzi, SS 653 km 43,600, Senise",
+            "telefono": "0973 686587",
+            "servizi": [
+                "carburanti",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Siris Consul Ced S.r.l.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Contrada Bisciglieta snc, Senise",
+            "telefono": "0973 686329",
+            "servizi": [
+                "consulenzacontabile",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sly di Scarpino Mariarosa & C. S.a.s. (Benetton/Sisley)",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Gramsci 30-32, Senise",
+            "telefono": "0973 683928",
+            "servizi": [
+                "abbigliamento",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Studio Arredo di Scarpino Rocco & C. S.a.s.",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Mercato 22, Senise",
+            "telefono": "0973 585157",
+            "sito": "https://www.studioarredoscarpino.com",
+            "servizi": [
+                "arredamento",
+                "legno",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "https://www.studioarredoscarpino.com"
+        },
+        {
+            "nome": "Studio Medico Convenzionato Lofrano",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "telefono": "0973 686419",
+            "servizi": [
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tabaccheria Sassone",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "indirizzo": "Via Amendola 3, Senise",
+            "telefono": "393 434 7141",
+            "servizi": [
+                "tabaccheria",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tecnoedil Soc. Coop. a r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Zona Industriale, Senise",
+            "telefono": "0973 686430",
+            "servizi": [
+                "impresaedile",
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Totaro Costruttori S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Viale Giorgio Amendola 89, Senise",
+            "telefono": "0973 585727",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tre Emme Auto S.n.c.",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Mercato snc, Senise",
+            "telefono": "320 045 5238",
+            "sito": "https://www.treemmeautosnc.com/",
+            "servizi": [
+                "arredamento",
+                "legno",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "https://www.treemmeautosnc.com/"
+        },
+        {
+            "nome": "Tutto Piaggio - Centro Moto e Scooter",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Mercato Zona Paip / SS 92, Senise",
+            "telefono": "0973 585584",
+            "servizi": [
+                "autofficina",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Union Invest Srl Semplificata",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Serg. Cristiano Vincenzo 25, Senise",
+            "sito": "https://www.unioninvest.it",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "https://www.unioninvest.it"
+        },
+        {
+            "nome": "Alimentari e Diversi di Amendolara Rosario",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Madonna di Viggiano 48, Senise",
+            "servizi": [
+                "alimentari",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Av cars S.r.l. semplificata",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via Giovanni Anzilotta 42, Senise",
+            "servizi": [
+                "autoricambi",
+                "automotive",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Belvedere",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Sole Capitano, Senise",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bel Frutta di Bellusci Mario e Fratelli SNC",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "indirizzo": "Contrada Vigna della Vena SNC, Senise",
+            "servizi": [
+                "ortofrutta",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bellusci Grup di Bellusci Francesco & F.lli SNC",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Rotalupo SNC, Senise",
+            "servizi": [
+                "autofficina",
+                "impiantielettrici",
+                "automotive",
+                "autoricambi",
+                "officina"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Berart SRL a Cr",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Roma 36, Senise",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "C.s.a. & S SRLS",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "indirizzo": "Via Crispi 6, Senise",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Carlomagno Group SRL",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Fosso Tuzio SNC, Senise",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Caseificio Fattoria Valle Dell'Andro",
+            "categoria": "Caseificio",
+            "categoria_chiave": "cheese",
+            "indirizzo": "Via Alcide De Gasperi 16, Senise",
+            "servizi": [
+                "caseificio",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cast Coop Autolinee e Sviluppo Turismo",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Corso Guglielmo Marconi 46, Senise",
+            "servizi": [
+                "trasporti",
+                "sportefitness",
+                "agenziaviaggi",
+                "logistica",
+                "spedizioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centro Sud Infissi Ed Affilatura Industriale di Ferrara Vincenzo e C SAS",
+            "categoria": "Falegnameria e infissi",
+            "categoria_chiave": "carpenter",
+            "indirizzo": "Zona Artigianale 1, Senise",
+            "servizi": [
+                "infissi",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cg Nolo Ponteggi SRL",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Piazza Dottor Gennaro Crocco 38, int. D, Senise",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Conserve di Lucania Societa' Agricola Semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Rotalupo snc, Senise",
+            "servizi": [
+                "allevamento",
+                "agricoltura",
+                "aziendaagricola"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Petroccelli di Vincenzo Petroccelli",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Viale Giorgio Amendola 168/B, Senise",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Euro Costruzioni Lucana di Rondinelli Vincenzo e Latrecchiana Mario S.n.c.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Contrada Servino Mulino del Sole, Senise",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Euro Siris Costruzioni S.r.l. U.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Viale Giorgio Amendola 107, Senise",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "F.a.r.o. Pharma S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "indirizzo": "Contrada Chianizzi snc, Senise",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Femar S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "indirizzo": "Via Zona Industriale snc, Senise",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fordec S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Largo Rosario 19, Senise",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Futura Group Service Società Cooperativa Sociale",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Rocco Pizzo snc, Senise",
+            "servizi": [
+                "assistenzasociale",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G.A. Instrumentarium S.r.l.s.",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Zona Industriale snc, Senise",
+            "servizi": [
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G.P.C. Gestione Progetti Consulenze S.r.l.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Largo Rosario 1, Senise",
+            "servizi": [
+                "studiotecnico",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Geoinvest S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Guido Rossa snc, Senise",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Impianti elettrici snc di rocco uccelli & salvatore calderaro",
+            "categoria": "Elettricista",
+            "categoria_chiave": "electrician",
+            "indirizzo": "Via Aia Marina snc, Senise",
+            "servizi": [
+                "fotovoltaico",
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Macelleria P&D Carni",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "indirizzo": "Via Madonna di Viggiano 68, Senise",
+            "servizi": [
+                "carniesalumi",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sensi S.r.l.s.",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "indirizzo": "Zona Industriale / Via Zona Imcis, Senise",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "tempolibero",
+                "sport"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Siflep S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Corso Giuseppe Garibaldi 157, Senise",
+            "servizi": [
+                "impresaedile",
+                "studiotecnico",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sinteck S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "indirizzo": "Contrada Mercato 12, Senise",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Siris Assicurazioni S.a.s.",
+            "categoria": "Assicurazioni",
+            "categoria_chiave": "insurance",
+            "indirizzo": "Via Papa Giovanni XXIII, Senise",
+            "servizi": [
+                "assicurazioni",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Società Cooperativa Sociale Natan",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "indirizzo": "Contrada Servino, Senise",
+            "servizi": [
+                "assistenzasociale",
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tecno.impianti S.a.s. di Spaltro Angela",
+            "categoria": "Gommista",
+            "categoria_chiave": "tyres",
+            "indirizzo": "Via Bastanzio F. snc, Senise",
+            "servizi": [
+                "autofficina",
+                "pneumatici",
+                "carrozzeria",
+                "automotive",
+                "autoricambi"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Zaffiro Tour Sas di Zaffiro Francesco Giovanni",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Via Palmiro Togliatti snc, Senise",
+            "servizi": [
+                "trasporti",
+                "sportefitness",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ziella Distribuzione Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Zona Industriale, Senise",
+            "servizi": [
+                "alimentari",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

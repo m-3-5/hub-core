@@ -3832,5 +3832,6 @@
     "Portami lì con la mappa.": "Cómo llegar en el mapa.",
     "Attività a :comune: negozi, artigiani e servizi": "Negocios en :comune: tiendas, artesanos y servicios",
     ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Tiendas, artesanos y servicios en :comune: :n fichas con dirección, teléfono y mapa.",
-    ":n attività trovate su fonti pubbliche.": ":n fichas encontradas en fuentes públicas."
+    ":n attività trovate su fonti pubbliche.": ":n fichas encontradas en fuentes públicas.",
+    "Nelle pagine «Attività a…» mostriamo negozi, artigiani e servizi di un paese anche se non sono iscritti a Hub Core, come fanno gli elenchi delle attività sul web. Usiamo solo dati di lavoro già pubblici: nome dell'attività, tipo, indirizzo, telefono, sito o pagina social. Le fonti sono OpenStreetMap, le pagine pubbliche dell'attività e gli elenchi pubblici delle imprese, indicate su ogni scheda con la data. Non usiamo foto né recensioni altrui e non mandiamo pubblicità.": "En las páginas «Negocios en…» mostramos tiendas, artesanos y servicios de un pueblo aunque no estén registrados en Hub Core, como hacen los directorios de empresas en la web. Solo usamos datos profesionales ya públicos: nombre del negocio, tipo, dirección, teléfono, web o página social. Las fuentes son OpenStreetMap, las páginas públicas del negocio y los registros públicos de empresas, indicadas en cada ficha con la fecha. No usamos fotos ni reseñas ajenas y no enviamos publicidad."
 }

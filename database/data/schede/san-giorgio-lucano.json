@@ -1,0 +1,64 @@
+{
+    "comune": "San Giorgio Lucano",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Ingrosso Bestiame e Carni Srl - C.i.b. Srl",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "indirizzo": "Contrada Palio snc, San Giorgio Lucano",
+            "telefono": "0835 846320",
+            "sito": "https://www.salumisangiorgiolucano.com/",
+            "servizi": [
+                "salumilucani",
+                "carni",
+                "ingrossobestiame",
+                "macelleria",
+                "agroalimentare"
+            ],
+            "fonte": "https://www.salumisangiorgiolucano.com/"
+        },
+        {
+            "nome": "De Sanzo Trasporti Srls",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Corso Vittorio Emanuele 129, San Giorgio Lucano",
+            "servizi": [
+                "autotrasporti",
+                "trasportomerci",
+                "logistica",
+                "trasportisustrada"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tenuta Rosaneto Societa' Agricola a R.l.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Rosaneto, San Giorgio Lucano",
+            "servizi": [
+                "aziendaagricola",
+                "tenutaagricola",
+                "agricolturalucana",
+                "olioevo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel San Giorgio",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Tripoli 2, San Giorgio Lucano",
+            "telefono": "366 7301373",
+            "servizi": [
+                "hotel",
+                "albergo",
+                "ospitalita",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

@@ -19,7 +19,9 @@ class SchedePubblicheController extends Controller
 {
     public function comune(string $comune): View
     {
-        $schede = AttivitaTrovata::pubbliche(str_replace('-', ' ', $comune))->orderBy('categoria')->orderBy('nome')->get();
+        // Dall'indirizzo al nome vero del paese: «santarcangelo» → «Sant'Arcangelo», «san-giorgio-lucano» → «San Giorgio Lucano»
+        $nome = collect((array) config('hub.schede_pubbliche.comuni'))->first(fn ($c) => Str::slug($c) === $comune) ?? str_replace('-', ' ', $comune);
+        $schede = AttivitaTrovata::pubbliche($nome)->orderBy('categoria')->orderBy('nome')->get();
         abort_if($schede->isEmpty(), 404);
 
         return view('schede.comune', [

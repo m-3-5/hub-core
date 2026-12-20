@@ -1,0 +1,39 @@
+{
+    "comune": "Teana",
+    "raccolte_il": "2026-12-20",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Chemichal Spa",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Vico III Santa Sofia snc, Teana",
+            "telefono": "800 940404",
+            "sito": "https://chemichal.net/",
+            "servizi": [
+                "haccp",
+                "sicurezzasullavoro",
+                "controlloqualita",
+                "consulenzaaziendale",
+                "certificazioni"
+            ],
+            "fonte": "https://chemichal.net/"
+        },
+        {
+            "nome": "Azienda Agricola Iannuzzi Antonio",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Via Sammarella, Teana",
+            "telefono": "349 5596514",
+            "sito": "https://www.aziendaagricolaiannuzzi.com/",
+            "servizi": [
+                "peperonediseniseigp",
+                "peperonicruschi",
+                "aziendaagricola",
+                "prodottitipicilucani",
+                "valledelserrapotamo"
+            ],
+            "fonte": "https://www.aziendaagricolaiannuzzi.com/"
+        }
+    ]
+}

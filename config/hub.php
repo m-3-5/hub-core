@@ -230,8 +230,9 @@ return [
 
     // Schede pubbliche delle attività trovate (Max 19/12/2026): elenco del paese e scheda con «Prendila» e «Toglila».
     // Solo i paesi elencati. Su Google da subito (Max 19/12/2026, «non nascondiamole a Google»): HUB_SCHEDE_INDICIZZA=false le rinasconde.
+    // Paesi con le schede pubbliche: Senise dal 19/12/2026, gli 11 paesi intorno dal 20/12/2026 (elenchi di Max).
     'schede_pubbliche' => [
-        'comuni' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_SCHEDE_COMUNI', 'Senise'))))),
+        'comuni' => array_values(array_filter(array_map('trim', explode(',', (string) env('HUB_SCHEDE_COMUNI', "Senise,Chiaromonte,Noepoli,Roccanova,Colobraro,San Giorgio Lucano,Sant'Arcangelo,Francavilla in Sinni,Castronuovo di Sant'Andrea,Fardella,Teana,Episcopia"))))),
         'indicizza' => (bool) env('HUB_SCHEDE_INDICIZZA', true),
         // Persone che hanno chiesto di non comparire mai (Max 19/12/2026): ogni voce = pezzi del nome che devono esserci tutti.
         // Le schede con questi nomi nascono già «rimosse», da qualunque ricerca o elenco arrivino.

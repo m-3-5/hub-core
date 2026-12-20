@@ -26,7 +26,7 @@ class SchedaGoogle
         'wine' => 'LiquorStore', 'tobacco' => 'Store', 'newsagent' => 'Store', 'stationery' => 'OfficeEquipmentStore', 'books' => 'BookStore',
         'physiotherapist' => 'MedicalBusiness', 'doctors' => 'MedicalClinic', 'dentist' => 'Dentist', 'funeral_directors' => 'FuneralHome',
         'mall' => 'ShoppingCenter', 'tiles' => 'HomeGoodsStore', 'wholesale' => 'Store', 'cheese' => 'Store', 'gym' => 'ExerciseGym',
-        'travel_agency' => 'TravelAgency', 'advertising_agency' => 'ProfessionalService', 'engineer' => 'ProfessionalService', 'laboratory' => 'MedicalBusiness',
+        'travel_agency' => 'TravelAgency', 'fuel' => 'GasStation', 'carpenter' => 'HomeAndConstructionBusiness', 'advertising_agency' => 'ProfessionalService', 'engineer' => 'ProfessionalService', 'laboratory' => 'MedicalBusiness',
     ];
 
     public static function tipo(?string $categoriaChiave): string
