@@ -3809,5 +3809,16 @@
     "PEC": "Zertifizierte E-Mail (PEC)",
     "Entri con :email": "Du meldest dich mit :email an",
     "cambia email di accesso": "Anmelde-E-Mail ändern",
-    "Per entrare in inm35.it con questa email scrivi il codice nella pagina Account:": "Um dich mit dieser E-Mail bei inm35.it anzumelden, gib den Code auf der Seite Konto ein:"
+    "Per entrare in inm35.it con questa email scrivi il codice nella pagina Account:": "Um dich mit dieser E-Mail bei inm35.it anzumelden, gib den Code auf der Seite Konto ein:",
+    "Junior ha preso il lavoro. Attendi massimo 5 minuti: la bozza arriva qui e va online solo con il tuo sì.": "Junior hat den Auftrag übernommen. Warte höchstens 5 Minuten: Der Entwurf kommt hierher und geht nur mit deinem Ja online.",
+    "📥 Richiesta ricevuta: Junior la prende entro 5 minuti.": "📥 Anfrage erhalten: Junior übernimmt sie innerhalb von 5 Minuten.",
+    "✍️ Junior sta creando la bozza…": "✍️ Junior erstellt den Entwurf…",
+    "✅ Bozza pronta: guardala e decidi tu.": "✅ Entwurf fertig: Sieh ihn dir an und entscheide.",
+    "⚠️ Junior non è riuscito a finire questo lavoro. Riprova o scrivi a Max.": "⚠️ Junior konnte diesen Auftrag nicht abschließen. Versuche es noch einmal oder schreib Max.",
+    "⚠️ Junior è in ritardo: riprova tra poco o scrivi a Max.": "⚠️ Junior ist spät dran: Versuche es gleich noch einmal oder schreib Max.",
+    "Sto creando": "In Arbeit",
+    "Voce sì": "Stimme an",
+    "Voce no": "Stimme aus",
+    "Spegni la voce": "Stimme ausschalten",
+    "Accendi la voce: leggo le risposte ad alta voce": "Stimme einschalten: Ich lese die Antworten laut vor"
 }

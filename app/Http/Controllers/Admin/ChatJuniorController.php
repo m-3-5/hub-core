@@ -103,7 +103,7 @@ class ChatJuniorController extends Controller
         $r = RichiestaMaxJunior::create(['tenant_id' => $tenant->id, 'user_id' => $request->user()->id, 'tipo' => $dati['tipo'], 'testo' => $testo, 'stato' => 'nuova']);
         ActivityLog::record($tenant, 'max_junior.richiesta', input: ['tipo' => $r->tipo, 'da' => 'chat'], subject: $r);
         $m = ChatJuniorMessaggio::create(['tenant_id' => $tenant->id, 'ruolo' => 'sistema', 'richiesta_id' => $r->id,
-            'testo' => __('Junior ha preso il lavoro e ti scrive qui. Niente va online senza il tuo sì.')]);
+            'testo' => __('Junior ha preso il lavoro. Attendi massimo 5 minuti: la bozza arriva qui e va online solo con il tuo sì.')]);
 
         return response()->json($this->stato($tenant) + ['messaggi' => [$this->presenta($m)]]);
     }
@@ -134,7 +134,41 @@ class ChatJuniorController extends Controller
             'token' => $mj['token'],
             // Muse sta lavorando: la chat resta a schermo intero finché c'è un lavoro aperto
             'muse' => $mj['stato'] === 'attivo' && RichiestaMaxJunior::where('tenant_id', $tenant->id)->whereIn('stato', ['nuova', 'in_lavoro'])->exists(),
+            'lavoro' => self::lavoro($tenant),
         ];
+    }
+
+    /** Minuti dopo i quali una richiesta mai presa da Max Junior risulta in errore (lui controlla ogni 5 minuti). */
+    public const MINUTI_RITARDO = 15;
+
+    /**
+     * A che punto è l'ultimo lavoro chiesto a Junior (20/12/2026): ricevuta → sto creando → bozza pronta, oppure errore.
+     * Solo l'ultima richiesta aperta, o chiusa da meno di un'ora; poi la barra sparisce.
+     *
+     * @return array{id: int, fase: string, testo: string}|null
+     */
+    public static function lavoro(Tenant $tenant): ?array
+    {
+        $r = RichiestaMaxJunior::where('tenant_id', $tenant->id)->latest('id')->first();
+        if (! $r || (! in_array($r->stato, ['nuova', 'in_lavoro'], true) && $r->updated_at->lt(now()->subHour()))) {
+            return null;
+        }
+        $fase = match (true) {
+            $r->stato === 'annullata' => 'errore',
+            $r->stato === 'pronta' => 'pronta',
+            $r->stato === 'in_lavoro' => 'creando',
+            $r->created_at->lt(now()->subMinutes(self::MINUTI_RITARDO)) => 'errore',
+            default => 'ricevuta',
+        };
+
+        return ['id' => $r->id, 'fase' => $fase, 'testo' => match ($fase) {
+            'ricevuta' => __('📥 Richiesta ricevuta: Junior la prende entro 5 minuti.'),
+            'creando' => __('✍️ Junior sta creando la bozza…'),
+            'pronta' => __('✅ Bozza pronta: guardala e decidi tu.'),
+            default => $r->stato === 'annullata'
+                ? __('⚠️ Junior non è riuscito a finire questo lavoro. Riprova o scrivi a Max.')
+                : __('⚠️ Junior è in ritardo: riprova tra poco o scrivi a Max.'),
+        }];
     }
 
     private function presenta(ChatJuniorMessaggio $m): array

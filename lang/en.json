@@ -3809,5 +3809,16 @@
     "PEC": "Certified email (PEC)",
     "Entri con :email": "You sign in with :email",
     "cambia email di accesso": "change sign-in email",
-    "Per entrare in inm35.it con questa email scrivi il codice nella pagina Account:": "To sign in to inm35.it with this email, type the code on the Account page:"
+    "Per entrare in inm35.it con questa email scrivi il codice nella pagina Account:": "To sign in to inm35.it with this email, type the code on the Account page:",
+    "Junior ha preso il lavoro. Attendi massimo 5 minuti: la bozza arriva qui e va online solo con il tuo sì.": "Junior has taken the job. Wait up to 5 minutes: the draft arrives here and goes online only with your yes.",
+    "📥 Richiesta ricevuta: Junior la prende entro 5 minuti.": "📥 Request received: Junior picks it up within 5 minutes.",
+    "✍️ Junior sta creando la bozza…": "✍️ Junior is creating the draft…",
+    "✅ Bozza pronta: guardala e decidi tu.": "✅ Draft ready: take a look and decide.",
+    "⚠️ Junior non è riuscito a finire questo lavoro. Riprova o scrivi a Max.": "⚠️ Junior couldn't finish this job. Try again or write to Max.",
+    "⚠️ Junior è in ritardo: riprova tra poco o scrivi a Max.": "⚠️ Junior is running late: try again shortly or write to Max.",
+    "Sto creando": "Creating",
+    "Voce sì": "Voice on",
+    "Voce no": "Voice off",
+    "Spegni la voce": "Turn the voice off",
+    "Accendi la voce: leggo le risposte ad alta voce": "Turn the voice on: I'll read the replies aloud"
 }

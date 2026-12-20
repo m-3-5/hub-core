@@ -2,7 +2,7 @@
     Chat di Junior nell'app (Max 19/12/2026). Non sparisce: al massimo diventa un'icona in basso a destra.
     - consenso + token: risponde Junior (Gemini, subito); Max automatico è il puntino sull'icona;
     - token finiti: avviso «ricarica qui», risponde Max automatico e Junior diventa il puntino; con la ricarica si scambiano da soli;
-    - lavoro grosso: il titolare attiva Muse e la chat va a schermo intero; Muse scrive qui quando aggiorna la richiesta.
+    - lavoro grosso: il titolare dice «Sì, preparalo tu», la barra mostra a che punto è (ricevuta, sto creando, pronta) e Junior scrive qui; lo schermo intero solo col tasto ⤢.
     Si apre con [data-junior-apri] (la fascia in alto della home) e con i tasti «Crea con Max Junior» se Junior non è spento.
     Voce: dettatura col microfono e risposte lette ad alta voce (se il telefono lo permette).
 --}}
@@ -17,7 +17,7 @@
         'ciaoM' => __('Ciao! Sono Max, il risponditore automatico. Ti aiuto a farlo da solo, oppure giro il messaggio a Max.'),
         'scrivi' => __('Scrivi a Junior…'), 'scriviM' => __('Scrivi a Max…'), 'invia' => __('Invia'),
         'errore' => __('Non riesco a rispondere adesso. Riprova tra poco.'), 'pensa' => __('Sta scrivendo…'),
-        'parla' => __('Parla'), 'ascolto' => __('Ti ascolto…'), 'voceOn' => __('Leggi le risposte ad alta voce'),
+        'parla' => __('Parla'), 'ascolto' => __('Ti ascolto…'), 'voceOn' => __('Leggi le risposte ad alta voce'), 'voceSi' => __('Voce sì'), 'voceNo' => __('Voce no'), 'voceSpegni' => __('Spegni la voce'), 'voceAccendi' => __('Accendi la voce: leggo le risposte ad alta voce'),
         'chips' => $tenant->type === 'privato'
             ? [__('Voglio pubblicare un annuncio'), __('Voglio il mio sito'), __('Come funziona?')]
             : [__('Voglio fare una promo'), __('Voglio il mio sito'), __('Aggiungo un prodotto'), __('Come funziona?')],
@@ -47,7 +47,7 @@
                 <b id="jc-nome"></b>
                 <small id="jc-sub"></small>
             </div>
-            <button type="button" class="jc-ico" id="jc-voce" aria-pressed="false" title="{{ __('Leggi le risposte ad alta voce') }}" aria-label="{{ __('Leggi le risposte ad alta voce') }}">🔇</button>
+            <button type="button" class="jc-ico" id="jc-voce" aria-pressed="false" title="{{ __('Leggi le risposte ad alta voce') }}" aria-label="{{ __('Leggi le risposte ad alta voce') }}">🔇 {{ __('Voce no') }}</button>
             <button type="button" class="jc-ico" id="jc-full" title="{{ __('Schermo intero') }}" aria-label="{{ __('Schermo intero') }}">⤢</button>
             <button type="button" class="jc-ico" id="jc-riduci" title="{{ __('Riduci a icona') }}" aria-label="{{ __('Riduci a icona') }}">—</button>
         </header>
@@ -61,6 +61,10 @@
             <button type="button" class="jc-link" data-mj-attiva>✨ {{ __('Attiva Junior') }}</button>
         </div>
         <div class="jc-avviso jc-avviso--muse" id="jc-muse" hidden>🚀 {{ __('Junior sta lavorando per te: ti scrive qui. Niente va online senza il tuo sì.') }}</div>
+        <div class="jc-lavoro" id="jc-lavoro" role="status" aria-live="polite" hidden>
+            <div class="jc-lavoro__passi"><span data-f="ricevuta">{{ __('Ricevuta') }}</span><span data-f="creando">{{ __('Sto creando') }}</span><span data-f="pronta">{{ __('Bozza pronta') }}</span></div>
+            <div class="jc-lavoro__testo"></div>
+        </div>
 
         <div class="jc-body" id="jc-body" aria-live="polite"></div>
 
@@ -98,6 +102,8 @@
     .jc-head__t b { display: block; font-size: 1.02rem; }
     .jc-head__t small { display: block; font-size: .76rem; opacity: .88; }
     .jc-ico { flex: none; width: 40px; height: 40px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.05rem; cursor: pointer; }
+    #jc-voce { width: auto; padding: 0 10px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    #jc-voce[aria-pressed="true"] { background: #fff; color: var(--jc); }
     .jc-avviso { display: none; padding: 10px 14px; font-size: .86rem; line-height: 1.35; border-bottom: 1px solid #eee; }
     .jc[data-stato="finiti"] .jc-avviso--finiti, .jc[data-stato="spento"] .jc-avviso--spento { display: block; }
     .jc-avviso--finiti { background: #fff4e5; }
@@ -105,6 +111,16 @@
     .jc-avviso--spento { background: #f6f5ff; }
     .jc-avviso--muse { display: block; background: #ecfdf5; font-weight: 700; }
     .jc-avviso--muse[hidden] { display: none; }
+    .jc-lavoro { padding: 10px 14px; border-bottom: 1px solid #eee; background: #f8fafc; font-size: .86rem; }
+    .jc-lavoro[hidden] { display: none; }
+    .jc-lavoro__passi { display: flex; gap: 6px; margin-bottom: 6px; }
+    .jc-lavoro__passi span { flex: 1; text-align: center; padding: 4px 2px; border-radius: 999px; background: #e2e8f0; color: #64748b; font-weight: 700; font-size: .76rem; }
+    .jc-lavoro__passi span.is-fatto { background: #16a34a; color: #fff; }
+    .jc-lavoro__passi span.is-ora { background: var(--jc); color: #fff; animation: jc-pulsa 1.4s ease-in-out infinite; }
+    .jc-lavoro[data-fase="errore"] { background: #fff1f2; }
+    .jc-lavoro[data-fase="errore"] .jc-lavoro__passi span.is-ora { background: #dc2626; animation: none; }
+    @keyframes jc-pulsa { 50% { opacity: .65; } }
+    @media (prefers-reduced-motion: reduce) { .jc-lavoro__passi span.is-ora { animation: none; } }
     .jc-link { border: 0; background: none; padding: 0; color: var(--jc); font: inherit; font-weight: 800; cursor: pointer; }
     .jc-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #f7f6fc; overscroll-behavior: contain; }
     .jc-m { max-width: 86%; padding: 9px 13px; border-radius: 18px; font-size: .95rem; line-height: 1.4; white-space: pre-line; word-wrap: break-word; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); align-self: flex-start; border-bottom-left-radius: 6px; }
@@ -203,10 +219,26 @@
         b.appendChild(c);
         body.appendChild(b);
     }
+    // Barra «a che punto è» il lavoro di Junior: si aggiorna da sola a ogni controllo (ogni 6 secondi a chat aperta)
+    function mostraLavoro(l) {
+        var box = document.getElementById('jc-lavoro');
+        if (!l) { box.hidden = true; return; }
+        var ordine = ['ricevuta', 'creando', 'pronta'], pos = ordine.indexOf(l.fase);
+        if (pos < 0) pos = box.dataset.ultima ? ordine.indexOf(box.dataset.ultima) : 0;
+        box.querySelectorAll('[data-f]').forEach(function (s, i) {
+            s.className = i < pos || (l.fase === 'pronta' && i === pos) ? 'is-fatto' : (i === pos ? 'is-ora' : '');
+        });
+        if (l.fase !== 'errore') box.dataset.ultima = l.fase;
+        box.dataset.fase = l.fase;
+        box.querySelector('.jc-lavoro__testo').textContent = l.testo;
+        box.hidden = false;
+    }
+
     function aggiorna(d) {
         if (!d) return;
         if (d.stato && d.stato !== stato()) { root.dataset.stato = d.stato; intesta(); }
-        document.getElementById('jc-muse').hidden = !d.muse;
+        document.getElementById('jc-muse').hidden = !d.muse || !!d.lavoro;
+        mostraLavoro(d.lavoro);
         (d.messaggi || []).forEach(function (m) {
             var nuovo = m.id > ultimo;
             mostra(m);
@@ -229,7 +261,7 @@
     function manda(url, dati, schermoIntero) {
         var p = el('div', 'jc-m jc-m--pensa', T.pensa); body.appendChild(p); giu();
         return chiedi(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })
-            .then(function (d) { p.remove(); aggiorna(d); if (schermoIntero) intero(true); })
+            .then(function (d) { p.remove(); aggiorna(d); }) // niente schermo intero automatico (Max 20/12/2026): solo il tasto ⤢
             .catch(function () { p.remove(); mostra({ ruolo: 'sistema', testo: T.errore }); giu(); });
     }
     function invia(testo) {
@@ -246,14 +278,14 @@
         document.getElementById('jc-new').hidden = true;
         sessionStorage.setItem('jcAperta', '1');
         intesta();
-        if (!caricato) carica().then(function () { if (!document.getElementById('jc-muse').hidden) intero(true); });
+        if (!caricato) carica();
         giu();
         setTimeout(function () { input.focus({ preventScroll: true }); }, 50);
         ritmo();
         return true;
     }
     function riduci() {
-        panel.hidden = true; root.classList.remove('is-open'); intero(false);
+        panel.hidden = true; root.classList.remove('is-open'); intero(false); zitto();
         sessionStorage.setItem('jcAperta', '');
         ritmo();
     }
@@ -283,14 +315,25 @@
     });
 
     // Voce: risposte lette ad alta voce e dettatura col microfono
-    function segnaVoce() { voceBtn.textContent = voce ? '🔊' : '🔇'; voceBtn.setAttribute('aria-pressed', voce ? 'true' : 'false'); }
+    // Il tasto dice cosa succede adesso, con la scritta (Max 20/12/2026: col solo 🔇 si accendeva la voce volendola spegnere)
+    function segnaVoce() {
+        voceBtn.textContent = voce ? '🔊 ' + T.voceSi : '🔇 ' + T.voceNo;
+        voceBtn.setAttribute('aria-pressed', voce ? 'true' : 'false');
+        voceBtn.title = voce ? T.voceSpegni : T.voceAccendi;
+        voceBtn.setAttribute('aria-label', voceBtn.title);
+    }
+    function zitto() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
     function leggi(t) {
-        if (!window.speechSynthesis) return;
+        // si ricontrolla ogni volta: spenta in un'altra pagina o scheda = resta muta
+        voce = localStorage.getItem('jcVoce') === '1';
+        if (!window.speechSynthesis || !voce || panel.hidden) return;
         try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = lingua; speechSynthesis.speak(u); } catch (e) {}
     }
     if (window.speechSynthesis) {
         segnaVoce();
-        voceBtn.addEventListener('click', function () { voce = !voce; localStorage.setItem('jcVoce', voce ? '1' : '0'); segnaVoce(); if (!voce) speechSynthesis.cancel(); });
+        voceBtn.addEventListener('click', function () { voce = !voce; localStorage.setItem('jcVoce', voce ? '1' : '0'); segnaVoce(); if (!voce) zitto(); });
+        window.addEventListener('storage', function (e) { if (e.key === 'jcVoce') { voce = e.newValue === '1'; segnaVoce(); if (!voce) zitto(); } });
+        window.addEventListener('pagehide', zitto);
     } else { voceBtn.hidden = true; }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) {

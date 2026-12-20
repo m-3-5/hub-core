@@ -73,6 +73,40 @@ class ChatJuniorTest extends TestCase
         $this->postJson(route('admin.chat-junior.scrivi', $this->t), ['testo' => 'ciao'])->assertForbidden();
     }
 
+    public function test_la_barra_mostra_a_che_punto_e_il_lavoro_e_max_junior_ha_tutto_il_contesto(): void
+    {
+        $this->consenso();
+        $this->t->promos()->create(['title' => 'Sottovasi a uncinetto', 'slug' => 'sottovasi', 'status' => 'published', 'offers' => [], 'always_active' => true]);
+        \M35\HubPayments\Models\PayableService::create(['tenant_id' => $this->t->id, 'type' => 'product', 'title' => 'Centrotavola', 'slug' => 'centrotavola', 'amount_cents' => 1500, 'currency' => 'eur', 'status' => 'active', 'published_to_site' => true]);
+
+        $this->actingAs($this->u)->postJson(route('admin.chat-junior.muse', $this->t), ['tipo' => 'promo', 'testo' => 'Migliora la promo dei sottovasi'])
+            ->assertOk()->assertJsonPath('lavoro.fase', 'ricevuta')
+            ->assertJsonPath('messaggi.0.testo', 'Junior ha preso il lavoro. Attendi massimo 5 minuti: la bozza arriva qui e va online solo con il tuo sì.');
+        $r = RichiestaMaxJunior::where('tenant_id', $this->t->id)->sole();
+
+        $r->update(['stato' => 'in_lavoro']);
+        $this->getJson(route('admin.chat-junior.index', $this->t))->assertJsonPath('lavoro.fase', 'creando');
+        $r->update(['stato' => 'pronta']);
+        $this->getJson(route('admin.chat-junior.index', $this->t))->assertJsonPath('lavoro.fase', 'pronta');
+
+        // Mai presa da Max Junior dopo 15 minuti: errore
+        $r->update(['stato' => 'nuova']);
+        $r->forceFill(['created_at' => now()->subMinutes(20)])->save();
+        $this->getJson(route('admin.chat-junior.index', $this->t))->assertJsonPath('lavoro.fase', 'errore');
+
+        // Max Junior legge la richiesta con tutto il contesto dell'attività
+        $op = \App\Models\Operatore\Operatore::create(['nome' => 'Max Junior']);
+        [, $chiaro] = \App\Models\Operatore\OperatoreToken::emetti($op, 'Muse', \App\Models\Operatore\OperatoreToken::SCOPE, [\App\Models\Operatore\OperatoreToken::TUTTE_COL_CONSENSO], 90);
+        $this->app['auth']->forgetGuards();
+        $api = $this->withHeaders(['Authorization' => 'Bearer '.$chiaro, 'Accept' => 'application/json']);
+        $api->getJson('/api/operatore/v1/richieste/'.$r->id)->assertOk()
+            ->assertJsonPath('contesto.attivita.slug', 'forno-chat')->assertJsonPath('contesto.consenso', true)
+            ->assertJsonPath('contesto.promo.0.titolo', 'Sottovasi a uncinetto')
+            ->assertJsonPath('contesto.prodotti_servizi.0.prezzo_cents', 1500)
+            ->assertJsonStructure(['contesto' => ['attivita' => ['logo_url', 'token_max_junior'], 'sito', 'magazzino', 'annunci', 'promo' => [['immagine_url']]]]);
+        $api->getJson('/api/operatore/v1/richieste?contesto=1')->assertOk()->assertJsonPath('data.0.contesto.attivita.slug', 'forno-chat');
+    }
+
     public function test_junior_risponde_subito_e_propone_muse(): void
     {
         $this->consenso();

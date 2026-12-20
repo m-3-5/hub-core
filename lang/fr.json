@@ -3809,5 +3809,16 @@
     "PEC": "E-mail certifié (PEC)",
     "Entri con :email": "Vous vous connectez avec :email",
     "cambia email di accesso": "modifier l'e-mail de connexion",
-    "Per entrare in inm35.it con questa email scrivi il codice nella pagina Account:": "Pour vous connecter à inm35.it avec cet e-mail, saisissez le code sur la page Compte :"
+    "Per entrare in inm35.it con questa email scrivi il codice nella pagina Account:": "Pour vous connecter à inm35.it avec cet e-mail, saisissez le code sur la page Compte :",
+    "Junior ha preso il lavoro. Attendi massimo 5 minuti: la bozza arriva qui e va online solo con il tuo sì.": "Junior a pris le travail. Attendez 5 minutes maximum : le brouillon arrive ici et ne sera en ligne qu'avec votre accord.",
+    "📥 Richiesta ricevuta: Junior la prende entro 5 minuti.": "📥 Demande reçue : Junior la prend en charge sous 5 minutes.",
+    "✍️ Junior sta creando la bozza…": "✍️ Junior prépare le brouillon…",
+    "✅ Bozza pronta: guardala e decidi tu.": "✅ Brouillon prêt : regardez-le et décidez.",
+    "⚠️ Junior non è riuscito a finire questo lavoro. Riprova o scrivi a Max.": "⚠️ Junior n'a pas pu terminer ce travail. Réessayez ou écrivez à Max.",
+    "⚠️ Junior è in ritardo: riprova tra poco o scrivi a Max.": "⚠️ Junior est en retard : réessayez dans un instant ou écrivez à Max.",
+    "Sto creando": "En cours",
+    "Voce sì": "Voix oui",
+    "Voce no": "Voix non",
+    "Spegni la voce": "Couper la voix",
+    "Accendi la voce: leggo le risposte ad alta voce": "Activer la voix : je lis les réponses à voix haute"
 }

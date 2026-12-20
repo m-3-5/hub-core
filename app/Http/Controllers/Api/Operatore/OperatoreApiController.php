@@ -299,7 +299,57 @@ class OperatoreApiController extends Controller
             ->when($this->cursore($dati['cursor'] ?? null), fn ($q, $dopo) => $q->where('id', '>', $dopo))
             ->orderBy('id')->limit($limit + 1)->get();
 
-        return $this->pagina($righe, $limit, fn ($r) => $this->presentaRichiesta($r));
+        $conContesto = $request->boolean('contesto');
+
+        return $this->pagina($righe, $limit, fn ($r) => $this->presentaRichiesta($r) + ($conContesto && $r->tenant ? ['contesto' => $this->contesto($r->tenant)] : []));
+    }
+
+    /** Una richiesta con tutto il contesto dell'attività, per preparare una bozza migliore (20/12/2026). */
+    public function unaRichiesta(Request $request, int $id): JsonResponse
+    {
+        $token = $this->token($request);
+        $r = \App\Models\RichiestaMaxJunior::with('tenant')->whereIn('tenant_id', $token->tenant_ids ?? [])->find($id);
+        if (! $r) {
+            return Risposta::errore('non_trovato', 'Richiesta non trovata.', 404);
+        }
+
+        return Risposta::ok($this->presentaRichiesta($r) + ['contesto' => $this->contesto($r->tenant)]);
+    }
+
+    /**
+     * Tutto quello che serve per migliorare il lavoro: attività, logo, lingua, token, consenso, sito, promo,
+     * prodotti e servizi, magazzino e annunci (solo dati che il titolare ha scritto; mai email o telefoni dei clienti).
+     */
+    private function contesto(Tenant $t): array
+    {
+        $prodotti = \M35\HubPayments\Models\PayableService::where('tenant_id', $t->id)->where('status', '!=', 'archived')->latest('id')->limit(30)->get();
+        $magazzino = \App\Models\ProdottoMagazzino::where('tenant_id', $t->id)->latest('id')->limit(30)->get();
+        $annunci = \App\Models\ClassifiedAd::where('tenant_id', $t->id)->latest('id')->limit(10)->get();
+
+        return [
+            'attivita' => $this->presentaAttivita($t, true) + [
+                'tipo' => $t->type,
+                'logo_url' => app(\App\Services\TenantBrandManager::class)->logoUrl($t),
+                'sito_web' => $t->website,
+            ],
+            'consenso' => \App\Models\Operatore\OperatoreConsenso::attivo($t->id),
+            'sito' => $this->presentaSito($t),
+            'promo' => $t->promos()->latest('id')->limit(20)->get()->map(fn (Promo $p) => $this->presentaPromo($t, $p))->all(),
+            'prodotti_servizi' => $prodotti->map(fn ($p) => [
+                'id' => $p->id, 'tipo' => $p->type === 'product' ? 'prodotto' : ($p->type === 'service' ? 'servizio' : $p->type),
+                'titolo' => $p->title, 'descrizione' => $p->description, 'prezzo_cents' => (int) $p->amount_cents,
+                'in_vetrina' => (bool) $p->published_to_site,
+                'immagine_url' => $p->cover_image_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($p->cover_image_path) : null,
+            ])->all(),
+            'magazzino' => $magazzino->map(fn ($m) => [
+                'id' => $m->id, 'nome' => $m->nome, 'categoria' => $m->categoria, 'descrizione' => $m->descrizione,
+                'prezzo_cents' => $m->prezzo_centesimi, 'quantita' => $m->quantita, 'in_vetrina' => (bool) $m->in_vetrina, 'foto_url' => $m->fotoUrl(),
+            ])->all(),
+            'annunci' => $annunci->map(fn ($a) => [
+                'id' => $a->id, 'titolo' => $a->title, 'categoria' => $a->category, 'stato' => $a->status, 'prezzo' => $a->price,
+                'url_pubblico' => $a->status === 'published' ? $a->publicUrl() : null,
+            ])->all(),
+        ];
     }
 
     /** Max Junior segna la richiesta: in_lavoro, pronta (con l'approvazione chiesta) o annullata (con una nota per il titolare). */
@@ -724,6 +774,7 @@ class OperatoreApiController extends Controller
             'titolo' => $p->title,
             'descrizione' => $p->description,
             'cta' => $p->cta_label,
+            'immagine_url' => $p->imageUrl(),
             'scade_il' => Risposta::data($p->ends_at),
             'url_pubblico' => $p->isPublished() ? $p->publicUrl() : null,
             'creato_il' => Risposta::data($p->created_at),

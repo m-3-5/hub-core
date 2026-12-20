@@ -200,3 +200,10 @@ Il titolare può creare da solo una chiave in Profilo attività → Collegamenti
 - **Consenso versione `2026-12-20`**: aggiunge prodotti, servizi e prezzo proposto, e l'approvazione del titolare nell'app. I consensi della versione 2026-12-19 non valgono più: il titolare rimette la spunta.
 - Max (super admin) dà il consenso dal suo account solo per le attività di `HUB_ATTIVITA_TITOLARE_MAX` (di base `m-35-srl,piramide35`); mai per i clienti, nemmeno in «vista cliente». `php artisan hub:titolari {slug}` mostra chi entra in un'attività (sola lettura).
 - Ancora fuori: annunci, foto, loghi, magazzino (servono un nuovo consenso e nuovi permessi).
+
+## Contesto delle richieste e stati in chat (20/12/2026, chiesto da Max Junior)
+
+- `GET /richieste/{id}` (scope `richieste:leggi`): la richiesta con `contesto` = attività (con `logo_url`, `tipo`, `token_max_junior`, contatti pubblici), `consenso`, `sito`, ultime 20 `promo` (con `immagine_url`), 30 `prodotti_servizi`, 30 voci di `magazzino`, 10 `annunci`. Anche nell'elenco con `GET /richieste?contesto=1`.
+- Le promo dell'API hanno `immagine_url`.
+- In chat il titolare vede la barra Ricevuta → Sto creando → Bozza pronta, aggiornata da sola: `nuova` = ricevuta, `in_lavoro` = sto creando, `pronta` = bozza pronta, `annullata` = errore. Una richiesta `nuova` da più di 15 minuti risulta in errore («Junior è in ritardo»): Max Junior deve controllare `/richieste` ogni 5 minuti e passarla subito a `in_lavoro`.
+- La chat non va più a schermo intero da sola (Max 20/12/2026): solo col tasto ⤢.
