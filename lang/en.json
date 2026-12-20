@@ -3820,5 +3820,17 @@
     "Voce sì": "Voice on",
     "Voce no": "Voice off",
     "Spegni la voce": "Turn the voice off",
-    "Accendi la voce: leggo le risposte ad alta voce": "Turn the voice on: I'll read the replies aloud"
+    "Accendi la voce: leggo le risposte ad alta voce": "Turn the voice on: I'll read the replies aloud",
+    "indirizzo e telefono": "address and phone",
+    "telefono": "phone",
+    "dove si trova": "where it is",
+    ":nome a :comune: :cosa": ":nome in :comune: :cosa",
+    ":categoria a :comune.": ":categoria in :comune.",
+    "Attività a :comune.": "Business in :comune.",
+    "Indirizzo: :indirizzo.": "Address: :indirizzo.",
+    "Telefono: :telefono.": "Phone: :telefono.",
+    "Portami lì con la mappa.": "Get directions on the map.",
+    "Attività a :comune: negozi, artigiani e servizi": "Businesses in :comune: shops, craftsmen and services",
+    ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Shops, craftsmen and services in :comune: :n listings with address, phone and map.",
+    ":n attività trovate su fonti pubbliche.": ":n listings found in public sources."
 }

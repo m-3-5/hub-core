@@ -3820,5 +3820,17 @@
     "Voce sì": "Stimme an",
     "Voce no": "Stimme aus",
     "Spegni la voce": "Stimme ausschalten",
-    "Accendi la voce: leggo le risposte ad alta voce": "Stimme einschalten: Ich lese die Antworten laut vor"
+    "Accendi la voce: leggo le risposte ad alta voce": "Stimme einschalten: Ich lese die Antworten laut vor",
+    "indirizzo e telefono": "Adresse und Telefon",
+    "telefono": "Telefon",
+    "dove si trova": "wo es liegt",
+    ":nome a :comune: :cosa": ":nome in :comune: :cosa",
+    ":categoria a :comune.": ":categoria in :comune.",
+    "Attività a :comune.": "Betrieb in :comune.",
+    "Indirizzo: :indirizzo.": "Adresse: :indirizzo.",
+    "Telefono: :telefono.": "Telefon: :telefono.",
+    "Portami lì con la mappa.": "Route auf der Karte.",
+    "Attività a :comune: negozi, artigiani e servizi": "Betriebe in :comune: Geschäfte, Handwerker und Dienstleistungen",
+    ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Geschäfte, Handwerker und Dienstleistungen in :comune: :n Einträge mit Adresse, Telefon und Karte.",
+    ":n attività trovate su fonti pubbliche.": ":n Einträge aus öffentlichen Quellen."
 }

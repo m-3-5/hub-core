@@ -3820,5 +3820,17 @@
     "Voce sì": "Voix oui",
     "Voce no": "Voix non",
     "Spegni la voce": "Couper la voix",
-    "Accendi la voce: leggo le risposte ad alta voce": "Activer la voix : je lis les réponses à voix haute"
+    "Accendi la voce: leggo le risposte ad alta voce": "Activer la voix : je lis les réponses à voix haute",
+    "indirizzo e telefono": "adresse et téléphone",
+    "telefono": "téléphone",
+    "dove si trova": "où ça se trouve",
+    ":nome a :comune: :cosa": ":nome à :comune : :cosa",
+    ":categoria a :comune.": ":categoria à :comune.",
+    "Attività a :comune.": "Entreprise à :comune.",
+    "Indirizzo: :indirizzo.": "Adresse : :indirizzo.",
+    "Telefono: :telefono.": "Téléphone : :telefono.",
+    "Portami lì con la mappa.": "Itinéraire sur la carte.",
+    "Attività a :comune: negozi, artigiani e servizi": "Entreprises à :comune : commerces, artisans et services",
+    ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Commerces, artisans et services à :comune : :n fiches avec adresse, téléphone et carte.",
+    ":n attività trovate su fonti pubbliche.": ":n fiches trouvées dans des sources publiques."
 }
