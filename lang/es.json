@@ -3823,5 +3823,17 @@
     "Accendi la voce: leggo le risposte ad alta voce": "Enciende la voz: leo las respuestas en voz alta",
     "per i prodotti e i servizi nuovi propone un prezzo, che vedo e decido io prima di approvare;": "para los productos y servicios nuevos propone un precio, que yo veo y decido antes de aprobar;",
     "per le bozze prepara anche foto, immagini, video e il logo, che vedo prima di approvare.": "para los borradores también prepara fotos, imágenes, vídeos y el logotipo, que veo antes de aprobar.",
-    "Nuove funzioni (per esempio gli annunci) solo con un nuovo consenso.": "Nuevas funciones (por ejemplo los anuncios) solo con un nuevo consentimiento."
+    "Nuove funzioni (per esempio gli annunci) solo con un nuovo consenso.": "Nuevas funciones (por ejemplo los anuncios) solo con un nuevo consentimiento.",
+    "indirizzo e telefono": "dirección y teléfono",
+    "telefono": "teléfono",
+    "dove si trova": "dónde está",
+    ":nome a :comune: :cosa": ":nome en :comune: :cosa",
+    ":categoria a :comune.": ":categoria en :comune.",
+    "Attività a :comune.": "Negocio en :comune.",
+    "Indirizzo: :indirizzo.": "Dirección: :indirizzo.",
+    "Telefono: :telefono.": "Teléfono: :telefono.",
+    "Portami lì con la mappa.": "Cómo llegar en el mapa.",
+    "Attività a :comune: negozi, artigiani e servizi": "Negocios en :comune: tiendas, artesanos y servicios",
+    ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Tiendas, artesanos y servicios en :comune: :n fichas con dirección, teléfono y mapa.",
+    ":n attività trovate su fonti pubbliche.": ":n fichas encontradas en fuentes públicas."
 }

@@ -49,6 +49,7 @@
         .small { color: var(--muted); font-size: .85rem; }
     </style>
 @include('layouts.partials.ui')
+@stack('head')
 </head>
 <body>
 @include('layouts.partials.public-nav')

@@ -170,6 +170,7 @@ Dove: app → «Pagamenti» → «Il sito te lo facciamo noi» (`/admin/tenants/
 ## Schede pubbliche delle attività (Max 19/12/2026)
 - `/attivita/{paese}` (elenco per tipo) e `/attivita/{paese}/{id-nome}` (scheda): le attività trovate (`AttivitaTrovata`) non ancora iscritte, come gli elenchi delle attività sul web. `SchedePubblicheController`, viste `resources/views/schede/`.
 - Solo i paesi in `HUB_SCHEDE_COMUNI` (oggi `Senise`). **Aperte a Google e nella sitemap dal 19/12/2026** (Max); `HUB_SCHEDE_INDICIZZA=false` le rinasconde (noindex e fuori dalla sitemap).
+- **Per Google (20/12/2026):** ogni scheda ha i dati strutturati schema.org (tipo di attività dalla categoria, indirizzo, telefono, posizione, social, briciole di pane), titolo «Nome a Paese: indirizzo e telefono» e descrizione con i dati veri; la pagina del paese ha l'elenco (`ItemList`). Solo dati già visibili nella pagina, mai email, voti o orari inventati (`App\Support\SchedaGoogle`).
 - Ogni scheda: «Da verificare»/«Verificata», fonte con data, «Portami lì», nessuna email, foto o recensione. Righe in privacy, sezione `#schede` (6-ter).
 - **«Sei il titolare? Prendila»** porta al sito veloce (`ref=campagna-scheda`) già compilato con nome, paese, indirizzo e telefono; Max riceve un avviso.
 - **«Toglila»**: chiunque, senza domande. Stato `rimossa` (`AttivitaTrovata::FUORI`): sparisce subito da schede, ricerche e «Quanto ti cercano?», e resta tolta anche se una ricerca la ritrova. Max riceve un avviso. Non si cancella niente.

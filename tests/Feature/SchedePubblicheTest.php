@@ -136,6 +136,62 @@ class SchedePubblicheTest extends TestCase
         $this->get(route('site.start', ['ref' => 'campagna-scheda']))->assertOk()->assertSee('value="Panificio Prova"', false);
     }
 
+    /** Legge il primo blocco di dati strutturati della pagina. */
+    private function datiGoogle(string $html): array
+    {
+        $this->assertSame(1, preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m), 'Mancano i dati per Google');
+
+        return json_decode($m[1], true, flags: JSON_THROW_ON_ERROR);
+    }
+
+    public function test_la_scheda_ha_i_dati_per_google_titolo_e_descrizione(): void
+    {
+        $a = $this->scheda(['nome' => 'Farmacia </script> Prova', 'categoria' => 'Farmacia', 'categoria_chiave' => 'pharmacy', 'indirizzo' => 'Via Roma 1, Senise',
+            'lat' => 40.14, 'lon' => 16.29, 'social' => ['https://facebook.com/farmaciaprova']]);
+
+        $html = $this->get($a->urlPubblico())->assertOk()
+            ->assertSee('<title>Farmacia &lt;/script&gt; Prova a Senise: indirizzo e telefono — inm35.it</title>', false)
+            ->assertSee('Farmacia a Senise. Indirizzo: Via Roma 1, Senise. Telefono: 0973 000000.', false)
+            ->getContent();
+
+        $dati = $this->datiGoogle($html);
+        [$attivita, $briciole] = $dati['@graph'];
+        $this->assertSame('Pharmacy', $attivita['@type']);
+        $this->assertSame('Farmacia </script> Prova', $attivita['name']);
+        $this->assertSame('0973 000000', $attivita['telephone']);
+        $this->assertSame(['@type' => 'PostalAddress', 'streetAddress' => 'Via Roma 1', 'addressLocality' => 'Senise', 'addressCountry' => 'IT'], $attivita['address']);
+        $this->assertSame(40.14, $attivita['geo']['latitude']);
+        $this->assertSame(['https://facebook.com/farmaciaprova'], $attivita['sameAs']);
+        $this->assertArrayNotHasKey('email', $attivita);
+        $this->assertArrayNotHasKey('aggregateRating', $attivita);
+        $this->assertSame('BreadcrumbList', $briciole['@type']);
+        $this->assertSame($a->urlPubblico(), end($briciole['itemListElement'])['item']);
+
+        // Categoria sconosciuta e niente indirizzo: attività locale generica, «dove si trova».
+        $b = $this->scheda(['nome' => 'Bottega Strana', 'categoria' => null, 'categoria_chiave' => 'boh', 'indirizzo' => null, 'telefono' => null]);
+        $html = $this->get($b->urlPubblico())->assertOk()->assertSee('Bottega Strana a Senise: dove si trova', false)->getContent();
+        $this->assertSame('LocalBusiness', $this->datiGoogle($html)['@graph'][0]['@type']);
+        $this->assertArrayNotHasKey('telephone', $this->datiGoogle($html)['@graph'][0]);
+    }
+
+    public function test_la_pagina_del_paese_ha_l_elenco_per_google(): void
+    {
+        $a = $this->scheda();
+        $b = $this->scheda(['nome' => 'Bar Centrale', 'categoria' => 'Bar']);
+        $this->scheda(['nome' => 'Bar Tolto'])->update(['stato' => 'rimossa']);
+
+        $html = $this->get('/attivita/senise')->assertOk()
+            ->assertSee('<title>Attività a Senise: negozi, artigiani e servizi — inm35.it</title>', false)
+            ->assertSee('2 attività a Senise', false)->getContent();
+
+        [$elenco, $briciole] = $this->datiGoogle($html)['@graph'];
+        $this->assertSame('ItemList', $elenco['@type']);
+        $this->assertSame(2, $elenco['numberOfItems']);
+        $this->assertEqualsCanonicalizing([$a->urlPubblico(), $b->urlPubblico()], array_column($elenco['itemListElement'], 'url'));
+        $this->assertSame([1, 2], array_column($elenco['itemListElement'], 'position'));
+        $this->assertSame('BreadcrumbList', $briciole['@type']);
+    }
+
     public function test_la_privacy_spiega_le_schede(): void
     {
         $this->get(route('privacy'))->assertOk()->assertSee('id="schede"', false)->assertSee('Toglila');

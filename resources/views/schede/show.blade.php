@@ -1,8 +1,10 @@
 @extends('guides.layout')
 
 {{-- Scheda pubblica di un'attività trovata (Max 19/12/2026): dati di lavoro, fonte e data, «Prendila» e «Toglila». --}}
-@section('title', $a->nome.' — '.$a->comune)
-@section('description', implode(' · ', array_filter([$a->categoria, $a->indirizzo ?: $a->comune])).'. '.__('Scheda da verificare.'))
+@section('title', \App\Support\SchedaGoogle::titolo($a))
+@section('description', \App\Support\SchedaGoogle::descrizione($a))
+{{-- Dati per Google (Max 20/12/2026): solo quello che si vede già nella pagina --}}
+@push('head')<script type="application/ld+json">{!! \App\Support\SchedaGoogle::json(\App\Support\SchedaGoogle::perScheda($a)) !!}</script>@endpush
 @unless ($indicizza) @section('robots', 'noindex, follow') @endunless
 @section('back_url', route('schede.comune', \Illuminate\Support\Str::slug($a->comune)))
 @section('top', $a->comune)

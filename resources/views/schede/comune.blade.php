@@ -1,8 +1,10 @@
 @extends('guides.layout')
 
 {{-- Schede pubbliche (Max 19/12/2026): le attività del paese trovate sul web e sulla mappa libera, da verificare. --}}
-@section('title', __('Attività a :comune', ['comune' => $comune]))
-@section('description', __('Negozi, artigiani e servizi a :comune: indirizzi e contatti trovati su fonti pubbliche, da verificare.', ['comune' => $comune]))
+@section('title', __('Attività a :comune: negozi, artigiani e servizi', ['comune' => $comune]))
+@section('description', __(':n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.', ['n' => $totale, 'comune' => $comune]))
+{{-- Dati per Google (Max 20/12/2026): l'elenco delle schede del paese --}}
+@push('head')<script type="application/ld+json">{!! \App\Support\SchedaGoogle::json(\App\Support\SchedaGoogle::perPaese($comune, $gruppi->flatten(1))) !!}</script>@endpush
 @unless ($indicizza) @section('robots', 'noindex, follow') @endunless
 @section('back_url', route('welcome'))
 @section('top', $comune)
@@ -19,7 +21,7 @@
 </style>
 
 <h1>{{ __('Attività a :comune', ['comune' => $comune]) }}</h1>
-<p class="lead">{{ trans_choice(':n attività trovate su fonti pubbliche.|:n attività trovate su fonti pubbliche.', $totale, ['n' => $totale]) }}</p>
+<p class="lead">{{ __(':n attività trovate su fonti pubbliche.', ['n' => $totale]) }}</p>
 
 @if (session('tolta'))
     <div class="sc-ok">{{ __('Fatto: «:nome» non compare più. Grazie per avercelo detto.', ['nome' => session('tolta')]) }}</div>

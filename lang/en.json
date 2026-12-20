@@ -3823,5 +3823,17 @@
     "Accendi la voce: leggo le risposte ad alta voce": "Turn the voice on: I'll read the replies aloud",
     "per i prodotti e i servizi nuovi propone un prezzo, che vedo e decido io prima di approvare;": "for new products and services it suggests a price, which I see and decide on before approving;",
     "per le bozze prepara anche foto, immagini, video e il logo, che vedo prima di approvare.": "for drafts it also prepares photos, images, videos and the logo, which I see before approving.",
-    "Nuove funzioni (per esempio gli annunci) solo con un nuovo consenso.": "New functions (for example listings) only with a new consent."
+    "Nuove funzioni (per esempio gli annunci) solo con un nuovo consenso.": "New functions (for example listings) only with a new consent.",
+    "indirizzo e telefono": "address and phone",
+    "telefono": "phone",
+    "dove si trova": "where it is",
+    ":nome a :comune: :cosa": ":nome in :comune: :cosa",
+    ":categoria a :comune.": ":categoria in :comune.",
+    "Attività a :comune.": "Business in :comune.",
+    "Indirizzo: :indirizzo.": "Address: :indirizzo.",
+    "Telefono: :telefono.": "Phone: :telefono.",
+    "Portami lì con la mappa.": "Get directions on the map.",
+    "Attività a :comune: negozi, artigiani e servizi": "Businesses in :comune: shops, craftsmen and services",
+    ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Shops, craftsmen and services in :comune: :n listings with address, phone and map.",
+    ":n attività trovate su fonti pubbliche.": ":n listings found in public sources."
 }

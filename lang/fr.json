@@ -3823,5 +3823,17 @@
     "Accendi la voce: leggo le risposte ad alta voce": "Activer la voix : je lis les réponses à voix haute",
     "per i prodotti e i servizi nuovi propone un prezzo, che vedo e decido io prima di approvare;": "pour les nouveaux produits et services, il propose un prix, que je vois et décide avant d'approuver ;",
     "per le bozze prepara anche foto, immagini, video e il logo, che vedo prima di approvare.": "pour les brouillons, il prépare aussi des photos, des images, des vidéos et le logo, que je vois avant d'approuver.",
-    "Nuove funzioni (per esempio gli annunci) solo con un nuovo consenso.": "Nouvelles fonctions (par exemple les annonces) uniquement avec un nouveau consentement."
+    "Nuove funzioni (per esempio gli annunci) solo con un nuovo consenso.": "Nouvelles fonctions (par exemple les annonces) uniquement avec un nouveau consentement.",
+    "indirizzo e telefono": "adresse et téléphone",
+    "telefono": "téléphone",
+    "dove si trova": "où ça se trouve",
+    ":nome a :comune: :cosa": ":nome à :comune : :cosa",
+    ":categoria a :comune.": ":categoria à :comune.",
+    "Attività a :comune.": "Entreprise à :comune.",
+    "Indirizzo: :indirizzo.": "Adresse : :indirizzo.",
+    "Telefono: :telefono.": "Téléphone : :telefono.",
+    "Portami lì con la mappa.": "Itinéraire sur la carte.",
+    "Attività a :comune: negozi, artigiani e servizi": "Entreprises à :comune : commerces, artisans et services",
+    ":n attività a :comune: negozi, artigiani e servizi con indirizzo, telefono e mappa.": "Commerces, artisans et services à :comune : :n fiches avec adresse, téléphone et carte.",
+    ":n attività trovate su fonti pubbliche.": ":n fiches trouvées dans des sources publiques."
 }
