@@ -109,6 +109,8 @@ class CollegamentiController extends Controller
             'promo' => ['titolo' => (string) \App\Models\Promo::where('tenant_id', $a->tenant_id)->find($a->oggetto_id)?->title, 'link' => ($p = \App\Models\Promo::where('tenant_id', $a->tenant_id)->find($a->oggetto_id)) ? route('admin.promos.show', [$a->tenant, $p]) : null],
             'sito' => ['titolo' => __('Bozza del sito'), 'link' => route('admin.sitebuilder.show', $a->tenant)],
             'prodotto', 'servizio' => ['titolo' => \App\Support\Operatore\Approvazioni::riassunto($a), 'link' => null],
+            'promo_modifica' => ['titolo' => __('Versione migliorata della promo «:titolo»', ['titolo' => (string) \App\Models\Promo::where('tenant_id', $a->tenant_id)->find($a->oggetto_id)?->title]), 'link' => null],
+            'sito_modifica' => ['titolo' => __('Versione migliorata del sito'), 'link' => route('site.public.show', $a->tenant)],
             default => ['titolo' => $a->tipo, 'link' => null],
         };
     }

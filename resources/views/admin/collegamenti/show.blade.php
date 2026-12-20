@@ -68,12 +68,13 @@ GET   /approvazioni</pre>
                 @php $o = $oggetti[$a->id] ?? ['titolo' => $a->tipo, 'link' => null]; @endphp
                 <div class="cl-bozza">
                     @php $img = \App\Support\Operatore\Approvazioni::immagineUrl($a); @endphp
-                    @if ($img)<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 8px">@endif
+                    @if ($img && ! in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true))<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 8px">@endif
                     <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b> <span class="cl-small">· {{ $a->created_at->timezone('Europe/Rome')->format('d/m H:i') }}</span>
                         @if ($o['link'])<br><a href="{{ $o['link'] }}">{{ __('Guarda la bozza') }}</a>@endif</p>
+                    @include('partials.operatore-prima-dopo', ['a' => $a])
                     @if ($titolare)
                         <div class="cl-azioni">
-                            <form method="POST" action="{{ route('admin.collegamenti.approva', [$tenant, $a]) }}">@csrf<button class="btn btn-primary">✅ {{ __('Approva e pubblica') }}</button></form>
+                            <form method="POST" action="{{ route('admin.collegamenti.approva', [$tenant, $a]) }}">@csrf<button class="btn btn-primary">✅ {{ in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true) ? __('Sì, metti la nuova') : __('Approva e pubblica') }}</button></form>
                             <form method="POST" action="{{ route('admin.collegamenti.rifiuta', [$tenant, $a]) }}">@csrf<button class="btn btn-secondary">{{ __('Rifiuta') }}</button></form>
                         </div>
                     @endif

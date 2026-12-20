@@ -25,11 +25,14 @@ use Illuminate\View\View;
  */
 class AiutoController extends Controller
 {
+    /** Bozze di Max Junior che il titolare decide qui (anche le versioni migliorate di quello che è online). */
+    private const TIPI = ['promo', 'sito', 'prodotto', 'servizio', 'promo_modifica', 'sito_modifica'];
+
     public function show(Request $request, Tenant $tenant): View
     {
         OperatoreApprovazione::scadiVecchie();
         $daApprovare = OperatoreApprovazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')
-            ->whereIn('tipo', ['promo', 'sito', 'prodotto', 'servizio'])->whereHas('operatore', fn ($q) => $q->whereNull('tenant_id'))->oldest('id')->get();
+            ->whereIn('tipo', self::TIPI)->whereHas('operatore', fn ($q) => $q->whereNull('tenant_id'))->oldest('id')->get();
 
         return view('admin.aiuto.show', [
             'tenant' => $tenant,
@@ -38,6 +41,9 @@ class AiutoController extends Controller
             'richieste' => RichiestaMaxJunior::where('tenant_id', $tenant->id)->latest('id')->limit(10)->get(),
             'daApprovare' => $daApprovare,
             'anteprime' => $daApprovare->mapWithKeys(fn ($a) => [$a->id => $this->anteprima($tenant, $a)]),
+            // Cambiate da Junior negli ultimi 30 giorni: si può tornare alla versione di prima
+            'cambiate' => OperatoreApprovazione::where('tenant_id', $tenant->id)->where('stato', 'approvata')
+                ->whereIn('tipo', \App\Support\Operatore\Proposte::TIPI)->where('deciso_il', '>', now()->subDays(30))->latest('deciso_il')->limit(10)->get(),
         ]);
     }
 
@@ -80,6 +86,15 @@ class AiutoController extends Controller
         return $esito['ok'] ? back()->with('success', $esito['message']) : back()->withErrors(['approva' => $esito['message']]);
     }
 
+    /** «Torna a prima»: rimette la versione di prima di una modifica approvata. */
+    public function ripristina(Request $request, Tenant $tenant, OperatoreApprovazione $approvazione, Approvazioni $servizio): RedirectResponse
+    {
+        $this->suaBozza($request, $tenant, $approvazione);
+        $esito = $servizio->ripristina($approvazione, $request->user());
+
+        return $esito['ok'] ? back()->with('success', $esito['message']) : back()->withErrors(['approva' => $esito['message']]);
+    }
+
     public function rifiuta(Request $request, Tenant $tenant, OperatoreApprovazione $approvazione, Approvazioni $servizio): RedirectResponse
     {
         $this->suaBozza($request, $tenant, $approvazione);
@@ -93,7 +108,7 @@ class AiutoController extends Controller
     private function suaBozza(Request $request, Tenant $tenant, OperatoreApprovazione $a): void
     {
         abort_unless($request->user()->lavoraPer($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
-        abort_unless((int) $a->tenant_id === (int) $tenant->id && in_array($a->tipo, ['promo', 'sito', 'prodotto', 'servizio'], true), 404);
+        abort_unless((int) $a->tenant_id === (int) $tenant->id && in_array($a->tipo, self::TIPI, true), 404);
     }
 
     private function messaggioAMax(Request $request, Tenant $tenant, string $testo): void
@@ -108,6 +123,14 @@ class AiutoController extends Controller
     /** @return array{titolo: string, link: ?string, conferma: ?string} */
     private function anteprima(Tenant $tenant, OperatoreApprovazione $a): array
     {
+        if ($a->tipo === 'promo_modifica') {
+            $p = Promo::where('tenant_id', $tenant->id)->find($a->oggetto_id);
+
+            return ['titolo' => __('Versione migliorata della promo «:titolo»', ['titolo' => (string) $p?->title]), 'link' => $p?->isPublished() ? $p->publicUrl() : null, 'conferma' => null];
+        }
+        if ($a->tipo === 'sito_modifica') {
+            return ['titolo' => __('Versione migliorata del sito'), 'link' => route('site.public.show', $tenant), 'conferma' => null];
+        }
         if ($a->tipo === 'promo') {
             $p = Promo::where('tenant_id', $tenant->id)->find($a->oggetto_id);
 

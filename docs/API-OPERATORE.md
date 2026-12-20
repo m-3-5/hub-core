@@ -217,3 +217,15 @@ Ogni immagine arriva come **file** (multipart) oppure come **testo base64** (`�
 - **Sito**: `POST /attivita/{slug}/sito/immagini` (scope `sito:bozza`, `Idempotency-Key`): `foto[]` / `foto_base64[]` (al massimo 6, sostituiscono quelle della bozza) e `logo` / `logo_base64`. Solo sulla bozza: con il sito già online risponde `409 sito_pubblicato`. `GET …/sito` dà `logo_url` e `foto_url`.
 - La foto si vede dove il titolare approva (Aiuto, Collegamenti) e nel pannello di Max. Quando la richiesta passa a `pronta` con `approvazione_id`, la foto compare anche nella chat di Junior.
 - **Consenso versione `2026-12-20b`**: aggiunge foto, immagini, video e logo. Il titolare rimette la spunta.
+
+## Migliorare quello che è già online (20/12/2026)
+
+Per una promo o un sito **già pubblicati** Junior non cambia niente direttamente: manda una **proposta**, che resta a parte.
+
+- **Promo**: `POST /attivita/{slug}/promo/{id}/proposta` (scope `promo:bozza`, `Idempotency-Key`). Campi: `titolo`, `descrizione`, `cta`, `scade_il`, `immagine`/`immagine_base64`, `nota`, più i campi token. Se la promo è ancora una bozza risponde `409 promo_bozza`: in quel caso si usa `PATCH /promo/{id}`.
+- **Sito**: `POST /attivita/{slug}/sito/proposta` (scope `sito:bozza`). Campi: `tagline`, `chi_siamo`, `cta`, `servizi[]`, `foto[]`/`foto_base64[]` (al massimo 6), `logo`/`logo_base64`, `nota`. Se il sito non è online risponde `409 sito_bozza`: si usa `PATCH /sito/bozza`.
+- Basta mandare solo i campi da cambiare. Se c'è già una proposta in attesa per la stessa promo o per lo stesso sito, la chiamata **la aggiorna** (risponde 200 con lo stesso `id`, senza doppioni). Una proposta nuova risponde 201. Il tipo è `promo_modifica` o `sito_modifica`.
+- La risposta e `GET /approvazioni/{id}` contengono `proposta.cambi`: per ogni campo `prima` (cosa c'è online adesso) e `dopo`.
+- **Sì** del titolare (in Aiuto) o di Max: la versione nuova va online, nessun credito scalato, la versione di prima viene salvata. **No**: online resta tutto com'è.
+- **Torna a prima**: per 30 giorni, in Aiuto alla voce «Cambiate da Junior» e nel pannello di Max. Rimette la versione salvata, una volta sola. In `proposta.tornata_a_prima` risulta se è stato fatto.
+- Quando la proposta è pronta, Junior mette la richiesta a `pronta` con `approvazione_id`: in chat compaiono il messaggio e la foto nuova.

@@ -69,6 +69,8 @@ Route::prefix('operatore/v1')->name('api.operatore.')
         Route::post('attivita/{slug}/sito/bozza', 'creaBozzaSito')->middleware([$s('sito:bozza'), $idem])->name('sito.bozza');
         Route::patch('attivita/{slug}/sito/bozza', 'modificaBozzaSito')->middleware([$s('sito:bozza'), $idem])->name('sito.bozza.update');
         Route::post('attivita/{slug}/sito/immagini', 'immaginiSito')->middleware([$s('sito:bozza'), $idem])->name('sito.immagini');
+        Route::post('attivita/{slug}/sito/proposta', 'proponiSito')->middleware([$s('sito:bozza'), $idem])->name('sito.proposta');
+        Route::post('attivita/{slug}/promo/{id}/proposta', 'proponiPromo')->whereNumber('id')->middleware([$s('promo:bozza'), $idem])->name('promo.proposta');
         Route::get('attivita/{slug}/promo', 'promo')->middleware($s('promo:leggi'))->name('promo');
         Route::post('attivita/{slug}/promo', 'creaPromo')->middleware([$s('promo:bozza'), $idem])->name('promo.store');
         Route::post('attivita/{slug}/prodotti/bozza', 'creaBozzaProdotto')->middleware([$s('prodotti:bozza'), $idem])->name('prodotti.bozza');

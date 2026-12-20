@@ -145,6 +145,14 @@ class OperatoriController extends Controller
             : back()->withErrors(['approva' => __('Questa richiesta è già stata decisa.')]);
     }
 
+    public function ripristina(Request $request, OperatoreApprovazione $approvazione, Approvazioni $servizio): RedirectResponse
+    {
+        $this->soloMax($request);
+        $esito = $servizio->ripristina($approvazione, $request->user());
+
+        return $esito['ok'] ? back()->with('success', $esito['message']) : back()->withErrors(['approva' => $esito['message']]);
+    }
+
     private function soloMax(Request $request): void
     {
         abort_unless((bool) $request->user()?->isSuperAdmin(), 403);
@@ -174,6 +182,13 @@ class OperatoriController extends Controller
                 'righe' => $t->messages->take(-3)->map(fn ($m) => $m->sender.': '.Str::limit($m->body, 200))->all(),
                 'lingua' => $a->dati['lingua'] ?? null,
                 'link' => route('admin.customer-tickets.show', [$a->tenant, $t]),
+            ] : null,
+            'promo_modifica', 'sito_modifica' => ($x = \App\Support\Operatore\Proposte::oggetto($a)) ? [
+                'titolo' => $a->tipo === 'promo_modifica' ? __('Versione migliorata della promo «:titolo»', ['titolo' => $x->title]) : __('Versione migliorata del sito'),
+                'testo' => '',
+                'righe' => [],
+                'lingua' => null,
+                'link' => $a->tipo === 'promo_modifica' ? route('admin.promos.show', [$a->tenant, $x]) : route('site.public.show', $a->tenant),
             ] : null,
             'prodotto', 'servizio' => [
                 'titolo' => (string) ($a->dati['titolo'] ?? ''),
