@@ -26,7 +26,7 @@
     @forelse ($inAttesa as $a)
         @php $o = $oggetti[$a->id] ?? null; @endphp
         <div class="ap-box">
-            <span class="ap-tipo">{{ ['sito' => __('Sito'), 'promo' => __('Promo'), 'risposta_ticket' => __('Risposta a un cliente')][$a->tipo] ?? $a->tipo }}</span>
+            <span class="ap-tipo">{{ ['sito' => __('Sito'), 'promo' => __('Promo'), 'risposta_ticket' => __('Risposta a un cliente'), 'prodotto' => __('Prodotto'), 'servizio' => __('Servizio')][$a->tipo] ?? $a->tipo }}</span>
             <b>{{ $a->tenant?->name }}</b>
             <div class="ap-piccolo">{{ __('Da :operatore, :quando', ['operatore' => $a->operatore?->nome, 'quando' => $a->created_at->timezone('Europe/Rome')->format('d/m/Y H:i')]) }}@if ($o && $o['lingua']) · {{ strtoupper($o['lingua']) }}@endif</div>
             @if ($a->nota)<p><i>«{{ $a->nota }}»</i></p>@endif

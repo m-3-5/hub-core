@@ -14,7 +14,7 @@
             @foreach ($daApprovare as $a)
                 @php $o = $anteprime[$a->id]; @endphp
                 <div class="aiu-bozza">
-                    <p><b>{{ $a->tipo === 'sito' ? '🌐' : '📣' }} {{ $o['titolo'] ?: __('Bozza') }}</b>@if ($o['link']) · <a href="{{ $o['link'] }}">{{ __('Guarda la bozza') }}</a>@endif</p>
+                    <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b>@if ($o['link']) · <a href="{{ $o['link'] }}">{{ __('Guarda la bozza') }}</a>@endif</p>
                     @if ($titolare)
                         <div class="aiu-azioni">
                             <form method="POST" action="{{ route('admin.aiuto.approva', [$tenant, $a]) }}" data-conferma="{{ $o['conferma'] }}">@csrf<button class="btn btn-primary">✅ {{ __('Approva e pubblica') }}</button></form>

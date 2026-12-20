@@ -18,7 +18,8 @@ class VistaClienteTest extends TestCase
         Tenant::create(['name' => 'Altra', 'slug' => 'altra']);
         $max = User::factory()->create(['is_super_admin' => true]);
 
-        $this->actingAs($max)->get('/admin')->assertOk()->assertSee('Passa alla tua attività');
+        // Cambio di vista: un tasto per ogni attività di Max (config hub.attivita_titolare_max), le altre no
+        $this->actingAs($max)->get('/admin')->assertOk()->assertSee('Vista piattaforma')->assertSee('👀 M 3.5')->assertDontSee('👀 Altra');
 
         $this->post('/admin/vista-cliente')->assertRedirect(route('app.home', $m35));
         $this->assertFalse($max->fresh()->isSuperAdmin());

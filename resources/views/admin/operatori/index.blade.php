@@ -69,6 +69,11 @@
                                 <button class="btn btn-secondary">{{ __('Segui i consensi') }}</button>
                             </form>
                         @endif
+                        @if ($t->segueConsensi() && $t->mancanoPermessiNuovi() && ! $op->delTitolare())
+                            <form method="post" action="{{ route('admin.operatori.segui', $t) }}">@csrf
+                                <button class="btn btn-primary">🔓 {{ __('Dai i nuovi permessi') }}</button>
+                            </form>
+                        @endif
                         <form method="post" action="{{ route('admin.operatori.revoca', $t) }}" onsubmit="return confirm(@js(__('Revocare questa chiave? Smette subito di funzionare.')))">@csrf
                             <button class="btn btn-danger">{{ __('Revoca') }}</button>
                         </form>

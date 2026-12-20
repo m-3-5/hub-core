@@ -12,10 +12,21 @@
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <h1>{{ __('Oggi') }}</h1>
         @if (auth()->user()?->isSuperAdmin())
-            <form method="POST" action="{{ route('admin.vista-cliente.entra') }}">
-                @csrf
-                <button type="submit" class="btn" style="min-height:48px">👀 {{ __('Passa alla tua attività') }}</button>
-            </form>
+            @php $mieAttivita = \App\Support\VistaCliente::attivitaDiMaxTutte(); @endphp
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <span style="color:#64748b;font-size:.9rem">{{ __('Vista piattaforma') }} · {{ __('passa a:') }}</span>
+                @forelse ($mieAttivita as $mia)
+                    <form method="POST" action="{{ route('admin.vista-cliente.entra', $mia) }}">
+                        @csrf
+                        <button type="submit" class="btn" style="min-height:48px">👀 {{ $mia->name }}</button>
+                    </form>
+                @empty
+                    <form method="POST" action="{{ route('admin.vista-cliente.entra') }}">
+                        @csrf
+                        <button type="submit" class="btn" style="min-height:48px">👀 {{ __('Passa alla tua attività') }}</button>
+                    </form>
+                @endforelse
+            </div>
         @endif
     </div>
     @if (empty($oggi))

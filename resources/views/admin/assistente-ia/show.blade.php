@@ -61,7 +61,12 @@
             <button class="btn btn-primary">{{ __('Attiva Max Junior') }}</button>
         </form>
     @else
-        <p class="cs-piccolo">{{ __('Il consenso lo dà solo il titolare dell\'attività, dal suo account.') }}</p>
+        <div class="cs-stato cs-no">
+            🔒 {{ __('Il consenso lo dà solo il titolare dell\'attività, dal suo account.') }}
+            @if (auth()->user()->getAttribute('is_super_admin'))
+                <br><span class="cs-piccolo">{{ __('Questa non è una delle tue attività: tu puoi solo revocare il consenso, non darlo al posto del cliente.') }}</span>
+            @endif
+        </div>
     @endif
 </div>
 @endsection

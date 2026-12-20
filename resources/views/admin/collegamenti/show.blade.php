@@ -67,7 +67,7 @@ GET   /approvazioni</pre>
             @foreach ($inAttesa as $a)
                 @php $o = $oggetti[$a->id] ?? ['titolo' => $a->tipo, 'link' => null]; @endphp
                 <div class="cl-bozza">
-                    <p><b>{{ $a->tipo === 'sito' ? '🌐' : '📣' }} {{ $o['titolo'] ?: __('Bozza') }}</b> <span class="cl-small">· {{ $a->created_at->timezone('Europe/Rome')->format('d/m H:i') }}</span>
+                    <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b> <span class="cl-small">· {{ $a->created_at->timezone('Europe/Rome')->format('d/m H:i') }}</span>
                         @if ($o['link'])<br><a href="{{ $o['link'] }}">{{ __('Guarda la bozza') }}</a>@endif</p>
                     @if ($titolare)
                         <div class="cl-azioni">

@@ -23,6 +23,40 @@
     <h1 style="margin:0 0 16px;font-size:1.4rem">⚙️ {{ __('Account') }}</h1>
     @error('tagline')<div class="alert alert-warning">{{ $message }}</div>@enderror
 
+    @php $io = auth()->user(); $gmail = str_ends_with(strtolower($io->email), '@gmail.com') || str_ends_with(strtolower($io->email), '@googlemail.com'); @endphp
+    <div class="acc-card" id="accesso">
+        <h2>🔑 {{ __('Accesso') }}</h2>
+        <p style="margin:0 0 4px">{{ __('Entri con questa email:') }}</p>
+        <p style="margin:0 0 10px;font-size:1.05rem;font-weight:700;color:#0f172a;word-break:break-all">{{ $io->email }}</p>
+        <p style="margin:0 0 14px">
+            @if ($gmail)
+                ✅ {{ __('È una Gmail: puoi entrare anche con «Continua con Google».') }}
+            @else
+                {{ __('Per entrare con «Continua con Google» l\'email di accesso deve essere la tua Gmail: cambiala qui sotto.') }}
+            @endif
+        </p>
+        <details @if ($errors->has('nuova_email') || $errors->has('codice') || $emailInAttesa) open @endif>
+            <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:#2563eb">✏️ {{ __('Cambia email di accesso') }}</summary>
+            <p style="font-size:.9rem">{{ __('Attività, credito, token, consensi e Facebook restano tutti: cambia solo l\'email con cui entri.') }}</p>
+            <form method="POST" action="{{ route('admin.account.email', $tenant) }}" style="margin-bottom:12px">
+                @csrf
+                <label for="nuova_email" style="font-weight:600">{{ __('Nuova email') }}</label>
+                <input type="email" id="nuova_email" name="nuova_email" value="{{ old('nuova_email', $emailInAttesa) }}" required autocomplete="email" style="width:100%;min-height:48px;padding:0 12px;border:1px solid #cbd5e1;border-radius:12px;font-size:1rem;margin:6px 0 10px">
+                @error('nuova_email')<p style="color:#b91c1c;margin:0 0 10px">{{ $message }}</p>@enderror
+                <button class="acc-btn acc-btn-grey" type="submit">📩 {{ __('Mandami il codice') }}</button>
+            </form>
+            @if ($emailInAttesa)
+                <form method="POST" action="{{ route('admin.account.email.conferma', $tenant) }}">
+                    @csrf
+                    <label for="codice" style="font-weight:600">{{ __('Codice arrivato a :email', ['email' => $emailInAttesa]) }}</label>
+                    <input type="text" id="codice" name="codice" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" style="width:100%;min-height:52px;padding:0 12px;border:1px solid #cbd5e1;border-radius:12px;font-size:1.4rem;letter-spacing:.3em;text-align:center;margin:6px 0 10px">
+                    @error('codice')<p style="color:#b91c1c;margin:0 0 10px">{{ $message }}</p>@enderror
+                    <button class="acc-btn acc-btn-green" type="submit">✅ {{ __('Conferma la nuova email') }}</button>
+                </form>
+            @endif
+        </details>
+    </div>
+
     @if ($tenant->isClosing())
         <div class="acc-card" style="border:2px solid #dc2626">
             <h2>🗑️ {{ __('Account in eliminazione') }}</h2>

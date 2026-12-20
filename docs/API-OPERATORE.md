@@ -188,3 +188,15 @@ Il titolare può creare da solo una chiave in Profilo attività → Collegamenti
 - `PATCH /richieste/{id}` (scope `richieste:aggiorna`, serve `Idempotency-Key`): `stato` = `in_lavoro` | `pronta` | `annullata`, `approvazione_id` (la bozza chiesta con `POST /approvazioni`), `nota` per il titolare.
 - Il titolare approva la bozza da **Aiuto e assistenza**, con la conferma del prezzo. Niente va online senza il suo sì.
 - Token finiti: le richieste nuove vanno a Max come ticket e torna Max automatico; a Max arriva anche un avviso (una volta ogni 30 giorni).
+
+## Bozze di prodotti e servizi, consenso nuovo (20/12/2026)
+
+- `POST /attivita/{slug}/prodotti/bozza` (scope `prodotti:bozza`, serve `Idempotency-Key`): `{"tipo":"prodotto|servizio","titolo","descrizione","prezzo"}` (prezzo in euro, da 0,50). Accetta anche `token_stima`/`token_tetto`/`token_usati`, `nota`.
+  - Risponde `201` con l'approvazione (`stato: in_attesa`, `bozza: {titolo, descrizione, prezzo_cents}`). **Nel catalogo non nasce niente** finché il titolare (Aiuto) o Max (pannello) non approva: col sì il prodotto nasce attivo e in vetrina, si paga come pubblicarlo a mano, e `oggetto_id` diventa l'id del prodotto.
+  - Privati: `409 tipo_non_adatto` (usano gli annunci).
+  - Per collegarla a una richiesta: `PATCH /richieste/{id}` con `approvazione_id` e `stato: pronta`.
+- `GET /attivita/{slug}` dà anche `categoria`, `cosa_facciamo` e `contatti` (telefono, WhatsApp, email per i clienti, indirizzo). Mai P.IVA, PEC o email di accesso.
+- Le chiavi che seguono i consensi ricevono `prodotti:bozza` quando Max preme **«Dai i nuovi permessi»** (o «Segui i consensi») in `/admin/operatori`.
+- **Consenso versione `2026-12-20`**: aggiunge prodotti, servizi e prezzo proposto, e l'approvazione del titolare nell'app. I consensi della versione 2026-12-19 non valgono più: il titolare rimette la spunta.
+- Max (super admin) dà il consenso dal suo account solo per le attività di `HUB_ATTIVITA_TITOLARE_MAX` (di base `m-35-srl,piramide35`); mai per i clienti, nemmeno in «vista cliente». `php artisan hub:titolari {slug}` mostra chi entra in un'attività (sola lettura).
+- Ancora fuori: annunci, foto, loghi, magazzino (servono un nuovo consenso e nuovi permessi).

@@ -70,6 +70,7 @@ Route::prefix('operatore/v1')->name('api.operatore.')
         Route::patch('attivita/{slug}/sito/bozza', 'modificaBozzaSito')->middleware([$s('sito:bozza'), $idem])->name('sito.bozza.update');
         Route::get('attivita/{slug}/promo', 'promo')->middleware($s('promo:leggi'))->name('promo');
         Route::post('attivita/{slug}/promo', 'creaPromo')->middleware([$s('promo:bozza'), $idem])->name('promo.store');
+        Route::post('attivita/{slug}/prodotti/bozza', 'creaBozzaProdotto')->middleware([$s('prodotti:bozza'), $idem])->name('prodotti.bozza');
         Route::patch('attivita/{slug}/promo/{id}', 'modificaPromo')->whereNumber('id')->middleware([$s('promo:bozza'), $idem])->name('promo.update');
         Route::get('ticket', 'ticket')->middleware($s('ticket:leggi'))->name('ticket');
         Route::get('ticket/{id}', 'unTicket')->whereNumber('id')->middleware($s('ticket:leggi'))->name('ticket.show');

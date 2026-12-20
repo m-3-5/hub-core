@@ -94,10 +94,10 @@ class OperatoriController extends Controller
         abort_if($token->revocato_il || $token->operatore?->delTitolare(), 404);
         $token->update([
             'tenant_ids' => [OperatoreToken::TUTTE_COL_CONSENSO],
-            'scope' => array_values(array_unique(array_merge($token->scope ?? [], ['richieste:leggi', 'richieste:aggiorna']))),
+            'scope' => array_values(array_unique(array_merge($token->scope ?? [], OperatoreToken::SCOPE_SEGUE_CONSENSI))),
         ]);
 
-        return back()->with('success', __('Fatto: la chiave segue i consensi. Ogni attività che attiva Max Junior compare da sola.'));
+        return back()->with('success', __('Fatto: la chiave segue i consensi e ha tutti i permessi di Max Junior. Ogni attività che attiva Max Junior compare da sola.'));
     }
 
     public function revocaToken(Request $request, OperatoreToken $token): RedirectResponse
@@ -175,6 +175,13 @@ class OperatoriController extends Controller
                 'lingua' => $a->dati['lingua'] ?? null,
                 'link' => route('admin.customer-tickets.show', [$a->tenant, $t]),
             ] : null,
+            'prodotto', 'servizio' => [
+                'titolo' => (string) ($a->dati['titolo'] ?? ''),
+                'testo' => (string) ($a->dati['descrizione'] ?? ''),
+                'righe' => [__('Prezzo proposto: :euro €', ['euro' => number_format(((int) ($a->dati['prezzo_cents'] ?? 0)) / 100, 2, ',', '.')])],
+                'lingua' => null,
+                'link' => route('admin.products.index', $a->tenant),
+            ],
             default => null,
         };
     }

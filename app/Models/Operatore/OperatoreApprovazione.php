@@ -12,7 +12,7 @@ class OperatoreApprovazione extends Model
 {
     protected $table = 'operatore_approvazioni';
 
-    public const TIPI = ['sito', 'promo', 'risposta_ticket'];
+    public const TIPI = ['sito', 'promo', 'risposta_ticket', 'prodotto', 'servizio'];
 
     public const STATI = ['in_attesa', 'approvata', 'rifiutata', 'scaduta'];
 

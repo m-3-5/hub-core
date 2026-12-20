@@ -355,6 +355,15 @@ Pagina **Profilo → «⚙️ Account»** (`admin.account.show`, `App\Http\Contr
 
 Vedi `docs/DEPLOY-PLESK.md`.
 
+## Consenso di M 3.5, profilo completo, email di accesso, Max Junior con prodotti (20/12/2026)
+
+- **Consenso Max Junior**: Max (super admin) lo dà dal suo account solo per le sue attività (`HUB_ATTIVITA_TITOLARE_MAX`, di base `m-35-srl,piramide35`), con registro di chi e quando. Per i clienti lo dà solo il titolare vero: nemmeno in «vista cliente». Versione nuova `2026-12-20` (anche prodotti/servizi): chi l'aveva dato prima rimette la spunta.
+- **Dashboard di Max**: «Vista piattaforma · passa a:» con un tasto per ogni sua attività (vista cliente).
+- **Profilo attività**: email per i clienti, WhatsApp, «Che cosa sei» (negozio, artigiano, professionista, studio medico, bar/ristorante/alloggio, ente/scuola/associazione), P.IVA o codice fiscale, PEC. Salvati in `settings`. A Max Junior arrivano solo i contatti pubblici.
+- **Account → Accesso**: mostra l'email con cui si entra; si cambia con un codice di 6 cifre mandato alla nuova email (30 minuti, 5 tentativi). Attività, credito, token, consensi e Facebook restano. Con una Gmail si entra anche con «Continua con Google».
+- **Max Junior**: bozze di prodotti e servizi con prezzo proposto (vedi `docs/API-OPERATORE.md`); il prodotto nasce solo col sì. Annunci, foto, loghi e magazzino ancora no.
+- `php artisan hub:titolari {slug}`: chi entra in un'attività e se ha il consenso (sola lettura).
+
 ## Grafica nuova «Max Junior» (Max 19/12/2026)
 
 Scelta di Max tra 3 proposte (tavola su claude.ai «3 proposte home app Hub Core (telefono)»): **app = C «Max Junior ti guida» con i colori di A**, **home pubblica = A con Max Junior**, B «Notte premium» solo come tema scuro facoltativo (non fatto).

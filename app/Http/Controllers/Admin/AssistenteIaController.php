@@ -13,7 +13,8 @@ use Illuminate\View\View;
 
 /**
  * Consenso del titolare all'assistente IA Max Junior, con la spunta (Max 19/12/2026).
- * Lo accetta solo chi fa parte dell'attività (non Max al posto del titolare); revocare possono sia il titolare sia Max.
+ * Lo accetta solo chi fa parte dell'attività (non Max al posto di un cliente, nemmeno in «vista cliente»);
+ * Max lo dà solo per le attività di M 3.5 (config hub.attivita_titolare_max). Revocare possono sia il titolare sia Max.
  */
 class AssistenteIaController extends Controller
 {
@@ -23,13 +24,13 @@ class AssistenteIaController extends Controller
             'tenant' => $tenant,
             'parti' => ConsensoTesto::parti($tenant),
             'consenso' => OperatoreConsenso::valido($tenant->id),
-            'puoAccettare' => $request->user()->belongsToTenant($tenant),
+            'puoAccettare' => $request->user()->puoFirmarePer($tenant),
         ]);
     }
 
     public function accetta(Request $request, Tenant $tenant): RedirectResponse
     {
-        abort_unless($request->user()->belongsToTenant($tenant), 403, __('Il consenso lo dà solo il titolare dell\'attività.'));
+        abort_unless($request->user()->puoFirmarePer($tenant), 403, __('Il consenso lo dà solo il titolare dell\'attività.'));
 
         $dati = $request->validate([
             'nome_titolare' => ['required', 'string', 'min:3', 'max:120'],
@@ -51,7 +52,11 @@ class AssistenteIaController extends Controller
                 'ip' => $request->ip(),
                 'accettato_il' => now(),
             ]);
-            ActivityLog::record($tenant, 'operatore.consenso_dato', input: ['versione' => OperatoreConsenso::VERSIONE]);
+            ActivityLog::record($tenant, 'operatore.consenso_dato', input: [
+                'versione' => OperatoreConsenso::VERSIONE,
+                'da' => $request->user()->email,
+                'come' => $request->user()->getAttribute('is_super_admin') ? 'super_admin_titolare' : 'titolare',
+            ]);
         }
 
         return back()->with('success', __('Grazie: consenso registrato. Max Junior può lavorare per la tua attività.'));

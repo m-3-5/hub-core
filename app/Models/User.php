@@ -57,6 +57,19 @@ class User extends Authenticatable implements HasLocalePreference
         return $this->tenants()->where('tenants.id', $tenant->id)->exists();
     }
 
+    /**
+     * Può dare il consenso a Max Junior per questa attività (20/12/2026): chi ne fa parte davvero
+     * (la «vista cliente» non basta: Max non firma per i clienti), oppure il super admin per le attività di M 3.5.
+     */
+    public function puoFirmarePer(Tenant $tenant): bool
+    {
+        if ($this->getAttribute('is_super_admin')) {
+            return in_array($tenant->slug, (array) config('hub.attivita_titolare_max', []), true);
+        }
+
+        return $this->tenants()->where('tenants.id', $tenant->id)->exists();
+    }
+
     public function tenantRole(Tenant $tenant): ?string
     {
         if (\App\Support\VistaCliente::tenantId($this) === (int) $tenant->id) {

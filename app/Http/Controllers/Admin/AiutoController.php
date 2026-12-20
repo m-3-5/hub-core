@@ -29,7 +29,7 @@ class AiutoController extends Controller
     {
         OperatoreApprovazione::scadiVecchie();
         $daApprovare = OperatoreApprovazione::where('tenant_id', $tenant->id)->where('stato', 'in_attesa')
-            ->whereIn('tipo', ['promo', 'sito'])->whereHas('operatore', fn ($q) => $q->whereNull('tenant_id'))->oldest('id')->get();
+            ->whereIn('tipo', ['promo', 'sito', 'prodotto', 'servizio'])->whereHas('operatore', fn ($q) => $q->whereNull('tenant_id'))->oldest('id')->get();
 
         return view('admin.aiuto.show', [
             'tenant' => $tenant,
@@ -93,7 +93,7 @@ class AiutoController extends Controller
     private function suaBozza(Request $request, Tenant $tenant, OperatoreApprovazione $a): void
     {
         abort_unless($request->user()->belongsToTenant($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
-        abort_unless((int) $a->tenant_id === (int) $tenant->id && in_array($a->tipo, ['promo', 'sito'], true), 404);
+        abort_unless((int) $a->tenant_id === (int) $tenant->id && in_array($a->tipo, ['promo', 'sito', 'prodotto', 'servizio'], true), 404);
     }
 
     private function messaggioAMax(Request $request, Tenant $tenant, string $testo): void
@@ -112,6 +112,10 @@ class AiutoController extends Controller
             $p = Promo::where('tenant_id', $tenant->id)->find($a->oggetto_id);
 
             return ['titolo' => (string) $p?->title, 'link' => $p ? route('admin.promos.show', [$tenant, $p]) : null, 'conferma' => $p ? PayPerUse::conferma($tenant, 'promo', $p->id) : null];
+        }
+
+        if (in_array($a->tipo, ['prodotto', 'servizio'], true)) {
+            return ['titolo' => \App\Support\Operatore\Approvazioni::riassunto($a), 'link' => null, 'conferma' => PayPerUse::conferma($tenant, $a->tipo === 'prodotto' ? 'product' : 'service')];
         }
 
         return ['titolo' => __('Bozza del sito'), 'link' => route('admin.sitebuilder.show', $tenant), 'conferma' => PayPerUse::conferma($tenant, PayPerUse::SITE, $a->oggetto_id, __('Mettere online il sito'))];

@@ -51,4 +51,12 @@ class VistaCliente
     {
         return Tenant::where('slug', config('hub.attivita_di_max'))->first();
     }
+
+    /** Tutte le attività di cui Max è titolare (config hub.attivita_titolare_max), per il cambio di vista nella dashboard. */
+    public static function attivitaDiMaxTutte(): \Illuminate\Support\Collection
+    {
+        $slug = (array) config('hub.attivita_titolare_max', []);
+
+        return Tenant::whereIn('slug', $slug)->get()->sortBy(fn (Tenant $t) => array_search($t->slug, $slug, true))->values();
+    }
 }

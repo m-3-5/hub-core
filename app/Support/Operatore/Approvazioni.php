@@ -22,6 +22,15 @@ class Approvazioni
 {
     public function __construct(private readonly WordPressWebhookDispatcher $webhook) {}
 
+    /** «📦 Pane casereccio · 3,50 €» per le pagine dove si approva una bozza di prodotto o servizio. */
+    public static function riassunto(OperatoreApprovazione $a): string
+    {
+        $b = (array) ($a->dati ?? []);
+        $icona = $a->tipo === 'prodotto' ? '📦' : '🛠️';
+
+        return trim($icona.' '.($b['titolo'] ?? '').' · '.number_format(((int) ($b['prezzo_cents'] ?? 0)) / 100, 2, ',', '.').' €'.(filled($b['descrizione'] ?? null) ? ' — '.\Illuminate\Support\Str::limit($b['descrizione'], 160) : ''));
+    }
+
     /** @return array{ok: bool, message: string} */
     public function approva(OperatoreApprovazione $a, User $max): array
     {
@@ -34,6 +43,7 @@ class Approvazioni
             'sito' => $this->pubblicaSito($a),
             'promo' => $this->pubblicaPromo($a),
             'risposta_ticket' => $this->mandaRisposta($a, $max),
+            'prodotto', 'servizio' => $this->creaProdotto($a),
             default => ['ok' => false, 'message' => __('Tipo sconosciuto.')],
         };
         if (! $esito['ok']) {
@@ -97,6 +107,40 @@ class Approvazioni
         }
 
         return ['ok' => true, 'message' => __('Promo pubblicata.'), 'url' => $promo->publicUrl()];
+    }
+
+    /** Bozza di prodotto/servizio di Max Junior: col sì nasce nel catalogo e va in vetrina (si paga come pubblicarlo a mano). */
+    private function creaProdotto(OperatoreApprovazione $a): array
+    {
+        $tenant = $a->tenant;
+        $b = (array) ($a->dati ?? []);
+        if (! filled($b['titolo'] ?? null)) {
+            return ['ok' => false, 'message' => __('La bozza è vuota.')];
+        }
+        $tipo = $a->tipo === 'prodotto' ? 'product' : 'service';
+        $service = \M35\HubPayments\Models\PayableService::create([
+            'tenant_id' => $tenant->id,
+            'created_by' => null,
+            'type' => $tipo,
+            'title' => $b['titolo'],
+            'slug' => \M35\HubPayments\Models\PayableService::uniqueSlugForTenant($tenant->id, $b['titolo']),
+            'description' => $b['descrizione'] ?? null,
+            'amount_cents' => max(50, (int) ($b['prezzo_cents'] ?? 0)),
+            'currency' => config('hub-payments.currency', 'eur'),
+            'status' => 'active',
+            'published_to_site' => false,
+            'metadata' => ['operatore' => $a->operatore?->nome, 'approvazione_id' => $a->id],
+        ]);
+        if (! PayPerUse::charge($tenant, $tipo, $service->id, $service->title)) {
+            $service->delete(); // appena creato in questa stessa richiesta: non era mai esistito per il cliente
+
+            return ['ok' => false, 'message' => __('Credito insufficiente su questa attività: ricarica il credito e approva di nuovo.')];
+        }
+        $service->update(['published_to_site' => true]);
+        $this->webhook->servicesSync($tenant);
+        $a->update(['oggetto_id' => $service->id]);
+
+        return ['ok' => true, 'message' => $tipo === 'product' ? __('Prodotto in vetrina.') : __('Servizio in vetrina.'), 'url' => route('services.public.show', [$tenant, $service])];
     }
 
     private function mandaRisposta(OperatoreApprovazione $a, User $max): array

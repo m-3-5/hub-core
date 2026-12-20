@@ -210,6 +210,40 @@ class OperatoreApiController extends Controller
         return Risposta::ok($dopo, 201);
     }
 
+    /**
+     * Bozza di prodotto o servizio (20/12/2026, «sblocca i limiti di Muse»). Non crea niente nel catalogo:
+     * resta dentro la richiesta di approvazione e il prodotto nasce solo quando il titolare (o Max) dice sì.
+     * Il prezzo è una proposta: il titolare lo vede prima di approvare e lo può cambiare dopo.
+     */
+    public function creaBozzaProdotto(Request $request, string $slug): JsonResponse
+    {
+        $tenant = $this->tenant($request, $slug);
+        $dati = $request->validate([
+            'tipo' => ['required', 'string', 'in:prodotto,servizio'],
+            'titolo' => ['required', 'string', 'min:3', 'max:120'],
+            'descrizione' => ['nullable', 'string', 'max:2000'],
+            'prezzo' => ['required', 'numeric', 'min:0.5', 'max:99999'],
+            'nota' => ['nullable', 'string', 'max:1000'],
+        ] + $this->regoleToken());
+        if ($tenant->type === 'privato') {
+            return Risposta::errore('tipo_non_adatto', 'I privati non hanno prodotti e servizi: usa gli annunci.', 409);
+        }
+        if ($stop = $this->tokenNonBastano($tenant, $dati)) {
+            return $stop;
+        }
+
+        $bozza = [
+            'titolo' => trim(strip_tags($dati['titolo'])),
+            'descrizione' => filled($dati['descrizione'] ?? null) ? trim(strip_tags($dati['descrizione'])) : null,
+            'prezzo_cents' => (int) round(((float) $dati['prezzo']) * 100),
+        ];
+        $approvazione = $this->nuovaApprovazione($request, $tenant, $dati['tipo'], 0, $bozza, $dati['nota'] ?? null);
+        $dopo = $this->presentaApprovazione($approvazione);
+        $dopo += $this->scalaToken($tenant, $dati, 'Bozza '.$dati['tipo'].': '.$bozza['titolo'], $dati['tipo'].':bozza:'.$approvazione->id);
+
+        return Risposta::ok($dopo, 201);
+    }
+
     public function modificaPromo(Request $request, string $slug, int $id): JsonResponse
     {
         $tenant = $this->tenant($request, $slug);
@@ -643,6 +677,10 @@ class OperatoreApiController extends Controller
 
         return $base + [
             'settore' => $t->settore,
+            'categoria' => $t->settings['categoria'] ?? null,
+            'cosa_facciamo' => $t->cosa_facciamo,
+            // Solo i contatti pubblici che il titolare ha scritto nel profilo (niente P.IVA, PEC o email di accesso)
+            'contatti' => ['telefono' => $t->phone, 'whatsapp' => $t->settings['whatsapp'] ?? null, 'email' => $t->settings['email_contatto'] ?? null, 'indirizzo' => $t->address],
             'promo' => ['bozze' => $t->promos()->where('status', 'draft')->count(), 'pubblicate' => $t->promos()->where('status', 'published')->count()],
             'ticket_nuovi' => $t->customerTickets()->where('status', 'new')->count(),
             'token_max_junior' => (function () use ($t) { \App\Support\TokenMaxJunior::assicuraRegalo($t); return \App\Support\TokenMaxJunior::saldo($t)['totale']; })(),
@@ -735,6 +773,7 @@ class OperatoreApiController extends Controller
             'deciso_da' => $a->decisoDa?->name,
             'deciso_il' => Risposta::data($a->deciso_il),
             'pubblicato' => $a->stato === 'approvata',
+            'bozza' => in_array($a->tipo, ['prodotto', 'servizio'], true) ? $a->dati : null,
             'url_pubblicato' => $a->url_pubblicato,
             'link_pannello' => route('admin.operatori.approvazioni'),
             'creato_il' => Risposta::data($a->created_at),

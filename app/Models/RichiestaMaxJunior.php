@@ -10,7 +10,7 @@ class RichiestaMaxJunior extends Model
 {
     protected $table = 'richieste_max_junior';
 
-    public const TIPI = ['sito', 'promo', 'annuncio', 'altro'];
+    public const TIPI = ['sito', 'promo', 'prodotto', 'servizio', 'annuncio', 'altro'];
 
     public const STATI = ['nuova', 'in_lavoro', 'pronta', 'annullata'];
 

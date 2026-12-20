@@ -15,7 +15,7 @@ class OperatoreToken extends Model
     public const SCOPE = [
         'attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza',
         'ticket:leggi', 'ticket:rispondi', 'ticket:passa', 'approvazioni:richiedi', 'approvazioni:leggi',
-        'richieste:leggi', 'richieste:aggiorna',
+        'richieste:leggi', 'richieste:aggiorna', 'prodotti:bozza',
     ];
 
     /** In tenant_ids, 0 vuol dire «tutte le attività che hanno dato il consenso» (la chiave segue i consensi). */
@@ -27,7 +27,16 @@ class OperatoreToken extends Model
     }
 
     /** Permessi che il titolare può dare al suo assistente IA: solo leggere e preparare bozze. Mai messaggi ai clienti. */
-    public const SCOPE_TITOLARE = ['attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza', 'approvazioni:richiedi', 'approvazioni:leggi'];
+    public const SCOPE_TITOLARE = ['attivita:leggi', 'sito:leggi', 'sito:bozza', 'promo:leggi', 'promo:bozza', 'prodotti:bozza', 'approvazioni:richiedi', 'approvazioni:leggi'];
+
+    /** Permessi che una chiave riceve quando segue i consensi (Max Junior per i clienti): richieste e bozze di prodotti/servizi (20/12/2026). */
+    public const SCOPE_SEGUE_CONSENSI = ['richieste:leggi', 'richieste:aggiorna', 'prodotti:bozza'];
+
+    /** La chiave segue i consensi ma le manca qualche permesso nuovo: Max preme «Dai i nuovi permessi». */
+    public function mancanoPermessiNuovi(): bool
+    {
+        return (bool) array_diff(self::SCOPE_SEGUE_CONSENSI, $this->scope ?? []);
+    }
 
     public const PREFISSO = 'inm35op_';
 

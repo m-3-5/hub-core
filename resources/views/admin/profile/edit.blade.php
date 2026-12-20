@@ -30,7 +30,7 @@
 
     .pfield { margin-bottom: 16px; }
     .pfield label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 6px; }
-    .pfield input[type=text], .pfield input[type=tel], .pfield input[type=url] {
+    .pfield input[type=text], .pfield input[type=tel], .pfield input[type=url], .pfield input[type=email], .pfield select {
         width: 100%; padding: 11px 12px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: .92rem;
     }
     .pfield input:focus { outline: 2px solid color-mix(in srgb, var(--pv-color, #6366f1) 50%, transparent); outline-offset: 1px; border-color: transparent; }
@@ -162,6 +162,39 @@
                         <input type="url" name="website" id="website" value="{{ old('website', $tenant->website) }}" placeholder="https://">
                     </div>
                 </div>
+                @php $cs = $tenant->settings ?? []; @endphp
+                <div class="prow">
+                    <div class="pfield">
+                        <label for="email_contatto">{{ __('Email per i clienti') }}</label>
+                        <input type="email" name="email_contatto" id="email_contatto" maxlength="190" value="{{ old('email_contatto', $cs['email_contatto'] ?? '') }}" placeholder="{{ __('Es. info@tuaattivita.it') }}" autocomplete="email">
+                    </div>
+                    <div class="pfield">
+                        <label for="whatsapp">{{ __('WhatsApp') }}</label>
+                        <input type="tel" name="whatsapp" id="whatsapp" maxlength="40" value="{{ old('whatsapp', $cs['whatsapp'] ?? '') }}" placeholder="{{ __('Es. 348 123 4567') }}">
+                    </div>
+                </div>
+                @if ($tenant->type !== 'privato')
+                <div class="pfield">
+                    <label for="categoria">{{ __('Che cosa sei') }}</label>
+                    <select name="categoria" id="categoria" style="width:100%;min-height:48px">
+                        <option value="">{{ __('Scegli…') }}</option>
+                        @foreach (\App\Http\Controllers\Admin\ProfileController::categorie() as $k => $etichetta)
+                            <option value="{{ $k }}" @selected(old('categoria', $cs['categoria'] ?? '') === $k)>{{ $etichetta }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="prow">
+                    <div class="pfield">
+                        <label for="partita_iva">{{ __('Partita IVA o codice fiscale') }}</label>
+                        <input type="text" name="partita_iva" id="partita_iva" maxlength="20" value="{{ old('partita_iva', $cs['partita_iva'] ?? '') }}" autocapitalize="characters">
+                    </div>
+                    <div class="pfield">
+                        <label for="pec">{{ __('PEC') }}</label>
+                        <input type="email" name="pec" id="pec" maxlength="190" value="{{ old('pec', $cs['pec'] ?? '') }}">
+                    </div>
+                </div>
+                @endif
+                <p style="margin:6px 0 0;font-size:.85rem;color:#555">🔑 {{ __('Entri con :email', ['email' => auth()->user()->email]) }} · <a href="{{ route('admin.account.show', $tenant) }}#accesso">{{ __('cambia email di accesso') }}</a></p>
             </div>
 
             <div class="pcard">

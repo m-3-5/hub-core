@@ -450,6 +450,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/tenants/{tenant}/account', [\App\Http\Controllers\Admin\AccountController::class, 'show'])->name('account.show');
         Route::post('/tenants/{tenant}/account/elimina', [\App\Http\Controllers\Admin\AccountController::class, 'close'])->middleware('throttle:5,1')->name('account.close');
         Route::post('/tenants/{tenant}/account/annulla', [\App\Http\Controllers\Admin\AccountController::class, 'cancel'])->middleware('throttle:5,1')->name('account.cancel');
+        // Email di accesso: si cambia con un codice mandato alla nuova email (20/12/2026)
+        Route::post('/tenants/{tenant}/account/email', [\App\Http\Controllers\Admin\AccountController::class, 'emailCodice'])->middleware('throttle:5,10')->name('account.email');
+        Route::post('/tenants/{tenant}/account/email/conferma', [\App\Http\Controllers\Admin\AccountController::class, 'emailConferma'])->middleware('throttle:10,10')->name('account.email.conferma');
 
         Route::get('/tenants/{tenant}/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/tenants/{tenant}/profile', [ProfileController::class, 'update'])->name('profile.update');
