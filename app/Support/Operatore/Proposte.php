@@ -8,6 +8,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use M35\HubSitebuilder\Models\GeneratedSite;
+use M35\HubSitebuilder\Services\SiteContent;
 use M35\HubSitebuilder\Services\SiteTranslations;
 
 /**
@@ -52,7 +53,7 @@ class Proposte
             'tagline' => $a['tagline'] ?? null,
             'chi_siamo' => $a['extra'] ?? null,
             'cta' => $a['cta_label'] ?? null,
-            'servizi' => array_values((array) ($a['services'] ?? [])),
+            'servizi' => array_values(SiteContent::servicesFor($a)),
             'foto' => array_values(array_filter((array) ($a['media']['photos'] ?? []), 'is_string')),
             'logo' => $a['media']['logo'] ?? null,
         ];
@@ -87,11 +88,24 @@ class Proposte
             return;
         }
 
-        $a = $o->answers ?? [];
-        foreach (['tagline' => 'tagline', 'chi_siamo' => 'extra', 'cta' => 'cta_label', 'servizi' => 'services'] as $campo => $chiave) {
+        $o->forceFill(['answers' => self::answersCon($o->answers ?? [], $v), 'last_edited_at' => now()])->save();
+        try {
+            app(SiteTranslations::class)->refresh($o->fresh()); // lingue già attive: si ritraducono da sole
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
+    /** Le risposte del sito con i valori della proposta, senza salvare niente (serve anche per l'anteprima). */
+    public static function answersCon(array $a, array $v): array
+    {
+        foreach (['tagline' => 'tagline', 'chi_siamo' => 'extra', 'cta' => 'cta_label'] as $campo => $chiave) {
             if (array_key_exists($campo, $v)) {
                 $a[$chiave] = $v[$campo];
             }
+        }
+        if (array_key_exists('servizi', $v)) {
+            $a = SiteContent::conServizi($a, (array) $v['servizi']);
         }
         if (array_key_exists('foto', $v)) {
             $a['media']['photos'] = array_values((array) $v['foto']);
@@ -99,12 +113,8 @@ class Proposte
         if (array_key_exists('logo', $v)) {
             $a['media']['logo'] = $v['logo'];
         }
-        $o->forceFill(['answers' => $a, 'last_edited_at' => now()])->save();
-        try {
-            app(SiteTranslations::class)->refresh($o->fresh()); // lingue già attive: si ritraducono da sole
-        } catch (\Throwable $e) {
-            report($e);
-        }
+
+        return $a;
     }
 
     /**

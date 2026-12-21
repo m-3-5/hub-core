@@ -446,6 +446,9 @@
 @include('layouts.partials.ui')
 </head>
 <body class="{{ $tel ? 'has-dock' : '' }}" @if ($schedule) data-schedule='@json($schedule)' data-open-labels='@json(\M35\HubSitebuilder\Services\SiteTranslations::openNowLabels($lang))' @endif>
+@if (! empty($anteprimaJunior))
+<div role="note" style="position:sticky;top:0;z-index:100;padding:10px 14px;background:#4c2fe0;color:#fff;font:700 .9rem/1.3 system-ui,sans-serif;text-align:center">👀 {{ __('Anteprima della bozza di Junior: online non è cambiato ancora niente.') }}</div>
+@endif
 
 <header class="top">
     <div class="wrap">

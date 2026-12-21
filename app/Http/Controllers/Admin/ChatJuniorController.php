@@ -173,7 +173,36 @@ class ChatJuniorController extends Controller
 
     private function presenta(ChatJuniorMessaggio $m): array
     {
-        return ['id' => $m->id, 'ruolo' => $m->ruolo, 'testo' => $m->testo, 'azioni' => $m->azioni ?? [], 'ora' => $m->created_at?->format('H:i')];
+        return ['id' => $m->id, 'ruolo' => $m->ruolo, 'testo' => $m->testo, 'azioni' => $this->conScheda($m), 'ora' => $m->created_at?->format('H:i')];
+    }
+
+    /**
+     * Bozza pronta: al posto di «Guarda la bozza» (che portava ad Aiuto e non mostrava niente) la scheda con miniatura,
+     * titolo, tipo e stato di adesso, che apre l'anteprima grande (Max 21/12/2026). Vale anche per i messaggi vecchi.
+     */
+    private function conScheda(ChatJuniorMessaggio $m): array
+    {
+        $azioni = $m->azioni ?? [];
+        $id = null;
+        foreach ($azioni as $az) {
+            if (isset($az['bozza'])) {
+                $id = (int) $az['bozza'];
+            }
+        }
+        $vecchio = $m->richiesta_id && collect($azioni)->contains(fn ($az) => isset($az['immagine']) || str_contains((string) ($az['url'] ?? ''), '/aiuto'));
+        if (! $id && $vecchio) {
+            $id = (int) RichiestaMaxJunior::where('tenant_id', $m->tenant_id)->whereKey($m->richiesta_id)->value('approvazione_id');
+        }
+        if (! $id) {
+            return $azioni;
+        }
+        $a = \App\Models\Operatore\OperatoreApprovazione::where('tenant_id', $m->tenant_id)->find($id);
+        $scheda = $a && in_array($a->tipo, \App\Support\Operatore\BozzaAnteprima::TIPI, true)
+            ? \App\Support\Operatore\BozzaAnteprima::scheda($a)
+            : ['id' => $id, 'errore' => __('Non trovo più questa bozza.')];
+        $resto = array_values(array_filter($azioni, fn ($az) => ! isset($az['bozza']) && ! isset($az['immagine']) && ! str_contains((string) ($az['url'] ?? ''), '/aiuto')));
+
+        return array_merge([['bozza' => $scheda]], $resto);
     }
 
     /** Pulsanti sotto la risposta: aprono la pagina giusta, attivano Muse o scrivono a Max. */

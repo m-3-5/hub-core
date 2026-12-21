@@ -153,11 +153,12 @@ class OperatoreApiController extends Controller
             }
         }
         if (! empty($dati['servizi'])) {
-            $answers['services'] = array_map(fn ($s) => [
+            // nomi in «services», riga e icona in «extras.service_details»: com'è fatto il sito (con le liste il sito andava in errore)
+            $answers = \M35\HubSitebuilder\Services\SiteContent::conServizi($answers, array_map(fn ($s) => [
                 'name' => trim(strip_tags($s['name'])),
                 'line' => trim(strip_tags($s['line'] ?? '')),
                 'icon' => $s['icon'] ?? '',
-            ], array_values($dati['servizi']));
+            ], array_values($dati['servizi'])));
         }
         $site->update(['answers' => $answers, 'last_edited_at' => now()]);
 

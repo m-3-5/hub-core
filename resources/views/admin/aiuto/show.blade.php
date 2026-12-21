@@ -16,7 +16,7 @@
                 <div class="aiu-bozza">
                     @php $img = \App\Support\Operatore\Approvazioni::immagineUrl($a); @endphp
                     @if ($img && ! in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true))<img src="{{ $img }}" alt="" loading="lazy" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 8px">@endif
-                    <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b>@if ($o['link']) · <a href="{{ $o['link'] }}">{{ __('Guarda la bozza') }}</a>@endif</p>
+                    <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b> · <a href="{{ route('admin.aiuto.bozza', [$tenant, $a->id]) }}">👀 {{ __('Apri l\'anteprima') }}</a></p>
                     @include('partials.operatore-prima-dopo', ['a' => $a])
                     @if ($titolare)
                         <div class="aiu-azioni">

@@ -17,6 +17,7 @@
         'ciaoM' => __('Ciao! Sono Max, il risponditore automatico. Ti aiuto a farlo da solo, oppure giro il messaggio a Max.'),
         'scrivi' => __('Scrivi a Junior…'), 'scriviM' => __('Scrivi a Max…'), 'invia' => __('Invia'),
         'errore' => __('Non riesco a rispondere adesso. Riprova tra poco.'), 'pensa' => __('Sta scrivendo…'),
+        'riprova' => __('Riprova'), 'apri' => __('Tocca per vedere'), 'noImg' => __('L\'immagine non si carica.'), 'noVideo' => __('Il video non si carica.'),
         'parla' => __('Parla'), 'ascolto' => __('Ti ascolto…'), 'voceOn' => __('Leggi le risposte ad alta voce'), 'voceSi' => __('Voce sì'), 'voceNo' => __('Voce no'), 'voceSpegni' => __('Spegni la voce'), 'voceAccendi' => __('Accendi la voce: leggo le risposte ad alta voce'),
         'chips' => $tenant->type === 'privato'
             ? [__('Voglio pubblicare un annuncio'), __('Voglio il mio sito'), __('Come funziona?')]
@@ -139,6 +140,25 @@
     .jc-az { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .jc-az a, .jc-az button, .jc-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--jc); background: #fff; color: var(--jc); font: inherit; font-size: .88rem; font-weight: 800; text-decoration: none; cursor: pointer; }
     .jc-img { display: block; width: 100%; max-width: 260px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin: 8px 0 0; }
+    .jc-bz { margin-top: 8px; }
+    .jc-bz__link { display: flex; gap: 10px; align-items: stretch; padding: 8px; border-radius: 14px; border: 2px solid #e4e2f3; background: #fff; color: inherit; text-decoration: none; white-space: normal; }
+    .jc-bz__link:focus-visible { outline: 3px solid var(--jc); }
+    .jc-bz__th { position: relative; flex: none; width: 92px; height: 92px; border-radius: 10px; overflow: hidden; background: #f0eefc; display: flex; align-items: center; justify-content: center; }
+    .jc-bz__th img, .jc-bz__th video { width: 100%; height: 100%; object-fit: cover; }
+    .jc-bz__th.is-err img, .jc-bz__th.is-err video, .jc-bz__th.is-err .jc-bz__play { display: none; }
+    .jc-bz__th.is-err::after { content: '⚠️'; font-size: 1.6rem; }
+    .jc-bz__play { position: absolute; width: 38px; height: 38px; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .jc-bz__ico { font-size: 2rem; }
+    .jc-bz__inf { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .jc-bz__inf small { font-size: .72rem; font-weight: 800; color: var(--jc); }
+    .jc-bz__inf b { font-size: .92rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .jc-bz__inf em { margin-top: auto; font-style: normal; font-size: .8rem; font-weight: 800; color: var(--jc); }
+    .jc-bz__st { align-self: flex-start; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 800; background: #f1f5f9; color: #64748b; }
+    .jc-bz__st--in_attesa { background: #fff4e5; color: #b45309; }
+    .jc-bz__st--approvata { background: #dcfce7; color: #15803d; }
+    .jc-bz__err { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 10px; border-radius: 12px; background: #fff1f2; color: #9f1239; font-size: .85rem; font-weight: 700; }
+    .jc-bz__err[hidden] { display: none; }
+    .jc-bz__err button { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 2px solid #9f1239; background: #fff; color: #9f1239; font: inherit; font-weight: 800; cursor: pointer; }
     .jc-az .is-muse { background: var(--jc); color: #fff; }
     .jc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .jc-form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid #eee; background: #fff; }
@@ -191,6 +211,7 @@
             var az = el('div', 'jc-az');
             m.azioni.forEach(function (a) {
                 var x;
+                if (a.bozza) { b.appendChild(scheda(a.bozza)); return; }
                 if (a.immagine) {
                     // solo immagini del nostro sito (le salva inm35.it), mai indirizzi esterni
                     if (a.immagine.indexOf(location.origin + '/') !== 0 && a.immagine.charAt(0) !== '/') return;
@@ -214,6 +235,56 @@
         body.appendChild(b);
         if (m.id) ultimo = Math.max(ultimo, m.id);
         if (!prima && voce && (m.ruolo === 'junior' || m.ruolo === 'max' || m.ruolo === 'muse')) leggi(m.testo);
+    }
+    function nostro(u) { return u && (u.indexOf(location.origin + '/') === 0 || (u.charAt(0) === '/' && u.charAt(1) !== '/')); }
+    // Scheda della bozza pronta (Max 21/12/2026): miniatura video/immagine, titolo, tipo, stato; un tocco apre l'anteprima grande.
+    // Se la bozza o il file non c'è: errore chiaro e «Riprova».
+    function scheda(s) {
+        var box = el('div', 'jc-bz');
+        var err = el('div', 'jc-bz__err'); err.hidden = true;
+        var errT = el('span'), rip = el('button', null, '🔄 ' + T.riprova); rip.type = 'button';
+        err.appendChild(errT); err.appendChild(rip);
+        function sbaglio(t) { errT.textContent = '⚠️ ' + t; err.hidden = false; }
+        if (!s.url || !nostro(s.url)) {
+            sbaglio(s.errore || T.errore);
+            rip.addEventListener('click', ricarica);
+            box.appendChild(err); return box;
+        }
+        var link = el('a', 'jc-bz__link'); link.href = s.url;
+        var m = s.media, th = el('div', 'jc-bz__th');
+        if (m && nostro(m.url)) {
+            var x = el(m.tipo === 'video' ? 'video' : 'img');
+            if (m.tipo === 'video') { x.muted = true; x.playsInline = true; x.preload = 'metadata'; th.appendChild(el('span', 'jc-bz__play', '▶')); }
+            else { x.alt = ''; x.loading = 'lazy'; }
+            x.src = m.url;
+            x.addEventListener('error', function () { th.classList.add('is-err'); sbaglio(m.tipo === 'video' ? T.noVideo : T.noImg); });
+            th.insertBefore(x, th.firstChild);
+            rip.addEventListener('click', function () {
+                err.hidden = true; th.classList.remove('is-err');
+                x.src = m.url + (m.url.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+                if (x.load && m.tipo === 'video') x.load();
+            });
+        } else {
+            th.appendChild(el('span', 'jc-bz__ico', (s.tipo_testo || '📝').split(' ')[0]));
+            rip.addEventListener('click', ricarica);
+        }
+        link.appendChild(th);
+        var inf = el('div', 'jc-bz__inf');
+        inf.appendChild(el('small', null, s.tipo_testo || ''));
+        inf.appendChild(el('b', null, s.titolo || ''));
+        var st = el('span', 'jc-bz__st jc-bz__st--' + (s.stato || ''), s.stato_testo || '');
+        inf.appendChild(st);
+        inf.appendChild(el('em', null, T.apri + ' →'));
+        link.appendChild(inf);
+        box.appendChild(link);
+        if (s.errore) sbaglio(s.errore);
+        box.appendChild(err);
+        return box;
+    }
+    // «Riprova»: ricarica tutta la chat, con lo stato di adesso delle bozze
+    function ricarica() {
+        body.innerHTML = ''; ultimo = 0; caricato = false; prima = true;
+        carica();
     }
     function saluto() {
         if (body.querySelector('.jc-m')) return;

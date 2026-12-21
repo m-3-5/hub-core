@@ -526,8 +526,38 @@ class SiteContent
         $details = collect($answers['extras']['service_details'] ?? [])->keyBy(fn ($d) => Str::lower($d['name']));
 
         return collect($answers['services'] ?? [])
-            ->map(fn ($name) => $details->get(Str::lower($name)) ?? ['name' => $name, 'line' => '', 'icon' => '✓'])
-            ->all();
+            ->map(function ($s) use ($details) {
+                // servizi salvati come {name, line, icon} (bozze di Max Junior fino al 21/12/2026): si leggono lo stesso
+                if (is_array($s)) {
+                    $name = trim((string) ($s['name'] ?? ''));
+
+                    return $name === '' ? null : ['name' => $name, 'line' => (string) ($s['line'] ?? ''), 'icon' => self::icon($s['icon'] ?? '')];
+                }
+
+                return $details->get(Str::lower((string) $s)) ?? ['name' => (string) $s, 'line' => '', 'icon' => '✓'];
+            })
+            ->filter()->values()->all();
+    }
+
+    /**
+     * Mette i servizi nel formato del sito: i nomi in «services», riga e icona in «extras.service_details».
+     *
+     * @param  list<array{name?: string, line?: string, icon?: string}|string>  $servizi
+     */
+    public static function conServizi(array $answers, array $servizi): array
+    {
+        $details = [];
+        foreach ($servizi as $s) {
+            $s = is_array($s) ? $s : ['name' => (string) $s];
+            $name = trim((string) ($s['name'] ?? ''));
+            if ($name !== '') {
+                $details[] = ['name' => $name, 'line' => (string) ($s['line'] ?? ''), 'icon' => self::icon($s['icon'] ?? '')];
+            }
+        }
+        $answers['services'] = array_column($details, 'name');
+        $answers['extras']['service_details'] = $details;
+
+        return $answers;
     }
 
     /** Salva i testi dopo il controllo: il sito è modificato adesso, quindi ogni avviso di rimozione decade. */
