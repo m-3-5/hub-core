@@ -1,7 +1,7 @@
 {
     "comune": "Matera",
     "raccolte_il": "2026-12-21",
-    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
     "esclusioni": [],
     "attivita": [
         {
@@ -117,6 +117,31 @@
             "fonte": "https://www.datacontact.it/"
         },
         {
+            "nome": "Consorzio Mer Mec Ferrosud Societa' Consortile a R.l.",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "logisticaetrasporti",
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Semataf Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "ambienteericiclo",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Clemente Srl",
             "categoria": "Industria e produzione",
             "indirizzo": "Via Vincenzo Alvino, Matera",
@@ -160,6 +185,28 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Cooperativa Agricola Le Matine",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Symia Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Al.trafo Srl",
             "categoria": "Industria e produzione",
             "indirizzo": "Via Vincenzo Alvino, Z.I. La Martella, Matera",
@@ -170,6 +217,30 @@
                 "industriameccanica",
                 "industria",
                 "manifattura"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Caldarola Srl",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gkl Preziosi Srl",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "modaeretail",
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
             ],
             "fonte": "segnalata"
         },
@@ -189,6 +260,240 @@
             "fonte": "https://shop.dileo.it/"
         },
         {
+            "nome": "Altrafo Srl",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "elettrotecnica",
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sacel Srl - Strumentazione Automazione Controlli Elettrici ed Elettronici",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "servizi": [
+                "concessionarieauto",
+                "elettrotecnica",
+                "impianti",
+                "energia",
+                "climatizzazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S.i.l.d.a. Srl - Societa' Industriale Lavorazione Derrate Alimentari",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Neos Commerciale Srl",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Studio Pm Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Betafin Spa",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Chiarito Motors Srl",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edilstrade di Marzio Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ondatel Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Smile Store Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fratelli Cornacchia Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "lavorazionelegno",
+                "arredamento",
+                "design",
+                "divani",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gruppo Mh Srl",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tescom Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sarra Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edilmetas Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucana Utensili Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Sicomoro - Societa' Cooperativa Sociale",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "socialeeassistenza",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Alfatex Italia Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "distrettodelsalotto",
+                "lavorazionelegno",
+                "arredamento",
+                "design",
+                "divani"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nicra System Srl",
+            "categoria": "Industria e produzione",
+            "servizi": [
+                "elettrotecnica",
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Lucana Sistemi Srl",
             "categoria": "Servizi alle Imprese e Consulenza",
             "telefono": "0835 381935",
@@ -203,6 +508,88 @@
             "fonte": "https://www.lucanasistemi.com/"
         },
         {
+            "nome": "Bielleddi Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Termocentro Srl",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Frascella Emanuele Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Decom Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Frutteria Padula Srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "ortofrutta",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Rf Group Spa",
+            "categoria": "Industria e produzione",
+            "servizi": [
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Termoacciai Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Digimat Spa",
             "categoria": "Servizi alle Imprese e Consulenza",
             "indirizzo": "Via Giovanni Agnelli snc, Matera",
@@ -215,6 +602,2084 @@
                 "innovazione"
             ],
             "fonte": "https://www.digimat.it/"
+        },
+        {
+            "nome": "Edil Mea Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Smeda Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Salvo Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gruppo Festa Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Strammiello Trasporti Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "concessionarieauto",
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Morano Group Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Loperfido Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ogar Srl",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ramundo Trasporti Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "concessionarieauto",
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Latte Rugiada Srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "lattierocaseario",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Filippo Colonna Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D'Ercole Edilizia Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Papapietro Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Panorama Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dien Group Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dierresseti Service Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Siderurgica Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sassi Strade Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "sassidimatera",
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cr Pneumatici Srl",
+            "categoria": "Gommista",
+            "categoria_chiave": "tyres",
+            "servizi": [
+                "pneumatici",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Linea Sport Srl",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Marcosano Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "C.t.m. Consorzio Trasporti Materani",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucanatrans Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Moretti Ecorecuperi Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "ambienteericiclo",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ce.d.a.t.s. Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Studio Energy Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Polform Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "distrettodelsalotto",
+                "arredamento",
+                "design",
+                "divani",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B.p.m. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dom Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sistemi Ufficio Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Elettromeccanica Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "elettrotecnica",
+                "industriameccanica",
+                "impianti",
+                "energia",
+                "climatizzazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D e D Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Spazio Immobiliare Srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "case",
+                "compravendita",
+                "affitti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Auto Elite Service Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia D'Aria Srl",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "farmaceutica",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Policlima Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nicola Venezia Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centro Rham Srl",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "sanita",
+                "salute",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mata Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tar Energie Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Garden Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "giardinaggioevivaismo",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lgm Elevator Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Eulotech Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ittica Progest Srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "itticoepesca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Idroplast Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Rade Societa' Cooperativa",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gruppo Cosola Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ilan Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gr Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Stella All in One Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Woodes Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "lavorazionelegno",
+                "arredamento",
+                "design",
+                "divani",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Erreffe Progetti Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Giorgialongo Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gt Trasporti Srls",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Molino Fratelli Dell'Acqua Srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "artebianca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Grandi Impianti Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "L'Antincendio Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Rando Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Moretti Service Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cabling Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "elettrotecnica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.r. Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia Guerricchio Srl",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "farmaceutica",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Coop. Medaglia D'Oro Maggiore Cc. Rocco Lazazzera",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Delta Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sisti Impianti Tecnologici Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "F.lli Antonio e Giuseppe Muccio Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Impel Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucania Service Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Di Lecce Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Muulat Srls",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "lattierocaseario",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "T.p.e.f. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agrifertile Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Finprogetto Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Raro Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Casa della Frutta di Digirolamo Srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "ortofrutta",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agrilevante Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mape Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Giovanni Gaudiano Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "My Smart Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Iacovone Via del Corso Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autosalone Pasquale di Pede Srl",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Alessia - Soc. Coop.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Baldassarre Group Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Muscaridola Costruzioni Generali Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tinvest Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Laboratorio Materano di Analisi Chimico Cliniche Endocrinologiche e Batteriologiche Srl",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "sanita",
+                "salute",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bitonte Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Nuzzi Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Rbf Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Segnaletica 3000 Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio Matera Hub Industrie Culturali e Creative Societa' Consortile a R.l.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "culturaeeventi",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Salvo Dolciaria Srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "artebianca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Buono Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Elettradiemme Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edilizia Lucana Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cariauto Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Heart Italiana Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Moliterni Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centrotermico Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ergon Societa' Cooperativa",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Laboratorio Tecnologico Matera Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B M Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Soft Creations Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "ictedigitale",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Motor Line Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Papapietro Domenico Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Auto One Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Trm Network Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "culturaeeventi",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Project.lab Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Euphorica Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Thermonova Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Eurojet Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Studio Capolupo Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Wall Group Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Ronda del Materano Srl",
+            "categoria": "Servizi alla Persona e Benessere",
+            "servizi": [
+                "serviziallapersona",
+                "servizilocali",
+                "qualita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gruppo Ife Srl Societa' Agricola",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Metal Mat Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Applica Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "ictedigitale",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tarasco Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Martulli Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "L'Individuo Servizi Socio-Sanitari Assistenziali",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "sanita",
+                "salute",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ad Group Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mib Imbottiture Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "distrettodelsalotto",
+                "arredamento",
+                "design",
+                "divani",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Biolabor Srl",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "sanita",
+                "salute",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Matera Gomme Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "pneumatici",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Shibumi Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lagonigro Carrelli Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Colacicco Legno Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "lavorazionelegno",
+                "arredamento",
+                "design",
+                "divani",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Naturagri - Societa' Agricola Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Innova Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Fornaio dei Sassi Srl",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "sassidimatera",
+                "artebianca",
+                "agroalimentare",
+                "prodottitipici",
+                "food"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Studio Lantern Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Schiuma Rocco Luigi Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edilizia Scarciolla Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Slow Italy Srl",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S & P Ristorazione ed Eventi Srl",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "culturaeeventi",
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Emmeti Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Studio Tecnico Lantri Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Top Edil Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pragma Group Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia Silvia Motta Srl",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "farmaceutica",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Top Utensili Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nuova Civilta' - Cooperativa Sociale",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "socialeeassistenza",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dinnella Impianti Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Keiv Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Area Living Italia Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "arredamento",
+                "design",
+                "divani",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Stefania Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Altieri Viaggi Srl",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hsh Informatica & Cultura Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "ictedigitale",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fabers Impresa Culturale Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "culturaeeventi",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Riv. Edil Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Wash Tessil Srls",
+            "categoria": "Servizi alla Persona e Benessere",
+            "servizi": [
+                "serviziallapersona",
+                "servizilocali",
+                "qualita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Vocational Training Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dulcis in Fundo Srls",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Coop. ed. Giovanni Paolo Primo",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Zipa Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Co.ge.t. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Stella Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cm Truck Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agora' Societa' Cooperativa",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Advanced Reservation Centre Srl - Arc Srl",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fincast Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Theta Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Anima - Societa' Cooperativa",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Spamos Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil di Lena Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Recuperi Lucani Srl",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "ambienteericiclo",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Emme Costruzioni Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Neonidea Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nuova Edilferro Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Regia Corte Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Evolution Service Societa' Cooperativa Sociale",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "socialeeassistenza",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S.i.a.a.t. - Soc. Coop.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lefocar Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sofaland Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "distrettodelsalotto",
+                "arredamento",
+                "design",
+                "divani",
+                "legno"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nisan Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Auto 3 Srls",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Auto Elite Matera Srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Opar Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Campanella Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "R.a.m. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Multiservice Fast Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Info Matera Centro Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Prisco Provider Eventi & Comunicazioni Srl",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "culturaeeventi",
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
         },
         {
             "nome": "Aquatio Cave Luxury Hotel & Spa",

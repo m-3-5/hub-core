@@ -1,0 +1,375 @@
+{
+    "comune": "Episcopia",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Fg Srl",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "farmaceutica",
+                "ingrossofarmaci",
+                "distribuzionesanitaria",
+                "salute"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "F.v. Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fittipaldi Consulting Srls",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cienne Costruzioni e Restauri Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Effelle Costruzioni Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fattoria Biologica del Pollino - Societa' Cooperativa a R.l.",
+            "categoria": "Agricoltura e Viticoltura",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil D.a.f. Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Minimarket Mava Srl",
+            "categoria": "Commercio e GDO",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Igeos Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Calco Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sviluppo & Ricerca Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S.e.r. Sinnica Energia Rinnovabile Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agricola Targise Srls",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fri 2.0 Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Perla Bio Srls",
+            "categoria": "Agricoltura e Viticoltura",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sinni Energia Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B&G Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "New Technologies Srls",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Alessandra - Ceramiche Basilicata Srl",
+            "categoria": "Ceramiche e pavimenti",
+            "categoria_chiave": "tiles",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Betonsinni di Domenico Bonavita & C. S.a.s.",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Calabrese Costruzioni di Calabrese Loredana & C. S.n.c.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Celano Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cooperativa Garanzia Fidi Commercio, Artigianato, Servizi, Agricoltura e Turismo Basilicata",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D.e.d Snc di Vitale Giovannino e C.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Epi Edil S.a.s. di Celano Antonio Santino & C.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Epicentro S.a.s. di Bianco Loredana & C.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gema S.n.c. di Germano Rosario Vincenzo e Marziale Maria",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ingeo S.a.s. di Rosaria Barbarinaldi & C.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Iorio M.k.n.c. Costruzioni Generali S.a.s. di Iorio Michele & C.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Le Delizie di Pi & Ma Snc di Cannazzaro Pietro Domenico & C.",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "agroalimentare",
+                "food",
+                "prodottitipici",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Luxury Amira Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Masseria Villa Rosalba",
+            "categoria": "Agricoltura e Viticoltura",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mirai Consulting Srls",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Phare Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Rouge Groove - S.a.s. di Imperio Nicoletta Manuela & C.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Consortile Selchi Arl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Supermercati Donadio Srls",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

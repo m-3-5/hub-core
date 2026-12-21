@@ -1,7 +1,7 @@
 {
     "comune": "Maratea",
     "raccolte_il": "2026-12-21",
-    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
     "esclusioni": [],
     "attivita": [
         {
@@ -71,6 +71,19 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Societa' Cooperativa Sociale Maratea",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "socialeeassistenza",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Il Quadrifoglio Srl",
             "categoria": "Abbigliamento",
             "categoria_chiave": "clothes",
@@ -81,6 +94,26 @@
                 "negozi",
                 "shopping",
                 "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cesarino Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Santa Chiara Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
             ],
             "fonte": "segnalata"
         },
@@ -127,6 +160,29 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Limongi Turismo Srls",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Da Felice Srl",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Villa Cheta Elite Srl",
             "categoria": "Hotel",
             "categoria_chiave": "hotel",
@@ -142,6 +198,37 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Soc. Coop. Maratea Servizi",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "I.g.i. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nera Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Group Galletta Garden Srl",
             "categoria": "Fiori e piante",
             "categoria_chiave": "florist",
@@ -152,6 +239,36 @@
                 "agricoltura",
                 "aziendaagricola",
                 "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ca.fer Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Locamachi Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "2.0 Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
             ],
             "fonte": "segnalata"
         },
@@ -196,6 +313,81 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Il Lucano Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "4.0 Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Glosa Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fashion Gardening Srls",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "giardinaggioevivaismo",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "I.b.r. - Societa' Cooperativa",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bsal Termoclima Srls",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Delfino Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Cala del Citro Srls",
             "categoria": "Hotel",
             "categoria_chiave": "hotel",
@@ -210,6 +402,65 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "P.g. Costruzioni Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Portosalvo Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Cambusa Srl",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Eco Edilizia Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Maratia Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Turistica Monte San Biagio Srl",
             "categoria": "Bar",
             "categoria_chiave": "cafe",
@@ -219,6 +470,165 @@
                 "hotel",
                 "ristorazione",
                 "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Di.mac. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gestioni Turistiche La Torre Srl",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Ginestra Societa' Cooperativa",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Trappito Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Leb Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Elettrolight Srls",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "elettrotecnica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Project Basilicata Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Biscottificio Coccidorio Srl",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "servizi": [
+                "artebianca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Elettroservice Soc.coop.a R.l.",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "elettrotecnica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G.m.c. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Degu Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Galletta Green Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S.b.s. Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pintozzi Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S.s.d. Maratea Outdoor Experience Srl",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
             ],
             "fonte": "segnalata"
         },
@@ -393,6 +803,631 @@
             "indirizzo": "SS 18 Km 230, Maratea",
             "telefono": "0973 871125",
             "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "2 M di Germino Lucia & C. S.a.s.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.d.g. di Esposito Luigi & C. S.a.s.",
+            "categoria": "Imprese e Società Locali",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business",
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.g.g.i.a. Snc di Aprea Orsola e C",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agrimar - Societa' Agricola Semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Alimentari Velardi - S.n.c. di Biagio, Ottavio e Gianpaolo Velardi",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Am Sas di Sacco Amalia e C.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B.a.c. One S.a.s di Massaini Gloria & C",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bi.ri.vi. S.n.c. di Biagio Schettini e C.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ma.bi. Snc di Brando Giuseppe e C.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bs Servizi Sas di Salvatore Perciante e C.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Buena Vista S.a.s. di Iannini Filomena & C.",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "C.p. - Sas di Dorisia Provitera e C.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cassiopea Societa' Semplice di Giovanna Brando & C.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Chiara - Societa' in Nome Collettivo di Formica Pasquale e Formica Tania",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio Golfo di Policastro",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Pescatore - Societa' Cooperativa",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "itticoepesca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dipa di Pacchiano Luca & C. S.a.s.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Emilio Grandi Selezioni - S.a.s. di Panzardi Emilio & C.",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "F & F S.n.c. di Filippone Carlo e Fusaro Giovanni",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ferma e Vai di Chiappetta Fabio & C. S.a.s.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ff Enterprise S.a.s. di Furgione Franco Antonio & C.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Floricoltura Lucana Snc di Giovanni Maimone e Fratello",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "giardinaggioevivaismo",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fondazione Casa di Riposo Maria Consolatrice Onlus",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "servizi": [
+                "socialeeassistenza",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ger-Max S.n.c. di De Bartolo Germano e De Bartolo Massimo",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gi.bi Service Snc di Viceconte Giuseppe e Ienaro Biagio e C.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Giaskett di Liberatore Gianpaolo & C. S.a.s.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gida Srls",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gigi S.n.c. di Sfara Luigi e Sfara Corrado",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Giu.da. S.n.c. di Maimone Giuseppe e Cernicchiaro Danilo",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Holding Maratea S.n.c. di De Nigro Giulio & C.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel e Spa Villa del Mare",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Italspurgo - S.n.c. di Gassani Giovanna & C.",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Secca Turismo - S.a.s. di Antonio Fulco e C.",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Letlati Srl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lo Scoglio Sas di Sersale Biagio e C.",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lounge Caffe' Floridita S.n.c.",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Macelleria - S.n.c. di Oliva Pasquale",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mararanch - Azienda Agricola Zootecnica S.a.s. di Francesco Impieri & C.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mare Mare - Snc di Roberto Pratico' e C.",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nettuno S.n.c. di Tognoni Davide e Tolaini Manuela",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Officina Idee - Societa' Semplice",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Olimar S.n.c. di Elisa Chiappetta & Lucana Servizi",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pensione Mary Srl",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pro. Mar Soc. Coop. Arl",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Progetto Futuro 99 - Societa' Semplice",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "R.b. Calzature di Bova Rosa & C. S.a.s.",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "servizi": [
+                "modaeretail",
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ristorante La Perla Sas di Piscitelli Biagio",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Royal King Srl - Hotel Club",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Settebello di Sarubbi Antonio e Figli S.n.c.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Semplice La Tenuta del Barone",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Studio Impresa - S.a.s. di Giovanni Esposito & C.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Termoclima di Lammoglia Biagio Snc",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Termosud S.a.s. di Carlomagno Biagio & C.",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "climatizzazione",
+                "ambiente"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Turistica Maratea di Barone Francesco & C. S.n.c.",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "turismo",
+                "viaggi",
+                "esperienze",
+                "tempolibero"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Villa Caterina di Biagio Zaccaro & C. S.a.s.",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Za' Mariuccia di Mazzeo Francesca e C. Sas",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ristorante",
                 "ospitalita",
                 "hotel",
                 "ristorazione",

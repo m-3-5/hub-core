@@ -1,0 +1,366 @@
+{
+    "comune": "San Giorgio Lucano",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Logistica Service Petrosino Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "logistica",
+                "autotrasporti",
+                "trasportomerci",
+                "spedizioni"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "San Giorgio Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "San Giorgio Appalti Srl",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Le Roi Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bcr Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agrisystem - Societa' Agricola Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "T.t. Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nuova San Giorgio Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Arredamenti Mundo Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "servizi": [
+                "legno",
+                "arredamento",
+                "infissi",
+                "falegnameria",
+                "designcasa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Alma Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Canneto - Societa' Agricola Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gl Import Export Srls",
+            "categoria": "Commercio e GDO",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nova Sud Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Costruttori Lucani Srl",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agora Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agricola Pietravaccuta Societa' Agricola Semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autotrasporti Petrosino Vincenzo e Figli Snc",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "autotrasporti",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centro Assistenza Agricola Alpaca Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cisternino Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Euro Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "F.r.a.l. Distribuzione Srls",
+            "categoria": "Commercio e GDO",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Finrete Network Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Frarosa Sas di Francesco Violante & C.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G.a. Multiservice Srls",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "multiservizi",
+                "servizitecnici",
+                "manutenzioni",
+                "b2b"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gm Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Frantoio di Rosaneto Srls",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "olioevo",
+                "frantoio",
+                "olivicoltura",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "L Emporio Delle Bonta Srls",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "agroalimentare",
+                "food",
+                "prodottitipici",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "L.c Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Tavernetta Srl",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorazione",
+                "bar",
+                "pub",
+                "foodandbeverage",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Le Sciosce - Casa Vacanze",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "servizi": [
+                "casavacanze",
+                "turismo",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nova Crescita Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Outlet Sport Srls",
+            "categoria": "Commercio e GDO",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "P & D Carni di Palazzo e Donadio S.n.c.",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "carni",
+                "salumi",
+                "norcineria",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Servizi Sanitari Srls",
+            "categoria": "Farmaceutica e Sanità",
+            "servizi": [
+                "sanita",
+                "salute",
+                "benessere",
+                "servizisanitari"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "So.lav.ed. - S.n.c. di Tedesco V.d. & Co.",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Inerti Sarmento S.i.s. Srl",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tre Querce Sas di Corrado Rocco & C.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tutto Service S.a.s. di Mundo Pasquale & C.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "multiservizi",
+                "servizitecnici",
+                "manutenzioni",
+                "b2b"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

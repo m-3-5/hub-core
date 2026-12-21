@@ -1,0 +1,1750 @@
+{
+    "comune": "Senise",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Serintel S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "M1 srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "V Service Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.g. services S.r.l.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Rossi srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ermetelan Viaggi (Ermete Lan S.r.l.)",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "indirizzo": "Corso Garibaldi 11, Senise",
+            "telefono": "0973 585735",
+            "sito": "https://www.azzurramultiserviceviaggi.it/ermetelan-viaggi/",
+            "servizi": [
+                "agenziaviaggi",
+                "turismo",
+                "viaggi",
+                "tempolibero",
+                "sport"
+            ],
+            "fonte": "https://www.azzurramultiserviceviaggi.it/ermetelan-viaggi/"
+        },
+        {
+            "nome": "Azienda agricola casata del lago S.r.l.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Pianizzi, Lago di Monte Cotugno, Senise",
+            "sito": "https://casatadellago.com/",
+            "servizi": [
+                "ortofrutta",
+                "peperonediseniseigp",
+                "olioextravergine",
+                "cerealielegumi",
+                "agricoltura"
+            ],
+            "fonte": "https://casatadellago.com/"
+        },
+        {
+            "nome": "Soc Coop di Produzione e Lavoro General Service A Rl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri",
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Sergio Brancale S.r.l.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mecom srl - meridionale costruzioni meccaniche",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona Industriale, Senise",
+            "telefono": "0973 686430",
+            "sito": "https://www.pangaro.it/",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "https://www.pangaro.it/"
+        },
+        {
+            "nome": "Mele trading srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "case",
+                "compravendita",
+                "affitti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agroalimentare e servizi S.r.l.",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "alimentari",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La s.m. sport village srls",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "servizi": [
+                "sportefitness",
+                "turismo",
+                "viaggi",
+                "tempolibero",
+                "sport"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Arm.iva ced S.r.l.s.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "consulenzacontabile",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.r.e.a. S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Telefonia Marino",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "categoria_chiave": "wine",
+            "indirizzo": "Corso Guglielmo Marconi 32, Senise",
+            "telefono": "349 7589729",
+            "sito": "http://www.vinifratellimarino.it/",
+            "servizi": [
+                "informaticaetelefonia",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio",
+                "vinoecantine",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "http://www.vinifratellimarino.it/"
+        },
+        {
+            "nome": "Hotel Villa del Lago",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0973 686 735",
+            "sito": "http://www.villadellago.it/",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "http://www.villadellago.it/"
+        },
+        {
+            "nome": "Oleificio senisese di lista francesco e fratelli",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Mercato snc, Senise",
+            "telefono": "0973 585891",
+            "servizi": [
+                "olioextravergine",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Panta rei srls",
+            "categoria": "Industria e produzione",
+            "servizi": [
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Principe & dammiano sas di principe patrizia & c.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Rm di Rovitto Rocco & C. S.n.c.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "So.p.e C. S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.d.m. consolidamenti S.r.l.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agn S.r.l.",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "servizi": [
+                "carburanti",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agricola pagliarone societa' agricola semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ambrosino S.a.s. di ambrosino rocco & c.",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "autoricambi",
+                "automotive",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Anemone S.r.l.",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "autoricambi",
+                "automotive",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Artlegno dei f.lli placanico S.n.c.",
+            "categoria": "Falegnameria e infissi",
+            "categoria_chiave": "carpenter",
+            "servizi": [
+                "lavorazionelegno",
+                "legno",
+                "arredamento",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Athena S.r.l.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Aura solutions S.r.l.",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "servizi": [
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Auto commercio S.r.l.s.",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "autoricambi",
+                "automotive",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Autotrasporti bellizio nicola",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "sportefitness",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Az. agricola continanza antonio",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Az. agricola cuccarese giuseppe",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "allevamento",
+                "agricoltura",
+                "aziendaagricola"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Az. agricola vittoria di tuzio antonio",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Az.agricola chiaradia giuseppina",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Az.agricola dragonetti vincenzo",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola aloisio carmela",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola amendolara rocco",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola arleo mario",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "studiotecnico",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola bastanzio luigi",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola ciancia sonia ilaria",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola de donato rocco",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola del cavaliere di nicola latronico",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola di cirigliano antonio",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola di corrado maria",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola di marcone nicola",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola di riversa maria",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola di rosa corizzo",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola faillace francesco",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola forte pasquale",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola fucci francesco",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda agricola il crusco",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola le Due Gemme di Castronuovo Egidio",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola lo Duca Luciano",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola Manieri Giuseppe",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola Marilena di Mario Breglia",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola Provenzano Salvatore",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola San Marco di Crocco Domenico",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola San Teodoro di Mastrosimone Pietro",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola Sofia Rocco",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "allevamento",
+                "agricoltura",
+                "aziendaagricola"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola Sud di Palermo Felicia",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Agricola Vitale Rossella",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Azienda Crocco di Breglia Giuditta",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Centrale",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Becare Re SRL",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Biochemichal SRL S",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Biopollino SRL",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Biotecnology And Chemistry SRLS",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bu.lo.va Costruzioni SRL",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "C & C. Costruzioni SRLS",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Calzature Matrone",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "servizi": [
+                "calzature",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Centro servizi pollino srls",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "City Moda di Modarelli Rocco",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "servizi": [
+                "abbigliamento",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Coibentazioni Industriali Soc. Coop.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Confezioni Veneziano di Rovitto Giuseppe & C. S.n.c.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio per la tutela e la valorizzazione dell'olio extravergine di oliva e dei prodotti tipici del pollino in breve c.o.pro.ti p. consorzio olivicoltori e pr",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "tabaccheria",
+                "olioextravergine",
+                "alimentari",
+                "commercio",
+                "negozi",
+                "agroalimentare",
+                "prodottitipici",
+                "food"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cos.lo.srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D.r.a.m. Immobiliare S.r.l.",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "case",
+                "compravendita",
+                "affitti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De donato vincenzo e c. sas",
+            "categoria": "Ferramenta",
+            "categoria_chiave": "hardware",
+            "servizi": [
+                "ferramenta",
+                "impiantielettrici",
+                "termoidraulica",
+                "commercio",
+                "negozi"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De fina gianluca impianti",
+            "categoria": "Impianti, Energia e Manutenzione",
+            "servizi": [
+                "fotovoltaico",
+                "impiantielettrici",
+                "impianti",
+                "energia",
+                "manutenzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Palma S.r.l. Semplificata Societa' Agricola",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Delta Film S.a.s. di Antonio Bellino & C.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Di Sario Scavi e Demolizioni S.r.l. Semplificata",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Diga Gomme S.r.l.",
+            "categoria": "Gommista",
+            "categoria_chiave": "tyres",
+            "servizi": [
+                "pneumatici",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edicola Cartoleria Carigliano",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "cartoleria",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Pavimenti di Davide De Matteo",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "pavimentierivestimenti",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Style di Donadio Giuseppe S.a.s.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edilmontaggi Societa'' A Responsabilita' Limitata Semplificata",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "studiotecnico",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Eredi Guerriero Amelia Carmela Franca Società Agricola Semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Evo soc agricola semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Evo Società Agricola Semplice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "F.lli Lauria S.a.s. di Lauria Massimiliano & C.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fenice Bar-Shop",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fra S.r.l.s.",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Frantoio Oleario S. Antonio di Marcone Antonia",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "olioextravergine",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gazzaneo azienda agricola di gazzaneo giuseppe luca",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Guerriero Egidio & C. S.n.c.",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "autofficina",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gusto fantastico srls",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Iannibelli auto di iannibelli filippo",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Impresa edile di milione nicola",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Italgraniti service srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Italmiko s.r.l.societa' agricola",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Job system srl s",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lagen srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lb multiservice srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "sportefitness",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ld costruzioni srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lgt costruzioni srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Longo srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "M.a. costruzioni e ristrutturazioni di abalsamo mario",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "M.a. immobiliare srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "M.d.c. di pasquale abalsamo e d'imperio maria domenica & c. snc",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "M.e.g.a. di roseti egidio & c. sas",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "M.p.c. srl",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Macelleria Degese Rocco",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "servizi": [
+                "carniesalumi",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Magic impianti di guerriero rocco",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "termoidraulica",
+                "impianti",
+                "energia",
+                "manutenzione",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Manifattura lucana srl semplificata",
+            "categoria": "Industria e produzione",
+            "servizi": [
+                "abbigliamento",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Marino deborah impresa agricola diretto coltivatrice",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mba immobiliare srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "case",
+                "compravendita",
+                "affitti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mg di sassone lidia pina & c. sas",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "pasticceriaegelateria",
+                "ristorante",
+                "agroalimentare",
+                "prodottitipici",
+                "food"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mp srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Multiservice srl s",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "New live srl semplificata",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nuova panetteria fucci di fucci gerardo & c. sas",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "servizi": [
+                "panificio",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Officina meccanica di novelli giuseppe",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "servizi": [
+                "autofficina",
+                "impiantielettrici",
+                "automotive",
+                "autoricambi",
+                "officina"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Oikos srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "case",
+                "compravendita",
+                "affitti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pacoro immobiliare srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "case",
+                "compravendita",
+                "affitti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Panfin srl",
+            "categoria": "Industria e produzione",
+            "servizi": [
+                "industria",
+                "meccanica",
+                "manifattura",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Parrucchiere Uomo Giovanni",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Plf srls",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pollinofarm srl",
+            "categoria": "Imprese e Ditte Individuali Locali",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Profumo studio estetico di dragonetti lucia",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "servizi": [
+                "centroestetico",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Servizi Sanitari Senisese S.a.s. di Asprella Giovanni",
+            "categoria": "Salute, Farmacie e Assistenza",
+            "servizi": [
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sinnica carni di spagnuolo katharina andrea & c. sas",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "carniesalumi",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sly di scarpino mariarosa & c. sas",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "servizi": [
+                "abbigliamento",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola di Diego Anna Maria & C. S.a.s.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "cerealielegumi",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Masseria Codicino S.s",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "ortofrutta",
+                "agricoltura",
+                "aziendaagricola",
+                "allevamento"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' agricola tenuta pietrasanta",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "allevamento",
+                "agricoltura",
+                "aziendaagricola"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sole Rosso di Rossi Annarita & C. S.a.s.",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "ortofrutta",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sport Service di Asprella Giuseppe & C. S.a.s.",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "alimentari",
+                "tabaccheria",
+                "sportefitness",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Supermercato De Salvo",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "alimentari",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tabacchi Riv. N°1",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "tabaccheria",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tabacchi Riv. N°4",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "servizi": [
+                "tabaccheria",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Trade Immobiliare S.r.l.s.",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "arredamento",
+                "immobiliare",
+                "legno",
+                "falegnameria",
+                "design"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Vi & Ni di Bilotta Nicola & C. Sas",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "servizi": [
+                "pasticceriaegelateria",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}
