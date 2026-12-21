@@ -3937,5 +3937,19 @@
     "Tenere la versione di prima?": "Die vorherige Version behalten?",
     "Cambia la bozza n. :id (:tipo): :testo": "Entwurf Nr. :id ändern (:tipo): :testo",
     "Junior ha ricevuto la modifica: «:testo». La bozza nuova arriva qui.": "Junior hat die Änderung erhalten: „:testo“. Der neue Entwurf kommt hier an.",
-    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Anfrage für Max (Max Junior nicht verfügbar) — :tipo: :testo"
+    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Anfrage für Max (Max Junior nicht verfügbar) — :tipo: :testo",
+    "Caratteri": "Schriften",
+    "Parte in alto": "Oberer Bereich",
+    "Colori": "Farben",
+    "Automatico": "Automatisch",
+    "Automatica": "Automatisch",
+    "Quelli dell'attività": "Die des Unternehmens",
+    "Foto grande di sfondo": "Großes Hintergrundfoto",
+    "Testo a sinistra, foto a destra": "Text links, Foto rechts",
+    "Colori e logo, senza foto": "Farben und Logo, ohne Foto",
+    "Principale": "Hauptfarbe",
+    "Sfondo": "Hintergrund",
+    "Testo": "Text",
+    "Tasto": "Schaltfläche",
+    "Prima (online)": "Vorher (online)"
 }

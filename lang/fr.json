@@ -3937,5 +3937,19 @@
     "Tenere la versione di prima?": "Garder la version précédente ?",
     "Cambia la bozza n. :id (:tipo): :testo": "Modifiez le brouillon n° :id (:tipo) : :testo",
     "Junior ha ricevuto la modifica: «:testo». La bozza nuova arriva qui.": "Junior a reçu la modification : « :testo ». Le nouveau brouillon arrivera ici.",
-    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Demande pour Max (Max Junior indisponible) — :tipo : :testo"
+    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Demande pour Max (Max Junior indisponible) — :tipo : :testo",
+    "Caratteri": "Polices",
+    "Parte in alto": "Partie haute",
+    "Colori": "Couleurs",
+    "Automatico": "Automatique",
+    "Automatica": "Automatique",
+    "Quelli dell'attività": "Ceux de l'activité",
+    "Foto grande di sfondo": "Grande photo de fond",
+    "Testo a sinistra, foto a destra": "Texte à gauche, photo à droite",
+    "Colori e logo, senza foto": "Couleurs et logo, sans photo",
+    "Principale": "Principale",
+    "Sfondo": "Fond",
+    "Testo": "Texte",
+    "Tasto": "Bouton",
+    "Prima (online)": "Avant (en ligne)"
 }

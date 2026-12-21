@@ -3937,5 +3937,19 @@
     "Tenere la versione di prima?": "¿Mantener la versión anterior?",
     "Cambia la bozza n. :id (:tipo): :testo": "Cambia el borrador n.º :id (:tipo): :testo",
     "Junior ha ricevuto la modifica: «:testo». La bozza nuova arriva qui.": "Junior ha recibido el cambio: «:testo». El borrador nuevo llegará aquí.",
-    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Solicitud para Max (Max Junior no disponible) — :tipo: :testo"
+    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Solicitud para Max (Max Junior no disponible) — :tipo: :testo",
+    "Caratteri": "Tipos de letra",
+    "Parte in alto": "Parte superior",
+    "Colori": "Colores",
+    "Automatico": "Automático",
+    "Automatica": "Automática",
+    "Quelli dell'attività": "Los del negocio",
+    "Foto grande di sfondo": "Foto grande de fondo",
+    "Testo a sinistra, foto a destra": "Texto a la izquierda, foto a la derecha",
+    "Colori e logo, senza foto": "Colores y logo, sin foto",
+    "Principale": "Principal",
+    "Sfondo": "Fondo",
+    "Testo": "Texto",
+    "Tasto": "Botón",
+    "Prima (online)": "Antes (en línea)"
 }

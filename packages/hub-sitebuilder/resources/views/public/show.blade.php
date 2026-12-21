@@ -23,7 +23,9 @@
         $styleKey = $extras['style'] ?? \App\Support\BrandFonts::keyForTenant($tenant);
         $brandFont = \App\Support\BrandFonts::get($styleKey);
         $dark = $styleKey === 'digitale';
-        $primary = $tenant->primary_color ?: '#6366f1';
+        // Colori del sito (proposta di Junior approvata, 21/12/2026); senza, quelli dell'attività
+        $colori = array_filter((array) ($extras['colors'] ?? []), fn ($c) => is_string($c) && preg_match('/^#[0-9a-fA-F]{6}$/', $c));
+        $primary = $colori['principale'] ?? ($tenant->primary_color ?: '#6366f1');
 
         $disk = \Illuminate\Support\Facades\Storage::disk('public');
         $info = $answers['info'] ?? [];
@@ -180,8 +182,9 @@
             --primary: {{ $primary }};
             --primary-dark: color-mix(in srgb, var(--primary) 70%, #000);
             --primary-soft: color-mix(in srgb, var(--primary) 12%, {{ $dark ? '#0d0f14' : '#fff' }});
-            --ink: {{ $dark ? '#eef0f5' : '#14161a' }};
-            --paper: {{ $dark ? '#0d0f14' : '#ffffff' }};
+            --ink: {{ $colori['testo'] ?? ($dark ? '#eef0f5' : '#14161a') }};
+            --paper: {{ $colori['sfondo'] ?? ($dark ? '#0d0f14' : '#ffffff') }};
+            --tasto: {{ $colori['tasto'] ?? $primary }};
             --soft: {{ $dark ? '#161922' : '#f7f7f4' }};
             --card: {{ $dark ? '#1b1f2a' : '#ffffff' }};
             --muted: {{ $dark ? '#a4a9b6' : '#5b6169' }};
@@ -199,7 +202,7 @@
         .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
         @media (min-width: 700px) { .wrap { padding: 0 28px; } }
 
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none; background: var(--primary); color: #fff; border: 2px solid transparent; transition: transform .15s, box-shadow .15s; box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 35%, transparent); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none; background: var(--tasto, var(--primary)); color: #fff; border: 2px solid transparent; transition: transform .15s, box-shadow .15s; box-shadow: 0 10px 24px color-mix(in srgb, var(--tasto, var(--primary)) 35%, transparent); }
         .btn:hover { transform: translateY(-2px); }
         .btn.ghost { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.55); box-shadow: none; backdrop-filter: blur(6px); }
         .btn.wa { background: #1fa855; box-shadow: 0 10px 24px rgba(31,168,85,.3); }

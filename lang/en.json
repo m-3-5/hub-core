@@ -3937,5 +3937,19 @@
     "Tenere la versione di prima?": "Keep the previous version?",
     "Cambia la bozza n. :id (:tipo): :testo": "Change draft no. :id (:tipo): :testo",
     "Junior ha ricevuto la modifica: «:testo». La bozza nuova arriva qui.": "Junior received the change: «:testo». The new draft will arrive here.",
-    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Request for Max (Max Junior not available) — :tipo: :testo"
+    "Richiesta per Max (Max Junior non disponibile) — :tipo: :testo": "Request for Max (Max Junior not available) — :tipo: :testo",
+    "Caratteri": "Fonts",
+    "Parte in alto": "Top section",
+    "Colori": "Colours",
+    "Automatico": "Automatic",
+    "Automatica": "Automatic",
+    "Quelli dell'attività": "The business's own",
+    "Foto grande di sfondo": "Large background photo",
+    "Testo a sinistra, foto a destra": "Text on the left, photo on the right",
+    "Colori e logo, senza foto": "Colours and logo, no photo",
+    "Principale": "Main",
+    "Sfondo": "Background",
+    "Testo": "Text",
+    "Tasto": "Button",
+    "Prima (online)": "Before (online)"
 }

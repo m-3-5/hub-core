@@ -240,4 +240,60 @@ class BozzaAnteprimaTest extends TestCase
         $this->assertSame('Fatto a mano', $site->fresh()->answers['tagline']);
         $this->assertSame([], $site->fresh()->answers['media']['photos']);
     }
+    public function test_foto_mandata_nel_campo_foto_come_testo_si_salva_e_si_vede(): void
+    {
+        $this->sitoOnline();
+        // il caso di Max Junior (richiesta 8): hero JPEG in «foto» come testo base64, con data URI
+        $r = $this->api('f1')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/proposta', [
+            'tagline' => 'Nuova', 'foto' => 'data:image/jpeg;base64,'.$this->jpg(),
+        ])->assertStatus(201);
+        $foto = OperatoreApprovazione::find($r->json('id'))->dati['dopo']['foto'];
+        $this->assertCount(1, $foto);
+        Storage::disk('public')->assertExists($foto[0]);
+        $this->assertContains(Storage::disk('public')->url($foto[0]), collect($r->json('proposta.cambi'))->firstWhere('campo', 'foto')['dopo']);
+        // anche senza data URI, e il logo come testo
+        $this->api('f2')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/proposta', ['logo' => $this->jpg(400, 400)])->assertOk();
+        $this->assertNotNull(OperatoreApprovazione::find($r->json('id'))->dati['dopo']['logo']);
+        // la scheda in chat ha la foto
+        $this->assertSame('immagine', \App\Support\Operatore\BozzaAnteprima::scheda(OperatoreApprovazione::find($r->json('id')))['media']['tipo']);
+    }
+
+    public function test_stile_grafico_solo_quello_cambia_prima_dopo_e_torna_a_prima(): void
+    {
+        $site = $this->sitoOnline();
+        $url = '/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/proposta';
+        // colori poco leggibili: no
+        $this->api('g0')->postJson($url, ['colori' => ['testo' => '#eeeeee', 'sfondo' => '#ffffff']])
+            ->assertStatus(422)->assertJsonPath('error.code', 'contrasto_basso');
+        $this->api('g9')->postJson($url, ['colori' => ['bordo' => '#000000']])->assertStatus(422);
+        $this->api('g8')->postJson($url, ['stile' => 'inventato'])->assertStatus(422);
+
+        $id = $this->api('g1')->postJson($url, ['stile' => 'tech', 'disposizione' => 'brand', 'colori' => ['principale' => '#0b5394']])
+            ->assertStatus(201)->json('id');
+        // solo il colore del tasto, il resto della proposta resta
+        $this->api('g2')->postJson($url, ['colori' => ['tasto' => '#b45309']])->assertOk();
+        $dopo = OperatoreApprovazione::find($id)->dati['dopo'];
+        $this->assertSame(['principale' => '#0b5394', 'tasto' => '#b45309'], $dopo['colori']);
+        $this->assertSame('tech', $dopo['stile']);
+
+        // prima/dopo e anteprima del sito con i colori nuovi; online niente cambia
+        $this->actingAs($this->titolare)->get(route('admin.aiuto.bozza', [$this->t, $id]))->assertOk()
+            ->assertSee('Caratteri')->assertSee('Tech')->assertSee('Colori e logo, senza foto')->assertSee('Prima (online)');
+        $this->actingAs($this->titolare)->get(route('admin.aiuto.bozza.sito', [$this->t, $id]))->assertOk()
+            ->assertSee('--primary: #0b5394', false)->assertSee('--tasto: #b45309', false);
+        $this->get(route('site.public.show', $this->t))->assertOk()->assertDontSee('#0b5394', false);
+
+        // sì: online cambia solo lo stile, testi intatti; poi torna a prima
+        $this->actingAs($this->titolare)->post(route('admin.aiuto.approva', [$this->t, $id]))->assertSessionHasNoErrors();
+        $a = $site->fresh()->answers;
+        $this->assertSame('tech', $a['extras']['style']);
+        $this->assertSame('brand', $a['extras']['hero_mode']);
+        $this->assertSame('Fatto a mano', $a['tagline']);
+        $this->get(route('site.public.show', $this->t))->assertOk()->assertSee('--primary: #0b5394', false)->assertSee('Servizi');
+        $this->actingAs($this->titolare)->post(route('admin.aiuto.ripristina', [$this->t, $id]))->assertSessionHasNoErrors();
+        $a = $site->fresh()->answers;
+        $this->assertArrayNotHasKey('colors', $a['extras']);
+        $this->assertArrayNotHasKey('hero_mode', $a['extras']);
+        $this->get(route('site.public.show', $this->t))->assertOk()->assertDontSee('#0b5394', false);
+    }
 }

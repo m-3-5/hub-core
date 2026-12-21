@@ -21,7 +21,23 @@ class ImmagineOperatore
     /** C'è un'immagine per questo campo (file o base64)? */
     public static function presente(Request $request, string $campo): bool
     {
-        return $request->hasFile($campo) || filled($request->input($campo.'_base64'));
+        return $request->hasFile($campo) || self::testi($request, $campo) !== [];
+    }
+
+    /**
+     * I testi base64 del campo: da «campo_base64» e anche da «campo» quando arriva come testo e non come file
+     * (Max Junior 21/12/2026 mandava la foto in «foto»: prima veniva ignorata in silenzio).
+     *
+     * @return list<mixed>
+     */
+    private static function testi(Request $request, string $campo): array
+    {
+        $voci = (array) $request->input($campo.'_base64', []);
+        if (! $request->hasFile($campo) && $request->has($campo)) {
+            $voci = array_merge($voci, (array) $request->input($campo));
+        }
+
+        return array_values(array_filter($voci, fn ($x) => $x !== null && $x !== ''));
     }
 
     /**
@@ -54,17 +70,26 @@ class ImmagineOperatore
      */
     public static function salva(Request $request, string $campo, string $cartella, int $larghezzaMax = 1600): string
     {
-        return self::salvaUna($request->file($campo), $request->input($campo.'_base64'), $cartella, $larghezzaMax);
+        $file = $request->file($campo);
+        $testi = self::testi($request, $campo);
+        if (! $file && count($testi) > 1) {
+            throw new RuntimeException("In {$campo} va una sola immagine.");
+        }
+        if (! $file && isset($testi[0]) && ! is_string($testi[0])) {
+            throw new RuntimeException("{$campo} deve essere il testo base64 dell'immagine (non un oggetto).");
+        }
+
+        return self::salvaUna($file instanceof UploadedFile ? $file : null, $file ? null : ($testi[0] ?? null), $cartella, $larghezzaMax);
     }
 
     /** @return list<string> percorsi salvati, al massimo $max (file «foto[]» oppure «foto_base64[]») */
     public static function salvaTante(Request $request, string $campo, string $cartella, int $max): array
     {
         $file = array_values(array_filter((array) $request->file($campo, [])));
-        $b64 = array_values(array_filter((array) $request->input($campo.'_base64', []), fn ($x) => $x !== null && $x !== ''));
+        $b64 = self::testi($request, $campo);
         foreach ($b64 as $x) {
             if (! is_string($x)) {
-                throw new RuntimeException("Ogni voce di {$campo}_base64 deve essere il testo base64 dell'immagine (non un oggetto).");
+                throw new RuntimeException("Ogni voce di {$campo} / {$campo}_base64 deve essere il testo base64 dell'immagine (non un oggetto).");
             }
         }
         if (count($file) + count($b64) > $max) {

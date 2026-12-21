@@ -48,6 +48,13 @@
     @if ($sito && ! $scheda['errore'])
         @if ($sitoOk)
             <h2 class="bz-h2">{{ $a->tipo === 'sito_modifica' && $a->stato !== 'approvata' ? __('Il sito con le modifiche di Junior') : __('Il sito di Junior') }}</h2>
+            @if ($a->tipo === 'sito_modifica' && $a->stato !== 'approvata')
+                {{-- come sul telefono: prima (online adesso) e dopo (la proposta di Junior) --}}
+                <div class="bz-pd" role="group" aria-label="{{ __('Prima e dopo') }}">
+                    <button type="button" class="is-on" data-bz-vedi="{{ route('admin.aiuto.bozza.sito', [$tenant, $a->id]) }}">✨ {{ __('Dopo') }}</button>
+                    <button type="button" data-bz-vedi="{{ route('site.public.show', $tenant) }}">🕰️ {{ __('Prima (online)') }}</button>
+                </div>
+            @endif
             <div class="bz-sito" data-bz-sito>
                 <iframe src="{{ route('admin.aiuto.bozza.sito', [$tenant, $a->id]) }}" title="{{ __('Anteprima del sito') }}" loading="lazy"></iframe>
                 <div class="bz-err" data-bz-errore hidden role="alert">
@@ -122,8 +129,11 @@
     .bz-media { position: relative; border-radius: 16px; overflow: hidden; background: #0f0d1f; }
     .bz-media img, .bz-media video { display: block; width: 100%; max-height: 70vh; object-fit: contain; background: #0f0d1f; }
     .bz-media.is-err img, .bz-media.is-err video, .bz-sito.is-err iframe { display: none; }
-    .bz-sito { border: 2px solid #e4e2f3; border-radius: 16px; overflow: hidden; background: #fff; }
-    .bz-sito iframe { display: block; width: 100%; height: 70vh; border: 0; }
+    .bz-sito { max-width: 420px; margin: 0 auto; border: 8px solid #15132b; border-radius: 28px; overflow: hidden; background: #fff; }
+    .bz-sito iframe { display: block; width: 100%; height: min(75vh, 760px); border: 0; }
+    .bz-pd { display: flex; gap: 6px; max-width: 420px; margin: 0 auto 8px; }
+    .bz-pd button { flex: 1; min-height: 48px; border-radius: 12px; border: 2px solid #4c2fe0; background: #fff; color: #4c2fe0; font: inherit; font-weight: 800; cursor: pointer; }
+    .bz-pd button.is-on { background: #4c2fe0; color: #fff; }
     .bz-full { display: inline-block; margin-top: 8px; font-weight: 700; }
     .bz-err { padding: 14px; border-radius: 14px; background: #fff1f2; color: #9f1239; margin: 8px 0; }
     .bz-err p { margin: 0 0 8px; font-weight: 700; }
@@ -148,6 +158,14 @@
 </style>
 <script>
 (function () {
+    // Prima / dopo del sito, come sul telefono
+    document.querySelectorAll('[data-bz-vedi]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('[data-bz-vedi]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+            var f = document.querySelector('[data-bz-sito] iframe');
+            if (f) f.setAttribute('src', b.dataset.bzVedi);
+        });
+    });
     // Se il video, l'immagine o il sito non si caricano: messaggio chiaro e «Riprova»
     document.querySelectorAll('[data-bz-media], [data-bz-sito]').forEach(function (box) {
         var el = box.querySelector('img, video, iframe'), err = box.querySelector('[data-bz-errore]');

@@ -258,3 +258,46 @@ Prima una foto mandata con un nome non previsto (per esempio `foto_hero_base64` 
 - **Campo immagine sconosciuto** → `422 campo_sconosciuto`. Una voce di `foto_base64` che non è testo (per esempio un oggetto `{data, tipo}`) → `422 immagine_non_valida`. In nessuno dei due casi si crea o cambia niente.
 - La risposta ha `anteprima_url` (la pagina dove il titolare decide) e `anteprima_sito_url` (il sito com'è con la proposta). In `proposta.cambi` la riga `foto` ha gli indirizzi delle foto prima e dopo.
 - `foto_url` di `GET /sito` mostra le foto **online**: cambia solo dopo il sì del titolare.
+
+### Schema esatto della proposta sito (aggiornato 21/12/2026 sera)
+
+`POST /api/operatore/v1/attivita/{slug}/sito/proposta` (JSON o multipart, `Idempotency-Key` obbligatoria). Tutti i campi sono facoltativi, ma almeno uno ci vuole. Cambia solo quello che mandi.
+
+| Campo | Cosa | Formato |
+|---|---|---|
+| `tagline`, `chi_siamo`, `cta` | testi | stringa (160 / 1500 / 40 caratteri) |
+| `servizi[]` | servizi | `{name, line, icon}`, da 1 a 8 |
+| `hero` o `hero_base64` | foto in alto (posizione 0) | una immagine |
+| `foto` o `foto_base64` | foto del sito | una stringa o una lista, al massimo 6. Senza `foto_indice` sostituiscono tutte le foto |
+| `foto_indice` | 0–5: cambia solo quella foto (1 = «Chi siamo») | intero, con una sola foto |
+| `logo` o `logo_base64` | logo | una immagine |
+| `stile` | caratteri pronti | `elegante`, `moderno`, `amichevole`, `tech`, `classico`, `digitale` |
+| `disposizione` | parte in alto | `bg` (foto grande di sfondo), `split` (testo a sinistra, foto a destra), `brand` (colori e logo), `automatica` |
+| `colori` | colori | `{principale, sfondo, testo, tasto}` in `#RRGGBB`; si cambiano solo quelli mandati |
+| `nota` | per il titolare | stringa |
+
+- **Immagini**: un file multipart, oppure testo base64 con o senza data URI (`data:image/jpeg;base64,...`). Funziona sia nel campo con il nome semplice (`foto`, `hero`, `logo`) sia con `_base64`. Solo JPG, PNG o WebP, al massimo 5 MB, almeno 200×200 px. Il sito le converte in WebP e le rimpicciolisce, senza tagliarle: foto fino a 1600 px di larghezza, logo fino a 800 px. Non si accetta un indirizzo web, né un oggetto `{data, tipo}`.
+- **Errori, senza creare niente**: `422 immagine_non_valida`, `422 campo_sconosciuto` (campo immagine sconosciuto), `422 contrasto_basso` (testo/sfondo sotto 4,5:1, oppure scritta bianca sul tasto sotto 3:1), `422 dati_non_validi`.
+- **Risposta**: `id`, `proposta.cambi` con `prima` e `dopo` per ogni campo (per le foto gli indirizzi), `anteprima_url` e `anteprima_sito_url`.
+- Una seconda chiamata aggiorna la stessa proposta in attesa (risponde 200 con lo stesso `id`).
+- Lo stile cambia solo l'aspetto: le sezioni fisse del sito (servizi, chi siamo, offerte/promo, acquista/prodotti, annunci, novità, foto, recensioni, domande, contatti) restano.
+
+Esempio:
+
+```json
+{
+  "tagline": "Siti web, app e visibilità su Google per attività locali",
+  "chi_siamo": "Siamo a Senise e a Roma...",
+  "cta": "Scrivici su WhatsApp",
+  "servizi": [{"name": "Siti web", "line": "Veloci e fatti per il telefono", "icon": "🌐"}],
+  "hero_base64": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
+  "foto_base64": ["data:image/jpeg;base64,/9j/...", "data:image/png;base64,iVBOR..."],
+  "logo_base64": "data:image/png;base64,iVBOR...",
+  "stile": "tech",
+  "disposizione": "split",
+  "colori": {"principale": "#0b5394", "tasto": "#b45309"},
+  "nota": "Grafica più pulita e foto nuova in alto"
+}
+```
+
+Per cambiare solo la foto in alto: `{"hero_base64": "..."}`. Solo la foto di «Chi siamo»: `{"foto_base64": ["..."], "foto_indice": 1}`. Solo i colori: `{"colori": {"principale": "#0b5394"}}`.

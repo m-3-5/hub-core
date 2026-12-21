@@ -429,6 +429,11 @@ class OperatoreApiController extends Controller
             'servizi.*.line' => ['nullable', 'string', 'max:160'],
             'servizi.*.icon' => ['nullable', 'string', 'max:8'],
             'foto_indice' => ['nullable', 'integer', 'min:0', 'max:5'],
+            // stile grafico (21/12/2026): solo impostazioni pronte e colori controllati
+            'stile' => ['nullable', 'string', 'in:'.implode(',', array_keys(\App\Support\BrandFonts::PRESETS))],
+            'disposizione' => ['nullable', 'string', 'in:bg,split,brand,automatica'],
+            'colori' => ['nullable', 'array'],
+            'colori.*' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'nota' => ['nullable', 'string', 'max:1000'],
         ] + $this->regoleToken());
         // Un'immagine con un nome che non conosciamo non si perde in silenzio (Max Junior 21/12/2026: «201 senza foto»)
@@ -451,6 +456,25 @@ class OperatoreApiController extends Controller
                 'line' => trim(strip_tags($x['line'] ?? '')),
                 'icon' => $x['icon'] ?? '',
             ], array_values($dati['servizi']));
+        }
+        if (filled($dati['stile'] ?? null)) {
+            $dopo['stile'] = $dati['stile'];
+        }
+        if (filled($dati['disposizione'] ?? null)) {
+            $dopo['disposizione'] = $dati['disposizione'] === 'automatica' ? null : $dati['disposizione'];
+        }
+        if (! empty($dati['colori'])) {
+            if ($fuori = array_diff(array_keys($dati['colori']), array_keys(\App\Support\Operatore\Proposte::COLORI))) {
+                return Risposta::errore('dati_non_validi', 'Colori ammessi: principale, sfondo, testo, tasto. Non: '.implode(', ', $fuori).'.', 422);
+            }
+            // si cambiano solo i colori mandati; gli altri restano quelli proposti prima o quelli online
+            $giaP = OperatoreApprovazione::where('tenant_id', $tenant->id)->where('tipo', 'sito_modifica')->where('oggetto_id', $site->id)->where('stato', 'in_attesa')->first();
+            $colori = array_merge((array) ($giaP?->dati['dopo']['colori'] ?? ($site->answers['extras']['colors'] ?? [])), array_filter($dati['colori']));
+            $sfondo = $colori['sfondo'] ?? '#ffffff';
+            if (self::contrastoBasso($colori['testo'] ?? '#14161a', $sfondo, 4.5) || self::contrastoBasso('#ffffff', $colori['tasto'] ?? $colori['principale'] ?? '#6366f1', 3.0)) {
+                return Risposta::errore('contrasto_basso', 'Colori poco leggibili: testo/sfondo almeno 4,5:1, scritta bianca sul tasto almeno 3:1.', 422);
+            }
+            $dopo['colori'] = $colori;
         }
         $cartella = 'sites/'.$tenant->slug.'/media';
         try {
@@ -486,6 +510,11 @@ class OperatoreApiController extends Controller
         }
 
         return $this->salvaProposta($request, $tenant, 'sito_modifica', $site->id, $dopo, $dati, 'Proposta sito');
+    }
+
+    private static function contrastoBasso(string $a, string $b, float $minimo): bool
+    {
+        return \App\Support\Operatore\Proposte::contrasto($a, $b) < $minimo;
     }
 
     private function salvaProposta(Request $request, Tenant $tenant, string $tipo, int $oggettoId, array $dopo, array $dati, string $descrizione): JsonResponse
