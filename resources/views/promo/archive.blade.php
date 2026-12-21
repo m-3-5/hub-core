@@ -42,6 +42,7 @@
         .promo-card__cta { display: inline-block; background: var(--primary); color: #fff !important; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
         .promo-card--expired .promo-card__cta { background: #94a3b8; }
         .empty { color: var(--muted); font-size: .95rem; }
+        .pa-esterno { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-weight: 700; text-decoration: none; }
     </style>
     @isset($jsonLd)
     <script type="application/ld+json">{!! $jsonLd !!}</script>
@@ -53,6 +54,8 @@
 <div class="wrap">
     <h1>{{ __('Promozioni — :primo', ['primo' => $tenant->name]) }}</h1>
     <p class="lead">{{ __('Offerte attive e archivio promozioni passate.') }}</p>
+    {{-- Max 21/12/2026: il sito esterno dell'attività, fuori dall'app --}}
+    @if ($esterno = \App\Support\LinkEsterno::tasto($tenant->website, 'pa-esterno'))<p>{!! $esterno !!}</p>@endif
 
     <h2>{{ __('Promo attive (:primo)', ['primo' => $active->count()]) }}</h2>
     @if ($active->isEmpty())

@@ -439,6 +439,7 @@ PROMPT;
         'Mappa' => ['en' => 'Map', 'de' => 'Karte', 'fr' => 'Carte', 'es' => 'Mapa'],
         'Telefono' => ['en' => 'Phone', 'de' => 'Telefon', 'fr' => 'Téléphone', 'es' => 'Teléfono'],
         'Scrivici ora' => ['en' => 'Message us now', 'de' => 'Jetzt schreiben', 'fr' => 'Écrivez-nous', 'es' => 'Escríbenos ahora'],
+        'Sito ufficiale' => ['en' => 'Official website', 'de' => 'Offizielle Website', 'fr' => 'Site officiel', 'es' => 'Sitio oficial'],
         'Dove siamo' => ['en' => 'Find us', 'de' => 'So finden Sie uns', 'fr' => 'Où nous trouver', 'es' => 'Dónde estamos'],
         'Condividi questo sito' => ['en' => 'Share this site', 'de' => 'Diese Seite teilen', 'fr' => 'Partager ce site', 'es' => 'Compartir este sitio'],
         'Pagina' => ['en' => 'Page', 'de' => 'Seite', 'fr' => 'Page', 'es' => 'Página'],

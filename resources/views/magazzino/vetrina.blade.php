@@ -34,6 +34,7 @@
     <div class="mg-azioni">
         @if ($tel)<a class="mg-b" href="tel:{{ $tel }}">{{ __('📞 Chiama') }}</a>@endif
         @if ($wa)<a class="mg-b mg-b--pieno" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener">{{ __('💬 WhatsApp') }}</a>@endif
+        {!! \App\Support\LinkEsterno::tasto($t->website, 'mg-b') !!}
     </div>
     @if ($categorie->count() > 1)
         <nav class="mg-chips" aria-label="{{ __('Categorie') }}">

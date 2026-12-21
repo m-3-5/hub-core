@@ -172,7 +172,9 @@ class AttivitaTrovata extends Model
     public function perRisposta(string $fonte, string $zona = 'paese', array $radici = []): array
     {
         return ['id' => $this->id, 'zona' => $zona, 'nome' => $this->nome, 'categoria' => $this->categoria, 'comune' => $this->comune, 'indirizzo' => $this->indirizzo,
-            'telefono' => $this->telefono, 'link' => $this->link(), 'mappa' => $this->mappa(), 'fonte' => $fonte, 'da_verificare' => $this->stato !== 'esiste',
+            'telefono' => $this->telefono, 'link' => $this->link(), 'mappa' => $this->mappa(),
+            // Max 21/12/2026: la scheda su inm35.it («📋 Scheda»); «link» resta il sito o il social esterno
+            'scheda' => $this->pubblica() ? $this->urlPubblico() : null, 'fonte' => $fonte, 'da_verificare' => $this->stato !== 'esiste',
             'reparto' => CatalogoGenerico::reparto($this->categoria_chiave, $radici)];
     }
 }

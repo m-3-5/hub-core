@@ -91,13 +91,15 @@
                 @foreach ($results['negozi'] as $at)
                     @php($tel = preg_replace('/[^0-9+]/', '', (string) ($at['telefono'] ?? '')))
                     <div class="neg">
-                        <b>@if ($at['link'])<a href="{{ $at['link'] }}" target="_blank" rel="noopener">{{ $at['nome'] }} ›</a>@else{{ $at['nome'] }}@endif</b>
+                        {{-- Max 21/12/2026: il nome porta alla scheda dentro inm35.it; fuori si va col tasto che dice dove (Sito ufficiale, Facebook…) --}}
+                        <b>@if ($at['link'])<a href="{{ $at['link'] }}">{{ $at['nome'] }} ›</a>@else{{ $at['nome'] }}@endif</b>
                         <small>{{ __('Ha') }}: {{ $at['cosa'] }}@if ($at['prezzo']) · <strong>{{ $at['prezzo'] }}</strong>@endif @if ($at['comune'])· {{ $at['comune'] }}@endif</small>
                         @if (! empty($at['orario']))<small class="orario">{{ ($at['aperto'] ?? null) === true ? '🟢' : (($at['aperto'] ?? null) === false ? '⚪' : '🕒') }} {{ $at['orario'] }}</small>@endif
                         <div class="t">
                             @if ($tel)<a href="tel:{{ $tel }}">📞 {{ __('Chiama') }}</a>@endif
                             @if (! empty($at['mappa']))<a href="{{ $at['mappa'] }}" target="_blank" rel="noopener">📍 {{ __('Portami lì') }}</a>@endif
-                            @if ($at['link'])<a href="{{ $at['link'] }}" target="_blank" rel="noopener">🌐 {{ __('Sito') }}</a>@endif
+                            @if ($at['link'])<a href="{{ $at['link'] }}">📋 {{ __('Scheda') }}</a>@endif
+                            {!! \App\Support\LinkEsterno::tasto($at['sito'] ?? null) !!}
                         </div>
                     </div>
                 @endforeach
@@ -116,6 +118,8 @@
                         <div class="t">
                             @if ($tel)<a href="tel:{{ $tel }}">📞 {{ __('Chiama') }}</a>@endif
                             <a href="{{ $sc->mappa() }}" target="_blank" rel="noopener nofollow">📍 {{ __('Portami lì') }}</a>
+                            <a href="{{ $sc->urlPubblico() }}">📋 {{ __('Scheda') }}</a>
+                            {!! \App\Support\LinkEsterno::tasto($sc->link()) !!}
                         </div>
                     </div>
                 @endforeach

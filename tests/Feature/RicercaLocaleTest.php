@@ -98,14 +98,14 @@ class RicercaLocaleTest extends TestCase
         $t = $this->azienda('Bottega Senise', 'bottega@example.com', ['comune' => 'Senise']);
         \App\Models\ProdottoMagazzino::create(['tenant_id' => $t->id, 'nome' => 'Peperoni cruschi 100g', 'prezzo_centesimi' => 450, 'quantita' => 3]);
 
-        // Senza sito né vetrina: prezzo sì, link no
+        // Senza sito né vetrina: prezzo sì, il nome porta alla sua pagina su inm35.it (le promo)
         $this->cerca(['q' => 'peperoni cruschi', 'comune' => 'Senise', 'salva' => false])
-            ->assertJsonPath('attivita.0.prezzo', '€ 4,50')->assertJsonPath('attivita.0.prezzo_centesimi', 450)->assertJsonPath('attivita.0.link', null);
+            ->assertJsonPath('attivita.0.prezzo', '€ 4,50')->assertJsonPath('attivita.0.prezzo_centesimi', 450)->assertJsonPath('attivita.0.link', route('promo.archive', $t));
 
-        // Col sito suo il nome porta lì
+        // Col sito suo il nome resta su inm35.it (Max 21/12/2026); il sito esterno è in «sito»
         $t->update(['website' => 'https://bottega.example.com']);
         $this->cerca(['q' => 'peperoni cruschi', 'comune' => 'Senise', 'salva' => false])
-            ->assertJsonPath('attivita.0.link', 'https://bottega.example.com');
+            ->assertJsonPath('attivita.0.link', route('promo.archive', $t))->assertJsonPath('attivita.0.sito', 'https://bottega.example.com');
 
         // Servizio con prezzo
         $s = $this->azienda('Acqua Srl', 'acqua@example.com', ['comune' => 'Senise']);
@@ -121,7 +121,7 @@ class RicercaLocaleTest extends TestCase
 
         $this->get('/cerca?q=peperoni+cruschi')->assertOk()->assertSee('Scrivi anche il paese');
         $this->get('/cerca?q=peperoni+cruschi&paese=Senise')->assertOk()
-            ->assertSee('Nei negozi di Senise')->assertSee('Bottega Senise')->assertSee('€ 4,50')->assertSee('https://bottega.example.com', false);
+            ->assertSee('Nei negozi di Senise')->assertSee('Bottega Senise')->assertSee('€ 4,50')->assertSee('https://bottega.example.com', false)->assertSee('Sito ufficiale ↗', false)->assertSee('📋 Scheda', false);
     }
 
     public function test_se_non_ce_chiede_alle_aziende_inerenti_con_avviso_acceso_e_il_si_insegna_e_avvisa(): void

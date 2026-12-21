@@ -732,6 +732,8 @@
             @if ($tel)<a class="contact rv" href="tel:{{ $tel }}"><span class="ico" aria-hidden="true">📞</span><span><small>{{ $t('Telefono') }}</small><b>{{ $tenant->phone }}</b></span></a>@endif
             @if ($waUrl)<a class="contact rv" href="{{ $waUrl }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">💬</span><span><small>WhatsApp</small><b>{{ $t('Scrivici ora') }}</b></span></a>@endif
             @if ($tenant->address)<a class="contact rv" href="{{ $mapsUrl }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">📍</span><span><small>{{ $t('Dove siamo') }}</small><b>{{ $tenant->address }}</b></span></a>@endif
+            {{-- Max 21/12/2026: il sito esterno dell'attività, fuori dall'app, in una nuova scheda --}}
+            @if (($esterno = \App\Support\LinkEsterno::tipo($tenant->website)) && $esterno['tipo'] === 'sito')<a class="contact rv" href="{{ $tenant->website }}" target="_blank" rel="noopener nofollow"><span class="ico" aria-hidden="true">🌐</span><span><small>{{ $t('Sito ufficiale') }} ↗</small><b>{{ preg_replace('#^https?://(www\.)?#i', '', rtrim($tenant->website, '/')) }}</b></span></a>@endif
         </div>
     </div>
 </section>

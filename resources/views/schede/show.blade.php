@@ -29,6 +29,7 @@
     .sc-servizio small { color: var(--accent); font-weight: 700; }
     .sc-togli { background: #fee2e2; color: #991b1b; }
     .sc-trappola { position: absolute; left: -9999px; }
+    .sc-esterno { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-weight: 700; text-decoration: none; }
 </style>
 
 <h1>{{ $a->nome }}</h1>
@@ -38,7 +39,8 @@
 <div class="sc-dati">
     @if ($a->indirizzo)<div>📍 <span>{{ $a->indirizzo }} · <a href="{{ $a->mappa() }}" target="_blank" rel="noopener nofollow">{{ __('Portami lì') }}</a></span></div>@endif
     @if ($a->telefono)<div>📞 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $a->telefono) }}">{{ $a->telefono }}</a></div>@endif
-    @if ($a->link())<div>🔗 <a href="{{ $a->link() }}" target="_blank" rel="noopener nofollow">{{ preg_replace('#^https?://(www\.)?#', '', rtrim($a->link(), '/')) }}</a></div>@endif
+    {{-- Max 21/12/2026: il tasto per uscire dice dove si va: «🌐 Sito ufficiale ↗» oppure «Facebook ↗» col pallino --}}
+    @if ($esterno = \App\Support\LinkEsterno::tasto($a->link(), 'sc-esterno'))<div>{!! $esterno !!}</div>@endif
     <div>🗂️ <span class="small">{{ __('Fonte') }}:
         @foreach ($fonti as $f)
             @if ($f['url'])<a href="{{ $f['url'] }}" target="_blank" rel="noopener nofollow">{{ $f['nome'] }}</a>@else{{ $f['nome'] }}@endif{{ $loop->last ? '' : ', ' }}

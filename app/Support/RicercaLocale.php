@@ -130,10 +130,10 @@ class RicercaLocale
                     // Collaudo 19/12/2026: «Portami lì» anche per chi è iscritto (prima solo per le schede non iscritte)
                     'indirizzo' => $t->address ?: null,
                     'mappa' => $t->address ? 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode(trim($t->name.', '.$t->address.(str_contains(Str::lower($t->address), Str::lower((string) $t->comune)) ? '' : ', '.$t->comune), ', ')) : null,
-                    // Dove porta il nome della scheda: il sito suo, il sito IA online o la vetrina del magazzino
-                    'link' => self::link($t),
+                    // Dove porta il nome: sempre dentro inm35.it (Max 21/12/2026); il sito esterno è in «sito», col suo tasto «Sito ufficiale ↗»
+                    'link' => $interno = self::link($t),
                     // La scheda su inm35.it, aperta sul servizio cercato se c'è (Max 16/12/2026: «Sito» di M 3.5 riapriva l'app di piramide)
-                    'scheda' => self::scheda($t, $radici),
+                    'scheda' => self::scheda($t, $radici) ?? $interno,
                     'cosa' => $cosa,
                     'prezzo_centesimi' => self::$ultimoPrezzo,
                     'prezzo' => self::$ultimoPrezzo ? '€ '.number_format(self::$ultimoPrezzo / 100, 2, ',', '.') : null,
@@ -300,12 +300,12 @@ class RicercaLocale
         return $migliore[1] > 0 ? $migliore[0]->setRelation('tenant', $t)->publicUrl() : route('promo.archive', $t);
     }
 
-    /** La pagina pubblica dell'attività: il suo sito, poi il sito fatto con l'IA se è online, poi la vetrina del magazzino. */
+    /**
+     * La pagina dell'attività dentro inm35.it: il sito fatto con l'IA se è online, poi la vetrina del magazzino, poi le sue promo.
+     * Max 21/12/2026: mai il sito esterno (M 3.5 riapriva piramide35.com); quello ha il suo tasto «Sito ufficiale ↗».
+     */
     public static function link(Tenant $t): ?string
     {
-        if (filled($t->website)) {
-            return $t->website;
-        }
         $sito = class_exists(\M35\HubSitebuilder\Models\GeneratedSite::class) ? $t->generatedSite : null;
         if ($sito && $sito->isLive()) {
             return route('site.public.show', $t);
@@ -313,7 +313,7 @@ class RicercaLocale
 
         // La vetrina vuota dà 404: si linka solo se ha almeno un prodotto «in vetrina»
         return Magazzino::vetrinaAttiva($t) && \App\Models\ProdottoMagazzino::where('tenant_id', $t->id)->where('in_vetrina', true)->exists()
-            ? route('vetrina.show', $t) : null;
+            ? route('vetrina.show', $t) : route('promo.archive', $t);
     }
 
     /** Almeno metà delle radici (o almeno una, se $basta) sono nel testo: «vorrei del metano per la macchina» trova il distributore; serve sempre la parola più precisa. */
