@@ -217,10 +217,14 @@ class OperatoreApiController extends Controller
     /** Salva l'immagine del campo per una bozza, oppure risponde 422 con il motivo. */
     private function immagine(Request $request, string $campo, string $cartella, int $larghezza = 1600): string|JsonResponse|null
     {
-        if (! ImmagineOperatore::presente($request, $campo)) {
-            return null;
-        }
         try {
+            if (! ImmagineOperatore::presente($request, $campo)) {
+                // un'immagine già caricata sul sito dell'attività, per indirizzo (Max Junior 21/12/2026)
+                return filled($request->input($campo.'_url'))
+                    ? ImmagineOperatore::daIndirizzo((string) $request->input($campo.'_url'), basename($cartella), $cartella)
+                    : null;
+            }
+
             return ImmagineOperatore::salva($request, $campo, $cartella, $larghezza);
         } catch (\RuntimeException $e) {
             return Risposta::errore('immagine_non_valida', $e->getMessage(), 422);

@@ -48,7 +48,7 @@
                 <b id="jc-nome"></b>
                 <small id="jc-sub"></small>
             </div>
-            <button type="button" class="jc-ico" id="jc-voce" aria-pressed="false" title="{{ __('Leggi le risposte ad alta voce') }}" aria-label="{{ __('Leggi le risposte ad alta voce') }}">🔇 {{ __('Voce no') }}</button>
+            <button type="button" class="jc-ico" id="jc-voce" aria-pressed="false" title="{{ __('Leggi le risposte ad alta voce') }}" aria-label="{{ __('Leggi le risposte ad alta voce') }}">🔇 <span class="jc-voce__t">{{ __('Voce no') }}</span></button>
             <button type="button" class="jc-ico" id="jc-full" title="{{ __('Schermo intero') }}" aria-label="{{ __('Schermo intero') }}">⤢</button>
             <button type="button" class="jc-ico" id="jc-riduci" title="{{ __('Riduci a icona') }}" aria-label="{{ __('Riduci a icona') }}">—</button>
         </header>
@@ -95,6 +95,8 @@
     .jc:not([data-stato="attivo"]) .jc-fab__dot { background: var(--jc); }
     .jc-fab__new { position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; border-radius: 10px; background: #dc2626; border: 2px solid #fff; }
     .jc.is-open .jc-fab { display: none; }
+    /* aperta, la chat sta sopra le barre fisse delle pagine (Approva/Rifiuta della bozza) */
+    .jc.is-open .jc-panel { z-index: 75; }
 
     .jc-panel { position: fixed; right: 16px; bottom: 24px; z-index: 62; display: flex; flex-direction: column; width: min(380px, calc(100vw - 24px)); height: min(600px, calc(100dvh - 120px)); background: #fff; color: var(--jc-ink); border-radius: 24px; box-shadow: 0 20px 50px rgba(21, 19, 43, .28); overflow: hidden; }
     .jc-panel[hidden] { display: none; }
@@ -108,6 +110,8 @@
     .jc-ico { flex: none; width: 40px; height: 40px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.05rem; cursor: pointer; }
     #jc-voce { width: auto; padding: 0 10px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
     #jc-voce[aria-pressed="true"] { background: #fff; color: var(--jc); }
+    /* il tasto per ridurre a icona si vede sempre e si riconosce */
+    #jc-riduci { background: #fff; color: var(--jc); font-weight: 900; }
     .jc-avviso { display: none; padding: 10px 14px; font-size: .86rem; line-height: 1.35; border-bottom: 1px solid #eee; }
     .jc[data-stato="finiti"] .jc-avviso--finiti, .jc[data-stato="spento"] .jc-avviso--spento, .jc[data-stato="assente"] .jc-avviso--assente { display: block; }
     .jc-avviso--finiti { background: #fff4e5; }
@@ -171,6 +175,15 @@
     @media (max-width: 900px) {
         .jc-fab { bottom: calc(72px + env(safe-area-inset-bottom)); width: 60px; height: 60px; }
         .jc-panel { right: 0; left: 0; bottom: 0; width: auto; height: min(78dvh, 640px); border-radius: 24px 24px 0 0; }
+        /* testata compatta (Max 21/12/2026): con i caratteri grandi del telefono il tasto riduci usciva dallo schermo */
+        .jc-head { gap: 6px; padding: 8px 10px; }
+        .jc-head__ava { width: 34px; height: 34px; }
+        .jc-head__t small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .jc-ico { width: 44px; height: 44px; }
+        #jc-voce { width: 44px; padding: 0; }
+        .jc-voce__t { display: none; }
+        .jc-lavoro { padding: 6px 10px; }
+        .jc-bz__th { width: 64px; height: 64px; }
         .jc.is-full .jc-panel { height: 100dvh; }
         /* Tastiera del telefono (Max 21/12/2026): la chat sta sopra la tastiera, mai sotto */
         .jc-panel { bottom: var(--jc-kb, 0px); max-height: calc(var(--jc-vh, 100dvh) - 8px); }
@@ -435,7 +448,8 @@
     // Voce: risposte lette ad alta voce e dettatura col microfono
     // Il tasto dice cosa succede adesso, con la scritta (Max 20/12/2026: col solo 🔇 si accendeva la voce volendola spegnere)
     function segnaVoce() {
-        voceBtn.textContent = voce ? '🔊 ' + T.voceSi : '🔇 ' + T.voceNo;
+        voceBtn.firstChild.nodeValue = voce ? '🔊 ' : '🔇 ';
+        voceBtn.querySelector('.jc-voce__t').textContent = voce ? T.voceSi : T.voceNo;
         voceBtn.setAttribute('aria-pressed', voce ? 'true' : 'false');
         voceBtn.title = voce ? T.voceSpegni : T.voceAccendi;
         voceBtn.setAttribute('aria-label', voceBtn.title);

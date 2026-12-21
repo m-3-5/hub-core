@@ -88,6 +88,30 @@ class ImmaginiBozzeTest extends TestCase
         $this->assertNotSame($promo->image_path, $promo->fresh()->image_path);
     }
 
+    public function test_promo_con_immagine_gia_sul_sito_per_indirizzo(): void
+    {
+        // Max Junior 21/12/2026: aveva messo la foto sul sito e mandava immagine_url, che veniva ignorato
+        Storage::disk('public')->put('sites/oggetti-fatti-a-mano/media/abc123.webp', 'x');
+        $url = Storage::disk('public')->url('sites/oggetti-fatti-a-mano/media/abc123.webp');
+        $r = $this->api('u1')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/promo', ['titolo' => 'Con foto del sito', 'immagine_url' => $url])
+            ->assertStatus(201);
+        $promo = Promo::find($r->json('id'));
+        $this->assertStringStartsWith('promos/oggetti-fatti-a-mano/', $promo->image_path);
+        Storage::disk('public')->assertExists($promo->image_path);
+        Storage::disk('public')->assertExists('sites/oggetti-fatti-a-mano/media/abc123.webp'); // copiata, l'originale resta
+
+        // anche in PATCH; altri siti, altre attività e file che non ci sono: errore chiaro
+        Storage::disk('public')->put('sites/oggetti-fatti-a-mano/media/def456.webp', 'y');
+        $this->api('u2')->patchJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/promo/'.$promo->id, ['immagine_url' => Storage::disk('public')->url('sites/oggetti-fatti-a-mano/media/def456.webp')])->assertOk();
+        $this->assertNotSame($promo->image_path, $promo->fresh()->image_path);
+        foreach (['https://altro.example/storage/sites/oggetti-fatti-a-mano/media/abc123.webp', Storage::disk('public')->url('sites/altra-attivita/media/abc123.webp'),
+            Storage::disk('public')->url('sites/oggetti-fatti-a-mano/media/manca.webp'), Storage::disk('public')->url('sites/oggetti-fatti-a-mano/../../.env')] as $i => $u) {
+            $this->api('u9'.$i)->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/promo', ['titolo' => 'Non va bene', 'immagine_url' => $u])
+                ->assertStatus(422)->assertJsonPath('error.code', 'immagine_non_valida');
+        }
+        $this->assertSame(1, Promo::count());
+    }
+
     public function test_prodotto_con_foto_in_file_nasce_con_la_foto_dopo_il_si_e_si_vede_dove_si_approva_e_in_chat(): void
     {
         $this->app['auth']->forgetGuards();

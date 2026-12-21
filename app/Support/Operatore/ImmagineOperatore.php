@@ -64,6 +64,34 @@ class ImmagineOperatore
     }
 
     /**
+     * Copia un'immagine che è già nello spazio dell'attività su inm35.it (per esempio una foto del sito)
+     * e torna il nuovo percorso. Indirizzi di altri siti o di altre attività: errore chiaro, mai ignorati.
+     *
+     * @throws RuntimeException
+     */
+    public static function daIndirizzo(string $url, string $slug, string $cartella): string
+    {
+        $percorso = (string) parse_url($url, PHP_URL_PATH);
+        $host = parse_url($url, PHP_URL_HOST);
+        $nostri = array_filter([parse_url((string) config('app.url'), PHP_URL_HOST), request()->getHost()]);
+        $rel = str_starts_with($percorso, '/storage/') ? rawurldecode(substr($percorso, 9)) : '';
+        $ok = ($host === null || in_array($host, $nostri, true))
+            && ! str_contains($rel, '..')
+            && preg_match('#^(sites|promos|products|services)/'.preg_quote($slug, '#').'/[A-Za-z0-9/_\-]+\.(webp|jpe?g|png)$#i', $rel);
+        if (! $ok) {
+            throw new RuntimeException('immagine_url deve essere un\'immagine già caricata su inm35.it per questa attività (…/storage/sites/'.$slug.'/…). Per un\'immagine nuova manda il file o il base64.');
+        }
+        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        if (! $disk->exists($rel)) {
+            throw new RuntimeException('Non trovo l\'immagine a questo indirizzo: '.$url);
+        }
+        $nuovo = trim($cartella, '/').'/'.\Illuminate\Support\Str::random(32).'.'.strtolower(pathinfo($rel, PATHINFO_EXTENSION));
+        $disk->copy($rel, $nuovo);
+
+        return $nuovo;
+    }
+
+    /**
      * Salva l'immagine del campo e torna il percorso sul disco «public».
      *
      * @throws RuntimeException con un messaggio per l'operatore

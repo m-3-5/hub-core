@@ -301,3 +301,7 @@ Esempio:
 ```
 
 Per cambiare solo la foto in alto: `{"hero_base64": "..."}`. Solo la foto di «Chi siamo»: `{"foto_base64": ["..."], "foto_indice": 1}`. Solo i colori: `{"colori": {"principale": "#0b5394"}}`.
+
+### Immagine della promo da un indirizzo (21/12/2026)
+
+In `POST /promo` e `PATCH /promo/{id}` si può mandare `immagine_url` al posto del file o del base64, ma solo per un'immagine già caricata su inm35.it per la stessa attività (`…/storage/sites/{slug}/…`, `promos/{slug}`, `products/{slug}`, `services/{slug}`). L'immagine viene copiata nella promo. Un indirizzo di un altro sito o di un'altra attività, o un file che non c'è, dà `422 immagine_non_valida`: non viene più ignorato.
