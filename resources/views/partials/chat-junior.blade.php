@@ -172,6 +172,12 @@
         .jc-fab { bottom: calc(72px + env(safe-area-inset-bottom)); width: 60px; height: 60px; }
         .jc-panel { right: 0; left: 0; bottom: 0; width: auto; height: min(78dvh, 640px); border-radius: 24px 24px 0 0; }
         .jc.is-full .jc-panel { height: 100dvh; }
+        /* Tastiera del telefono (Max 21/12/2026): la chat sta sopra la tastiera, mai sotto */
+        .jc-panel { bottom: var(--jc-kb, 0px); max-height: calc(var(--jc-vh, 100dvh) - 8px); }
+        .jc.is-full .jc-panel { height: var(--jc-vh, 100dvh); max-height: none; }
+        /* mentre scrivi dal telefono: tutta l'altezza libera sopra la tastiera; si richiude quando chiudi la tastiera */
+        .jc.is-typing .jc-panel { top: var(--jc-top, 0px); bottom: auto; height: var(--jc-vh, 100dvh); max-height: none; border-radius: 0; }
+        .jc.is-typing .jc-avviso, .jc.is-typing .jc-lavoro { display: none; }
         /* Collaudo 19/12/2026: la bolla copriva i tasti fissi in basso e la fine delle pagine */
         body:has(.fab-bar) .jc-fab { bottom: calc(144px + env(safe-area-inset-bottom)); }
         body:has(#jc-fab) .app-shell, body:has(#jc-fab) main { padding-bottom: 84px; }
@@ -361,12 +367,13 @@
         intesta();
         if (!caricato) carica();
         giu();
-        setTimeout(function () { input.focus({ preventScroll: true }); }, 50);
+        // sul telefono niente tastiera da sola all'apertura: si apre quando tocchi il campo
+        if (!telefono()) setTimeout(function () { input.focus({ preventScroll: true }); }, 50);
         ritmo();
         return true;
     }
     function riduci() {
-        panel.hidden = true; root.classList.remove('is-open'); intero(false); zitto();
+        panel.hidden = true; root.classList.remove('is-open', 'is-typing'); intero(false); zitto();
         sessionStorage.setItem('jcAperta', '');
         ritmo();
     }
@@ -376,6 +383,34 @@
         if (d && d.showModal) { riduci(); d.showModal(); }
     }
     window.juniorChat = { apri: apri, riduci: riduci };
+
+    // Tastiera del telefono (Max 21/12/2026): la chat misura lo spazio libero sopra la tastiera e ci sta dentro;
+    // mentre scrivi va a tutta altezza (solo telefono, mai su PC) e torna com'era quando chiudi la tastiera.
+    var vv = window.visualViewport;
+    function telefono() { return window.matchMedia('(pointer: coarse) and (max-width: 1024px)').matches; }
+    function adatta() {
+        if (!vv) return;
+        var sotto = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+        root.style.setProperty('--jc-kb', sotto + 'px');
+        root.style.setProperty('--jc-vh', Math.round(vv.height) + 'px');
+        root.style.setProperty('--jc-top', Math.round(vv.offsetTop) + 'px');
+        if (!panel.hidden) giu();
+    }
+    if (vv) { vv.addEventListener('resize', adatta); vv.addEventListener('scroll', adatta); adatta(); }
+    var chiudiScrittura = null;
+    input.addEventListener('focus', function () {
+        clearTimeout(chiudiScrittura);
+        if (!telefono()) return;
+        root.classList.add('is-typing');
+        adatta();
+        setTimeout(function () { adatta(); giu(); }, 300); // la tastiera finisce di aprirsi
+    });
+    input.addEventListener('blur', function () {
+        // un attimo di attesa: toccando «Invia» o il microfono la chat non deve saltare
+        chiudiScrittura = setTimeout(function () { root.classList.remove('is-typing'); adatta(); }, 250);
+    });
+    // «Invia» e microfono non chiudono la tastiera
+    [form.querySelector('.jc-send'), mic].forEach(function (b) { if (b) b.addEventListener('mousedown', function (e) { e.preventDefault(); }); });
 
     document.getElementById('jc-fab').addEventListener('click', function () { apri(true); });
     document.getElementById('jc-riduci').addEventListener('click', riduci);
