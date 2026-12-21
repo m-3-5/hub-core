@@ -3976,5 +3976,9 @@
     ":n pagati · non scadono": ":n paid · never expire",
     "Token finiti: ora ti risponde Max automatico.": "Tokens used up: automatic Max will answer you now.",
     "Ricarica dalla pagina Pagamenti.": "Top up from the Payments page.",
-    "Ricariche: presto disponibili.": "Top-ups: coming soon."
+    "Ricariche: presto disponibili.": "Top-ups: coming soon.",
+    "Nome di questa sede (es. Sede legale)": "Name of this location (e.g. Registered office)",
+    "Hai altre sedi?": "Do you have other locations?",
+    "Nome (es. Ufficio di Roma)": "Name (e.g. Rome office)",
+    "Via, numero, CAP, città": "Street, number, postcode, city"
 }

@@ -72,7 +72,8 @@ class SiteBuilderController extends Controller
 
         // Passi facoltativi (foto, dove e quando, altro): solo dalla creazione guidata.
         if (($validated['more'] ?? null) === '1') {
-            $answers['info'] = SiteContent::info($validated);
+            // le sedi in più si scrivono in «Orari e indirizzo»: la creazione guidata non le cancella
+            $answers['info'] = array_merge(array_intersect_key($tenant->generatedSite?->answers['info'] ?? [], array_flip(['sede_nome', 'sedi'])), SiteContent::info($validated));
             $stored = SiteContent::storeMedia($tenant, $request, $tenant->generatedSite?->answers['media'] ?? []);
             $answers['media'] = $stored['media'];
             $newFiles = $stored['new'];

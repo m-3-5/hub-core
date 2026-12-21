@@ -113,6 +113,8 @@
         $ctaUrl = $waUrl && str_contains(strtolower($ctaLabel), 'whatsapp') ? $waUrl : ($tel ? 'tel:'.$tel : '#contatti');
         $hasContacts = $tel || $tenant->address;
         $mapsUrl = $tenant->address ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($tenant->address) : null;
+        // Tutte le sedi (Max 21/12/2026): la principale e le altre, ognuna con la sua mappa
+        $sedi = \M35\HubSitebuilder\Services\SiteContent::sedi($tenant->address, $info);
         $initial = mb_strtoupper(mb_substr(trim($tenant->name), 0, 1));
         $lead = $about ? \Illuminate\Support\Str::limit(\Illuminate\Support\Str::before($about.' ', '. ').'.', 140) : null;
         $siteUrl = $lang === $base ? route('site.public.show', $tenant) : route('site.public.lang', [$tenant, $lang]);
@@ -400,6 +402,8 @@
         .where p { color: var(--muted); margin-top: 4px; }
         .map { min-height: 220px; border-radius: calc(var(--radius) - 6px); background: linear-gradient(135deg, var(--primary-soft), var(--soft)); display: grid; place-items: center; text-align: center; gap: 8px; padding: 16px; overflow: hidden; }
         .map small { color: var(--muted); font-size: .8rem; }
+        .where .sede { margin-top: 10px; }
+        .sede-map { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
         .map iframe { width: 100%; height: 100%; min-height: 260px; border: 0; }
         .map.on { padding: 0; }
         @media (min-width: 760px) { .where { grid-template-columns: 1fr 1.3fr; align-items: center; } }
@@ -715,12 +719,16 @@
         <div class="where rv">
             <div class="where-text">
                 <h3>{{ $t('Dove e quando') }}</h3>
-                @if ($tenant->address)<p>📍 {{ $tenant->address }}</p>@endif
+                @foreach ($sedi as $i => $sede)
+                    <p class="sede">📍 @if ($sede['nome'])<b>{{ $sede['nome'] }}</b><br>@endif{{ $sede['indirizzo'] }}
+                        @if (count($sedi) > 1)<button type="button" class="sede-map" data-map-src="{{ $sede['embed'] }}">🗺️ {{ $t('Mappa') }}</button>@endif
+                    </p>
+                @endforeach
                 @if ($schedule)<p class="open-now" data-open-now></p>@endif
                 @if ($hoursText)<p>🕒 {{ $hoursText }}</p>@endif
             </div>
-            @if ($tenant->address)
-                <div class="map" id="map" data-src="https://www.google.com/maps?q={{ rawurlencode($tenant->address) }}&output=embed">
+            @if ($sedi)
+                <div class="map" id="map" data-src="{{ $sedi[0]['embed'] }}">
                     <button type="button" class="btn light" id="map-btn">🗺️ {{ $t('Mostra la mappa') }}</button>
                     <small>{{ $t('La mappa è di Google: si carica solo se la apri.') }}</small>
                 </div>
@@ -731,7 +739,7 @@
         <div class="contacts" style="margin-top:22px">
             @if ($tel)<a class="contact rv" href="tel:{{ $tel }}"><span class="ico" aria-hidden="true">📞</span><span><small>{{ $t('Telefono') }}</small><b>{{ $tenant->phone }}</b></span></a>@endif
             @if ($waUrl)<a class="contact rv" href="{{ $waUrl }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">💬</span><span><small>WhatsApp</small><b>{{ $t('Scrivici ora') }}</b></span></a>@endif
-            @if ($tenant->address)<a class="contact rv" href="{{ $mapsUrl }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">📍</span><span><small>{{ $t('Dove siamo') }}</small><b>{{ $tenant->address }}</b></span></a>@endif
+            @foreach ($sedi as $sede)<a class="contact rv" href="{{ $sede['maps'] }}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">📍</span><span><small>{{ $sede['nome'] ?: $t('Dove siamo') }}</small><b>{{ $sede['indirizzo'] }}</b></span></a>@endforeach
             {{-- Max 21/12/2026: il sito esterno dell'attività, fuori dall'app, in una nuova scheda --}}
             @if (($esterno = \App\Support\LinkEsterno::tipo($tenant->website)) && $esterno['tipo'] === 'sito')<a class="contact rv" href="{{ $tenant->website }}" target="_blank" rel="noopener nofollow"><span class="ico" aria-hidden="true">🌐</span><span><small>{{ $t('Sito ufficiale') }} ↗</small><b>{{ preg_replace('#^https?://(www\.)?#i', '', rtrim($tenant->website, '/')) }}</b></span></a>@endif
         </div>
@@ -754,7 +762,7 @@
                 <ul>
                     @if ($tel)<li><a href="tel:{{ $tel }}">{{ $tenant->phone }}</a></li>@endif
                     @if ($waUrl)<li><a href="{{ $waUrl }}" target="_blank" rel="noopener">WhatsApp</a></li>@endif
-                    @if ($tenant->address)<li><a href="{{ $mapsUrl }}" target="_blank" rel="noopener">{{ $tenant->address }}</a></li>@endif
+                    @foreach ($sedi as $sede)<li><a href="{{ $sede['maps'] }}" target="_blank" rel="noopener">@if ($sede['nome']){{ $sede['nome'] }}: @endif{{ $sede['indirizzo'] }}</a></li>@endforeach
                     @if ($hoursText)<li>{{ $hoursText }}</li>@endif
                 </ul>
                 @if ($socials)<div class="socials">@foreach ($socials as $label => $url)<a href="{{ $url }}" target="_blank" rel="noopener">{{ $label }}</a>@endforeach</div>@endif
@@ -839,9 +847,14 @@
     // Mappa di Google solo se la persona la apre (niente cookie di terzi prima).
     var map = document.getElementById('map');
     if (map) {
-        document.getElementById('map-btn').addEventListener('click', function () {
-            map.innerHTML = '<iframe src="' + map.dataset.src + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ $t('Mappa') }}"></iframe>';
+        var apri = function (src) {
+            map.innerHTML = '<iframe src="' + src + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ $t('Mappa') }}"></iframe>';
             map.classList.add('on');
+        };
+        document.getElementById('map-btn').addEventListener('click', function () { apri(map.dataset.src); });
+        // Più sedi: ogni sede apre la sua mappa
+        document.querySelectorAll('[data-map-src]').forEach(function (b) {
+            b.addEventListener('click', function () { apri(b.getAttribute('data-map-src')); map.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
         });
     }
 })();

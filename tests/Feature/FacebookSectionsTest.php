@@ -81,6 +81,10 @@ class FacebookSectionsTest extends TestCase
         $this->assertSame(1200, FacebookSections::price('a 12 euro'));
         $this->assertNull(FacebookSections::price('chiedi info'));
         $this->assertSame('2026-10-24 18:30', FacebookSections::eventDate('Ti aspettiamo il 24 ottobre alle 18:30', Carbon::parse('2026-10-01'))->format('Y-m-d H:i'));
+        // test di Junior 21/12/2026: «M 3.5» non è il 3 maggio
+        $this->assertSame('2026-12-28 15:30', FacebookSections::eventDate("M 3.5 a Future Week Matera — 28/12 ore 15:30", Carbon::parse('2026-12-21'))->format('Y-m-d H:i'));
+        $this->assertSame('2027-01-06 00:00', FacebookSections::eventDate('Festa il 6.1.2027', Carbon::parse('2026-12-21'))->format('Y-m-d H:i'));
+        $this->assertNull(FacebookSections::eventDate('Versione 2.5 del sito', Carbon::parse('2026-12-21')));
     }
 
     public function test_a_product_with_price_and_card_goes_in_the_shop_and_costs_one_euro(): void

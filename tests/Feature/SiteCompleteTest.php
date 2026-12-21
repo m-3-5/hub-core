@@ -167,6 +167,31 @@ class SiteCompleteTest extends TestCase
         $this->assertSame(['days' => [1, 2, 3, 4, 5], 'ranges' => [['08:30', '18:00']]], $site->fresh()->answers['info']['schedule']);
     }
 
+    public function test_piu_sedi_tutte_nel_sito_nella_mappa_e_nel_footer(): void
+    {
+        [$tenant, $user, $site] = $this->siteOnline();
+
+        $this->actingAs($user)->get(route('admin.site-complete.show', [$tenant, 'orari']))->assertOk()->assertSee('Hai altre sedi?');
+        $this->post(route('admin.site-complete.save', [$tenant, 'orari']), [
+            'address' => 'Via Soldato Belfi Giuseppe, 11, 85038 Senise (PZ)', 'sede_nome' => 'Sede legale', 'same_hours' => '1',
+            'sedi' => [
+                ['nome' => 'Sede operativa e direzione', 'indirizzo' => 'Contrada Metuoio, Strada Silvio C, 1, 85038 Senise (PZ)'],
+                ['nome' => '', 'indirizzo' => ''],
+                ['nome' => 'Ufficio amministrativo', 'indirizzo' => 'Via Giacomo Peroni, 386, 00131 Roma (RM)'],
+            ],
+        ])->assertRedirect(route('admin.site-complete.index', $tenant));
+
+        $info = $site->fresh()->answers['info'];
+        $this->assertSame('Sede legale', $info['sede_nome']);
+        $this->assertCount(2, $info['sedi']);
+
+        $pagina = $this->get(route('site.public.show', $tenant))->assertOk()
+            ->assertSee('Sede operativa e direzione')->assertSee('Ufficio amministrativo')->assertSee('Via Giacomo Peroni, 386, 00131 Roma (RM)')
+            ->assertSee('maps?q='.rawurlencode('Contrada Metuoio, Strada Silvio C, 1, 85038 Senise (PZ)'), false);
+        // nel footer e nei contatti: ogni sede col suo link a Google Maps (2 volte a sede)
+        $this->assertSame(2, substr_count($pagina->getContent(), 'query='.rawurlencode('Via Giacomo Peroni, 386, 00131 Roma (RM)')));
+    }
+
     public function test_brands_get_names_and_checked_logos(): void
     {
         [$tenant, $user, $site] = $this->siteOnline();

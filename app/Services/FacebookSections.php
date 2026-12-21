@@ -98,7 +98,9 @@ class FacebookSections
     {
         $months = implode('|', array_keys(self::MONTHS));
 
-        if (preg_match('/(?<![\d\/])(\d{1,2})\s*[\/.]\s*(\d{1,2})(?:\s*[\/.]\s*(\d{2,4}))?(?![\d\/])/u', $message, $m)) {
+        // «28/12», «28/12/2026», «28.12.2026»: col punto solo se c'è anche l'anno, sennò «M 3.5» diventava il 3 maggio (test di Junior 21/12/2026)
+        if (preg_match('/(?<![\d\/.,])(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?(?![\d\/])/u', $message, $m)
+            || preg_match('/(?<![\d\/.,])(\d{1,2})\.(\d{1,2})\.(\d{2,4})(?![\d.])/u', $message, $m)) {
             [$day, $month, $year] = [(int) $m[1], (int) $m[2], ($m[3] ?? '') ?: null];
         } elseif (preg_match('/(\d{1,2})\s+('.$months.')(?:\s+(\d{4}))?/iu', $message, $m)) {
             [$day, $month, $year] = [(int) $m[1], self::MONTHS[mb_strtolower($m[2])], ($m[3] ?? '') ?: null];

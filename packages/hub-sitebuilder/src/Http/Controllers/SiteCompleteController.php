@@ -177,7 +177,7 @@ class SiteCompleteController extends Controller
     private function saveHours(Request $request, Tenant $tenant, GeneratedSite $site, SiteGuard $guard): ?RedirectResponse
     {
         $rules = array_intersect_key(SiteContent::rules(), array_flip([
-            'address', 'hours', 'days', 'days.*', 'open1', 'close1', 'open2', 'close2',
+            'address', 'sede_nome', 'sedi', 'sedi.*.nome', 'sedi.*.indirizzo', 'hours', 'days', 'days.*', 'open1', 'close1', 'open2', 'close2',
             'same_hours', 'week', 'week.*.open', 'week.*.open1', 'week.*.close1', 'week.*.open2', 'week.*.close2',
         ]));
         $validated = $request->validate($rules);
@@ -186,13 +186,16 @@ class SiteCompleteController extends Controller
         $note = SiteCopyWriter::clean($validated['hours'] ?? '', 300) ?: null;
         $info = $site->answers['info'] ?? [];
 
-        $changedText = ($address !== null && $address !== $tenant->address) || ($note !== null && $note !== ($info['hours'] ?? null));
-        if ($changedText && ($refused = $this->check($guard, $tenant, ['tagline' => $site->answers['tagline'] ?? '', 'extra' => trim('Indirizzo: '.$address."\nNote sugli orari: ".$note)]))) {
+        $sedi = SiteContent::sediDaForm($validated);
+        $sediTesto = collect($sedi['sedi'])->map(fn ($r) => trim(($r['nome'] ?? '').' '.$r['indirizzo']))->implode("\n");
+        $changedText = ($address !== null && $address !== $tenant->address) || ($note !== null && $note !== ($info['hours'] ?? null))
+            || $sedi['sede_nome'] !== ($info['sede_nome'] ?? null) || $sedi['sedi'] !== ($info['sedi'] ?? []);
+        if ($changedText && ($refused = $this->check($guard, $tenant, ['tagline' => $site->answers['tagline'] ?? '', 'extra' => trim('Indirizzo: '.$address.' '.$sedi['sede_nome']."\nAltre sedi: ".$sediTesto."\nNote sugli orari: ".$note)]))) {
             return $refused;
         }
 
         $answers = $site->answers;
-        $answers['info'] = array_merge($info, ['schedule' => SiteContent::schedule($validated), 'hours' => $note]);
+        $answers['info'] = array_merge($info, ['schedule' => SiteContent::schedule($validated), 'hours' => $note], $sedi);
         $this->persist($site, $answers);
         $tenant->update(['address' => $address]);
         // Lingue già pagate: la nota sugli orari si ritraduce da sola (gratis; non fa niente se non è cambiata).

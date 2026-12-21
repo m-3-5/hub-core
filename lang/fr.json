@@ -3976,5 +3976,9 @@
     ":n pagati · non scadono": ":n payés · n'expirent pas",
     "Token finiti: ora ti risponde Max automatico.": "Jetons épuisés : Max automatique vous répond maintenant.",
     "Ricarica dalla pagina Pagamenti.": "Rechargez depuis la page Paiements.",
-    "Ricariche: presto disponibili.": "Recharges : bientôt disponibles."
+    "Ricariche: presto disponibili.": "Recharges : bientôt disponibles.",
+    "Nome di questa sede (es. Sede legale)": "Nom de ce site (ex. Siège social)",
+    "Hai altre sedi?": "Avez-vous d'autres sites ?",
+    "Nome (es. Ufficio di Roma)": "Nom (ex. Bureau de Rome)",
+    "Via, numero, CAP, città": "Rue, numéro, code postal, ville"
 }

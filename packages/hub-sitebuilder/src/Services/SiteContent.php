@@ -146,6 +146,11 @@ class SiteContent
             'instagram' => ['nullable', 'string', 'max:200', 'regex:~^(@?[A-Za-z0-9._]{1,30}|(https?://)?(www\.)?instagram\.com/[A-Za-z0-9._]{1,30}/?)$~'],
             // Partita IVA italiana (11 cifre) o numero IVA di un altro paese (es. FR12345678901, DE123456789)
             'vat' => ['nullable', 'string', 'max:24', 'regex:/^\s*(?:[A-Za-z]{2}[\s.\-]*)?(?:[0-9A-Za-z][\s.\-]*){7,14}$/'],
+            // Più sedi (Max 21/12/2026): nome della sede principale e fino a 3 altre sedi con il loro indirizzo.
+            'sede_nome' => ['nullable', 'string', 'max:60'],
+            'sedi' => ['nullable', 'array', 'max:'.self::MAX_ALTRE_SEDI],
+            'sedi.*.nome' => ['nullable', 'string', 'max:60'],
+            'sedi.*.indirizzo' => ['nullable', 'string', 'max:200'],
             'reviews' => ['nullable', 'array', 'max:3'],
             'reviews.*.text' => ['nullable', 'string', 'max:300'],
             'reviews.*.name' => ['nullable', 'string', 'max:60'],
@@ -311,6 +316,51 @@ class SiteContent
             'photos.*.max' => 'Una delle foto è troppo pesante (max 8 MB).',
             'logo.max' => 'Il logo è troppo pesante (max 4 MB).',
         ];
+    }
+
+    /** Altre sedi oltre a quella dell'indirizzo principale (Max 21/12/2026). */
+    public const MAX_ALTRE_SEDI = 3;
+
+    /**
+     * Nome della sede principale e altre sedi, puliti (le righe senza indirizzo si tolgono).
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array{sede_nome: ?string, sedi: array<int, array{nome: ?string, indirizzo: string}>}
+     */
+    public static function sediDaForm(array $validated): array
+    {
+        return [
+            'sede_nome' => SiteCopyWriter::clean($validated['sede_nome'] ?? '', 60) ?: null,
+            'sedi' => collect($validated['sedi'] ?? [])
+                ->map(fn ($r) => ['nome' => SiteCopyWriter::clean($r['nome'] ?? '', 60) ?: null, 'indirizzo' => SiteCopyWriter::clean($r['indirizzo'] ?? '', 200)])
+                ->filter(fn ($r) => $r['indirizzo'] !== '')
+                ->take(self::MAX_ALTRE_SEDI)->values()->all(),
+        ];
+    }
+
+    /**
+     * Tutte le sedi da mostrare nel sito: prima quella dell'indirizzo principale, poi le altre.
+     * La mappa cerca l'indirizzo esatto, così come è scritto.
+     *
+     * @param  array<string, mixed>  $info
+     * @return array<int, array{nome: ?string, indirizzo: string, maps: string, embed: string}>
+     */
+    public static function sedi(?string $indirizzo, array $info): array
+    {
+        $righe = [];
+        if (trim((string) $indirizzo) !== '') {
+            $righe[] = ['nome' => $info['sede_nome'] ?? null, 'indirizzo' => trim((string) $indirizzo)];
+        }
+        foreach ((array) ($info['sedi'] ?? []) as $r) {
+            if (trim((string) ($r['indirizzo'] ?? '')) !== '') {
+                $righe[] = ['nome' => $r['nome'] ?? null, 'indirizzo' => trim((string) $r['indirizzo'])];
+            }
+        }
+
+        return array_map(fn ($r) => $r + [
+            'maps' => 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($r['indirizzo']),
+            'embed' => 'https://www.google.com/maps?q='.rawurlencode($r['indirizzo']).'&output=embed',
+        ], $righe);
     }
 
     /**

@@ -3976,5 +3976,9 @@
     ":n pagati · non scadono": ":n bezahlt · verfallen nicht",
     "Token finiti: ora ti risponde Max automatico.": "Token aufgebraucht: jetzt antwortet dir der automatische Max.",
     "Ricarica dalla pagina Pagamenti.": "Lade auf der Seite Zahlungen auf.",
-    "Ricariche: presto disponibili.": "Aufladungen: bald verfügbar."
+    "Ricariche: presto disponibili.": "Aufladungen: bald verfügbar.",
+    "Nome di questa sede (es. Sede legale)": "Name dieses Standorts (z. B. Firmensitz)",
+    "Hai altre sedi?": "Hast du weitere Standorte?",
+    "Nome (es. Ufficio di Roma)": "Name (z. B. Büro Rom)",
+    "Via, numero, CAP, città": "Straße, Hausnummer, PLZ, Ort"
 }

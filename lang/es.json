@@ -3976,5 +3976,9 @@
     ":n pagati · non scadono": ":n pagados · no caducan",
     "Token finiti: ora ti risponde Max automatico.": "Tokens agotados: ahora te responde Max automático.",
     "Ricarica dalla pagina Pagamenti.": "Recarga desde la página Pagos.",
-    "Ricariche: presto disponibili.": "Recargas: pronto disponibles."
+    "Ricariche: presto disponibili.": "Recargas: pronto disponibles.",
+    "Nome di questa sede (es. Sede legale)": "Nombre de esta sede (p. ej. Sede social)",
+    "Hai altre sedi?": "¿Tienes otras sedes?",
+    "Nome (es. Ufficio di Roma)": "Nombre (p. ej. Oficina de Roma)",
+    "Via, numero, CAP, città": "Calle, número, código postal, ciudad"
 }
