@@ -8,7 +8,7 @@
             "nome": "Agroalimentare Associazioni Latte Calabresi - Societa' Cooperativa Agricola",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
-            "indirizzo": "Contrada Ciparsia, Castrovillari (CS)",
+            "indirizzo": "Contrada Ciparsia, Castrovillari",
             "servizi": [
                 "lattierocaseario",
                 "agroalimentare",
@@ -22,7 +22,7 @@
         {
             "nome": "I.t.p. Spa",
             "categoria": "Imprese e Società Locali",
-            "indirizzo": "Via Cesare Battisti 60, Castrovillari (CS)",
+            "indirizzo": "Via Cesare Battisti 60, Castrovillari",
             "servizi": [
                 "impreselocali",
                 "servizi",
@@ -36,7 +36,7 @@
             "nome": "Car Parts Distribuzione Srl",
             "categoria": "Commercio all'ingrosso",
             "categoria_chiave": "wholesale",
-            "indirizzo": "Via Coppola di Paola snc, Castrovillari (CS)",
+            "indirizzo": "Via Coppola di Paola snc, Castrovillari",
             "telefono": "0981 491430",
             "servizi": [
                 "automotive",
@@ -52,7 +52,7 @@
             "nome": "Cooperativa Agricola Osas Ortofrutticola",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
-            "indirizzo": "Contrada Ciparsia snc, Castrovillari (CS)",
+            "indirizzo": "Contrada Ciparsia snc, Castrovillari",
             "telefono": "0981 415100",
             "servizi": [
                 "ortofrutta",
@@ -67,7 +67,7 @@
             "nome": "Al-Fred Srl",
             "categoria": "Commercio all'ingrosso",
             "categoria_chiave": "wholesale",
-            "indirizzo": "Via Venti Settembre 65/A, Castrovillari (CS)",
+            "indirizzo": "Via Venti Settembre 65/A, Castrovillari",
             "servizi": [
                 "agroalimentare",
                 "prodottitipici",
@@ -81,7 +81,7 @@
         {
             "nome": "Zinco Group. Srl",
             "categoria": "Industria e produzione",
-            "indirizzo": "Contrada Cammarata Zona Industriale / SS 534 n. 1, Castrovillari (CS)",
+            "indirizzo": "Contrada Cammarata Zona Industriale / SS 534 n. 1, Castrovillari",
             "telefono": "0981 480969",
             "servizi": [
                 "metallurgiaeserramenti",
@@ -96,7 +96,7 @@
         {
             "nome": "Energy Progress Spa",
             "categoria": "Impianti, Energia e Manutenzione",
-            "indirizzo": "Viale Umberto Caldora 23 / Corso Giuseppe Garibaldi 271, Castrovillari (CS)",
+            "indirizzo": "Viale Umberto Caldora 23 / Corso Giuseppe Garibaldi 271, Castrovillari",
             "telefono": "0981 491457",
             "servizi": [
                 "energiaegas",
@@ -111,7 +111,7 @@
         {
             "nome": "Gas Pollino Srl",
             "categoria": "Impianti, Energia e Manutenzione",
-            "indirizzo": "Via XX Settembre 63, Castrovillari (CS)",
+            "indirizzo": "Via XX Settembre 63, Castrovillari",
             "telefono": "0981 22630",
             "servizi": [
                 "energiaegas",
@@ -127,7 +127,7 @@
             "nome": "Ecologica Sud Servizi Srl",
             "categoria": "Trasporti",
             "categoria_chiave": "logistics",
-            "indirizzo": "Via Po' 29 / Contrada Cammarata Z.I., Castrovillari (CS)",
+            "indirizzo": "Via Po' 29 / Contrada Cammarata Z.I., Castrovillari",
             "telefono": "0981 38851",
             "servizi": [
                 "logisticaetrasporti",
@@ -143,7 +143,7 @@
             "nome": "Pit Building Srl",
             "categoria": "Impresa edile",
             "categoria_chiave": "builder",
-            "indirizzo": "Contrada Cammarata, Castrovillari (CS)",
+            "indirizzo": "Contrada Cammarata, Castrovillari",
             "servizi": [
                 "impresaedile",
                 "edilizia",
@@ -158,7 +158,7 @@
             "nome": "Sangiovanni Supermercati Srl",
             "categoria": "Supermercato e alimentari",
             "categoria_chiave": "supermarket",
-            "indirizzo": "Viale del Lavoro 122, Castrovillari (CS)",
+            "indirizzo": "Viale del Lavoro 122, Castrovillari",
             "telefono": "0981 44104",
             "servizi": [
                 "gdo",
@@ -174,7 +174,7 @@
             "nome": "T-Moto Srl",
             "categoria": "Ricambi auto",
             "categoria_chiave": "car_parts",
-            "indirizzo": "Via degli Aceri / Viale delle Querce, Castrovillari (CS)",
+            "indirizzo": "Via degli Aceri / Viale delle Querce, Castrovillari",
             "telefono": "331 7555445",
             "servizi": [
                 "moto",
@@ -190,7 +190,7 @@
             "nome": "I Campi del Sole Societa' Cooperativa Agricola",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
-            "indirizzo": "Contrada Cammarata 51, Castrovillari (CS)",
+            "indirizzo": "Contrada Cammarata 51, Castrovillari",
             "servizi": [
                 "agricoltura",
                 "aziendaagricola",
@@ -204,7 +204,7 @@
             "nome": "Lombardi Srl",
             "categoria": "Carburanti",
             "categoria_chiave": "fuel",
-            "indirizzo": "Via Servizio Ovest A3 SA-RC, Castrovillari (CS)",
+            "indirizzo": "Via Servizio Ovest A3 SA-RC, Castrovillari",
             "servizi": [
                 "energiaegas",
                 "carburanti",
@@ -218,7 +218,7 @@
         {
             "nome": "Pollino Gestione Impianti Srl",
             "categoria": "Impianti, Energia e Manutenzione",
-            "indirizzo": "Via Muletta 12 / Contrada Muletto, Castrovillari (CS)",
+            "indirizzo": "Via Muletta 12 / Contrada Muletto, Castrovillari",
             "servizi": [
                 "energiaegas",
                 "energia",
@@ -233,7 +233,7 @@
             "nome": "Campoverde Spa",
             "categoria": "Cantina e vini",
             "categoria_chiave": "wine",
-            "indirizzo": "Contrada Ciparsia / Contrada Ferrocinto, Castrovillari (CS)",
+            "indirizzo": "Contrada Ciparsia / Contrada Ferrocinto, Castrovillari",
             "telefono": "0981 415141",
             "servizi": [
                 "vinidelpollino",
@@ -249,7 +249,7 @@
             "nome": "Ce.di.al. Centro Distribuzione Alimenti Srl",
             "categoria": "Commercio all'ingrosso",
             "categoria_chiave": "wholesale",
-            "indirizzo": "Contrada Cammarata, Castrovillari (CS)",
+            "indirizzo": "Contrada Cammarata, Castrovillari",
             "servizi": [
                 "agroalimentare",
                 "prodottitipici",
@@ -277,7 +277,7 @@
         {
             "nome": "S.t. Telecomunicazioni Srl",
             "categoria": "Impianti, Energia e Manutenzione",
-            "indirizzo": "Via Attilio Schettini 8/A / Via Cassano allo Ionio 8, Castrovillari (CS)",
+            "indirizzo": "Via Attilio Schettini 8/A / Via Cassano allo Ionio 8, Castrovillari",
             "telefono": "389 1879178",
             "servizi": [
                 "energiaegas",
@@ -305,7 +305,7 @@
             "nome": "Feoli Serramenti Srl",
             "categoria": "Falegnameria e infissi",
             "categoria_chiave": "carpenter",
-            "indirizzo": "Via Muletta I Traversa / Contrada Petrosa 30/32, Castrovillari (CS)",
+            "indirizzo": "Via Muletta I Traversa / Contrada Petrosa 30/32, Castrovillari",
             "telefono": "0981 480520",
             "servizi": [
                 "metallurgiaeserramenti",
@@ -321,7 +321,7 @@
             "nome": "Magna Graecia Societa' Cooperativa Sociale",
             "categoria": "Trasporti",
             "categoria_chiave": "logistics",
-            "indirizzo": "Contrada Commenda snc, Castrovillari (CS)",
+            "indirizzo": "Contrada Commenda snc, Castrovillari",
             "servizi": [
                 "socialeeassistenza",
                 "logisticaetrasporti",
@@ -336,7 +336,7 @@
             "nome": "Calabria Legnami Srl",
             "categoria": "Commercio all'ingrosso",
             "categoria_chiave": "wholesale",
-            "indirizzo": "Via Cesare Battisti 60, Castrovillari (CS)",
+            "indirizzo": "Via Cesare Battisti 60, Castrovillari",
             "servizi": [
                 "impresaedile",
                 "legnoearredo",
@@ -350,6 +350,8 @@
         {
             "nome": "Co.ri. Srl",
             "categoria": "Imprese e Società Locali",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via San Lorenzo del Vallo 4/C, Castrovillari",
             "servizi": [
                 "impreselocali",
                 "servizi",
@@ -363,7 +365,7 @@
             "nome": "Normaufficio Srl",
             "categoria": "Commercio all'ingrosso",
             "categoria_chiave": "wholesale",
-            "indirizzo": "Via dei Latini 2 / Viale Padre Francesco Russo, Castrovillari (CS)",
+            "indirizzo": "Via dei Latini 2 / Viale Padre Francesco Russo, Castrovillari",
             "telefono": "0981 27369",
             "servizi": [
                 "digitaleeufficio",
@@ -379,7 +381,7 @@
             "nome": "Sa.bra. Catering Srl",
             "categoria": "Supermercato e alimentari",
             "categoria_chiave": "supermarket",
-            "indirizzo": "Via Coppola di Paola, Castrovillari (CS)",
+            "indirizzo": "Via Coppola di Paola, Castrovillari",
             "servizi": [
                 "agroalimentare",
                 "prodottitipici",
@@ -394,7 +396,7 @@
             "nome": "Villa Iride Srl",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Don Giuseppe Bellizzi 6, Castrovillari (CS)",
+            "indirizzo": "Via Don Giuseppe Bellizzi 6, Castrovillari",
             "telefono": "0981 480130",
             "servizi": [
                 "socialeeassistenza",
@@ -422,7 +424,7 @@
             "nome": "Sidercalabra Srl",
             "categoria": "Falegnameria e infissi",
             "categoria_chiave": "carpenter",
-            "indirizzo": "Località Cammarata Zona Industriale, Castrovillari (CS)",
+            "indirizzo": "Località Cammarata Zona Industriale, Castrovillari",
             "servizi": [
                 "metallurgiaeserramenti",
                 "industria",
@@ -541,7 +543,7 @@
             "nome": "Ottica di Lernia Srl",
             "categoria": "Ottica",
             "categoria_chiave": "optician",
-            "indirizzo": "Corso Calabria 27, Castrovillari (CS)",
+            "indirizzo": "Corso Calabria 27, Castrovillari",
             "telefono": "0981 22235",
             "servizi": [
                 "ottica",
@@ -725,7 +727,7 @@
             "nome": "Spina Srl",
             "categoria": "Vendita auto",
             "categoria_chiave": "car",
-            "indirizzo": "Via Giulio Natta 3, Castrovillari (CS)",
+            "indirizzo": "Via Giulio Natta 3, Castrovillari",
             "telefono": "0981 491938",
             "servizi": [
                 "automotive",
@@ -2793,7 +2795,7 @@
             "nome": "Antes Auto",
             "categoria": "Vendita auto",
             "categoria_chiave": "car",
-            "indirizzo": "Via dei Mugnai 2, Castrovillari (CS)",
+            "indirizzo": "Via dei Mugnai 2, Castrovillari",
             "telefono": "0981 44275",
             "sito": "https://www.concessionariaantesauto.it/",
             "servizi": [
@@ -2810,7 +2812,7 @@
             "nome": "Farmacia Blandi S.n.c. di Antonella Blandi & C.",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Padre Pio da Pietrelcina 1, Castrovillari (CS)",
+            "indirizzo": "Via Padre Pio da Pietrelcina 1, Castrovillari",
             "telefono": "0981 491824",
             "servizi": [
                 "farmacia",
@@ -2826,7 +2828,7 @@
             "nome": "Farmacia Caccuri-Rende Ercole",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Viale del Lavoro 37, Pal. Padula, Castrovillari (CS)",
+            "indirizzo": "Viale del Lavoro 37, Pal. Padula, Castrovillari",
             "telefono": "0981 483307",
             "servizi": [
                 "farmacia",
@@ -2842,7 +2844,7 @@
             "nome": "Farmacia Caterini Filpo S.n.c.",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Corso Giuseppe Garibaldi 205/207, Castrovillari (CS)",
+            "indirizzo": "Corso Giuseppe Garibaldi 205/207, Castrovillari",
             "telefono": "0981 21293",
             "servizi": [
                 "farmacia",
@@ -2858,7 +2860,7 @@
             "nome": "Farmacia Giannoni S.a.s.",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Roma 85, Castrovillari (CS)",
+            "indirizzo": "Via Roma 85, Castrovillari",
             "telefono": "0981 21306",
             "servizi": [
                 "farmacia",
@@ -2874,7 +2876,7 @@
             "nome": "Farmacia Restieri Antonia",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Laino Castello 1, Castrovillari (CS)",
+            "indirizzo": "Via Laino Castello 1, Castrovillari",
             "servizi": [
                 "farmacia",
                 "salute",
@@ -2889,7 +2891,7 @@
             "nome": "Farmacia Veterinaria Barone Gianfranco",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Corso Luigi Saraceni 127, Castrovillari (CS)",
+            "indirizzo": "Corso Luigi Saraceni 127, Castrovillari",
             "telefono": "0981 21851",
             "servizi": [
                 "farmacia",
@@ -2905,7 +2907,7 @@
             "nome": "Green Bed And Breakfast",
             "categoria": "B&B e case vacanza",
             "categoria_chiave": "guest_house",
-            "indirizzo": "Via Acquaformosa 10, Castrovillari (CS)",
+            "indirizzo": "Via Acquaformosa 10, Castrovillari",
             "telefono": "340 4843790",
             "servizi": [
                 "bnb",
@@ -2936,7 +2938,7 @@
             "nome": "Nj Hotel",
             "categoria": "Hotel",
             "categoria_chiave": "hotel",
-            "indirizzo": "Corso Luigi Saraceni 22, Castrovillari (CS)",
+            "indirizzo": "Corso Luigi Saraceni 22, Castrovillari",
             "telefono": "0981 21122",
             "sito": "https://www.njhotelcastrovillari.it/",
             "servizi": [
@@ -2953,7 +2955,7 @@
             "nome": "Pizzeria da Filomena",
             "categoria": "Ristorante e pizzeria",
             "categoria_chiave": "restaurant",
-            "indirizzo": "Corso Giuseppe Garibaldi 82, Castrovillari (CS)",
+            "indirizzo": "Corso Giuseppe Garibaldi 82, Castrovillari",
             "telefono": "329 0310027",
             "servizi": [
                 "pizzeria",
@@ -2984,7 +2986,7 @@
             "nome": "Societa' Agricola Celimarro di Stigliano Carlo Maria & C.",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
-            "indirizzo": "Contrada Celimarro, Castrovillari (CS)",
+            "indirizzo": "Contrada Celimarro, Castrovillari",
             "telefono": "0981 1926111",
             "sito": "https://www.celimarro.it/",
             "servizi": [
@@ -3391,7 +3393,7 @@
             "nome": "B&B Palazzo L'Occaso",
             "categoria": "B&B e case vacanza",
             "categoria_chiave": "guest_house",
-            "indirizzo": "Via Carlo Maria Loccaso 26, Castrovillari (CS)",
+            "indirizzo": "Via Carlo Maria Loccaso 26, Castrovillari",
             "servizi": [
                 "bnb",
                 "ospitalita",
@@ -4151,7 +4153,7 @@
             "nome": "Domus Castrum Villarum B&B",
             "categoria": "B&B e case vacanza",
             "categoria_chiave": "guest_house",
-            "indirizzo": "Via Federico d'Atri 12, Castrovillari (CS)",
+            "indirizzo": "Via Federico d'Atri 12, Castrovillari",
             "servizi": [
                 "bnb",
                 "ospitalita",
@@ -4689,7 +4691,7 @@
             "nome": "Gamma Lab S.r.l.",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Schiavello snc, Castrovillari (CS)",
+            "indirizzo": "Via Schiavello snc, Castrovillari",
             "servizi": [
                 "diagnostica",
                 "salute",
@@ -6528,7 +6530,7 @@
             "nome": "The Mister Pizzeria",
             "categoria": "Ristorante e pizzeria",
             "categoria_chiave": "restaurant",
-            "indirizzo": "Via Santi Medici 60, Castrovillari (CS)",
+            "indirizzo": "Via Santi Medici 60, Castrovillari",
             "servizi": [
                 "pizzeria",
                 "ospitalita",

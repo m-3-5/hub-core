@@ -199,6 +199,8 @@
         {
             "nome": "Symia Srl",
             "categoria": "Imprese e Società Locali",
+            "indirizzo": "Via Primo Maggio 1, Matera",
+            "telefono": "0835 389296",
             "servizi": [
                 "impreselocali",
                 "servizi",
@@ -235,6 +237,9 @@
         {
             "nome": "Gkl Preziosi Srl",
             "categoria": "Commercio al Dettaglio e Negozi",
+            "categoria_chiave": "jewelry",
+            "indirizzo": "Viale dei Peucezi 99, Matera",
+            "telefono": "0835 686805",
             "servizi": [
                 "modaeretail",
                 "commercio",

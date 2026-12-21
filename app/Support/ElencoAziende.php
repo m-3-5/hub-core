@@ -269,7 +269,7 @@ class ElencoAziende
             return null;
         }
         $ind = preg_replace('/\b\d{5}\b\s*/', '', $ind);
-        $ind = preg_replace('/\s*\((PZ|MT)\)/i', '', $ind);
+        $ind = preg_replace('/\s*\([A-Z]{2}\)/u', '', $ind);
         $ind = trim(preg_replace('/\s*,\s*,/', ',', $ind), " ,");
         if (stripos($ind, $comune) === false) {
             $ind .= ', '.$comune;

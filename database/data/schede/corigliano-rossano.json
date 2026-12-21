@@ -7,7 +7,7 @@
         {
             "nome": "Alcom Srl",
             "categoria": "Commercio al Dettaglio e Negozi",
-            "indirizzo": "Contrada Torre di Mezzo, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Torre di Mezzo, Corigliano-Rossano",
             "servizi": [
                 "commercio",
                 "negozi",
@@ -22,7 +22,7 @@
             "nome": "Morfu Srl",
             "categoria": "Impresa edile",
             "categoria_chiave": "builder",
-            "indirizzo": "Piazza Risorgimento 6, Corigliano-Rossano (CS)",
+            "indirizzo": "Piazza Risorgimento 6, Corigliano-Rossano",
             "servizi": [
                 "impresaedile",
                 "edilizia",
@@ -36,7 +36,7 @@
         {
             "nome": "Ecoross Srl",
             "categoria": "Impianti, Energia e Manutenzione",
-            "indirizzo": "Contrada Sant'Irene, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Sant'Irene, Corigliano-Rossano",
             "telefono": "0983 565045",
             "servizi": [
                 "ambienteericiclo",
@@ -52,7 +52,7 @@
             "nome": "O.p. Agricor Societa' Cooperativa",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
-            "indirizzo": "Via Santa Lucia, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Santa Lucia, Corigliano-Rossano",
             "servizi": [
                 "clementineigp",
                 "ortofrutta",
@@ -81,7 +81,7 @@
             "nome": "Tre Emme Societa' Cooperativa",
             "categoria": "Trasporti",
             "categoria_chiave": "logistics",
-            "indirizzo": "Contrada Torre di Mezzo, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Torre di Mezzo, Corigliano-Rossano",
             "telefono": "0983 854074",
             "sito": "https://coab.it/",
             "servizi": [
@@ -99,7 +99,7 @@
         {
             "nome": "Bi.ca.mis. Srl",
             "categoria": "Industria e produzione",
-            "indirizzo": "Contrada Amica, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Amica, Corigliano-Rossano",
             "telefono": "0983 64848",
             "servizi": [
                 "impresaedile",
@@ -115,7 +115,7 @@
             "nome": "Call Logistic One Srl",
             "categoria": "Trasporti",
             "categoria_chiave": "logistics",
-            "indirizzo": "Via SS 106 Zona Industriale, Corigliano-Rossano (CS)",
+            "indirizzo": "Via SS 106 Zona Industriale, Corigliano-Rossano",
             "telefono": "0983 856124",
             "servizi": [
                 "logisticaetrasporti",
@@ -131,7 +131,7 @@
             "nome": "Giorgio Aversente Spa",
             "categoria": "Vendita auto",
             "categoria_chiave": "car",
-            "indirizzo": "Via SS 106 Bis km 16+668 / Contrada Torricella, Corigliano-Rossano (CS)",
+            "indirizzo": "Via SS 106 Bis km 16+668 / Contrada Torricella, Corigliano-Rossano",
             "telefono": "0983 851472",
             "servizi": [
                 "concessionarieauto",
@@ -159,7 +159,7 @@
             "nome": "Algieri Auto Srl",
             "categoria": "Vendita auto",
             "categoria_chiave": "car",
-            "indirizzo": "Via Provinciale 144/A, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Provinciale 144/A, Corigliano-Rossano",
             "servizi": [
                 "concessionarieauto",
                 "automotive",
@@ -216,7 +216,7 @@
             "nome": "Giovanni Malavolta Srl",
             "categoria": "Commercio all'ingrosso",
             "categoria_chiave": "wholesale",
-            "indirizzo": "Strada Statale 106 Bis km 18+700 Zona Industriale, Corigliano-Rossano (CS)",
+            "indirizzo": "Strada Statale 106 Bis km 18+700 Zona Industriale, Corigliano-Rossano",
             "sito": "https://malavolta.com/",
             "servizi": [
                 "macchineagricole",
@@ -260,7 +260,7 @@
             "nome": "Impresa Autolinee Scura - Ias Srl",
             "categoria": "Trasporti",
             "categoria_chiave": "logistics",
-            "indirizzo": "Contrada Toscano Ioele, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Toscano Ioele, Corigliano-Rossano",
             "servizi": [
                 "autolineeetrasporti",
                 "logisticaetrasporti",
@@ -275,7 +275,7 @@
             "nome": "Ecology Green Srl",
             "categoria": "Trasporti",
             "categoria_chiave": "logistics",
-            "indirizzo": "Zona Industriale Schiavonea SS 106, Corigliano-Rossano (CS)",
+            "indirizzo": "Zona Industriale Schiavonea SS 106, Corigliano-Rossano",
             "servizi": [
                 "ambienteericiclo",
                 "logisticaetrasporti",
@@ -290,7 +290,7 @@
             "nome": "Calabria Lavori Srl",
             "categoria": "Impresa edile",
             "categoria_chiave": "builder",
-            "indirizzo": "Contrada Occhio di Lupo, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Occhio di Lupo, Corigliano-Rossano",
             "sito": "https://calabrialavori.it/",
             "servizi": [
                 "impresaedile",
@@ -320,6 +320,8 @@
             "nome": "Morgia Societa' Cooperativa Agricola",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
+            "indirizzo": "Zona Industriale Schiavonea, Corigliano-Rossano",
+            "telefono": "0983 851260",
             "servizi": [
                 "agricoltura",
                 "agrumi",
@@ -375,7 +377,7 @@
             "nome": "Sud Motors Srl",
             "categoria": "Vendita auto",
             "categoria_chiave": "car",
-            "indirizzo": "Contrada Cedonia di Lettieri SS 106, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Cedonia di Lettieri SS 106, Corigliano-Rossano",
             "sito": "https://www.sudmotors.eu/",
             "servizi": [
                 "concessionarieauto",
@@ -391,7 +393,7 @@
             "nome": "Oranges Srl",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
-            "indirizzo": "Contrada Caccia di Placido, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Caccia di Placido, Corigliano-Rossano",
             "servizi": [
                 "clementineigp",
                 "ortofrutta",
@@ -405,7 +407,7 @@
         {
             "nome": "Goenergy Srl",
             "categoria": "Impianti, Energia e Manutenzione",
-            "indirizzo": "Zona Ind. SS 106 Bis Sett. 1 / Via A. De Gasperi 12, Corigliano-Rossano (CS)",
+            "indirizzo": "Zona Ind. SS 106 Bis Sett. 1 / Via A. De Gasperi 12, Corigliano-Rossano",
             "telefono": "0983 878761",
             "sito": "https://www.goenergysrl.it/",
             "servizi": [
@@ -475,7 +477,7 @@
         {
             "nome": "Fotovoltaica Srl",
             "categoria": "Impianti, Energia e Manutenzione",
-            "indirizzo": "Zona Industriale Contrada Sant'Irene, Corigliano-Rossano (CS)",
+            "indirizzo": "Zona Industriale Contrada Sant'Irene, Corigliano-Rossano",
             "sito": "https://www.romeogroup.it/",
             "servizi": [
                 "fotovoltaicoeenergia",
@@ -570,7 +572,7 @@
         {
             "nome": "Montagna Spa",
             "categoria": "Imprese e Società Locali",
-            "indirizzo": "Contrada Toscano Ioele, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Toscano Ioele, Corigliano-Rossano",
             "servizi": [
                 "impreselocali",
                 "servizi",
@@ -584,7 +586,7 @@
             "nome": "Mauro Carburanti Srl",
             "categoria": "Carburanti",
             "categoria_chiave": "fuel",
-            "indirizzo": "Via dell'Agricoltura 37, Corigliano-Rossano (CS)",
+            "indirizzo": "Via dell'Agricoltura 37, Corigliano-Rossano",
             "servizi": [
                 "carburanti",
                 "energia",
@@ -623,7 +625,7 @@
             "nome": "Max Automazioni Srl",
             "categoria": "Elettricista",
             "categoria_chiave": "electrician",
-            "indirizzo": "Contrada Salice Zona Industriale, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Salice Zona Industriale, Corigliano-Rossano",
             "sito": "https://www.maxautomazioni.it/",
             "servizi": [
                 "energia",
@@ -638,7 +640,7 @@
         {
             "nome": "Amarelli Fabbrica di Liquirizia Srl",
             "categoria": "Agroalimentare e Prodotti Tipici",
-            "indirizzo": "Contrada Amarelli SS 106, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Amarelli SS 106, Corigliano-Rossano",
             "telefono": "0983 510512",
             "servizi": [
                 "liquiriziadop",
@@ -946,7 +948,7 @@
             "nome": "Farmacia di Donato Dott.ssa Silvana Srl",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Telesio 33, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Telesio 33, Corigliano-Rossano",
             "servizi": [
                 "farmacia",
                 "salute",
@@ -1165,7 +1167,7 @@
             "nome": "Farmacia Romano Srl",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Nazionale 22 a/b, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Nazionale 22 a/b, Corigliano-Rossano",
             "servizi": [
                 "farmacia",
                 "salute",
@@ -1363,7 +1365,7 @@
             "nome": "Farmacia Scarcella Srl",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Michelangelo Buonarroti 29, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Michelangelo Buonarroti 29, Corigliano-Rossano",
             "telefono": "0983 524873",
             "sito": "https://www.farmaciascarcella.it/",
             "servizi": [
@@ -2930,7 +2932,7 @@
             "nome": "Centro Diagnostico S. Nilo Srl",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Alessandro Volta snc, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Alessandro Volta snc, Corigliano-Rossano",
             "sito": "https://www.centrodiagnosticosnilo.com/",
             "servizi": [
                 "sanitaediagnostica",
@@ -4396,7 +4398,7 @@
             "nome": "S.i.m.e.t. Spa",
             "categoria": "Trasporti",
             "categoria_chiave": "logistics",
-            "indirizzo": "Viale Sant'Antonio 12-14, Corigliano-Rossano (CS)",
+            "indirizzo": "Viale Sant'Antonio 12-14, Corigliano-Rossano",
             "telefono": "0983 520315",
             "servizi": [
                 "autolineeetrasporti",
@@ -4888,7 +4890,7 @@
             "nome": "Consorzio Per La Tutela della I.g.p. Clementine di Calabria",
             "categoria": "Azienda agricola",
             "categoria_chiave": "farm",
-            "indirizzo": "Via Santi Cosma e Damiano 47, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Santi Cosma e Damiano 47, Corigliano-Rossano",
             "sito": "https://clementinedicalabriaigp.it/",
             "servizi": [
                 "clementineigp",
@@ -5674,7 +5676,7 @@
             "nome": "Centro Medico Salus S.r.l. Unipersonale",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via Santa Chiara, Corigliano Scalo, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Santa Chiara, Corigliano Scalo, Corigliano-Rossano",
             "telefono": "0983 854870",
             "sito": "https://www.centromedicosalus.com/",
             "servizi": [
@@ -6101,7 +6103,7 @@
             "nome": "B&B Vallone del Grano",
             "categoria": "B&B e case vacanza",
             "categoria_chiave": "guest_house",
-            "indirizzo": "Via San Bartolomeo 43, Corigliano-Rossano (CS)",
+            "indirizzo": "Via San Bartolomeo 43, Corigliano-Rossano",
             "telefono": "335 5724566",
             "servizi": [
                 "bnb",
@@ -6117,7 +6119,7 @@
             "nome": "Farmacia Cavalieri",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via delle Viole snc, Corigliano-Rossano (CS)",
+            "indirizzo": "Via delle Viole snc, Corigliano-Rossano",
             "servizi": [
                 "farmacia",
                 "salute",
@@ -6132,7 +6134,7 @@
             "nome": "Farmacia Rizzo Corallo di Filippelli Eva & C. S.a.s.",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Corso Garibaldi 78, Corigliano-Rossano (CS)",
+            "indirizzo": "Corso Garibaldi 78, Corigliano-Rossano",
             "servizi": [
                 "farmacia",
                 "salute",
@@ -6147,7 +6149,7 @@
             "nome": "Farmacia San Francesco della Dott.ssa Barbara Forciniti e C. Sas",
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
-            "indirizzo": "Via San Francesco 4, Corigliano-Rossano (CS)",
+            "indirizzo": "Via San Francesco 4, Corigliano-Rossano",
             "servizi": [
                 "farmacia",
                 "salute",
@@ -6162,7 +6164,7 @@
             "nome": "Hotel Murano",
             "categoria": "Hotel",
             "categoria_chiave": "hotel",
-            "indirizzo": "Viale Mediterraneo 2, Rossano Scalo, Corigliano-Rossano (CS)",
+            "indirizzo": "Viale Mediterraneo 2, Rossano Scalo, Corigliano-Rossano",
             "telefono": "0983 511788",
             "servizi": [
                 "hotel",
@@ -6178,7 +6180,7 @@
             "nome": "Hotel San Luca",
             "categoria": "Hotel",
             "categoria_chiave": "hotel",
-            "indirizzo": "Contrada Frasso snc, Corigliano-Rossano (CS)",
+            "indirizzo": "Contrada Frasso snc, Corigliano-Rossano",
             "telefono": "0983 510394",
             "sito": "https://www.apuliahotel.it/hotel-resort-villaggi/apulia-hotel-corigliano-calabro",
             "servizi": [
@@ -6211,7 +6213,7 @@
             "nome": "Michelangelo Home B&B",
             "categoria": "B&B e case vacanza",
             "categoria_chiave": "guest_house",
-            "indirizzo": "Viale Michelangelo 7, Corigliano-Rossano (CS)",
+            "indirizzo": "Viale Michelangelo 7, Corigliano-Rossano",
             "telefono": "0983 356152",
             "servizi": [
                 "bnb",
@@ -6227,7 +6229,7 @@
             "nome": "Ristorante Lido Za Marì",
             "categoria": "Ristorante e pizzeria",
             "categoria_chiave": "restaurant",
-            "indirizzo": "Viale Cristoforo Colombo, Schiavonea, Corigliano-Rossano (CS)",
+            "indirizzo": "Viale Cristoforo Colombo, Schiavonea, Corigliano-Rossano",
             "telefono": "388 1772756",
             "servizi": [
                 "itticoepesca",
@@ -6243,7 +6245,7 @@
             "nome": "Ristorante Pizzeria da Gennaro",
             "categoria": "Ristorante e pizzeria",
             "categoria_chiave": "restaurant",
-            "indirizzo": "Via Archimede 231, Schiavonea, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Archimede 231, Schiavonea, Corigliano-Rossano",
             "telefono": "328 6574257",
             "servizi": [
                 "ristorante",
@@ -8366,7 +8368,7 @@
             "nome": "Hotel La Villa",
             "categoria": "Hotel",
             "categoria_chiave": "hotel",
-            "indirizzo": "Via Montreal, Loc. Fabrizio Piccolo, Corigliano-Rossano (CS)",
+            "indirizzo": "Via Montreal, Loc. Fabrizio Piccolo, Corigliano-Rossano",
             "servizi": [
                 "hotel",
                 "ospitalita",
