@@ -37,7 +37,7 @@
                 "commercio",
                 "negozi",
                 "shopping",
-                "distribuzione"
+                "servizilocali"
             ],
             "fonte": "segnalata"
         },
@@ -52,10 +52,10 @@
                 "ospitalita",
                 "ristorazione",
                 "turismo",
+                "enogastronomia",
                 "impresaedile",
                 "edilizia",
-                "costruzioni",
-                "infrastrutture"
+                "costruzioni"
             ],
             "fonte": "segnalata"
         },
@@ -93,7 +93,7 @@
                 "commercio",
                 "negozi",
                 "shopping",
-                "distribuzione"
+                "servizilocali"
             ],
             "fonte": "segnalata"
         },
@@ -110,10 +110,18 @@
         {
             "nome": "Santa Chiara Srl",
             "categoria": "Imprese e Società Locali",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via San Pietro 5, Maratea",
+            "telefono": "0973 876131",
             "servizi": [
                 "impreselocali",
                 "servizi",
-                "business"
+                "business",
+                "farmaceutica",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
             ],
             "fonte": "segnalata"
         },
@@ -142,20 +150,19 @@
                 "industria",
                 "manifattura",
                 "meccanica",
-                "tecnologia"
+                "produzione"
             ],
             "fonte": "segnalata"
         },
         {
             "nome": "A.l.i.tur Srl - Azienda Lucana Iniziative Turistiche",
-            "categoria": "Hotel",
-            "categoria_chiave": "hotel",
+            "categoria": "Ristorazione, Bar e Ospitalità",
             "indirizzo": "Contrada Castrocucco 72, Maratea",
             "servizi": [
                 "ospitalita",
-                "hotel",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -308,7 +315,8 @@
                 "hotel",
                 "ospitalita",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -344,13 +352,14 @@
         },
         {
             "nome": "Fashion Gardening Srls",
-            "categoria": "Azienda agricola",
-            "categoria_chiave": "farm",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
             "servizi": [
                 "giardinaggioevivaismo",
-                "agricoltura",
-                "aziendaagricola",
-                "vivaismo"
+                "commercio",
+                "negozi",
+                "shopping",
+                "servizilocali"
             ],
             "fonte": "segnalata"
         },
@@ -397,7 +406,8 @@
                 "hotel",
                 "ospitalita",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -445,7 +455,7 @@
                 "impresaedile",
                 "edilizia",
                 "costruzioni",
-                "infrastrutture",
+                "ristrutturazioni",
                 "cantieri"
             ],
             "fonte": "segnalata"
@@ -467,9 +477,9 @@
             "indirizzo": "Via Fiumicello Spiaggia, Maratea",
             "servizi": [
                 "ospitalita",
-                "hotel",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -640,9 +650,9 @@
             "telefono": "0973 871803",
             "servizi": [
                 "ospitalita",
-                "hotel",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -654,11 +664,25 @@
             "telefono": "338 7263606",
             "servizi": [
                 "ospitalita",
-                "hotel",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
+        },
+        {
+            "nome": "B&B Marabea",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via La Rosa 15, Maratea",
+            "sito": "https://www.associazionebebmaratea.it/strutture/marabea/",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "https://www.associazionebebmaratea.it/strutture/marabea/"
         },
         {
             "nome": "Club Residence Pianetamaratea",
@@ -670,7 +694,8 @@
                 "hotel",
                 "ospitalita",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -679,7 +704,6 @@
             "categoria": "Farmacia",
             "categoria_chiave": "pharmacy",
             "indirizzo": "Corso Giuseppe Garibaldi 14, Maratea",
-            "telefono": "0973 876158",
             "servizi": [
                 "farmaceutica",
                 "salute",
@@ -761,7 +785,8 @@
                 "hotel",
                 "ospitalita",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -790,23 +815,22 @@
             "servizi": [
                 "ristorante",
                 "ospitalita",
-                "hotel",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
         {
             "nome": "Villa Wonderland",
-            "categoria": "Hotel",
-            "categoria_chiave": "hotel",
+            "categoria": "Ristorazione, Bar e Ospitalità",
             "indirizzo": "SS 18 Km 230, Maratea",
             "telefono": "0973 871125",
             "servizi": [
                 "ospitalita",
-                "hotel",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -858,6 +882,20 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Albergo La Locanda Delle Donne Monache",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Carlo Mazzei 4, Maratea",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Alimentari Velardi - S.n.c. di Biagio, Ottavio e Gianpaolo Velardi",
             "categoria": "Supermercato e alimentari",
             "categoria_chiave": "supermarket",
@@ -880,12 +918,98 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "B&B La Casa del Gelso",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B&B Le Tre Casette",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Porto 48, Maratea",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B&B Nonna Vincenza",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Acquafredda Nitti 25, Maratea",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "B.a.c. One S.a.s di Massaini Gloria & C",
             "categoria": "Imprese e Società Locali",
             "servizi": [
                 "impreselocali",
                 "servizi",
                 "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Amadeus",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Avigliano",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar da Peppe",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar Marathia",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -939,6 +1063,18 @@
                 "impreselocali",
                 "servizi",
                 "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Caffe' e Dolcezze",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -1071,6 +1207,19 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Gestione Alberghi & Resorts S.r.l.",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Gi.bi Service Snc di Viceconte Giuseppe e Ienaro Biagio e C.",
             "categoria": "Servizi alle Imprese e Consulenza",
             "servizi": [
@@ -1133,14 +1282,84 @@
             "fonte": "segnalata"
         },
         {
-            "nome": "Hotel e Spa Villa del Mare",
+            "nome": "Hotel Capo Casale",
             "categoria": "Hotel",
             "categoria_chiave": "hotel",
+            "indirizzo": "Via Carlo Mazzei, Maratea",
             "servizi": [
                 "hotel",
                 "ospitalita",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel e Spa Villa del Mare",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada Acquafredda, Maratea",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel Fiorella",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Santa Venere, Maratea",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel Gabbiano",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada Acquafredda, Maratea",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel Villa Degli Aranci",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada Profiti 7, Maratea",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Bar del Porto",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -1194,9 +1413,9 @@
             "categoria_chiave": "cafe",
             "servizi": [
                 "ospitalita",
-                "hotel",
                 "ristorazione",
-                "turismo"
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
@@ -1316,6 +1535,71 @@
             "fonte": "segnalata"
         },
         {
+            "nome": "Ristorante 1999",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ristorante Cold Passion",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ristorante da Peppe",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ristorante Don Pasquale",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ristorante Il Rustico",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
             "nome": "Ristorante La Perla Sas di Piscitelli Biagio",
             "categoria": "Ristorante e pizzeria",
             "categoria_chiave": "restaurant",
@@ -1325,6 +1609,19 @@
                 "hotel",
                 "ristorazione",
                 "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ristorante Litrico'S",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
             ],
             "fonte": "segnalata"
         },
