@@ -137,4 +137,23 @@ class BozzaAnteprimaTest extends TestCase
         $this->actingAs($u)->get(route('admin.aiuto.bozza', [$altro, $a->id]))->assertNotFound();
         $this->actingAs($u)->post(route('admin.aiuto.modifica', [$altro, $a->id]), ['testo' => 'Cambia tutto'])->assertNotFound();
     }
+    public function test_pronta_senza_bozza_e_rifiutata_e_la_chat_non_dice_bozza_pronta(): void
+    {
+        $this->sitoOnline();
+        $r = RichiestaMaxJunior::create(['tenant_id' => $this->t->id, 'user_id' => $this->titolare->id, 'tipo' => 'sito', 'testo' => 'Rifai il sito', 'stato' => 'in_lavoro']);
+        // il sito è online: la bozza nuova non si può, l'errore indica la proposta
+        $this->api('b1')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/bozza', ['descrizione' => 'Sito per oggetti fatti a mano', 'lingua' => 'it'])
+            ->assertStatus(409)->assertJsonPath('error.code', 'sito_pubblicato');
+        $this->api('b2')->patchJson("/api/operatore/v1/richieste/{$r->id}", ['stato' => 'pronta', 'nota' => 'Proposta solo a parole'])
+            ->assertStatus(422)->assertJsonPath('error.code', 'bozza_mancante');
+        $this->assertSame('in_lavoro', $r->fresh()->stato);
+        $this->assertSame(0, ChatJuniorMessaggio::where('richiesta_id', $r->id)->count());
+
+        // con la proposta vera sì
+        $id = $this->api('b3')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/proposta', ['tagline' => 'Nuova frase'])->assertStatus(201)->json('id');
+        $this->api('b4')->patchJson("/api/operatore/v1/richieste/{$r->id}", ['stato' => 'pronta', 'approvazione_id' => $id])->assertOk();
+        // annullata e «altro» restano libere
+        $altro = RichiestaMaxJunior::create(['tenant_id' => $this->t->id, 'user_id' => $this->titolare->id, 'tipo' => 'altro', 'testo' => 'Domanda', 'stato' => 'in_lavoro']);
+        $this->api('b5')->patchJson("/api/operatore/v1/richieste/{$altro->id}", ['stato' => 'pronta'])->assertOk();
+    }
 }
