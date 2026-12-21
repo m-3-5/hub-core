@@ -3953,5 +3953,13 @@
     "Tasto": "Button",
     "Prima (online)": "Before (online)",
     "Sito ufficiale": "Official website",
-    "Scheda": "Listing"
+    "Scheda": "Listing",
+    "Token di Junior: ne restano :n su :tot": "Junior tokens: :n of :tot left",
+    "Token di Junior": "Junior tokens",
+    "Token di Junior rimasti": "Junior tokens left",
+    ":n in regalo · scadono il :data": ":n free · expire on :data",
+    ":n pagati · non scadono": ":n paid · never expire",
+    "Token finiti: ora ti risponde Max automatico.": "Tokens used up: automatic Max will answer you now.",
+    "Ricarica dalla pagina Pagamenti.": "Top up from the Payments page.",
+    "Ricariche: presto disponibili.": "Top-ups: coming soon."
 }

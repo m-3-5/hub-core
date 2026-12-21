@@ -3953,5 +3953,13 @@
     "Tasto": "Bouton",
     "Prima (online)": "Avant (en ligne)",
     "Sito ufficiale": "Site officiel",
-    "Scheda": "Fiche"
+    "Scheda": "Fiche",
+    "Token di Junior: ne restano :n su :tot": "Jetons de Junior : il en reste :n sur :tot",
+    "Token di Junior": "Jetons de Junior",
+    "Token di Junior rimasti": "Jetons de Junior restants",
+    ":n in regalo · scadono il :data": ":n offerts · expirent le :data",
+    ":n pagati · non scadono": ":n payés · n'expirent pas",
+    "Token finiti: ora ti risponde Max automatico.": "Jetons épuisés : Max automatique vous répond maintenant.",
+    "Ricarica dalla pagina Pagamenti.": "Rechargez depuis la page Paiements.",
+    "Ricariche: presto disponibili.": "Recharges : bientôt disponibles."
 }

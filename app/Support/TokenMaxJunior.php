@@ -121,6 +121,41 @@ class TokenMaxJunior
         \Illuminate\Support\Facades\Notification::send(\App\Models\User::where('is_super_admin', true)->get(), new \App\Notifications\NewTicketNotification($ticket));
     }
 
+    /**
+     * Il cerchio intorno all'avatar (Max 21/12/2026), come l'indicatore di Claude: quanti token c'erano
+     * da usare (regalo ancora valido + ricariche) e quanti ne restano. null se l'attività non ha token.
+     *
+     * @return array{capienza: int, restano: int, usati_pct: int, regalo: int, pagati: int, scade_il: ?\Illuminate\Support\Carbon}|null
+     */
+    public static function cerchio(Tenant $tenant): ?array
+    {
+        try {
+            if (! $tenant->isGuestPending()) {
+                self::assicuraRegalo($tenant);
+            }
+            $righe = Movimento::where('tenant_id', $tenant->id)->get();
+        } catch (\Throwable) {
+            return null; // tabella dei token mancante (ambiente vecchio)
+        }
+        if ($righe->isEmpty()) {
+            return null;
+        }
+
+        $saldo = self::saldo($tenant);
+        $regalo = $righe->where('tipo', 'regalo');
+        $regaloValido = $regalo->max('scade_il')?->isFuture() ? (int) $regalo->sum('token') : 0;
+        $capienza = max($saldo['totale'], $regaloValido + (int) $righe->where('tipo', 'ricarica')->sum('token'));
+
+        return [
+            'capienza' => $capienza,
+            'restano' => $saldo['totale'],
+            'usati_pct' => $capienza > 0 ? (int) round(100 * ($capienza - $saldo['totale']) / $capienza) : 100,
+            'regalo' => $saldo['regalo'],
+            'pagati' => $saldo['pagati'],
+            'scade_il' => $saldo['scade_il'],
+        ];
+    }
+
     /** Ultimi movimenti, per la pagina «Pagamenti». */
     public static function movimenti(Tenant $tenant, int $quanti = 10)
     {

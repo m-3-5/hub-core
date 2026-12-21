@@ -3953,5 +3953,13 @@
     "Tasto": "Botón",
     "Prima (online)": "Antes (en línea)",
     "Sito ufficiale": "Sitio oficial",
-    "Scheda": "Ficha"
+    "Scheda": "Ficha",
+    "Token di Junior: ne restano :n su :tot": "Tokens de Junior: quedan :n de :tot",
+    "Token di Junior": "Tokens de Junior",
+    "Token di Junior rimasti": "Tokens de Junior restantes",
+    ":n in regalo · scadono il :data": ":n de regalo · caducan el :data",
+    ":n pagati · non scadono": ":n pagados · no caducan",
+    "Token finiti: ora ti risponde Max automatico.": "Tokens agotados: ahora te responde Max automático.",
+    "Ricarica dalla pagina Pagamenti.": "Recarga desde la página Pagos.",
+    "Ricariche: presto disponibili.": "Recargas: pronto disponibles."
 }
