@@ -19,7 +19,9 @@
 @endphp
 
 <header class="ah-top">
-    <span class="ah-av" style="--av: {{ $tenant->primary_color ?: '#6366f1' }}">@if ($logo)<img src="{{ $logo }}" alt="">@else{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}@endif</span>
+    @php($avatarHtml = '<span class="ah-av" style="--av: '.e($tenant->primary_color ?: '#6366f1').'">'.($logo ? '<img src="'.e($logo).'" alt="">' : e(mb_strtoupper(mb_substr($tenant->name, 0, 1)))).'</span>')
+    {{-- Cerchio dei token di Junior intorno all'avatar (Max 21/12/2026) --}}
+    @include('layouts.partials.cerchio-token', ['avatar' => $avatarHtml, 'misura' => 'grande'])
     <div class="ah-top__t">
         <h1>{{ $tenant->name }}</h1>
         <p>{{ $typeLabels[$tenantType] ?? __('Azienda') }} · {{ __('Cosa vuoi fare oggi?') }}</p>

@@ -3968,5 +3968,13 @@
     "Oggi su **:nome** c'è stato 1 movimento:": "Heute gab es bei **:nome** 1 Bewegung:",
     "Oggi su **:nome** ci sono stati :n movimenti:": "Heute gab es bei **:nome** :n Bewegungen:",
     "Il credito è finito: ricarica per continuare a pubblicare.": "Dein Guthaben ist aufgebraucht: lade auf, um weiter zu veröffentlichen.",
-    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "Die Belege jeder Bewegung findest du in der App, unter der Glocke oben."
+    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "Die Belege jeder Bewegung findest du in der App, unter der Glocke oben.",
+    "Token di Junior: ne restano :n su :tot": "Junior-Token: :n von :tot übrig",
+    "Token di Junior": "Junior-Token",
+    "Token di Junior rimasti": "Verbleibende Junior-Token",
+    ":n in regalo · scadono il :data": ":n geschenkt · verfallen am :data",
+    ":n pagati · non scadono": ":n bezahlt · verfallen nicht",
+    "Token finiti: ora ti risponde Max automatico.": "Token aufgebraucht: jetzt antwortet dir der automatische Max.",
+    "Ricarica dalla pagina Pagamenti.": "Lade auf der Seite Zahlungen auf.",
+    "Ricariche: presto disponibili.": "Aufladungen: bald verfügbar."
 }

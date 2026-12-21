@@ -3968,5 +3968,13 @@
     "Oggi su **:nome** c'è stato 1 movimento:": "Today **:nome** had 1 transaction:",
     "Oggi su **:nome** ci sono stati :n movimenti:": "Today **:nome** had :n transactions:",
     "Il credito è finito: ricarica per continuare a pubblicare.": "Your credit is used up: top up to keep publishing.",
-    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "The receipt for each transaction is in the app, under the bell at the top."
+    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "The receipt for each transaction is in the app, under the bell at the top.",
+    "Token di Junior: ne restano :n su :tot": "Junior tokens: :n of :tot left",
+    "Token di Junior": "Junior tokens",
+    "Token di Junior rimasti": "Junior tokens left",
+    ":n in regalo · scadono il :data": ":n free · expire on :data",
+    ":n pagati · non scadono": ":n paid · never expire",
+    "Token finiti: ora ti risponde Max automatico.": "Tokens used up: automatic Max will answer you now.",
+    "Ricarica dalla pagina Pagamenti.": "Top up from the Payments page.",
+    "Ricariche: presto disponibili.": "Top-ups: coming soon."
 }

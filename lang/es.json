@@ -3968,5 +3968,13 @@
     "Oggi su **:nome** c'è stato 1 movimento:": "Hoy en **:nome** ha habido 1 movimiento:",
     "Oggi su **:nome** ci sono stati :n movimenti:": "Hoy en **:nome** ha habido :n movimientos:",
     "Il credito è finito: ricarica per continuare a pubblicare.": "El crédito se ha agotado: recarga para seguir publicando.",
-    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "Los recibos de cada movimiento están en la app, en la campanita de arriba."
+    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "Los recibos de cada movimiento están en la app, en la campanita de arriba.",
+    "Token di Junior: ne restano :n su :tot": "Tokens de Junior: quedan :n de :tot",
+    "Token di Junior": "Tokens de Junior",
+    "Token di Junior rimasti": "Tokens de Junior restantes",
+    ":n in regalo · scadono il :data": ":n de regalo · caducan el :data",
+    ":n pagati · non scadono": ":n pagados · no caducan",
+    "Token finiti: ora ti risponde Max automatico.": "Tokens agotados: ahora te responde Max automático.",
+    "Ricarica dalla pagina Pagamenti.": "Recarga desde la página Pagos.",
+    "Ricariche: presto disponibili.": "Recargas: pronto disponibles."
 }

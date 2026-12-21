@@ -91,4 +91,30 @@ class TokenMaxJuniorTest extends TestCase
             ->assertSee('Le ricariche dei token si apriranno dopo la verifica di IVA e fatturazione')
             ->assertSee('I 15 € in regalo non scadono.');
     }
+
+    public function test_il_cerchio_intorno_all_avatar_si_riempie_con_i_token_usati(): void
+    {
+        $t = $this->tenant();
+        $user = User::factory()->create();
+        $user->tenants()->attach($t, ['role' => 'admin']);
+
+        // la prima volta arriva il regalo: cerchio vuoto, 100 su 100, con la scadenza
+        $this->actingAs($user)->get(route('app.home', $t))->assertOk()
+            ->assertSee('--ct-usato: 0', false)->assertSee('100 <small>/ 100</small>', false)
+            ->assertSee('scadono il '.now()->addDays(90)->timezone(config('app.timezone'))->format('d/m/Y'));
+
+        \App\Models\TokenMaxJunior::create(['tenant_id' => $t->id, 'tipo' => 'ricarica', 'token' => 100, 'descrizione' => 'prova']);
+        TokenMaxJunior::scala($t, 150, 'Bozza');
+        $c = TokenMaxJunior::cerchio($t);
+        $this->assertSame([200, 50, 75, 0, 50], [$c['capienza'], $c['restano'], $c['usati_pct'], $c['regalo'], $c['pagati']]);
+
+        TokenMaxJunior::scala($t, 50, 'Bozza');
+        $this->get(route('app.home', $t))->assertOk()->assertSee('ct--finiti', false)->assertSee('Token finiti');
+    }
+
+    public function test_senza_token_niente_cerchio(): void
+    {
+        $ospite = $this->tenant(false);
+        $this->assertNull(TokenMaxJunior::cerchio($ospite));
+    }
 }
