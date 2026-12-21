@@ -257,6 +257,8 @@
             box.appendChild(err); return box;
         }
         var link = el('a', 'jc-bz__link'); link.href = s.url;
+        // aprendo la bozza la chat si riduce a icona, così non copre l'anteprima (Max 21/12/2026)
+        link.addEventListener('click', function () { riduci(); });
         var m = s.media, th = el('div', 'jc-bz__th');
         if (m && nostro(m.url)) {
             var x = el(m.tipo === 'video' ? 'video' : 'img');
@@ -471,6 +473,8 @@
 
     intesta();
     // la chat non sparisce cambiando pagina: se era aperta si riapre (e a schermo intero se Muse lavorava)
+    // nella pagina di una bozza la chat resta un'icona: prima si guarda l'anteprima
+    if (document.querySelector('.bz')) sessionStorage.setItem('jcAperta', '');
     if (sessionStorage.getItem('jcAperta') === '1') { apri(true); if (sessionStorage.getItem('jcFull') === '1') intero(true); }
     else { carica(); ritmo(); }
 })();
