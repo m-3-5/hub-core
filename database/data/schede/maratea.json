@@ -1,0 +1,404 @@
+{
+    "comune": "Maratea",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "G&e Papaleo Srl",
+            "categoria": "Imprese e Società Locali",
+            "indirizzo": "Via Ondavo 44, Maratea",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Velardi Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Santavenere 118, Maratea",
+            "telefono": "0973 877824",
+            "servizi": [
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Calderano Srl",
+            "categoria": "Commercio al Dettaglio e Negozi",
+            "indirizzo": "Via La Monaca, Maratea",
+            "servizi": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ceramiche Limongi Srl",
+            "categoria": "Ceramiche e pavimenti",
+            "categoria_chiave": "tiles",
+            "indirizzo": "Via Profiti 62, Maratea",
+            "telefono": "0973 871723",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "3Am Srl",
+            "categoria": "Imprese e Società Locali",
+            "indirizzo": "Via Citrosella 16, Maratea",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Quadrifoglio Srl",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Santa Venere 40, Maratea",
+            "servizi": [
+                "modaeretail",
+                "commercio",
+                "negozi",
+                "shopping",
+                "distribuzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel San Diego Srl",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Nazionale 59, Acquafredda, Maratea",
+            "telefono": "0973 878004",
+            "sito": "https://www.hotelsandiego.it/",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://www.hotelsandiego.it/"
+        },
+        {
+            "nome": "Allimac Srl",
+            "categoria": "Industria e produzione",
+            "indirizzo": "Via Santa Caterina 23, Maratea",
+            "servizi": [
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.l.i.tur Srl - Azienda Lucana Iniziative Turistiche",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada Castrocucco 72, Maratea",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Villa Cheta Elite Srl",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Strada Statale 18 Tirrena Inferiore, Acquafredda, Maratea",
+            "telefono": "0973 878134",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Group Galletta Garden Srl",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Via Caini 6, Maratea",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "giardinaggioevivaismo",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Filippo Rocco Srl",
+            "categoria": "Imprese e Società Locali",
+            "indirizzo": "Via Molo Piccolo 6 int. 2, Maratea",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel Murmann Srl",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Santavenere 8, Maratea",
+            "telefono": "0973 873195",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cido Srl",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Malcanale 6 / Contrada Malcanale, Maratea",
+            "telefono": "0973 879028",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cala del Citro Srls",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Rovina, Loc. 7 Ponti snc, Maratea",
+            "telefono": "331 8542644",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Turistica Monte San Biagio Srl",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Fiumicello Spiaggia, Maratea",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B&B Calandrella - Il Caldo del Mediterraneo",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via delle Querce 1, Cersuta, Maratea",
+            "telefono": "0973 871803",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B&B La Rotondella",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Acquafredda Timponi 20, Maratea",
+            "telefono": "338 7263606",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Club Residence Pianetamaratea",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Santa Caterina 2/A, Maratea",
+            "telefono": "0973 873278",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia Brando - Dott.ri Brando Francesco e Giuseppe S.n.c.",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Corso Giuseppe Garibaldi 14, Maratea",
+            "telefono": "0973 876158",
+            "servizi": [
+                "farmaceutica",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Grand Hotel Pianetamaratea",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada Santa Caterina 50, Maratea",
+            "telefono": "0973 1951025",
+            "sito": "https://www.grandhotelmaratea.it/",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://www.grandhotelmaratea.it/"
+        },
+        {
+            "nome": "Hotel La Locanda Delle Donne Monache",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Carlo Mazzei 4, Maratea",
+            "telefono": "0973 876139",
+            "sito": "https://www.locandamonache.com/",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://www.locandamonache.com/"
+        },
+        {
+            "nome": "Hotel Martino",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Strada Statale 18 Tirrena Inferiore 239, Marina di Maratea, Maratea",
+            "telefono": "0973 879126",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel Ristorante Borgo La Tana",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via dell'Amicizia 22, Maratea",
+            "telefono": "0973 871720",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Orange Tree Villa Hotel",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Profiti, Maratea",
+            "telefono": "0973 876344",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Santavenere Hotel Maratea",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Conte Stefano Rivetti 1, Fraz. Fiumicello, Maratea",
+            "telefono": "0973 876910",
+            "sito": "https://santavenere.it/",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://santavenere.it/"
+        },
+        {
+            "nome": "Taverna Rovita di Gambardella Mariastella & C. S.n.c.",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Rovita, Maratea",
+            "telefono": "0973 876588",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Villa Wonderland",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "SS 18 Km 230, Maratea",
+            "telefono": "0973 871125",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

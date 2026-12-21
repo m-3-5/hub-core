@@ -23,12 +23,13 @@ class ElencoAziende
 
     /** Categoria leggibile e chiave della mappa libera (serve al tipo schema.org): la prima che corrisponde vince. */
     private const CATEGORIE = [
+        ['/commercio all.ingrosso(?! (di )?(generi |prodotti )?alimentar)/iu', "Commercio all'ingrosso", 'wholesale'],
         ['/\bfarmacia\b/iu', 'Farmacia', 'pharmacy'],
         ['/parafarmac/iu', 'Parafarmacia', 'chemist'],
         ['/\b(b&b|b & b|bed and breakfast|affittacamer|casa vacanz)/iu', 'B&B e case vacanza', 'guest_house'],
         ['/\b(hotel|albergo|residence|relais)\b/iu', 'Hotel', 'hotel'],
         ['/agritur/iu', 'Agriturismo', 'guest_house'],
-        ['/\b(pizzeri|ristorant|trattori|osteri|home restaurant|locanda)/iu', 'Ristorante e pizzeria', 'restaurant'],
+        ['/\b(pizzeri|ristorant|trattori|osteri|tavern|home restaurant|locanda)/iu', 'Ristorante e pizzeria', 'restaurant'],
         ['/\bbar\b|caff[eè]|caffetteri/iu', 'Bar', 'cafe'],
         ['/pasticc|gelateri/iu', 'Pasticceria', 'pastry'],
         ['/panific|\bforno\b|pastific|biscottific|mulin/iu', 'Panificio e pastificio', 'bakery'],
@@ -36,12 +37,13 @@ class ElencoAziende
         ['/caseific/iu', 'Caseificio', 'cheese'],
         ['/cantin|vitivinic|\bvini\b|enoteca/iu', 'Cantina e vini', 'wine'],
         ['/ferrament|\bbrico/iu', 'Ferramenta', 'hardware'],
-        ['/supermerc|\bmarket\b|discount|\bgdo\b|cash ?(&|and) ?carry|\balimentar|ingrosso alimentar/iu', 'Supermercato e alimentari', 'supermarket'],
+        ['/\bceramich|pavimenti e rivestimenti/iu', 'Ceramiche e pavimenti', 'tiles'],
+        ['/supermerc|\bmarket\b|discount|\bgdo\b|cash ?(&|and) ?carry|(?<!industria )\balimentar|ingrosso alimentar/iu', 'Supermercato e alimentari', 'supermarket'],
         ['/carburant|distribut[a-z]* (di )?benzin|stazion[ei] di servizio|petrol/iu', 'Carburanti', 'fuel'],
         ['/gommist|pneumat/iu', 'Gommista', 'tyres'],
-        ['/carrozzeri|officin[ae](?! del gusto)|autoriparaz|meccanic/iu', 'Officina e carrozzeria', 'car_repair'],
-        ['/ricambi/iu', 'Ricambi auto', 'car_parts'],
         ['/concessionar|autosalon|vendita auto|auto usate/iu', 'Vendita auto', 'car'],
+        ['/carrozzeri|officin[ae](?! del gusto)|autoriparaz|(?<!industria)meccanic/iu', 'Officina e carrozzeria', 'car_repair'],
+        ['/ricambi/iu', 'Ricambi auto', 'car_parts'],
         ['/parrucch|barbier|hair/iu', 'Parrucchiere', 'hairdresser'],
         ['/estetic|beauty|centro benessere/iu', 'Estetista', 'beauty'],
         ['/ottic/iu', 'Ottica', 'optician'],
@@ -59,6 +61,7 @@ class ElencoAziende
         ['/calcestruzz|edil|costruz|ristrutturaz|cantier/iu', 'Impresa edile', 'builder'],
         ['/autotrasport|trasport|logistic|spedizion/iu', 'Trasporti', 'logistics'],
         ['/agricol|zootecn|allevament|oleific|frantoi|olio/iu', 'Azienda agricola', 'farm'],
+        ['/fabbricazion|produzione industrial|manifattur/iu', 'Industria e produzione', null],
     ];
 
     /** Hashtag che non dicono niente su cosa fa l'attività. */
@@ -131,7 +134,7 @@ class ElencoAziende
             return $this->scarta('nessun telefono, via o sito');
         }
 
-        [$categoria, $chiave] = self::categoria([$nome, preg_replace('/#/', ' ', (string) ($r['Hashtag'] ?? '')), (string) ($r['Cosa_Fa_o_Offre'] ?? '')], (string) ($r['Settore'] ?? ''));
+        [$categoria, $chiave] = self::categoria([$nome, (string) ($r['Cosa_Fa_o_Offre'] ?? ''), preg_replace('/#/', ' ', (string) ($r['Hashtag'] ?? ''))], (string) ($r['Settore'] ?? ''));
 
         return [
             'nome' => self::nomeBello($nome),

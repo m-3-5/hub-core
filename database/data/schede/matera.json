@@ -1,0 +1,375 @@
+{
+    "comune": "Matera",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "V.i.m. Srl Vendita Ingrosso Medicinali",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "indirizzo": "Via delle Fiere, Matera",
+            "servizi": [
+                "farmaceutica",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Zeta System Spa",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Via G.B. Pirelli, Z.I. La Martella, Matera",
+            "sito": "https://zeta-system.it/",
+            "servizi": [
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "https://zeta-system.it/"
+        },
+        {
+            "nome": "E-Geos Spa",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Contrada Terlecchia (Centro Spaziale di Matera), Matera",
+            "servizi": [
+                "ictedigitale",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Maffei Srl",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "indirizzo": "Contrada Quartarella 16, Matera",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ultramotor Srl",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "indirizzo": "Via dell'Industria, Matera",
+            "servizi": [
+                "concessionarieauto",
+                "automotive",
+                "concessionaria",
+                "auto",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agrisole Srl",
+            "categoria": "Commercio all'ingrosso",
+            "categoria_chiave": "wholesale",
+            "indirizzo": "Viale Vincenzo Alvino, Matera",
+            "servizi": [
+                "cerealicolturaeagricoltura",
+                "agricoltura",
+                "aziendaagricola",
+                "vivaismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil.co Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Tommaso Stigliani 72, Matera",
+            "sito": "https://edilcosrl.com/",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "https://edilcosrl.com/"
+        },
+        {
+            "nome": "Datacontact Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Lazazzera 1, Matera",
+            "sito": "https://www.datacontact.it/",
+            "servizi": [
+                "contactcenter",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "https://www.datacontact.it/"
+        },
+        {
+            "nome": "Clemente Srl",
+            "categoria": "Industria e produzione",
+            "indirizzo": "Via Vincenzo Alvino, Matera",
+            "servizi": [
+                "industriameccanica",
+                "industria",
+                "manifattura",
+                "meccanica",
+                "tecnologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Egoitaliano Srl",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Via Primo Maggio 4, Matera",
+            "sito": "https://www.egoitaliano.com/",
+            "servizi": [
+                "distrettodelsalotto",
+                "lavorazionelegno",
+                "arredamento",
+                "design",
+                "divani"
+            ],
+            "fonte": "https://www.egoitaliano.com/"
+        },
+        {
+            "nome": "Laurieri Spa",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "indirizzo": "Via Giovanni Agnelli snc, Z.I. La Martella, Matera",
+            "telefono": "0835 302809",
+            "servizi": [
+                "artebianca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Al.trafo Srl",
+            "categoria": "Industria e produzione",
+            "indirizzo": "Via Vincenzo Alvino, Z.I. La Martella, Matera",
+            "telefono": "0835 268821",
+            "servizi": [
+                "concessionarieauto",
+                "elettrotecnica",
+                "industriameccanica",
+                "industria",
+                "manifattura"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dileo Pietro Spa",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Domenico Di Leo / Z.I. Jesce SS 271 Km 51,260, Matera",
+            "sito": "https://shop.dileo.it/",
+            "servizi": [
+                "artebianca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "https://shop.dileo.it/"
+        },
+        {
+            "nome": "Lucana Sistemi Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "telefono": "0835 381935",
+            "sito": "https://www.lucanasistemi.com/",
+            "servizi": [
+                "ictedigitale",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "https://www.lucanasistemi.com/"
+        },
+        {
+            "nome": "Digimat Spa",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "indirizzo": "Via Giovanni Agnelli snc, Matera",
+            "sito": "https://www.digimat.it/",
+            "servizi": [
+                "ictedigitale",
+                "servizi",
+                "tecnologia",
+                "consulenza",
+                "innovazione"
+            ],
+            "fonte": "https://www.digimat.it/"
+        },
+        {
+            "nome": "Aquatio Cave Luxury Hotel & Spa",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Conche, Sasso Caveoso, Matera",
+            "sito": "https://www.aquatiohotel.com/",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "sassidimatera",
+                "ospitalita",
+                "ristorazione"
+            ],
+            "fonte": "https://www.aquatiohotel.com/"
+        },
+        {
+            "nome": "Calia Italia (Calia Trade Spa)",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "indirizzo": "Contrada Serritello La Valle, Matera",
+            "sito": "https://www.caliaitalia.com/",
+            "servizi": [
+                "distrettodelsalotto",
+                "lavorazionelegno",
+                "arredamento",
+                "design",
+                "divani"
+            ],
+            "fonte": "https://www.caliaitalia.com/"
+        },
+        {
+            "nome": "Hotel del Campo",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Lucrezio snc, Matera",
+            "telefono": "0835 388844",
+            "sito": "https://www.hoteldelcampo.it/",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://www.hoteldelcampo.it/"
+        },
+        {
+            "nome": "Hotel San Giorgio Matera",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Fiorentini 259, Matera",
+            "telefono": "0835 334583",
+            "sito": "https://sangiorgio.matera.it/",
+            "servizi": [
+                "hotel",
+                "sassidimatera",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://sangiorgio.matera.it/"
+        },
+        {
+            "nome": "Il Palazzotto Residence & Winery",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Sette Dolori 39, Rione Sasso Barisano, Matera",
+            "telefono": "0835 334519",
+            "servizi": [
+                "ospitalita",
+                "sassidimatera",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Palazzo Gattini Luxury Hotel (Vretreats)",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Piazza Duomo 13/14, Matera",
+            "telefono": "0835 334358",
+            "sito": "https://www.vretreats.com/palazzo-gattini/",
+            "servizi": [
+                "hotel",
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://www.vretreats.com/palazzo-gattini/"
+        },
+        {
+            "nome": "Panificio Perrone S.n.c.",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Dante Alighieri 96, Matera",
+            "sito": "https://panificioperronematera.com/",
+            "servizi": [
+                "artebianca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "https://panificioperronematera.com/"
+        },
+        {
+            "nome": "Ristorante Baccanti",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Sant'Angelo, Sassi di Matera, Matera",
+            "telefono": "0835 333704",
+            "sito": "https://baccantiristorante.it/",
+            "servizi": [
+                "ristorante",
+                "sassidimatera",
+                "ospitalita",
+                "hotel",
+                "ristorazione"
+            ],
+            "fonte": "https://baccantiristorante.it/"
+        },
+        {
+            "nome": "Trattoria del Caveoso S.n.c.",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Bruno Buozzi 21, Matera",
+            "telefono": "0835 312374",
+            "sito": "http://www.ristorantedelcaveoso.it/",
+            "servizi": [
+                "ristorante",
+                "sassidimatera",
+                "ospitalita",
+                "hotel",
+                "ristorazione"
+            ],
+            "fonte": "http://www.ristorantedelcaveoso.it/"
+        },
+        {
+            "nome": "Una Hotels Mh Matera",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Germania snc, Borgo Venusio, Matera",
+            "telefono": "0835 215111",
+            "sito": "https://www.unahotelsmhmatera.it/",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "https://www.unahotelsmhmatera.it/"
+        }
+    ]
+}

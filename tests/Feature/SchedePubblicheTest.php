@@ -59,7 +59,7 @@ class SchedePubblicheTest extends TestCase
         $this->get('/attivita/senise?q=panificio')->assertOk()->assertSee('Panificio Prova')->assertSee('Via Roma 1, Senise');
         $this->get($a->urlPubblico())->assertOk()
             ->assertSee('Panificio Prova')->assertSee('Da verificare')->assertSee('esempio.it')
-            ->assertSee('Sei il titolare? Prendila')->assertSee('Toglila')->assertSee('noindex', false);
+            ->assertSee('Sei il titolare?')->assertSee('Toglila')->assertSee('noindex', false);
 
         // Link vecchio o sbagliato: rimanda a quello giusto.
         $this->get('/attivita/senise/'.$a->id)->assertRedirect($a->urlPubblico());
@@ -136,6 +136,24 @@ class SchedePubblicheTest extends TestCase
         Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
 
         $this->get(route('site.start', ['ref' => 'campagna-scheda']))->assertOk()->assertSee('value="Panificio Prova"', false);
+    }
+
+    public function test_la_scheda_offre_il_sito_gratis_e_i_servizi_col_credito_in_regalo(): void
+    {
+        config(['services.hub_billing.pay_per_use.welcome_credit_cents' => 1500]);
+        $a = $this->scheda();
+
+        $this->get($a->urlPubblico())->assertOk()
+            ->assertSee('Sei il titolare?')
+            ->assertSee('Vuoi creare un sito web gratis?')
+            ->assertSee('Con i 15 € in regalo puoi anche:')
+            ->assertSee('name="vuole" value="promo"', false)
+            ->assertSee('name="vuole" value="magazzino"', false);
+
+        // Ogni tasto dei servizi parte dal sito già compilato; un valore inventato vale «sito».
+        $this->post(route('schede.prendi', $a->id), ['vuole' => 'promo'])->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
+        $this->post(route('schede.prendi', $a->id), ['vuole' => '<script>'])->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
+        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 2);
     }
 
     /** Legge il primo blocco di dati strutturati della pagina. */

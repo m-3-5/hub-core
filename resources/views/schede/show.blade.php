@@ -23,6 +23,10 @@
     .sc-box textarea, .sc-box input[type=email] { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font: inherit; margin: 6px 0; }
     .sc-box button { min-height: 48px; border: 0; border-radius: 14px; padding: 12px 18px; font: inherit; font-weight: 800; cursor: pointer; }
     .sc-prendi { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+    .sc-servizi { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+    .sc-box .sc-servizio { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: #f8fafc; border: 1px solid var(--line); color: inherit; padding: 10px 12px; }
+    .sc-servizio span { font-size: 1.3rem; }
+    .sc-servizio small { color: var(--accent); font-weight: 700; }
     .sc-togli { background: #fee2e2; color: #991b1b; }
     .sc-trappola { position: absolute; left: -9999px; }
 </style>
@@ -44,11 +48,34 @@
 
 <p class="small">{{ __('Questi dati vengono da fonti pubbliche e possono essere vecchi: prima di andare, chiama.') }}</p>
 
+{{-- Max 21/12/2026: «Sei il titolare?», «Vuoi creare un sito web gratis?» e i servizi che paga con i 15 € in regalo. Tutti i tasti aprono il sito veloce già compilato. --}}
+@php
+    $ppu = config('services.hub_billing.pay_per_use');
+    $regalo = intdiv((int) ($ppu['welcome_credit_cents'] ?? 1500), 100);
+    $inclusi = (int) ($ppu['included_with_site'] ?? 3);
+    $euro = fn ($c) => str_replace('.', ',', rtrim(rtrim(number_format(((int) $c) / 100, 2, '.', ''), '0'), '.')).' €';
+    $servizi = [
+        'promo' => ['🏷️', __('Promo'), __(':n incluse col sito', ['n' => $inclusi])],
+        'prodotti' => ['🛍️', __('Prodotti'), __(':n inclusi col sito', ['n' => $inclusi])],
+        'servizi' => ['🛠️', __('Servizi'), __(':n inclusi col sito', ['n' => $inclusi])],
+        'magazzino' => ['📦', __('Magazzino digitale'), $euro($ppu['magazzino_cents'] ?? 100)],
+        'annunci' => ['📢', __('Annunci'), __('gratis')],
+        'google' => ['🔎', __('Fatti trovare su Google'), $euro(100)],
+    ];
+@endphp
 <div class="sc-box">
-    <h2>🙋 {{ __('Sei il titolare? Prendila') }}</h2>
-    <p class="small">{{ __('Crea il sito della tua attività in 5 minuti con l\'IA, partendo da questi dati: poi aggiungi orari, foto, promo e prodotti. Il sito costa 1 € e ricevi 15 € di credito in regalo.') }}</p>
+    <h2>🙋 {{ __('Sei il titolare?') }}</h2>
+    <p style="margin:0 0 4px;font-weight:800">{{ __('Vuoi creare un sito web gratis?') }}</p>
+    <p class="small">{{ $regalo > 0 ? __('Ricevi :n € di credito in regalo: il sito costa 1 € e lo paghi con quelli. L\'IA lo scrive in 5 minuti partendo da questi dati.', ['n' => $regalo]) : __('Il sito costa 1 €. L\'IA lo scrive in 5 minuti partendo da questi dati.') }}</p>
     <form method="POST" action="{{ route('schede.prendi', $a->id) }}">@csrf
-        <button class="sc-prendi" type="submit">🌐 {{ __('Prendila e crea il sito') }}</button>
+        <button class="sc-prendi" type="submit" name="vuole" value="sito">🌐 {{ __('Crea il sito web gratis') }}</button>
+        <p class="small" style="margin:14px 0 6px;font-weight:700">{{ $regalo > 0 ? __('Con i :n € in regalo puoi anche:', ['n' => $regalo]) : __('Puoi anche:') }}</p>
+        <div class="sc-servizi">
+            @foreach ($servizi as $chiave => [$icona, $nome, $prezzo])
+                <button class="sc-servizio" type="submit" name="vuole" value="{{ $chiave }}"><span>{{ $icona }}</span><b>{{ $nome }}</b><small>{{ $prezzo }}</small></button>
+            @endforeach
+        </div>
+        <p class="small" style="margin:8px 0 0">{{ __('Si parte dal sito: poi trovi tutto nell\'app.') }}</p>
     </form>
 </div>
 

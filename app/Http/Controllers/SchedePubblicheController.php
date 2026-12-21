@@ -56,12 +56,17 @@ class SchedePubblicheController extends Controller
     }
 
     /** «Sei il titolare? Prendila»: il sito veloce già compilato con i dati della scheda; Max riceve un avviso. */
+    /** I tasti del riquadro «Sei il titolare?» della scheda. */
+    private const VUOLE = ['sito', 'promo', 'prodotti', 'servizi', 'magazzino', 'annunci', 'google'];
+
     public function prendi(Request $request, int $id): RedirectResponse
     {
         $a = $this->trova((string) $id);
+        // Quale tasto ha premuto (Max 21/12/2026): il sito o un servizio da usare con i 15 € in regalo. Si parte sempre dal sito.
+        $vuole = in_array($request->input('vuole'), self::VUOLE, true) ? $request->input('vuole') : 'sito';
         $this->avvisaMax('[Schede] Qualcuno vuole prendere la scheda: '.$a->nome, [
             'Scheda: '.$a->nome.' ('.$a->comune.')',
-            'Ha premuto «Sei il titolare? Prendila»: ora sta creando il sito. Quando è registrato, controlla che sia davvero il titolare e collega la scheda.',
+            'Ha premuto «Sei il titolare?» → '.$vuole.': ora sta creando il sito. Quando è registrato, controlla che sia davvero il titolare e collega la scheda.',
         ], $a);
         $request->session()->put('scheda_presa', $a->id);
 
