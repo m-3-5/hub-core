@@ -1,0 +1,188 @@
+{
+    "comune": "Castronuovo di Sant'Andrea",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "3B Immobiliare Srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "realestate",
+                "investimenti",
+                "casa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D.g.l.c. Impianti Vari - Societa' Cooperativa",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Biase Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "New Car Service Srls",
+            "categoria": "Automotive e Officine",
+            "servizi": [
+                "automotive",
+                "auto",
+                "officina",
+                "gommista",
+                "ricambiauto"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bwind Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bulfaro Real Estate Srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "realestate",
+                "investimenti",
+                "casa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Wayout Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agriexpert S.a. Srl",
+            "categoria": "Agricoltura e Viticoltura",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Yourmix Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Arco S.n.c. di Arleo Alberto & C.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Aurora Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bar...collo Snc di Cirigliano Paolo e di Sirio Vincenzo & C.",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ristorazione",
+                "bar",
+                "pub",
+                "foodandbeverage",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil.am S.n.c. di Allegretti Antonio e Massimiliano",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edone Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hb Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Castronovese Societa' Cooperativa a R.l.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Ferramenta - S.a.s. di Cirigliano Andrea & C.",
+            "categoria": "Ferramenta",
+            "categoria_chiave": "hardware",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Telematica Service Group Srls",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

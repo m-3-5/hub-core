@@ -1,0 +1,614 @@
+{
+    "comune": "Sant'Arcangelo",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Toma Vito Domenico Srl",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "servizi": [
+                "carburanti",
+                "stazionediservizio",
+                "distributore",
+                "energia",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pro.m.edil Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Malaspina Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A.s.g. Tractor Srl di Cavallo Lorenzo & C.",
+            "categoria": "Automotive e Officine",
+            "servizi": [
+                "automotive",
+                "auto",
+                "officina",
+                "gommista",
+                "ricambiauto"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Euroceramiche Arena Srl",
+            "categoria": "Commercio e GDO",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Nuova Ortopedia Lucana Srl",
+            "categoria": "Farmaceutica e Sanità",
+            "servizi": [
+                "sanita",
+                "salute",
+                "benessere",
+                "servizisanitari"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pepe Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Trasporti Caputo Vincenzo e Paolo Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "autotrasporti",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sem Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ecovalley Service Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Giocando Insieme - Societa' Cooperativa Sociale",
+            "categoria": "Servizi Sociali e Cooperazione",
+            "servizi": [
+                "cooperazione",
+                "servizisociali",
+                "artigianato",
+                "comunita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Di Sirio Supermercati Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ala Progettazione e Costruzioni Generali Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tecnosud Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Angelus Fkt Srl",
+            "categoria": "Farmaceutica e Sanità",
+            "servizi": [
+                "sanita",
+                "salute",
+                "benessere",
+                "servizisanitari"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Giovanni Longo Immobiliare Srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "realestate",
+                "investimenti",
+                "casa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cp Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Angelus Srl - Ambulatorio Polispecialistico e Fisioterapia",
+            "categoria": "Farmaceutica e Sanità",
+            "servizi": [
+                "sanita",
+                "salute",
+                "benessere",
+                "servizisanitari"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dep Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ecogreen Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Iperedil Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Proietti Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fantini Costruzioni Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "M&P Recycling Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Prelibatezze Alimentari Srls",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "agroalimentare",
+                "food",
+                "prodottitipici",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lu.vi.ca. Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Cooperativa di Produzione e Lavoro Synergo",
+            "categoria": "Servizi Sociali e Cooperazione",
+            "servizi": [
+                "cooperazione",
+                "servizisociali",
+                "artigianato",
+                "comunita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ellebi Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "C.g.m. Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G&K D'Onofrio Srl",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "vending",
+                "distributoriautomatici",
+                "caffeufficio",
+                "ristoroautomatico"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gal Lucania Interiore Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Fior di Grano Group Srls",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "agroalimentare",
+                "food",
+                "prodottitipici",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dev Stone Srl",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Antocer Restauro e Tinteggiature Srls",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Born Energy Construction Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "C. P. Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cash & Carry di Castelluccio e Pacheco Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ce.di.va. Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio Colgema",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio di Tutela Grottino di Roccanova",
+            "categoria": "Cantina e vini",
+            "categoria_chiave": "wine",
+            "servizi": [
+                "vino",
+                "cantina",
+                "viticoltura",
+                "grottinodiroccanova",
+                "vinilucani"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Coop. Agricola Val D Agri a R.l.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D.d.g. Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Di Dio Giuseppe Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Di Sirio Cash Srl",
+            "categoria": "Commercio e GDO",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G.l.f. Investimenti e Costruzioni Immobiliari Srl",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "servizi": [
+                "immobiliare",
+                "realestate",
+                "investimenti",
+                "casa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gc Planet Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Quadrifoglio Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ingrosso Alimentare di Castelluccio Angelo Rocco & Pacheco Prospero Srl",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Inturplam Gruppo di Brizzi Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Istituto di Vigilanza La Notturna Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "L.c. Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Primula Societa' Cooperativa",
+            "categoria": "Servizi Sociali e Cooperazione",
+            "servizi": [
+                "cooperazione",
+                "servizisociali",
+                "artigianato",
+                "comunita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La S. Michele Societa' Cooperativa a.r.l.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucania Cereali Srl",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "agroalimentare",
+                "food",
+                "prodottitipici",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Siviglia Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Soc Coop di Produzione e Lavoro La Gioventu Edile",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Lucana Srl",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tekna Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tutto Rent Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "autotrasporti",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tutto X La Casa Srls",
+            "categoria": "Commercio e GDO",
+            "servizi": [
+                "commercio",
+                "retail",
+                "shopping",
+                "distribuzione",
+                "forniture"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

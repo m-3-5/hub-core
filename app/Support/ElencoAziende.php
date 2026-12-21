@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
 class ElencoAziende
 {
     /** Parole che dicono che il nome è un'attività e non solo una persona. */
-    private const INSEGNA = '/\b(bar|caff|pizz|ristor|tratt|osteria|farmac|parafarm|market|supermerc|discount|alimentar|macell|panific|forno|pasticc|gelat|pastific|caseific|ferrament|ottica|gioiell|fior|piante|garden|agricol|agritur|cantin|vini|oleific|frant|azienda|studio|centro|tabacch|emporio|officina|carrozz|gomm|pneumat|ricambi|auto|moto|hotel|albergo|b&b|b & b|bed|casa|villa|residence|cartoler|edicol|elettr|impiant|idraul|termo|trasport|logistic|edil|costruz|calcestr|infiss|serrament|falegn|arred|mobili|parrucch|barbier|estetic|beauty|lab|shop|store|moda|abbigliam|calzat|boutique|ingross|commerc|servic|service|serviz|distribu|carbur|petrol|assicur|agenzia|immobil|viaggi|palestra|scuola|lavanderia|tipograf|grafic|informatic|telefon|onoranze|funebr|consorzio|coop|societ|s\.?r\.?l|s\.?n\.?c|s\.?a\.?s|s\.?p\.?a|srls)/iu';
+    private const INSEGNA = '/\b(bar\b|caff|pizz|ristor|tratt|osteria|farmac|parafarm|market|supermerc|discount|alimentar|macell|panific|forno|pasticc|gelat|pastific|caseific|ferrament|ottica|gioiell|fior(i|ai|eri|ist)|piante|garden|agricol|agritur|cantin|vini|oleific|frant|azienda|studio|centro|tabacch|emporio|officina|carrozz|gomm|pneumat|ricambi|auto|moto|hotel|albergo|b&b|b & b|bed|casa|villa\b|residence|cartoler|edicol|elettr|impiant|idraul|termo|trasport|logistic|edil|costruz|calcestr|infiss|serrament|falegn|arred|mobili|parrucch|barbier|estetic|beauty|lab\b|laborator|shop|store|moda|abbigliam|calzat|boutique|ingross|commerc|servic|service|serviz|distribu|carbur|petrol|assicur|agenzia|immobil|viaggi|palestra|scuola|lavanderia|tipograf|grafic|informatic|telefon|onoranze|funebr|consorzio|coop|societ|s\.?r\.?l\b|s\.?n\.?c\b|s\.?a\.?s\b|s\.?p\.?a\b|srls\b)/iu';
 
     /** Professionisti e persone: niente schede (regola delle schede pubbliche). */
     private const PERSONA = '/(^|\s)(avv|notai|notaio|notarile|dott|dr|d\.ssa|dssa|geom|ing|arch|rag|prof)\.?(\s|$)/iu';
@@ -29,7 +29,7 @@ class ElencoAziende
         ['/\b(b&b|b & b|bed and breakfast|affittacamer|casa vacanz)/iu', 'B&B e case vacanza', 'guest_house'],
         ['/\b(hotel|albergo|residence|relais)\b/iu', 'Hotel', 'hotel'],
         ['/agritur/iu', 'Agriturismo', 'guest_house'],
-        ['/\b(pizzeri|ristorant|trattori|osteri|tavern|home restaurant|locanda)/iu', 'Ristorante e pizzeria', 'restaurant'],
+        ['/\b(pizzeri|ristorant|trattori[ae]|osteri|tavern|home restaurant|locanda)/iu', 'Ristorante e pizzeria', 'restaurant'],
         ['/\bbar\b|caff[eè]|caffetteri/iu', 'Bar', 'cafe'],
         ['/pasticc|gelateri/iu', 'Pasticceria', 'pastry'],
         ['/panific|\bforno\b|pastific|biscottific|mulin/iu', 'Panificio e pastificio', 'bakery'],
@@ -123,6 +123,12 @@ class ElencoAziende
         if (! preg_match(self::INSEGNA, $nome)) {
             return $this->scarta('solo nome e cognome, senza insegna');
         }
+        // Solo la parola del mestiere («Alimentari», «Cartoleria»): non si capisce quale negozio sia (Max 21/12/2026).
+        if (! preg_match('/\s/u', trim($nome))) {
+            if (preg_match('/^(alimentari|cartoleria|edicola|tabacchi|bar|ferramenta|panificio|macelleria|farmacia|parrucchiere|barbiere|estetista|pizzeria|ristorante|officina|carrozzeria|gommista|fioraio|abbigliamento|calzature|ottica|gioielleria|lavanderia|tipografia|market|supermercato)$/iu', trim($nome))) {
+                return $this->scarta('nome generico, senza insegna');
+            }
+        }
         if (AttivitaTrovata::maiPubblica($nome)) {
             return $this->scarta('ha chiesto di non comparire');
         }
@@ -134,7 +140,12 @@ class ElencoAziende
             return $this->scarta('nessun telefono, via o sito');
         }
 
-        [$categoria, $chiave] = self::categoria([$nome, (string) ($r['Cosa_Fa_o_Offre'] ?? ''), preg_replace('/#/', ' ', (string) ($r['Hashtag'] ?? ''))], (string) ($r['Settore'] ?? ''));
+        // «Cosa fa» scritto come elenco di possibilità («officina, gommista o ricambi»): è il testo del settore, non dice
+        // cosa fa l'attività; allora anche gli hashtag sono di settore e si guarda solo il nome, poi il settore.
+        $cosaFa = (string) ($r['Cosa_Fa_o_Offre'] ?? '');
+        $generico = substr_count($cosaFa, ',') >= 3 && preg_match('/\so\s/u', $cosaFa);
+        $testi = $generico ? [$nome] : [$nome, $cosaFa, preg_replace('/#/', ' ', (string) ($r['Hashtag'] ?? ''))];
+        [$categoria, $chiave] = self::categoria($testi, (string) ($r['Settore'] ?? ''));
 
         return [
             'nome' => self::nomeBello($nome),

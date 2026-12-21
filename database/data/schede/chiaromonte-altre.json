@@ -1,0 +1,562 @@
+{
+    "comune": "Chiaromonte",
+    "raccolte_il": "2026-12-21",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Fratelli Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Birra Service Srl",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "birra",
+                "bevande",
+                "distribuzionehoreca",
+                "ingrossobevande",
+                "multiservizi",
+                "servizitecnici",
+                "manutenzioni",
+                "b2b"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Vozzi Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Dgp Costruzioni Generali Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sergio Trasporti Srl",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "autotrasporti",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Puppo Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ricci Costruzioni Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Il Paniere dei Ricci Srl",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "agroalimentare",
+                "food",
+                "prodottitipici",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gsar Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Idrodighe Srl",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A. & C. L Aurora Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Impresa Giuseppe Bulfaro Srl",
+            "categoria": "Edilizia e Costruzioni",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Invenctia Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Glv Societa' Agricola a Responsabilita' Limitata",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mondogelo Srl",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "agroalimentare",
+                "food",
+                "prodottitipici",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gbs Energie Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Achillea Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Agriturismo Cara Terra Lucana",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "servizi": [
+                "agriturismo",
+                "turismorurale",
+                "vacanzeinbasilicata"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "B & F Rigenera Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "multiservizi",
+                "servizitecnici",
+                "manutenzioni",
+                "b2b"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Basilecom Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Biomission Societa' Agricola Srls",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Brado Produzioni Societa' Agricola Srls",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cerabona Trasporti - Snc di Cerabona Vito e C.",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "autotrasporti",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Connor Irish Pub Snc di Scardaccione Giovanna",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "ristorazione",
+                "bar",
+                "pub",
+                "foodandbeverage",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Consorzio Artigiani del Medio-Sinni",
+            "categoria": "Servizi Sociali e Cooperazione",
+            "servizi": [
+                "cooperazione",
+                "servizisociali",
+                "artigianato",
+                "comunita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "D'Addiego Group Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Salvo Arturo e De Salvo Santino Mario - S.n.c.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Salvo Salumi - Societa' Cooperativa",
+            "categoria": "Agroalimentare e Ristorazione",
+            "servizi": [
+                "carni",
+                "salumi",
+                "norcineria",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Ci.da. - S.a.s. di Cicale Davide & C.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Marsil - S.n.c. di Marsilio Alessandro e C.",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Erma Intermediazioni Assicurative - S.a.s. di Vozzi Pasquale Alessandro & C.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Frantoio Oleario Vozzi di Vozzi Antonio & C. S.a.s.",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "olioevo",
+                "frantoio",
+                "olivicoltura",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "G. & V. Metal System S.a.s. di Caruso Giovanni Mario",
+            "categoria": "Legno, Arredo e Infissi",
+            "servizi": [
+                "legno",
+                "arredamento",
+                "infissi",
+                "falegnameria",
+                "designcasa"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Guarino Italia Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "I.v.g. Tribunale Lagonegro Srl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Im.pu.sa. S.a.s. di Giampiero Ricciardi e C.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "L.c. Costruzioni Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Mimosa Snc di De Santo Teresa e Donato Rossella",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ld Costruzioni S.a.s. di De Luca Silvano",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Lucania Trasporti S.n.c. di Lauria Santino Vincenzo & C.",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "autotrasporti",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pergamo Insurance Brokers Srl C.r.",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizialleimprese",
+                "consulenza",
+                "innovazione",
+                "b2b",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pergamo Rental Services Srls",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "servizi": [
+                "trasporti",
+                "logistica",
+                "autotrasporti",
+                "spedizioni",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pomicanto Societa' Agricola Srls",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Primo Srls",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "R&S Costruzioni Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "impresaedile",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S.i.co.ma.n. Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Salerno Solar Srl",
+            "categoria": "Idraulico e termoidraulica",
+            "categoria_chiave": "plumber",
+            "servizi": [
+                "impiantistica",
+                "energia",
+                "rinnovabili",
+                "sostenibilita",
+                "ecologia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sergio Gianfranco Gregorio & C. S.a.s.",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Agriper",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Corige",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Societa' Agricola Savino",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "servizi": [
+                "agricoltura",
+                "aziendaagricola",
+                "agribusiness",
+                "km0"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sud Service Italia Srls",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "multiservizi",
+                "servizitecnici",
+                "manutenzioni",
+                "b2b"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tel-Con Basilicata Srl",
+            "categoria": "Altre attività",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Will Inside Irish Pub Snc di Guglielmelli Fiorenzo e Scardaccione Dionigi",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "servizi": [
+                "ristorazione",
+                "bar",
+                "pub",
+                "foodandbeverage",
+                "ospitalita"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

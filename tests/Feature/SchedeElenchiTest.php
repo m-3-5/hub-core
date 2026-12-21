@@ -82,6 +82,59 @@ class SchedeElenchiTest extends TestCase
         $this->assertSame(['Bar Nuovo'], array_column($out['Noepoli'], 'nome'));
     }
 
+    public function test_senza_contatti_restano_fuori_persone_e_nomi_generici(): void
+    {
+        $p = new ElencoAziende;
+        $out = $p->pulisci([
+            $this->riga(['Ragione_Sociale' => 'Barletta Vincenzo']),
+            $this->riga(['Ragione_Sociale' => 'Fiore Maria Rosa']),
+            $this->riga(['Ragione_Sociale' => 'Labanca Giuseppe Salvatore']),
+            $this->riga(['Ragione_Sociale' => 'Villani Marco Salvatore']),
+            $this->riga(['Ragione_Sociale' => 'Alimentari']),
+            $this->riga(['Ragione_Sociale' => 'Bar Centrale']),
+            $this->riga(['Ragione_Sociale' => 'Fiori di Campo Srl']),
+            $this->riga(['Ragione_Sociale' => 'Villa Cheta Elite Srl']),
+        ], [], true);
+
+        $this->assertSame(['Bar Centrale', 'Fiori di Campo Srl', 'Villa Cheta Elite Srl'], array_column($out['Noepoli'], 'nome'));
+        $this->assertSame(['solo nome e cognome, senza insegna' => 4, 'nome generico, senza insegna' => 1], $p->scartate);
+    }
+
+    public function test_la_categoria_viene_da_cosa_fa_prima_degli_hashtag(): void
+    {
+        $out = (new ElencoAziende)->pulisci([
+            $this->riga(['Ragione_Sociale' => 'Clemente Srl', 'Indirizzo' => 'Via Alvino, Noepoli', 'Cosa_Fa_o_Offre' => "Fabbricazione di macchinari per l'industria alimentare", 'Hashtag' => '#IndustriaMeccanica #ConcessionarieAuto']),
+            $this->riga(['Ragione_Sociale' => 'Taverna Rovita Snc', 'Indirizzo' => 'Via Rovita, Noepoli', 'Hashtag' => '#Hotel #Ristorante']),
+            $this->riga(['Ragione_Sociale' => 'V.I.M. Srl', 'Indirizzo' => 'Via delle Fiere, Noepoli', 'Cosa_Fa_o_Offre' => "Commercio all'ingrosso di prodotti farmaceutici e parafarmaci"]),
+        ]);
+
+        $this->assertSame(['Industria e produzione', 'Ristorante e pizzeria', "Commercio all'ingrosso"], array_column($out['Noepoli'], 'categoria'));
+    }
+
+    public function test_il_comando_salta_piu_file_gia_fatti(): void
+    {
+        $csv = tempnam(sys_get_temp_dir(), 'elenco');
+        file_put_contents($csv, "\xEF\xBB\xBF".self::INTESTAZIONE."\n"
+            ."Teana;PZ;85032;;;BAR UNO SRL;S.r.l.;Attiva;;;;;;;;0973 000001;;;\n"
+            ."Teana;PZ;85032;;;BAR DUE SRL;S.r.l.;Attiva;;;;;;;;0973 000002;;;\n"
+            ."Teana;PZ;85032;;;BAR TRE SRL;S.r.l.;Attiva;;;;;;;;;;;\n");
+        $scrivi = fn ($nome, $voci) => file_put_contents(base_path("database/data/schede/$nome.json"), json_encode(['comune' => 'Teana', 'attivita' => $voci]));
+
+        try {
+            $scrivi('prova-a', [['nome' => 'Bar Uno Srl', 'telefono' => '0973 000001']]);
+            $scrivi('prova-b', [['nome' => 'Bar Due Srl', 'telefono' => '0973 000002']]);
+            $this->artisan('schede:da-elenco', ['csv' => [$csv], '--file' => 'prova-c', '--salta' => 'prova-a,prova-b', '--anche-senza-contatti' => true])->assertSuccessful();
+            $dati = json_decode((string) file_get_contents(base_path('database/data/schede/prova-c.json')), true);
+            $this->assertSame(['Bar Tre Srl'], array_column($dati['attivita'], 'nome'));
+            $this->assertStringContainsString('anche senza contatti', $dati['nota']);
+        } finally {
+            @unlink($csv);
+            foreach (['a', 'b', 'c'] as $x) {
+                @unlink(base_path("database/data/schede/prova-$x.json"));
+            }
+        }
+    }
+
     public function test_il_comando_scrive_i_file_dei_paesi(): void
     {
         $csv = tempnam(sys_get_temp_dir(), 'elenco');
