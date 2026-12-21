@@ -428,8 +428,13 @@ class OperatoreApiController extends Controller
             'servizi.*.name' => ['required_with:servizi', 'string', 'max:60'],
             'servizi.*.line' => ['nullable', 'string', 'max:160'],
             'servizi.*.icon' => ['nullable', 'string', 'max:8'],
+            'foto_indice' => ['nullable', 'integer', 'min:0', 'max:5'],
             'nota' => ['nullable', 'string', 'max:1000'],
         ] + $this->regoleToken());
+        // Un'immagine con un nome che non conosciamo non si perde in silenzio (Max Junior 21/12/2026: «201 senza foto»)
+        if ($sconosciuto = ImmagineOperatore::campoSconosciuto($request, ['foto', 'logo', 'hero'])) {
+            return Risposta::errore('campo_sconosciuto', "Campo immagine «{$sconosciuto}» non previsto: usa hero/hero_base64 (foto in alto), foto[]/foto_base64[] (con foto_indice per cambiarne una sola) e logo/logo_base64.", 422);
+        }
         if ($stop = $this->tokenNonBastano($tenant, $dati)) {
             return $stop;
         }
@@ -449,8 +454,29 @@ class OperatoreApiController extends Controller
         }
         $cartella = 'sites/'.$tenant->slug.'/media';
         try {
-            if ($request->hasFile('foto') || filled($request->input('foto_base64'))) {
-                $dopo['foto'] = ImmagineOperatore::salvaTante($request, 'foto', $cartella, 6);
+            // Foto: partono da quelle già proposte (o da quelle online) e si cambia solo quello che arriva.
+            // hero = la foto in alto (posizione 0); foto_indice = cambia solo quella foto; foto[] senza indice = tutte nuove.
+            $gia = OperatoreApprovazione::where('tenant_id', $tenant->id)->where('tipo', 'sito_modifica')->where('oggetto_id', $site->id)->where('stato', 'in_attesa')->first();
+            $base = array_values((array) ($gia?->dati['dopo']['foto'] ?? \App\Support\Operatore\Proposte::leggi($site)['foto']));
+            $foto = null;
+            if (ImmagineOperatore::presente($request, 'foto')) {
+                $nuove = ImmagineOperatore::salvaTante($request, 'foto', $cartella, 6);
+                if (isset($dati['foto_indice'])) {
+                    if (count($nuove) !== 1) {
+                        return Risposta::errore('dati_non_validi', 'Con foto_indice manda una sola foto.', 422);
+                    }
+                    $foto = $base;
+                    $foto[min((int) $dati['foto_indice'], count($foto))] = $nuove[0];
+                } else {
+                    $foto = $nuove;
+                }
+            }
+            if (ImmagineOperatore::presente($request, 'hero')) {
+                $foto ??= $base;
+                $foto[0] = ImmagineOperatore::salva($request, 'hero', $cartella);
+            }
+            if ($foto !== null) {
+                $dopo['foto'] = array_slice(array_values($foto), 0, 6);
             }
             if (ImmagineOperatore::presente($request, 'logo')) {
                 $dopo['logo'] = ImmagineOperatore::salva($request, 'logo', $cartella, 800);
@@ -1067,6 +1093,9 @@ class OperatoreApiController extends Controller
             ]) : null,
             'url_pubblicato' => $a->url_pubblicato,
             'link_pannello' => route('admin.operatori.approvazioni'),
+            // l'anteprima grande che vede il titolare (sito con le modifiche, foto prima/dopo, Approva/Rifiuta/Modifica)
+            'anteprima_url' => $a->tenant && in_array($a->tipo, \App\Support\Operatore\BozzaAnteprima::TIPI, true) ? route('admin.aiuto.bozza', [$a->tenant, $a->id]) : null,
+            'anteprima_sito_url' => $a->tenant && in_array($a->tipo, ['sito', 'sito_modifica'], true) ? route('admin.aiuto.bozza.sito', [$a->tenant, $a->id]) : null,
             'creato_il' => Risposta::data($a->created_at),
             'aggiornato_il' => Risposta::data($a->updated_at),
         ];

@@ -25,6 +25,29 @@ class ImmagineOperatore
     }
 
     /**
+     * Il primo campo con un'immagine che non è tra quelli ammessi (file mandati o «…_base64»), oppure null.
+     * Così una foto con il nome sbagliato dà errore invece di sparire.
+     *
+     * @param  list<string>  $ammessi
+     */
+    public static function campoSconosciuto(Request $request, array $ammessi): ?string
+    {
+        foreach (array_keys($request->allFiles()) as $k) {
+            if (! in_array($k, $ammessi, true)) {
+                return (string) $k;
+            }
+        }
+        foreach (array_keys($request->all()) as $k) {
+            if ((str_ends_with((string) $k, '_base64') && ! in_array(substr((string) $k, 0, -7), $ammessi, true))
+                || in_array((string) $k, ['immagine', 'image', 'images', 'foto_url', 'hero_url', 'logo_url', 'immagini'], true)) {
+                return (string) $k;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Salva l'immagine del campo e torna il percorso sul disco «public».
      *
      * @throws RuntimeException con un messaggio per l'operatore
@@ -38,7 +61,12 @@ class ImmagineOperatore
     public static function salvaTante(Request $request, string $campo, string $cartella, int $max): array
     {
         $file = array_values(array_filter((array) $request->file($campo, [])));
-        $b64 = array_values(array_filter((array) $request->input($campo.'_base64', []), 'is_string'));
+        $b64 = array_values(array_filter((array) $request->input($campo.'_base64', []), fn ($x) => $x !== null && $x !== ''));
+        foreach ($b64 as $x) {
+            if (! is_string($x)) {
+                throw new RuntimeException("Ogni voce di {$campo}_base64 deve essere il testo base64 dell'immagine (non un oggetto).");
+            }
+        }
         if (count($file) + count($b64) > $max) {
             throw new RuntimeException("Al massimo {$max} immagini.");
         }

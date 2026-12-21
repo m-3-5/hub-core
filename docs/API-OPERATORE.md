@@ -247,3 +247,14 @@ Per una promo o un sito **già pubblicati** Junior non cambia niente direttament
 - Video: la scheda mostra un video se la bozza ha `dati.video_path` (o il sito ha il video in alto). L'API non accetta ancora video: sono rimandati.
 - **Servizi del sito**: `servizi[]` (`{name, line, icon}`) ora si salvano nel formato del sito (nomi in `services`, riga e icona in `extras.service_details`). Prima finivano in `services` come liste e la pagina del sito andava in errore; i siti salvati così si leggono lo stesso.
 - **«Pronta» solo con la bozza** (21/12/2026): `PATCH /richieste/{id}` con `stato: pronta` su richieste di tipo sito, promo, prodotto o servizio risponde `422 bozza_mancante` se manca `approvazione_id` (e la richiesta non ne ha già uno). Prima Junior ha messo «pronta» una richiesta di sito senza bozza: la chat diceva «bozza pronta» e non c'era niente. Se la bozza non si riesce a creare: resta `in_lavoro` con una nota, oppure `annullata`. Per un sito già online si usa `POST /attivita/{slug}/sito/proposta`: anche l'errore `409 sito_pubblicato` ora lo dice.
+
+## Foto nella proposta del sito (21/12/2026, test di Max Junior)
+
+Prima una foto mandata con un nome non previsto (per esempio `foto_hero_base64` o `immagine`) spariva: la risposta era `201` solo con i testi. Ora:
+- **`hero` / `hero_base64`**: la foto in alto del sito (posizione 0). Cambia solo quella, le altre foto restano.
+- **`foto[]` / `foto_base64[]`** senza indice: tutte le foto nuove (al massimo 6). Con **`foto_indice`** (0–5) e una sola foto: cambia solo la foto in quella posizione (1 = la foto di «Chi siamo").
+- **`logo` / `logo_base64`**: il logo.
+- Le foto partono da quelle della proposta in attesa, o da quelle online: una seconda chiamata aggiunge o cambia senza perdere il resto. Testi e foto non mandati restano come sono.
+- **Campo immagine sconosciuto** → `422 campo_sconosciuto`. Una voce di `foto_base64` che non è testo (per esempio un oggetto `{data, tipo}`) → `422 immagine_non_valida`. In nessuno dei due casi si crea o cambia niente.
+- La risposta ha `anteprima_url` (la pagina dove il titolare decide) e `anteprima_sito_url` (il sito com'è con la proposta). In `proposta.cambi` la riga `foto` ha gli indirizzi delle foto prima e dopo.
+- `foto_url` di `GET /sito` mostra le foto **online**: cambia solo dopo il sì del titolare.

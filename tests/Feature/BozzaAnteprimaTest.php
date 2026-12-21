@@ -156,4 +156,88 @@ class BozzaAnteprimaTest extends TestCase
         $altro = RichiestaMaxJunior::create(['tenant_id' => $this->t->id, 'user_id' => $this->titolare->id, 'tipo' => 'altro', 'testo' => 'Domanda', 'stato' => 'in_lavoro']);
         $this->api('b5')->patchJson("/api/operatore/v1/richieste/{$altro->id}", ['stato' => 'pronta'])->assertOk();
     }
+    private function jpg(int $w = 800, int $h = 500): string
+    {
+        $im = imagecreatetruecolor($w, $h);
+        ob_start();
+        imagejpeg($im);
+
+        return base64_encode((string) ob_get_clean());
+    }
+
+    public function test_proposta_solo_foto_in_alto_cambia_solo_quella_e_si_torna_a_prima(): void
+    {
+        $site = $this->sitoOnline();
+        $vecchie = ['sites/oggetti-fatti-a-mano/media/a.webp', 'sites/oggetti-fatti-a-mano/media/b.webp'];
+        foreach ($vecchie as $v) {
+            Storage::disk('public')->put($v, 'x');
+        }
+        $site->update(['answers' => array_merge($site->answers, ['media' => ['logo' => null, 'photos' => $vecchie]])]);
+
+        // Solo la foto in alto: le altre foto e i testi restano
+        $r = $this->api('h1')->postJson('/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/proposta', ['hero_base64' => 'data:image/jpeg;base64,'.$this->jpg()])
+            ->assertStatus(201)->assertJsonPath('proposta.cambi.0.campo', 'foto');
+        $this->assertNotNull($r->json('anteprima_url'));
+        $this->assertNotNull($r->json('anteprima_sito_url'));
+        $a = OperatoreApprovazione::find($r->json('id'));
+        $nuova = $a->dati['dopo']['foto'];
+        $this->assertCount(2, $nuova);
+        $this->assertNotSame($vecchie[0], $nuova[0]);
+        $this->assertSame($vecchie[1], $nuova[1]);
+        Storage::disk('public')->assertExists($nuova[0]);
+        $this->assertSame($vecchie, $site->fresh()->answers['media']['photos']); // online niente cambia
+
+        // La scheda in chat e l'anteprima mostrano la foto nuova
+        $this->actingAs($this->titolare)->get(route('admin.aiuto.bozza', [$this->t, $a->id]))->assertOk()
+            ->assertSee(Storage::disk('public')->url($nuova[0]), false)->assertSee(Storage::disk('public')->url($vecchie[0]), false);
+
+        // Sì: online cambia solo la foto in alto, il testo resta
+        $this->actingAs($this->titolare)->post(route('admin.aiuto.approva', [$this->t, $a->id]))->assertSessionHasNoErrors();
+        $answers = $site->fresh()->answers;
+        $this->assertSame($nuova, $answers['media']['photos']);
+        $this->assertSame('Fatto a mano', $answers['tagline']);
+        // Torna a prima
+        $this->actingAs($this->titolare)->post(route('admin.aiuto.ripristina', [$this->t, $a->id]))->assertSessionHasNoErrors();
+        $this->assertSame($vecchie, $site->fresh()->answers['media']['photos']);
+    }
+
+    public function test_foto_con_nome_sbagliato_o_non_valida_da_errore_e_non_201(): void
+    {
+        $this->sitoOnline();
+        $url = '/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/proposta';
+        $this->api('e1')->postJson($url, ['tagline' => 'Nuova', 'foto_hero_base64' => $this->jpg()])
+            ->assertStatus(422)->assertJsonPath('error.code', 'campo_sconosciuto');
+        $this->api('e2')->postJson($url, ['tagline' => 'Nuova', 'immagine' => $this->jpg()])
+            ->assertStatus(422)->assertJsonPath('error.code', 'campo_sconosciuto');
+        $this->api('e3')->postJson($url, ['tagline' => 'Nuova', 'foto_base64' => [['data' => $this->jpg(), 'tipo' => 'image/jpeg']]])
+            ->assertStatus(422)->assertJsonPath('error.code', 'immagine_non_valida');
+        $this->api('e4')->postJson($url, ['tagline' => 'Nuova', 'hero_base64' => base64_encode('non è una foto')])
+            ->assertStatus(422)->assertJsonPath('error.code', 'immagine_non_valida');
+        $this->api('e5')->postJson($url, ['tagline' => 'Nuova', 'hero_base64' => $this->jpg(100, 100)])
+            ->assertStatus(422)->assertJsonPath('error.code', 'immagine_non_valida');
+        $this->assertSame(0, OperatoreApprovazione::count()); // niente proposte a metà
+    }
+
+    public function test_proposta_completa_con_hero_logo_e_una_foto_al_suo_posto(): void
+    {
+        $site = $this->sitoOnline();
+        $url = '/api/operatore/v1/attivita/oggetti-fatti-a-mano/sito/proposta';
+        $id = $this->api('c1')->postJson($url, [
+            'tagline' => 'Siti web e app', 'chi_siamo' => 'Da Senise.', 'cta' => 'Scrivici',
+            'servizi' => [['name' => 'Siti web', 'line' => 'Veloci', 'icon' => '🌐']],
+            'hero_base64' => $this->jpg(), 'logo_base64' => $this->jpg(400, 400),
+        ])->assertStatus(201)->json('id');
+        // Seconda chiamata: solo la foto n. 2 (foto_indice 1), aggiorna la stessa proposta
+        $this->api('c2')->postJson($url, ['foto_base64' => [$this->jpg()], 'foto_indice' => 1])->assertOk()->assertJsonPath('id', $id);
+        $dopo = OperatoreApprovazione::find($id)->dati['dopo'];
+        $this->assertCount(2, $dopo['foto']);
+        $this->assertNotNull($dopo['logo']);
+        $this->assertSame('Siti web e app', $dopo['tagline']);
+        $this->api('c3')->postJson($url, ['foto_base64' => [$this->jpg(), $this->jpg()], 'foto_indice' => 1])->assertStatus(422);
+
+        // No: online resta tutto com'era
+        $this->actingAs($this->titolare)->post(route('admin.aiuto.rifiuta', [$this->t, $id]))->assertSessionHasNoErrors();
+        $this->assertSame('Fatto a mano', $site->fresh()->answers['tagline']);
+        $this->assertSame([], $site->fresh()->answers['media']['photos']);
+    }
 }
