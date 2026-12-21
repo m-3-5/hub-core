@@ -101,7 +101,15 @@ class JuniorCompletoTest extends TestCase
             ])->assertStatus(201)->json();
         $this->api('p3')->patchJson("/api/operatore/v1/richieste/{$r->id}", ['stato' => 'pronta', 'approvazione_id' => $a['id']])->assertOk();
         $chat = $this->actingAs($this->titolare)->getJson(route('admin.chat-junior.index', $this->t))->assertJsonPath('lavoro.fase', 'pronta');
-        $this->assertNotNull(ChatJuniorMessaggio::where('richiesta_id', $r->id)->where('ruolo', 'muse')->latest('id')->first()->azioni[0]['immagine'] ?? null);
+        // In chat la scheda della bozza: miniatura, titolo, tipo, stato e l'anteprima grande (Max 21/12/2026)
+        $this->assertSame($a['id'], ChatJuniorMessaggio::where('richiesta_id', $r->id)->where('ruolo', 'muse')->latest('id')->first()->azioni[0]['bozza'] ?? null);
+        $scheda = collect($chat->json('messaggi'))->where('ruolo', 'muse')->last()['azioni'][0]['bozza'];
+        $this->assertSame('Sottovaso a uncinetto', $scheda['titolo']);
+        $this->assertSame('immagine', $scheda['media']['tipo']);
+        $this->assertSame('in_attesa', $scheda['stato']);
+        $this->assertNull($scheda['errore']);
+        $this->actingAs($this->titolare)->get($scheda['url'])->assertOk()
+            ->assertSee('Sottovaso a uncinetto')->assertSee($scheda['media']['url'], false)->assertSee('Approva')->assertSee('Modifica')->assertDontSee('Guarda la bozza');
 
         // Sì del titolare: in vetrina con la foto (pubblicare un prodotto costa credito)
         \App\Support\PayPerUse::topUp($this->t, 5000, 'cash');

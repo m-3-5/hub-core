@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Notifications\NewTicketNotification;
 use App\Support\MaxJuniorStato;
 use App\Support\Operatore\Approvazioni;
+use App\Support\Operatore\BozzaAnteprima;
 use App\Support\PayPerUse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -107,6 +108,71 @@ class AiutoController extends Controller
             : back()->withErrors(['approva' => __('Questa richiesta è già stata decisa.')]);
     }
 
+    /** Anteprima grande di una bozza, aperta dalla scheda in chat: video/immagine, sito com'è con la bozza, prima/dopo, i tasti. */
+    public function bozza(Request $request, Tenant $tenant, OperatoreApprovazione $approvazione): View
+    {
+        abort_unless((int) $approvazione->tenant_id === (int) $tenant->id && in_array($approvazione->tipo, self::TIPI, true), 404);
+        OperatoreApprovazione::scadiVecchie();
+        $approvazione->refresh();
+        $o = BozzaAnteprima::oggetto($approvazione);
+
+        return view('admin.aiuto.bozza', [
+            'tenant' => $tenant,
+            'a' => $approvazione,
+            'scheda' => BozzaAnteprima::scheda($approvazione),
+            'oggetto' => $o ?: null,
+            'info' => $o === false ? null : $this->anteprima($tenant, $approvazione),
+            'titolare' => $request->user()->lavoraPer($tenant),
+            'proposta' => in_array($approvazione->tipo, \App\Support\Operatore\Proposte::TIPI, true),
+        ]);
+    }
+
+    /** Il sito come sarà con la bozza di Junior (per la proposta: le modifiche solo in memoria, online non cambia niente). */
+    public function bozzaSito(Request $request, Tenant $tenant, OperatoreApprovazione $approvazione): \Illuminate\Http\Response
+    {
+        abort_unless((int) $approvazione->tenant_id === (int) $tenant->id && in_array($approvazione->tipo, ['sito', 'sito_modifica'], true), 404);
+        $site = BozzaAnteprima::sitoInAnteprima($approvazione);
+        abort_unless($site && filled($site->answers['tagline'] ?? null), 404);
+        $base = \M35\HubSitebuilder\Services\SiteTranslations::base($site);
+
+        return response()->view('hub-sitebuilder::public.show', [
+            'tenant' => $tenant,
+            'site' => $site,
+            'lang' => $base,
+            'base' => $base,
+            'langs' => \M35\HubSitebuilder\Services\SiteTranslations::active($site),
+            'localAnswers' => $site->answers ?? [],
+            'anteprimaJunior' => true,
+        ])->header('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    /** «Modifica»: il titolare dice a Junior cosa cambiare nella bozza; la bozza resta lì finché non arriva quella nuova. */
+    public function modifica(Request $request, Tenant $tenant, OperatoreApprovazione $approvazione): RedirectResponse
+    {
+        $this->suaBozza($request, $tenant, $approvazione);
+        $testo = trim(strip_tags($request->validate(['testo' => ['required', 'string', 'min:3', 'max:1000']], [
+            'testo.min' => __('Scrivi qualche parola in più: cosa vuoi cambiare?'),
+        ])['testo']));
+        if (! $approvazione->inAttesa()) {
+            return back()->withErrors(['approva' => __('Questa richiesta è già stata decisa.')]);
+        }
+        $tipo = ['promo_modifica' => 'promo', 'sito_modifica' => 'sito'][$approvazione->tipo] ?? $approvazione->tipo;
+        $richiesta = __('Cambia la bozza n. :id (:tipo): :testo', ['id' => $approvazione->id, 'tipo' => $approvazione->tipo, 'testo' => $testo]);
+
+        if (MaxJuniorStato::per($tenant)['stato'] !== 'attivo') {
+            $this->messaggioAMax($request, $tenant, __('Richiesta per Max (Max Junior non disponibile) — :tipo: :testo', ['tipo' => $tipo, 'testo' => $richiesta]));
+
+            return back()->with('success', __('Messaggio inviato a Max: ti rispondiamo entro 24 ore.'));
+        }
+
+        $r = RichiestaMaxJunior::create(['tenant_id' => $tenant->id, 'user_id' => $request->user()->id, 'tipo' => $tipo, 'testo' => $richiesta, 'stato' => 'nuova', 'approvazione_id' => $approvazione->id]);
+        ActivityLog::record($tenant, 'max_junior.richiesta', input: ['tipo' => $r->tipo, 'da' => 'modifica', 'approvazione_id' => $approvazione->id], subject: $r);
+        \App\Models\ChatJuniorMessaggio::create(['tenant_id' => $tenant->id, 'ruolo' => 'sistema', 'richiesta_id' => $r->id,
+            'testo' => __('Junior ha ricevuto la modifica: «:testo». La bozza nuova arriva qui.', ['testo' => \Illuminate\Support\Str::limit($testo, 200)])]);
+
+        return back()->with('success', __('Fatto: Junior cambia la bozza. Quando è pronta la trovi nella chat.'));
+    }
+
     private function suaBozza(Request $request, Tenant $tenant, OperatoreApprovazione $a): void
     {
         abort_unless($request->user()->lavoraPer($tenant), 403, __('Lo fa solo il titolare dell\'attività.'));
@@ -131,7 +197,8 @@ class AiutoController extends Controller
             return ['titolo' => __('Versione migliorata della promo «:titolo»', ['titolo' => (string) $p?->title]), 'link' => $p?->isPublished() ? $p->publicUrl() : null, 'conferma' => null];
         }
         if ($a->tipo === 'sito_modifica') {
-            return ['titolo' => __('Versione migliorata del sito'), 'link' => route('site.public.show', $tenant), 'conferma' => null];
+            // il sito con le modifiche di Junior, non quello online adesso (Max 21/12/2026)
+            return ['titolo' => __('Versione migliorata del sito'), 'link' => route('admin.aiuto.bozza.sito', [$tenant, $a->id]), 'conferma' => null];
         }
         if ($a->tipo === 'promo') {
             $p = Promo::where('tenant_id', $tenant->id)->find($a->oggetto_id);
@@ -143,6 +210,6 @@ class AiutoController extends Controller
             return ['titolo' => \App\Support\Operatore\Approvazioni::riassunto($a), 'link' => null, 'conferma' => PayPerUse::conferma($tenant, $a->tipo === 'prodotto' ? 'product' : 'service')];
         }
 
-        return ['titolo' => __('Bozza del sito'), 'link' => route('admin.sitebuilder.show', $tenant), 'conferma' => PayPerUse::conferma($tenant, PayPerUse::SITE, $a->oggetto_id, __('Mettere online il sito'))];
+        return ['titolo' => __('Bozza del sito'), 'link' => route('admin.aiuto.bozza.sito', [$tenant, $a->id]), 'conferma' => PayPerUse::conferma($tenant, PayPerUse::SITE, $a->oggetto_id, __('Mettere online il sito'))];
     }
 }

@@ -107,7 +107,9 @@ class ImmaginiBozzeTest extends TestCase
         $r = RichiestaMaxJunior::create(['tenant_id' => $this->t->id, 'tipo' => 'prodotto', 'testo' => 'Sottovaso', 'stato' => 'in_lavoro']);
         $this->api('pr2')->patchJson('/api/operatore/v1/richieste/'.$r->id, ['stato' => 'pronta', 'approvazione_id' => $a['id']])->assertOk();
         $m = ChatJuniorMessaggio::where('richiesta_id', $r->id)->latest('id')->first();
-        $this->assertSame($a['bozza']['immagine_url'], $m->azioni[0]['immagine']);
+        $this->assertSame($a['id'], $m->azioni[0]['bozza']); // la scheda della bozza (21/12/2026)
+        $this->actingAs($titolare)->getJson(route('admin.chat-junior.index', $this->t))
+            ->assertJsonPath('messaggi.0.azioni.0.bozza.media.url', $a['bozza']['immagine_url']);
 
         // Col sì nasce il prodotto con la foto
         $this->actingAs(User::factory()->create(['is_super_admin' => true]))->post(route('admin.operatori.approva', $a['id']))->assertSessionHasNoErrors();

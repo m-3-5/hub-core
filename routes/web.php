@@ -431,6 +431,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/bozze/{approvazione}/approva', 'approva')->whereNumber('approvazione')->middleware('throttle:30,1')->name('approva');
             Route::post('/bozze/{approvazione}/rifiuta', 'rifiuta')->whereNumber('approvazione')->middleware('throttle:30,1')->name('rifiuta');
             Route::post('/bozze/{approvazione}/torna-a-prima', 'ripristina')->whereNumber('approvazione')->middleware('throttle:20,1')->name('ripristina');
+            // Anteprima grande di una bozza di Junior, aperta dalla scheda in chat (Max 21/12/2026)
+            Route::get('/bozze/{approvazione}', 'bozza')->whereNumber('approvazione')->name('bozza');
+            Route::get('/bozze/{approvazione}/sito', 'bozzaSito')->whereNumber('approvazione')->name('bozza.sito');
+            Route::post('/bozze/{approvazione}/modifica', 'modifica')->whereNumber('approvazione')->middleware('throttle:10,1')->name('modifica');
         });
 
         // Chat di Junior nell'app: Gemini risponde subito, Muse per i lavori grossi, Max automatico se i token finiscono (Max 19/12/2026)

@@ -51,7 +51,9 @@ class ChatJuniorTest extends TestCase
         $this->consenso();
         $this->actingAs($this->u)->get(route('app.home', $this->t).'?lingua=it')->assertOk()
             ->assertSee('id="jc"', false)->assertSee('data-stato="attivo"', false)
-            ->assertSee('class="mjh__band" role="button" tabindex="0" data-junior-apri', false);
+            ->assertSee('class="mjh__band" role="button" tabindex="0" data-junior-apri', false)
+            // la tastiera del telefono non copre la chat (21/12/2026)
+            ->assertSee('interactive-widget=resizes-content', false)->assertSee('visualViewport', false)->assertSee('is-typing', false);
     }
 
     public function test_max_super_admin_ha_la_chat_nelle_sue_attivita_ma_non_in_quelle_dei_clienti(): void

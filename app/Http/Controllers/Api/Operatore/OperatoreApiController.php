@@ -100,7 +100,7 @@ class OperatoreApiController extends Controller
 
         $site = $tenant->generatedSite;
         if ($site?->published_at) {
-            return Risposta::errore('sito_pubblicato', 'Il sito di questa attività è già online: per ora l\'API crea solo siti nuovi.', 409);
+            return Risposta::errore('sito_pubblicato', 'Il sito di questa attività è già online: per cambiarlo usa POST /attivita/{slug}/sito/proposta (il titolare approva prima/dopo).', 409);
         }
         if ($site && ($attuale = SiteTranslations::base($site)) !== $dati['lingua'] && empty($dati['conferma_cambio_lingua'])) {
             return Risposta::errore('lingua_diversa', 'La bozza esistente è in un\'altra lingua. Rimanda con conferma_cambio_lingua=true per riscriverla.', 409, [
@@ -142,7 +142,7 @@ class OperatoreApiController extends Controller
             return Risposta::errore('sito_assente', 'Questa attività non ha ancora una bozza di sito.', 404);
         }
         if ($site->published_at) {
-            return Risposta::errore('sito_pubblicato', 'Il sito è già online: l\'API non lo modifica.', 409);
+            return Risposta::errore('sito_pubblicato', 'Il sito è già online: per cambiarlo usa POST /attivita/{slug}/sito/proposta.', 409);
         }
 
         $prima = $this->presentaSito($tenant);
@@ -153,11 +153,12 @@ class OperatoreApiController extends Controller
             }
         }
         if (! empty($dati['servizi'])) {
-            $answers['services'] = array_map(fn ($s) => [
+            // nomi in «services», riga e icona in «extras.service_details»: com'è fatto il sito (con le liste il sito andava in errore)
+            $answers = \M35\HubSitebuilder\Services\SiteContent::conServizi($answers, array_map(fn ($s) => [
                 'name' => trim(strip_tags($s['name'])),
                 'line' => trim(strip_tags($s['line'] ?? '')),
                 'icon' => $s['icon'] ?? '',
-            ], array_values($dati['servizi']));
+            ], array_values($dati['servizi'])));
         }
         $site->update(['answers' => $answers, 'last_edited_at' => now()]);
 
@@ -182,7 +183,7 @@ class OperatoreApiController extends Controller
             return Risposta::errore('sito_assente', 'Questa attività non ha ancora una bozza di sito.', 404);
         }
         if ($site->published_at) {
-            return Risposta::errore('sito_pubblicato', 'Il sito è già online: l\'API non lo modifica.', 409);
+            return Risposta::errore('sito_pubblicato', 'Il sito è già online: per cambiarlo usa POST /attivita/{slug}/sito/proposta.', 409);
         }
         $haFoto = $request->hasFile('foto') || filled($request->input('foto_base64'));
         $haLogo = ImmagineOperatore::presente($request, 'logo');
@@ -589,6 +590,13 @@ class OperatoreApiController extends Controller
         ]);
         if (! empty($dati['approvazione_id']) && ! \App\Models\Operatore\OperatoreApprovazione::where('tenant_id', $r->tenant_id)->whereKey($dati['approvazione_id'])->exists()) {
             return Risposta::errore('dati_non_validi', 'Approvazione non trovata per questa attività.', 422);
+        }
+        // «Pronta» solo con una bozza vera da approvare (Max 21/12/2026: la chat diceva «bozza pronta» e non c'era niente)
+        if ($dati['stato'] === 'pronta' && in_array($r->tipo, ['sito', 'promo', 'prodotto', 'servizio'], true)
+            && empty($dati['approvazione_id']) && ! $r->approvazione_id) {
+            return Risposta::errore('bozza_mancante', 'Per mettere la richiesta a «pronta» serve approvazione_id: la bozza da approvare. '
+                .'Sito già online: POST /attivita/{slug}/sito/proposta. Promo online: POST /attivita/{slug}/promo/{id}/proposta. '
+                .'Se non riesci a crearla, lascia la richiesta in_lavoro con una nota oppure usa stato=annullata.', 422);
         }
         $r->update(array_filter([
             'stato' => $dati['stato'],
