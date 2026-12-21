@@ -11,7 +11,11 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Throwable;
 
-/** Email del credito: ricevuta (non fiscale) a ogni acquisto e ricarica, avviso quando si usa il fido. Al cliente e a Max. */
+/**
+ * Avvisi del credito: ricevuta (non fiscale) a ogni acquisto e ricarica, avviso quando si usa il fido.
+ * Max 21/12/2026: restano nell'app del cliente (campanella); niente email una per una né copie a Max.
+ * La sera hub:riassunto-movimenti manda una sola email al cliente e una a Max con tutto il giorno.
+ */
 class CreditNotices
 {
     public static function receipt(Tenant $tenant, TenantUsageEntry $entry): void
@@ -42,11 +46,8 @@ class CreditNotices
             if ($owners->isNotEmpty()) {
                 Notification::send($owners, $notification);
             }
-            if ($max = self::maxEmail()) {
-                Notification::route('mail', $max)->notify($notification);
-            }
         } catch (Throwable $e) {
-            Log::warning('Credito: email non inviata', ['tenant' => $tenant->slug, 'message' => $e->getMessage()]);
+            Log::warning('Credito: avviso non salvato', ['tenant' => $tenant->slug, 'message' => $e->getMessage()]);
         }
     }
 }

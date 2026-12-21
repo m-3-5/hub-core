@@ -4,11 +4,13 @@ namespace App\Notifications;
 
 use App\Models\Tenant;
 use App\Models\TenantUsageEntry;
-use App\Support\PayPerUse;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/** Ricevuta (non fiscale) di un acquisto o di una ricarica del credito: al cliente e a Max. */
+/**
+ * Ricevuta (non fiscale) di un acquisto o di una ricarica del credito.
+ * Max 21/12/2026: resta nell'app (campanella e «Credito e movimenti»); niente email una per una,
+ * la sera parte un solo riassunto (hub:riassunto-movimenti).
+ */
 class UsageReceiptNotification extends Notification
 {
     public function __construct(
@@ -20,7 +22,7 @@ class UsageReceiptNotification extends Notification
     /** @return array<int, string> */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['database'];
     }
 
     public static function number(TenantUsageEntry $entry): string
@@ -32,7 +34,7 @@ class UsageReceiptNotification extends Notification
     {
         return match (true) {
             $entry->reason === 'gift' => __('Regalo di Hub Core'),
-            $entry->reason === 'topup' => str_replace(['Ricarica del credito (', ')'], '', $entry->description),
+            $entry->reason === 'topup' => str_replace(['Ricarica del credito (', ')'], '', (string) $entry->description),
             $entry->status === 'credit' => __('Credito prepagato'),
             $entry->status === 'owed' => __('Fido: da saldare con una ricarica'),
             in_array($entry->status, ['pending', 'failed'], true) => __('Carta salvata, addebito il :data', ['data' => $entry->bill_after?->timezone(config('app.timezone'))->format('d/m/Y')]),
@@ -41,31 +43,18 @@ class UsageReceiptNotification extends Notification
         };
     }
 
-    public function toMail(object $notifiable): MailMessage
+    /** Quello che serve alla campanella: i testi si scrivono quando si guarda, nella lingua di chi guarda. */
+    public function toArray(object $notifiable): array
     {
-        $co = config('company');
-        $isTopUp = $this->entry->reason === 'topup';
-        $date = $this->entry->created_at->timezone(config('app.timezone'))->format('d/m/Y H:i');
-        $name = $notifiable->name ?? null;
-        $numero = self::number($this->entry);
-
-        return (new MailMessage)
-            ->subject($isTopUp
-                ? __('Ricevuta n. :numero — ricarica del credito — :nome', ['numero' => $numero, 'nome' => $this->tenant->name])
-                : __('Ricevuta n. :numero — acquisto — :nome', ['numero' => $numero, 'nome' => $this->tenant->name]))
-            ->greeting($name ? __('Ciao, :nome!', ['nome' => $name]) : __('Ciao!'))
-            ->line($isTopUp ? __('Grazie, la ricarica è arrivata.') : __('Ecco la ricevuta di quello che hai appena attivato su Hub Core.'))
-            ->line(__('**Ricevuta n. :numero** del :data', ['numero' => $numero, 'data' => $date]))
-            ->line(__('Attività: **:nome**', ['nome' => $this->tenant->name]))
-            ->line(__('Descrizione: :testo', ['testo' => $this->entry->description]))
-            ->line(__('Importo: **:n**', ['n' => PayPerUse::euro((int) $this->entry->amount_cents)]))
-            ->line(__('Pagato con: :modo', ['modo' => self::paidWith($this->entry)]))
-            ->line($this->creditCents < 0
-                ? __('Credito rimasto: **:n** (stai usando il fido)', ['n' => PayPerUse::euro($this->creditCents)])
-                : __('Credito rimasto: **:n**', ['n' => PayPerUse::euro($this->creditCents)]))
-            ->action(__('Vedi credito e movimenti'), route('admin.credit.show', $this->tenant))
-            ->line(__('Emessa da :ditta · P.IVA :piva · :indirizzo.', ['ditta' => $co['name'], 'piva' => $co['vat'], 'indirizzo' => $co['seat']['street'].', '.$co['seat']['zip'].' '.$co['seat']['city'].' ('.$co['seat']['province'].')']))
-            ->line(__('_Documento non fiscale. Se ti serve la fattura, scrivi a :email._', ['email' => $co['email']]))
-            ->salutation(__('Il team Hub Core'));
+        return [
+            'tipo' => $this->entry->reason === 'topup' ? 'ricarica' : 'ricevuta',
+            'tenant_id' => $this->tenant->id,
+            'tenant_nome' => $this->tenant->name,
+            'entry_id' => $this->entry->id,
+            'numero' => self::number($this->entry),
+            'descrizione' => (string) $this->entry->description,
+            'importo_cents' => (int) $this->entry->amount_cents,
+            'credito_cents' => $this->creditCents,
+        ];
     }
 }

@@ -3953,5 +3953,20 @@
     "Tasto": "Schaltfläche",
     "Prima (online)": "Vorher (online)",
     "Sito ufficiale": "Offizielle Website",
-    "Scheda": "Eintrag"
+    "Scheda": "Eintrag",
+    "Avvisi": "Benachrichtigungen",
+    "Avvisi e ricevute": "Benachrichtigungen und Belege",
+    "La sera ti arriva una sola email con tutto.": "Am Abend bekommst du eine einzige E-Mail mit allem.",
+    "Nessun avviso, per ora.": "Noch keine Benachrichtigungen.",
+    "Avvisi: :n nuovi": "Benachrichtigungen: :n neu",
+    "Ricarica arrivata: + :n": "Aufladung erhalten: + :n",
+    "Ricevuta n. :numero · credito ora :c": "Beleg Nr. :numero · Guthaben jetzt :c",
+    "Credito finito: ricarica per continuare": "Guthaben aufgebraucht: lade auf, um weiterzumachen",
+    "Stai usando il fido (credito ora :c).": "Du nutzt den Dispo (Guthaben jetzt :c).",
+    "Avviso": "Benachrichtigung",
+    "I movimenti di oggi — :nome": "Die heutigen Bewegungen — :nome",
+    "Oggi su **:nome** c'è stato 1 movimento:": "Heute gab es bei **:nome** 1 Bewegung:",
+    "Oggi su **:nome** ci sono stati :n movimenti:": "Heute gab es bei **:nome** :n Bewegungen:",
+    "Il credito è finito: ricarica per continuare a pubblicare.": "Dein Guthaben ist aufgebraucht: lade auf, um weiter zu veröffentlichen.",
+    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "Die Belege jeder Bewegung findest du in der App, unter der Glocke oben."
 }

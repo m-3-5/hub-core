@@ -286,6 +286,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(['auth', 'tenant.access'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        // La campanella: ricevute e avvisi del credito nell'app (Max 21/12/2026)
+        Route::get('/avvisi', [\App\Http\Controllers\Admin\NotificheController::class, 'index'])->name('notifiche');
         // Vista cliente: l'amministratore vede l'app di un'attività come il titolare (App\Support\VistaCliente)
         Route::post('/vista-cliente/{tenant?}', [\App\Http\Controllers\Admin\VistaClienteController::class, 'entra'])->name('vista-cliente.entra');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');

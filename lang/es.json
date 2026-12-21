@@ -3953,5 +3953,20 @@
     "Tasto": "Botón",
     "Prima (online)": "Antes (en línea)",
     "Sito ufficiale": "Sitio oficial",
-    "Scheda": "Ficha"
+    "Scheda": "Ficha",
+    "Avvisi": "Avisos",
+    "Avvisi e ricevute": "Avisos y recibos",
+    "La sera ti arriva una sola email con tutto.": "Por la noche te llega un solo email con todo.",
+    "Nessun avviso, per ora.": "Ningún aviso, por ahora.",
+    "Avvisi: :n nuovi": "Avisos: :n nuevos",
+    "Ricarica arrivata: + :n": "Recarga recibida: + :n",
+    "Ricevuta n. :numero · credito ora :c": "Recibo n.º :numero · crédito ahora :c",
+    "Credito finito: ricarica per continuare": "Crédito agotado: recarga para continuar",
+    "Stai usando il fido (credito ora :c).": "Estás usando el descubierto (crédito ahora :c).",
+    "Avviso": "Aviso",
+    "I movimenti di oggi — :nome": "Los movimientos de hoy — :nome",
+    "Oggi su **:nome** c'è stato 1 movimento:": "Hoy en **:nome** ha habido 1 movimiento:",
+    "Oggi su **:nome** ci sono stati :n movimenti:": "Hoy en **:nome** ha habido :n movimientos:",
+    "Il credito è finito: ricarica per continuare a pubblicare.": "El crédito se ha agotado: recarga para seguir publicando.",
+    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "Los recibos de cada movimiento están en la app, en la campanita de arriba."
 }

@@ -346,14 +346,15 @@ class LingueTest extends TestCase
         $francese = User::factory()->create(['lingua' => 'fr']);
         $italiano = User::factory()->create(['lingua' => null]);
 
-        $francese->notify(new \App\Notifications\CreditOverdraftNotification($tenant, -100));
-        $italiano->notify(new \App\Notifications\CreditOverdraftNotification($tenant, -100));
+        $voce = \App\Models\TenantUsageEntry::create(['tenant_id' => $tenant->id, 'amount_cents' => 100, 'reason' => 'use', 'status' => 'owed', 'description' => 'Promo «Croissant»']);
+        $francese->notify(new \App\Notifications\RiassuntoMovimentiNotification($tenant, collect([$voce]), -100));
+        $italiano->notify(new \App\Notifications\RiassuntoMovimentiNotification($tenant, collect([$voce]), -100));
         // le email per Max restano in italiano anche se chi le riceve ha scelto un'altra lingua
         $francese->notify(new \App\Notifications\NewTicketNotification(\App\Models\Ticket::create(['tenant_id' => $tenant->id, 'message' => 'Aide', 'status' => 'open'])));
 
         $oggetti = $this->oggettiEmail();
-        $this->assertContains('Crédit épuisé : rechargez pour continuer — Boulangerie Marie', $oggetti);
-        $this->assertContains('Credito finito: ricarica per continuare — Boulangerie Marie', $oggetti);
+        $this->assertContains('Vos mouvements du jour — Boulangerie Marie', $oggetti);
+        $this->assertContains('I movimenti di oggi — Boulangerie Marie', $oggetti);
         $this->assertContains('Nuovo ticket da Boulangerie Marie — rispondi entro 24 ore', $oggetti);
     }
 

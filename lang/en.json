@@ -3953,5 +3953,20 @@
     "Tasto": "Button",
     "Prima (online)": "Before (online)",
     "Sito ufficiale": "Official website",
-    "Scheda": "Listing"
+    "Scheda": "Listing",
+    "Avvisi": "Notifications",
+    "Avvisi e ricevute": "Notifications and receipts",
+    "La sera ti arriva una sola email con tutto.": "In the evening you get a single email with everything.",
+    "Nessun avviso, per ora.": "No notifications yet.",
+    "Avvisi: :n nuovi": "Notifications: :n new",
+    "Ricarica arrivata: + :n": "Top-up received: + :n",
+    "Ricevuta n. :numero · credito ora :c": "Receipt no. :numero · credit now :c",
+    "Credito finito: ricarica per continuare": "Credit used up: top up to continue",
+    "Stai usando il fido (credito ora :c).": "You are using your overdraft (credit now :c).",
+    "Avviso": "Notification",
+    "I movimenti di oggi — :nome": "Today's transactions — :nome",
+    "Oggi su **:nome** c'è stato 1 movimento:": "Today **:nome** had 1 transaction:",
+    "Oggi su **:nome** ci sono stati :n movimenti:": "Today **:nome** had :n transactions:",
+    "Il credito è finito: ricarica per continuare a pubblicare.": "Your credit is used up: top up to keep publishing.",
+    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "The receipt for each transaction is in the app, under the bell at the top."
 }

@@ -74,6 +74,7 @@
     </div>
     <div style="display:flex;gap:8px;align-items:center">
         @auth
+            @include('layouts.partials.campanella')
             @if (isset($tenant) && $tenant instanceof \App\Models\Tenant)
                 <a href="{{ route('admin.aiuto.show', $tenant) }}" class="btn btn-secondary hdr-aiuto" style="padding:8px 14px">{{ __('Aiuto') }}</a>
             @endif

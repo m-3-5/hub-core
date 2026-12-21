@@ -17,7 +17,7 @@ use Tests\TestCase;
 
 /**
  * Credito prepagato: 15 € in regalo la prima volta, tutto a 1 € si scala da lì; poi ricarica (min 5 €),
- * carta salvata o fido fino a 5 € senza fermarsi. Ricevuta per email al cliente e a Max a ogni acquisto e ricarica.
+ * carta salvata o fido fino a 5 € senza fermarsi. Ricevuta nell'app (campanella) a ogni acquisto e ricarica; la sera una sola email.
  */
 class PrepaidCreditTest extends TestCase
 {
@@ -69,13 +69,13 @@ class PrepaidCreditTest extends TestCase
         $this->assertSame(0, PayPerUse::pendingCents($tenant)); // niente da addebitare sulla carta
         $this->assertSame('credit', TenantUsageEntry::where('reason', 'use')->sole()->status);
 
-        Notification::assertSentTo($user, UsageReceiptNotification::class, function ($n) use ($user) {
-            $mail = $n->toMail($user);
+        // Max 21/12/2026: la ricevuta resta nell'app (campanella), niente email una per una né copia a Max
+        Notification::assertSentTo($user, UsageReceiptNotification::class, function ($n, $canali) use ($user) {
+            $dati = $n->toArray($user);
 
-            return str_contains($mail->subject, 'Ricevuta n.') && str_contains(implode(' ', $mail->introLines), 'non fiscale') === false
-                && str_contains(implode(' ', $mail->outroLines), 'non fiscale');
+            return $canali === ['database'] && str_starts_with($dati['numero'], now()->format('Y').'/') && $dati['credito_cents'] === 1400;
         });
-        Notification::assertSentTo(new AnonymousNotifiable, UsageReceiptNotification::class, fn ($n, $c, $notifiable) => $notifiable->routes['mail'] === 'max@example.com');
+        Notification::assertNotSentTo(new AnonymousNotifiable, UsageReceiptNotification::class);
 
         $this->get(route('admin.credit.show', $tenant))->assertOk()->assertSee('+ 15 €')->assertSee('− 1 €')->assertDontSee('(carta)');
     }
@@ -89,8 +89,8 @@ class PrepaidCreditTest extends TestCase
 
         $this->assertSame('published', $this->publish($tenant, $user, 'Prima')->status);   // ultimo euro di credito
         $this->assertSame('published', $this->publish($tenant, $user, 'Seconda')->status); // fido
-        Notification::assertSentTo($user, CreditOverdraftNotification::class);
-        Notification::assertSentTo(new AnonymousNotifiable, CreditOverdraftNotification::class);
+        Notification::assertSentTo($user, CreditOverdraftNotification::class, fn ($n, $canali) => $canali === ['database']);
+        Notification::assertNotSentTo(new AnonymousNotifiable, CreditOverdraftNotification::class);
         $this->assertSame(-100, PayPerUse::creditCents($tenant->fresh()));
 
         // Fino a -5 €: poi si chiede la ricarica.

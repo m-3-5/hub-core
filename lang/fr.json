@@ -3953,5 +3953,20 @@
     "Tasto": "Bouton",
     "Prima (online)": "Avant (en ligne)",
     "Sito ufficiale": "Site officiel",
-    "Scheda": "Fiche"
+    "Scheda": "Fiche",
+    "Avvisi": "Notifications",
+    "Avvisi e ricevute": "Notifications et reçus",
+    "La sera ti arriva una sola email con tutto.": "Le soir, vous recevez un seul e-mail avec tout.",
+    "Nessun avviso, per ora.": "Aucune notification pour l'instant.",
+    "Avvisi: :n nuovi": "Notifications : :n nouvelles",
+    "Ricarica arrivata: + :n": "Recharge reçue : + :n",
+    "Ricevuta n. :numero · credito ora :c": "Reçu n° :numero · crédit actuel :c",
+    "Credito finito: ricarica per continuare": "Crédit épuisé : rechargez pour continuer",
+    "Stai usando il fido (credito ora :c).": "Vous utilisez le découvert (crédit actuel :c).",
+    "Avviso": "Notification",
+    "I movimenti di oggi — :nome": "Vos mouvements du jour — :nome",
+    "Oggi su **:nome** c'è stato 1 movimento:": "Aujourd'hui, **:nome** a eu 1 mouvement :",
+    "Oggi su **:nome** ci sono stati :n movimenti:": "Aujourd'hui, **:nome** a eu :n mouvements :",
+    "Il credito è finito: ricarica per continuare a pubblicare.": "Votre crédit est épuisé : rechargez pour continuer à publier.",
+    "Le ricevute di ogni movimento sono nell'app, nella campanella in alto.": "Le reçu de chaque mouvement se trouve dans l'application, sous la cloche en haut."
 }

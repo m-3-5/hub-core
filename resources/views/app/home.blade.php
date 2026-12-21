@@ -26,6 +26,7 @@
     </div>
     <div class="app-actions only-mobile">
         @include('layouts.partials.lingue', ['tipo' => 'menu'])
+        @include('layouts.partials.campanella')
         <a class="btn btn-ghost" href="{{ route('admin.customer-tickets.index', $tenant) }}">{{ __('Messaggi clienti') }}
             @if ($newCustomerTicketsCount)<span class="ah-pill">{{ $newCustomerTicketsCount }}</span>@endif
         </a>
