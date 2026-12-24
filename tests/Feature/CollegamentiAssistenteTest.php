@@ -111,4 +111,33 @@ class CollegamentiAssistenteTest extends TestCase
         $this->actingAs($this->titolare)->post(route('admin.collegamenti.crea', $this->tenant), ['nome' => 'x', 'giorni' => 30, 'scope' => ['attivita:leggi'], 'capito' => '1'])->assertSessionHasErrors('nome');
         $this->assertSame(1, Operatore::where('tenant_id', $this->tenant->id)->count());
     }
+
+    public function test_super_admin_crea_la_chiave_per_un_attivita_ma_approva_il_titolare(): void
+    {
+        // bug 24/12/2026: a Max (Super Admin) la pagina diceva «crea una chiave qui sotto» ma il modulo non c'era
+        $max = User::factory()->create(['is_super_admin' => true]);
+        $this->actingAs($max)->get(route('admin.collegamenti.show', $this->tenant))->assertOk()
+            ->assertSee('Crea la chiave')->assertSee('Le bozze le approva il titolare')
+            ->assertSee('value="prodotti:bozza" checked', false)->assertSee('value="richieste:aggiorna" checked', false);
+        $html = $this->actingAs($max)->post(route('admin.collegamenti.crea', $this->tenant), [
+            'nome' => 'Junior Beauty', 'giorni' => 30, 'scope' => ['attivita:leggi', 'promo:bozza', 'prodotti:bozza', 'richieste:leggi', 'richieste:aggiorna'], 'capito' => '1',
+        ])->assertOk()->assertSee('Copiala adesso')->getContent();
+        preg_match('/inm35op_[A-Za-z0-9]{48}/', $html, $m);
+        $token = OperatoreToken::latest('id')->first();
+        $this->assertSame([$this->tenant->id], $token->tenant_ids);
+        $this->assertContains('approvazioni:richiedi', $token->scope);
+        $this->assertContains('prodotti:bozza', $token->scope);
+
+        // la bozza arriva, ma la approva solo il titolare
+        $promo = $this->api($m[0])->withHeaders(['Idempotency-Key' => 'sa1'])->postJson('/api/operatore/v1/attivita/panificio-prova/promo', ['titolo' => 'Pane di Natale'])->assertStatus(201)->json('id');
+        $this->api($m[0])->withHeaders(['Idempotency-Key' => 'sa2'])->postJson('/api/operatore/v1/approvazioni', ['tipo' => 'promo', 'attivita' => 'panificio-prova', 'oggetto_id' => $promo])->assertStatus(201);
+        $id = OperatoreApprovazione::latest('id')->value('id');
+        $this->actingAs($max)->get(route('admin.collegamenti.show', $this->tenant))->assertSee('La decide il titolare');
+        $this->actingAs($max)->post(route('admin.collegamenti.approva', [$this->tenant, $id]))->assertForbidden();
+        $this->actingAs($this->titolare)->post(route('admin.collegamenti.approva', [$this->tenant, $id]))->assertRedirect();
+        $this->assertSame('approvata', OperatoreApprovazione::find($id)->stato);
+
+        // chi non è né titolare né Max non vede il modulo
+        $this->actingAs(User::factory()->create())->get(route('admin.collegamenti.show', $this->tenant))->assertDontSee('Crea la chiave');
+    }
 }

@@ -29,6 +29,8 @@ class CollegamentiController extends Controller
         return view('admin.collegamenti.show', [
             'tenant' => $tenant,
             'titolare' => $request->user()->belongsToTenant($tenant),
+            // la chiave la può creare anche Max (Super Admin) per un'attività; le bozze le approva sempre il titolare (24/12/2026)
+            'puoCreare' => $request->user()->belongsToTenant($tenant) || $request->user()->isSuperAdmin(),
             'chiavi' => $operatore ? $operatore->token()->get() : collect(),
             'inAttesa' => $operatore ? OperatoreApprovazione::where('operatore_id', $operatore->id)->where('stato', 'in_attesa')->oldest('id')->get() : collect(),
             'registro' => $operatore ? OperatoreRegistro::whereIn('operatore_token_id', $operatore->token()->pluck('id'))->latest('id')->limit(30)->get() : collect(),
@@ -40,7 +42,7 @@ class CollegamentiController extends Controller
 
     public function crea(Request $request, Tenant $tenant): View|RedirectResponse
     {
-        $this->soloTitolare($request, $tenant);
+        $this->soloTitolare($request, $tenant, true);
         $dati = $request->validate([
             'nome' => ['required', 'string', 'max:60'],
             'giorni' => ['required', 'integer', 'in:7,30,90'],
@@ -96,7 +98,7 @@ class CollegamentiController extends Controller
             : back()->withErrors(['approva' => __('Questa richiesta è già stata decisa.')]);
     }
 
-    /** Crea chiavi e approva solo chi fa parte dell'attività; revocare può anche Max. */
+    /** Approva solo chi fa parte dell'attività; creare e revocare le chiavi può anche Max. */
     private function soloTitolare(Request $request, Tenant $tenant, bool $ancheMax = false): void
     {
         abort_unless($request->user()->belongsToTenant($tenant) || ($ancheMax && $request->user()->isSuperAdmin()), 403, __('Lo fa solo il titolare dell\'attività.'));

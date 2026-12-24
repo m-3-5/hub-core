@@ -3980,5 +3980,8 @@
     "Nome di questa sede (es. Sede legale)": "Nom de ce site (ex. Siège social)",
     "Hai altre sedi?": "Avez-vous d'autres sites ?",
     "Nome (es. Ufficio di Roma)": "Nom (ex. Bureau de Rome)",
-    "Via, numero, CAP, città": "Rue, numéro, code postal, ville"
+    "Via, numero, CAP, città": "Rue, numéro, code postal, ville",
+    "La decide il titolare dell'attività dalla sua app.": "C'est le titulaire de l'activité qui décide depuis son application.",
+    "Crei la chiave per «:nome»: vale solo per questa attività. Le bozze le approva il titolare.": "Vous créez la clé pour «:nome» : elle ne vaut que pour cette activité. Les brouillons sont approuvés par le titulaire.",
+    "La chiave la crea il titolare dell'attività.": "La clé est créée par le titulaire de l'activité."
 }

@@ -3980,5 +3980,8 @@
     "Nome di questa sede (es. Sede legale)": "Nombre de esta sede (p. ej. Sede social)",
     "Hai altre sedi?": "¿Tienes otras sedes?",
     "Nome (es. Ufficio di Roma)": "Nombre (p. ej. Oficina de Roma)",
-    "Via, numero, CAP, città": "Calle, número, código postal, ciudad"
+    "Via, numero, CAP, città": "Calle, número, código postal, ciudad",
+    "La decide il titolare dell'attività dalla sua app.": "Lo decide el titular del negocio desde su app.",
+    "Crei la chiave per «:nome»: vale solo per questa attività. Le bozze le approva il titolare.": "Creas la clave para «:nome»: solo vale para este negocio. Los borradores los aprueba el titular.",
+    "La chiave la crea il titolare dell'attività.": "La clave la crea el titular del negocio."
 }

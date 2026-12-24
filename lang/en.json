@@ -3980,5 +3980,8 @@
     "Nome di questa sede (es. Sede legale)": "Name of this location (e.g. Registered office)",
     "Hai altre sedi?": "Do you have other locations?",
     "Nome (es. Ufficio di Roma)": "Name (e.g. Rome office)",
-    "Via, numero, CAP, città": "Street, number, postcode, city"
+    "Via, numero, CAP, città": "Street, number, postcode, city",
+    "La decide il titolare dell'attività dalla sua app.": "The business owner decides from their app.",
+    "Crei la chiave per «:nome»: vale solo per questa attività. Le bozze le approva il titolare.": "You are creating the key for «:nome»: it only works for this business. Drafts are approved by the owner.",
+    "La chiave la crea il titolare dell'attività.": "The key is created by the business owner."
 }

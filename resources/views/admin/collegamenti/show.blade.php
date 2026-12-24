@@ -101,6 +101,9 @@ GET   /approvazioni</pre>
                     <p><b>{{ ['sito' => '🌐', 'promo' => '📣'][$a->tipo] ?? '' }} {{ $o['titolo'] ?: __('Bozza') }}</b> <span class="cl-small">· {{ $a->created_at->timezone('Europe/Rome')->format('d/m H:i') }}</span>
                         <br><a href="{{ route('admin.aiuto.bozza', [$tenant, $a->id]) }}">👀 {{ __('Apri l\'anteprima') }}</a></p>
                     @include('partials.operatore-prima-dopo', ['a' => $a])
+                    @if (! $titolare)
+                        <p class="cl-small">👤 {{ __('La decide il titolare dell\'attività dalla sua app.') }}</p>
+                    @endif
                     @if ($titolare)
                         <div class="cl-azioni">
                             <form method="POST" action="{{ route('admin.collegamenti.approva', [$tenant, $a]) }}">@csrf<button class="btn btn-primary">✅ {{ in_array($a->tipo, \App\Support\Operatore\Proposte::TIPI, true) ? __('Sì, metti la nuova') : __('Approva e pubblica') }}</button></form>
@@ -134,18 +137,21 @@ GET   /approvazioni</pre>
             <p class="cl-small">{{ __('Nessuna chiave ancora.') }}</p>
         @endforelse
 
-        @if ($titolare)
-            <details class="cl-crea" @if ($errors->any()) open @endif>
+        @if ($puoCreare)
+            <details class="cl-crea" @if ($errors->any() || $chiavi->isEmpty()) open @endif>
                 <summary class="btn btn-primary">+ {{ __('Crea una chiave') }}</summary>
                 <form method="POST" action="{{ route('admin.collegamenti.crea', $tenant) }}">
                     @csrf
+                    @unless ($titolare)
+                        <p class="cl-small">🛡️ {{ __('Crei la chiave per «:nome»: vale solo per questa attività. Le bozze le approva il titolare.', ['nome' => $tenant->name]) }}</p>
+                    @endunless
                     <label>{{ __('Nome della chiave') }}<input type="text" name="nome" maxlength="60" required value="{{ old('nome', __('Il mio assistente')) }}"></label>
                     <label>{{ __('Vale per') }}
                         <select name="giorni">@foreach ([7, 30, 90] as $g)<option value="{{ $g }}" @selected((int) old('giorni', 30) === $g)>{{ trans_choice(':n giorno|:n giorni', $g, ['n' => $g]) }}</option>@endforeach</select>
                     </label>
                     <fieldset><legend>{{ __('Cosa può fare') }}</legend>
                         @foreach ($sceglibili as $s)
-                            <label class="cl-check"><input type="checkbox" name="scope[]" value="{{ $s }}" @checked(in_array($s, old('scope', ['attivita:leggi', 'sito:leggi', 'promo:leggi', 'promo:bozza']), true))> {{ $nomiPermessi[$s] ?? $s }}</label>
+                            <label class="cl-check"><input type="checkbox" name="scope[]" value="{{ $s }}" @checked(in_array($s, old('scope', ['attivita:leggi', 'sito:leggi', 'promo:leggi', 'promo:bozza', 'prodotti:bozza', 'richieste:leggi', 'richieste:aggiorna']), true))> {{ $nomiPermessi[$s] ?? $s }}</label>
                         @endforeach
                         <p class="cl-small">{{ __('Ogni bozza arriva qui e va online solo se la approvi tu.') }}</p>
                     </fieldset>
@@ -153,6 +159,8 @@ GET   /approvazioni</pre>
                     <button class="btn btn-primary">{{ __('Crea la chiave') }}</button>
                 </form>
             </details>
+        @else
+            <p class="cl-small">🔒 {{ __('La chiave la crea il titolare dell\'attività.') }}</p>
         @endif
     </section>
 

@@ -3980,5 +3980,8 @@
     "Nome di questa sede (es. Sede legale)": "Name dieses Standorts (z. B. Firmensitz)",
     "Hai altre sedi?": "Hast du weitere Standorte?",
     "Nome (es. Ufficio di Roma)": "Name (z. B. Büro Rom)",
-    "Via, numero, CAP, città": "Straße, Hausnummer, PLZ, Ort"
+    "Via, numero, CAP, città": "Straße, Hausnummer, PLZ, Ort",
+    "La decide il titolare dell'attività dalla sua app.": "Das entscheidet der Inhaber des Unternehmens in seiner App.",
+    "Crei la chiave per «:nome»: vale solo per questa attività. Le bozze le approva il titolare.": "Sie erstellen den Schlüssel für «:nome»: Er gilt nur für dieses Unternehmen. Entwürfe genehmigt der Inhaber.",
+    "La chiave la crea il titolare dell'attività.": "Den Schlüssel erstellt der Inhaber des Unternehmens."
 }
