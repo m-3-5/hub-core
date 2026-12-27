@@ -1,0 +1,80 @@
+{
+    "comune": "Maratea",
+    "raccolte_il": "2026-12-27",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Edil Limongi di Limongi Florinda Srl",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Profiti 62, Maratea",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Brando S.a.s. di Brando Massimiliano & C.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cooperativa Pescatori - Societa' Cooperativa",
+            "categoria": "Agroalimentare e Prodotti Tipici",
+            "servizi": [
+                "itticoepesca",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "De Filippo Rocco dei Fratelli De Filippo S.n.c.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Hotel Villa del Mare Guzzardi S.r.l.",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada Acquafredda, Maratea",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "La Caffetteria di Esposito Luigi e C. S.a.s.",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "servizi": [
+                "ospitalita",
+                "hotel",
+                "ristorazione",
+                "turismo"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

@@ -1,0 +1,129 @@
+{
+    "comune": "Matera",
+    "raccolte_il": "2026-12-27",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Trasporti Ramundo Carlo Srls",
+            "categoria": "Trasporti",
+            "categoria_chiave": "logistics",
+            "indirizzo": "Vico Ii Nazionale 52/a, Matera",
+            "servizi": [
+                "logisticaetrasporti",
+                "trasporti",
+                "logistica",
+                "autolinee"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Filippo Colonna - Consorzio",
+            "categoria": "Industria e produzione",
+            "indirizzo": "Via Montescaglioso, Matera",
+            "servizi": [
+                "industria",
+                "manifattura",
+                "meccanica",
+                "produzione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mct Global Service Srl",
+            "categoria": "Industria e produzione",
+            "indirizzo": "Via Giovanni Maria Trabaci 22/8, Matera",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "ingegneria",
+                "digitale"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "A e G Srl a Capitale Ridotto",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia D'Aria di D'Aria Giuseppina & C. S.a.s.",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Nazionale 238, Matera",
+            "servizi": [
+                "farmaceutica",
+                "salute",
+                "sanita",
+                "farmacia",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia Motta Silvia S.r.l.",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Ridola 16, Matera",
+            "servizi": [
+                "farmacia",
+                "socialeeassistenza",
+                "salute",
+                "sanita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Edil Sud Costruzioni Srls",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "infrastrutture",
+                "cantieri"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Elettronica 4 Emme di Vittorio Montemurro & C. S.n.c.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "elettrotecnica",
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Trattoria del Caveoso di Angela Gabriella Montanaro - Sas",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "servizi": [
+                "ristorante",
+                "sassidimatera",
+                "ospitalita",
+                "hotel",
+                "ristorazione"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tre P. - Rappresentanze di Domenico Papapietro & C. - S.n.c.",
+            "categoria": "Imprese e Società Locali",
+            "servizi": [
+                "impreselocali",
+                "servizi",
+                "business"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

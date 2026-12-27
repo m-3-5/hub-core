@@ -1,0 +1,50 @@
+{
+    "comune": "Castrovillari",
+    "raccolte_il": "2026-12-27",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive, anche senza contatti (Max 21/12/2026: il titolare li aggiunge prendendo la scheda); doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Magic Plastic 2.0 Srl",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Viale del Lavoro 29, Castrovillari",
+            "servizi": [
+                "commercio",
+                "retail",
+                "negozi",
+                "gdo",
+                "pollino",
+                "calabria"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Castrovillari Protoconvento Societa' Consortile Arl",
+            "categoria": "Servizi alle Imprese e Consulenza",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "tecnologia",
+                "business",
+                "pollino",
+                "calabria"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tedesco Building Solution S.a.s. di Tedesco Stefano",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "servizi": [
+                "impresaedile",
+                "edilizia",
+                "costruzioni",
+                "ristrutturazioni",
+                "pollino",
+                "calabria"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}
