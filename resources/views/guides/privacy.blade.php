@@ -88,6 +88,7 @@
 <h2 id="schede">{{ __('6-ter. Schede delle attività trovate su fonti pubbliche') }}</h2>
 <p>{{ __('Nelle pagine «Attività a…» mostriamo negozi, artigiani e servizi di un paese anche se non sono iscritti a Hub Core, come fanno gli elenchi delle attività sul web. Usiamo solo dati di lavoro già pubblici: nome dell\'attività, tipo, indirizzo, telefono, sito o pagina social. Le fonti sono OpenStreetMap, le pagine pubbliche dell\'attività e gli elenchi pubblici delle imprese, indicate su ogni scheda con la data. Non usiamo foto né recensioni altrui e non mandiamo pubblicità.') }}</p>
 <p>{{ __('Lo facciamo per legittimo interesse: aiutare chi cerca un\'attività nel suo paese. Chiunque può togliere una scheda con il tasto «Toglila»: esce subito dalle pagine e dalle ricerche. Il titolare può anche prenderla e creare il suo sito.') }}</p>
+<p>{{ __('Chi preme «Sei il titolare?» ci lascia nome e cellulare e ci autorizza a chiamarlo o scrivergli, anche su WhatsApp, solo per verificare che è davvero il titolare. Li vede solo M 3.5 e non li mostriamo sulla scheda. Se la richiesta viene rifiutata, li cancelliamo.') }}</p>
 
 <h2 id="cookie">{{ __('7. Cookie') }}</h2>
 <p>{!! __('Su inm35.it e sui siti, le promo e le pagine dei clienti usiamo <strong>solo cookie tecnici</strong>, quelli che servono a far funzionare le pagine. Per questo non ti chiediamo il consenso con un banner, come prevedono le linee guida del Garante.') !!}</p>

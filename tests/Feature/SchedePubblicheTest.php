@@ -129,11 +129,13 @@ class SchedePubblicheTest extends TestCase
     {
         $a = $this->scheda();
 
-        $this->post(route('schede.prendi', $a->id))->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
+        $dati = ['nome' => 'Anna Rossi', 'telefono' => '340 123 4567', 'consenso' => '1'];
+        $this->post(route('schede.prendi', $a->id), $dati)->assertRedirect(route('schede.richiesta', $a->id));
+        $this->get(route('schede.continua', $a->id))->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
         $this->assertSame($a->id, session('scheda_presa'));
         $this->assertSame('Panificio Prova', session('_old_input.name'));
         $this->assertSame('Senise', session('_old_input.comune'));
-        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
+        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1); // a Max subito, con nome e cellulare
 
         $this->get(route('site.start', ['ref' => 'campagna-scheda']))->assertOk()->assertSee('value="Panificio Prova"', false);
     }
@@ -151,11 +153,13 @@ class SchedePubblicheTest extends TestCase
             ->assertSee('name="vuole" value="magazzino"', false);
 
         // Ogni tasto dei servizi parte dal sito già compilato; un valore inventato vale «sito».
-        $this->post(route('schede.prendi', $a->id), ['vuole' => 'promo'])->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
-        $this->post(route('schede.prendi', $a->id), ['vuole' => '<script>'])->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
-        // Stessa persona, stessa scheda: una sola richiesta e una sola email a Max, con i tasti premuti.
-        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
+        $dati = ['nome' => 'Anna Rossi', 'telefono' => '340 123 4567', 'consenso' => '1'];
+        $this->post(route('schede.prendi', $a->id), [...$dati, 'vuole' => 'promo'])->assertRedirect(route('schede.richiesta', $a->id));
+        $this->post(route('schede.prendi', $a->id), [...$dati, 'vuole' => '<script>'])->assertRedirect(route('schede.richiesta', $a->id));
+        // I tasti si ricordano per la richiesta che parte a registrazione finita.
+        $this->assertSame(['promo', 'sito'], session('scheda_vuole'));
         $this->assertSame(['promo', 'sito'], \App\Models\RichiestaTitolare::sole()->tasti());
+        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
     }
 
     /** Legge il primo blocco di dati strutturati della pagina. */

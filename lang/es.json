@@ -3998,5 +3998,15 @@
     "Non è arrivato? Mandane un altro": "¿No te ha llegado? Envía otro",
     "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Lo comprobamos nosotros (normalmente con una llamada al número de la ficha) y te avisamos por email.",
     "Il tuo sito è pronto!": "¡Tu web está lista!",
-    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "Ya puedes cambiarla: se publica en cuanto confirmemos que eres el titular."
+    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "Ya puedes cambiarla: se publica en cuanto confirmemos que eres el titular.",
+    "Serve il tuo permesso per contattarti: è l'unico modo per verificare che sei il titolare.": "Necesitamos tu permiso para contactarte: es la única forma de comprobar que eres el titular.",
+    "Ciao, sono :nome (:tel). Sono il titolare di :scheda a :comune e vorrei la scheda: :url. Vi autorizzo a chiamarmi o scrivermi.": "Hola, soy :nome (:tel). Soy el titular de :scheda en :comune y quisiera la ficha: :url. Os autorizo a llamarme o escribirme.",
+    "Prima dicci chi sei: ti contattiamo per verificare che sei il titolare.": "Primero dinos quién eres: te contactaremos para comprobar que eres el titular.",
+    "Il tuo cellulare": "Tu móvil",
+    "Autorizzo M 3.5 a chiamarmi o scrivermi (anche su WhatsApp) per verificare che sono il titolare.": "Autorizo a M 3.5 a llamarme o escribirme (también por WhatsApp) para comprobar que soy el titular.",
+    "Ti contattiamo al :tel per verificare che sei il titolare di :nome.": "Te contactaremos al :tel para comprobar que eres el titular de :nome.",
+    "Così ti rispondiamo prima.": "Así te respondemos antes.",
+    "Intanto crea il tuo sito": "Mientras tanto, crea tu web",
+    "Lo prepari subito: va online quando abbiamo verificato.": "Prepárala ya: se publica cuando lo hayamos comprobado.",
+    "Chi preme «Sei il titolare?» ci lascia nome e cellulare e ci autorizza a chiamarlo o scrivergli, anche su WhatsApp, solo per verificare che è davvero il titolare. Li vede solo M 3.5 e non li mostriamo sulla scheda. Se la richiesta viene rifiutata, li cancelliamo.": "Quien pulsa «¿Eres el titular?» nos deja su nombre y móvil y nos autoriza a llamarle o escribirle, también por WhatsApp, solo para comprobar que es realmente el titular. Solo M 3.5 los ve y no los mostramos en la ficha. Si la solicitud se rechaza, los borramos."
 }

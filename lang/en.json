@@ -3998,5 +3998,15 @@
     "Non è arrivato? Mandane un altro": "Didn't get it? Send another one",
     "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "We will check it ourselves (usually with a call to the listing's number) and let you know by email.",
     "Il tuo sito è pronto!": "Your website is ready!",
-    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "You can already change it: it goes online as soon as we confirm you are the owner."
+    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "You can already change it: it goes online as soon as we confirm you are the owner.",
+    "Serve il tuo permesso per contattarti: è l'unico modo per verificare che sei il titolare.": "We need your permission to contact you: it's the only way to check you are the owner.",
+    "Ciao, sono :nome (:tel). Sono il titolare di :scheda a :comune e vorrei la scheda: :url. Vi autorizzo a chiamarmi o scrivermi.": "Hi, I'm :nome (:tel). I'm the owner of :scheda in :comune and I'd like the listing: :url. You may call or message me.",
+    "Prima dicci chi sei: ti contattiamo per verificare che sei il titolare.": "First tell us who you are: we'll contact you to check you are the owner.",
+    "Il tuo cellulare": "Your mobile number",
+    "Autorizzo M 3.5 a chiamarmi o scrivermi (anche su WhatsApp) per verificare che sono il titolare.": "I allow M 3.5 to call or message me (also on WhatsApp) to check that I am the owner.",
+    "Ti contattiamo al :tel per verificare che sei il titolare di :nome.": "We'll contact you at :tel to check you are the owner of :nome.",
+    "Così ti rispondiamo prima.": "So we can reply sooner.",
+    "Intanto crea il tuo sito": "Meanwhile, create your website",
+    "Lo prepari subito: va online quando abbiamo verificato.": "Prepare it now: it goes online once we've checked.",
+    "Chi preme «Sei il titolare?» ci lascia nome e cellulare e ci autorizza a chiamarlo o scrivergli, anche su WhatsApp, solo per verificare che è davvero il titolare. Li vede solo M 3.5 e non li mostriamo sulla scheda. Se la richiesta viene rifiutata, li cancelliamo.": "Whoever presses «Are you the owner?» leaves us their name and mobile number and allows us to call or message them, also on WhatsApp, only to check they really are the owner. Only M 3.5 sees them and we never show them on the listing. If the request is rejected, we delete them."
 }

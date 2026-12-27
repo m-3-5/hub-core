@@ -156,39 +156,55 @@ class VerificaTitolareTest extends TestCase
     {
         [$scheda, $tenant, $user] = $this->richiedente();
 
-        $this->actingAs($user)->post(route('schede.prendi', $scheda->id))->assertRedirect(route('app.home', $tenant));
+        $this->actingAs($user)->post(route('schede.prendi', $scheda->id), ['nome' => 'Mario Messuti', 'telefono' => '340 111 2222', 'consenso' => '1'])->assertRedirect(route('app.home', $tenant));
         $this->assertSame(1, RichiestaTitolare::where('attivita_trovata_id', $scheda->id)->where('tenant_id', $tenant->id)->count());
     }
 
-    /** Caso DRAM (Junior 27/12/2026): chi preme senza registrarsi lascia comunque una richiesta che Max vede, con «anonimo». */
-    public function test_anche_senza_registrazione_la_richiesta_si_salva_e_max_vede_chi(): void
+    /** Caso DRAM (27/12/2026): chi preme lascia nome, cellulare e permesso; Max lo vede subito e gli scrivono su WhatsApp direttamente. */
+    public function test_chi_chiede_la_scheda_lascia_nome_cellulare_e_permesso(): void
     {
+        config(['landing.whatsapp' => '393487564418']);
         [$scheda, $tenant, $user] = $this->richiedente();
+        $dati = ['nome' => 'Mario Messuti', 'telefono' => '340 111 2222', 'consenso' => '1'];
 
-        $this->post(route('schede.prendi', $scheda->id), ['vuole' => 'promo'])->assertRedirect();
-        $this->post(route('schede.prendi', $scheda->id), ['vuole' => 'prodotti'])->assertRedirect();
+        // Senza dati o senza permesso non parte niente
+        $this->post(route('schede.prendi', $scheda->id), ['vuole' => 'promo'])->assertSessionHasErrors(['nome', 'telefono', 'consenso']);
+        $this->post(route('schede.prendi', $scheda->id), [...$dati, 'consenso' => null])->assertSessionHasErrors('consenso');
+        $this->assertSame(0, RichiestaTitolare::count());
 
+        $this->post(route('schede.prendi', $scheda->id), [...$dati, 'vuole' => 'promo'])->assertRedirect(route('schede.richiesta', $scheda->id));
+        $this->post(route('schede.prendi', $scheda->id), [...$dati, 'vuole' => 'prodotti'])->assertRedirect(route('schede.richiesta', $scheda->id));
         $r = RichiestaTitolare::sole();
+        $this->assertSame(['Mario Messuti', '340 111 2222', ['promo', 'prodotti']], [$r->nome, $r->telefono, $r->tasti()]);
+        $this->assertNotNull($r->consenso_at);
         $this->assertNull($r->tenant_id);
-        $this->assertSame(['promo', 'prodotti'], $r->tasti());
-        $this->assertTrue($r->aperta());
-        $mail = fn ($n) => (new \ReflectionProperty($n, 'righe'))->getValue($n);
+        $mail = fn ($n) => implode(' ', (new \ReflectionProperty($n, 'righe'))->getValue($n));
         Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
-        Notification::assertSentOnDemand(AvvisoPrenotazioneNotification::class, fn ($n) => str_contains(implode(' ', $mail($n)), 'ANONIMO'));
+        Notification::assertSentOnDemand(AvvisoPrenotazioneNotification::class, fn ($n) => str_contains($mail($n), 'Mario Messuti') && str_contains($mail($n), '340 111 2222'));
+        // Su CallMeBot (servizio esterno) niente nome né telefono di chi chiede
+        Http::assertSent(fn (HttpRequest $q) => str_contains($q->url(), 'callmebot') && ! str_contains(urldecode($q->url()), 'Mario'));
+
+        // La pagina dopo: tasto per scrivere a Max su WhatsApp, col messaggio pronto
+        $this->get(route('schede.richiesta', $scheda->id))->assertOk()->assertSee('Richiesta inviata')
+            ->assertSee('https://wa.me/393487564418?text=', false)->assertSee(rawurlencode('Mario Messuti'), false);
+        $this->get(route('schede.continua', $scheda->id))->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
+        $this->assertSame('Ricambi Prova', session('_old_input.name'));
 
         $max = User::factory()->create(['is_super_admin' => true]);
-        $this->actingAs($max)->get(route('admin.titolari.show', $r))->assertOk()->assertSee('Anonimo')->assertSee('promo, prodotti')->assertSee('Chiama la scheda')->assertDontSee('Collega la scheda');
-        $this->actingAs($max)->post(route('admin.titolari.approva', $r))->assertStatus(422);
-        $this->actingAs($max)->get(route('admin.attivita-trovate.index', ['comune' => 'Senise']))->assertOk()->assertSee('Sei il titolare?')->assertSee('anonimo, non registrato')->assertSee('pubblica · libera');
+        $this->actingAs($max)->get(route('admin.titolari.show', $r))->assertOk()->assertSee('Mario Messuti')->assertSee('Chiama chi ha chiesto')
+            ->assertSee('WhatsApp a chi ha chiesto')->assertSee('Ti autorizza')->assertDontSee('Collega la scheda');
+        $this->actingAs($max)->get(route('admin.attivita-trovate.index', ['comune' => 'Senise']))->assertOk()->assertSee('Mario Messuti · 340 111 2222')->assertSee('pubblica · libera');
         $this->actingAs($max)->get(route('admin.notifiche'))->assertOk()->assertSee('Ricambi Prova');
 
-        // Finisce la registrazione: è la stessa richiesta, ora con l'attività e l'email, e Max riceve la seconda email.
-        $dopo = VerificaTitolare::apri($scheda, $tenant, $user->id, $r->id);
+        // Finisce la registrazione: stessa richiesta, ora con l'attività, e Max riceve la seconda email.
+        $dopo = VerificaTitolare::apri($scheda, $tenant, $user->id, [], $r->id);
         $this->assertTrue($dopo->is($r));
-        $this->assertSame($tenant->id, $r->fresh()->tenant_id);
-        $this->assertSame(1, RichiestaTitolare::count());
+        $this->assertSame([$tenant->id, 'Mario Messuti'], [$r->fresh()->tenant_id, $r->fresh()->nome]);
         Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 2);
-        Notification::assertSentOnDemand(AvvisoPrenotazioneNotification::class, fn ($n) => str_contains(implode(' ', $mail($n)), 'titolare@esempio.it'));
         $this->actingAs($max)->get(route('admin.titolari.show', $r))->assertSee('Collega la scheda')->assertSee('titolare@esempio.it');
+
+        // Rifiutata: i dati di chi ha chiesto si cancellano
+        VerificaTitolare::rifiuta($r->fresh());
+        $this->assertSame([null, null], [$r->fresh()->nome, $r->fresh()->telefono]);
     }
 }

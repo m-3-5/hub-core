@@ -61,31 +61,59 @@ class SchedePubblicheController extends Controller
         ]);
     }
 
-    /** «Sei il titolare? Prendila»: il sito veloce già compilato con i dati della scheda; Max riceve un avviso. */
     /** I tasti del riquadro «Sei il titolare?» della scheda. */
     private const VUOLE = ['sito', 'promo', 'prodotti', 'servizi', 'magazzino', 'annunci', 'google'];
 
+    /**
+     * «Sei il titolare?»: chi preme lascia nome, cellulare e il permesso di essere contattato (Max 27/12/2026).
+     * A Max arriva subito la richiesta (email, WhatsApp con CallMeBot, e il tasto per scrivergli su WhatsApp); poi si crea il sito.
+     */
     public function prendi(Request $request, int $id): RedirectResponse
     {
         $a = $this->trova((string) $id);
+        $dati = $request->validate([
+            'nome' => ['required', 'string', 'min:3', 'max:120'],
+            'telefono' => ['required', 'string', 'max:40', 'regex:/^\+?[\d\s.\/-]{6,}$/'],
+            'consenso' => ['accepted'],
+        ], ['consenso.accepted' => __('Serve il tuo permesso per contattarti: è l\'unico modo per verificare che sei il titolare.')]);
         // Quale tasto ha premuto (Max 21/12/2026): il sito o un servizio da usare con i 15 € in regalo. Si parte sempre dal sito.
         $vuole = in_array($request->input('vuole'), self::VUOLE, true) ? $request->input('vuole') : 'sito';
         $request->session()->put('scheda_presa', $a->id);
+        $request->session()->put('scheda_vuole', array_values(array_unique([...((array) $request->session()->get('scheda_vuole', [])), $vuole])));
         $utente = $request->user() && ! \App\Services\GuestAccount::isGuestUser($request->user()) && ! $request->user()->isSuperAdmin() ? $request->user() : null;
+
+        [$richiesta, $nuova] = \App\Support\VerificaTitolare::alTocco($request, $a, $vuole, ['nome' => trim($dati['nome']), 'telefono' => trim($dati['telefono'])], $utente?->id);
 
         // Già dentro con la sua attività: la richiesta parte subito, senza rifare il sito.
         $tenant = $utente?->accessibleTenants()->first(fn ($t) => in_array($t->type ?: 'azienda', ['azienda', 'ente'], true));
-
-        // La richiesta si salva già adesso, anche da chi non è registrato (Max 27/12/2026, caso DRAM): Max vede chi, quando e cosa.
-        [$richiesta, $nuova] = \App\Support\VerificaTitolare::alTocco($request, $a, $vuole, $utente?->id);
-        if ($nuova && ! $tenant) {
-            \App\Support\VerificaTitolare::avvisaMaxTocco($richiesta);
-        }
         if ($tenant) {
             \App\Support\VerificaTitolare::daSessione($request, $tenant);
 
             return redirect()->route('app.home', $tenant)->with('success', __('Abbiamo ricevuto la richiesta per la scheda di :nome: la controlliamo e ti avvisiamo per email.', ['nome' => $a->nome]));
         }
+        if ($nuova) {
+            \App\Support\VerificaTitolare::avvisaMaxTocco($richiesta);
+        }
+
+        return redirect()->route('schede.richiesta', $a->id);
+    }
+
+    /** Dopo il tasto: «Richiesta inviata», scrivi a Max su WhatsApp, poi crea il sito. */
+    public function richiesta(Request $request, int $id): View|RedirectResponse
+    {
+        $a = $this->trova((string) $id);
+        $r = \App\Models\RichiestaTitolare::find($request->session()->get('richiesta_tocco'));
+        if (! $r || $r->attivita_trovata_id !== $a->id) {
+            return redirect($a->urlPubblico());
+        }
+
+        return view('schede.richiesta', ['a' => $a, 'r' => $r, 'whatsapp' => \App\Support\VerificaTitolare::linkWhatsAppMax($r)]);
+    }
+
+    /** «Crea il sito»: il sito veloce già compilato con i dati della scheda. */
+    public function continua(int $id): RedirectResponse
+    {
+        $a = $this->trova((string) $id);
 
         return redirect()->route('site.start', ['ref' => 'campagna-scheda'])->withInput(array_filter([
             'name' => $a->nome,

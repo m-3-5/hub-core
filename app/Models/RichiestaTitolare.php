@@ -10,13 +10,13 @@ class RichiestaTitolare extends Model
 {
     protected $table = 'richieste_titolare';
 
-    protected $fillable = ['attivita_trovata_id', 'tenant_id', 'user_id', 'vuole', 'stato', 'come', 'codice_hash', 'codice_tentativi', 'codice_inviato_at', 'deciso_at'];
+    protected $fillable = ['attivita_trovata_id', 'tenant_id', 'user_id', 'nome', 'telefono', 'consenso_at', 'vuole', 'stato', 'come', 'codice_hash', 'codice_tentativi', 'codice_inviato_at', 'deciso_at'];
 
     protected $hidden = ['codice_hash'];
 
     protected function casts(): array
     {
-        return ['codice_inviato_at' => 'datetime', 'deciso_at' => 'datetime'];
+        return ['codice_inviato_at' => 'datetime', 'deciso_at' => 'datetime', 'consenso_at' => 'datetime'];
     }
 
     public function scheda(): BelongsTo

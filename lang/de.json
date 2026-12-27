@@ -3998,5 +3998,15 @@
     "Non è arrivato? Mandane un altro": "Nicht angekommen? Neuen senden",
     "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Wir prüfen das selbst (meist mit einem Anruf bei der Nummer des Eintrags) und melden uns per E-Mail.",
     "Il tuo sito è pronto!": "Deine Website ist fertig!",
-    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "Du kannst sie schon ändern: Sie geht online, sobald wir bestätigt haben, dass du der Inhaber bist."
+    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "Du kannst sie schon ändern: Sie geht online, sobald wir bestätigt haben, dass du der Inhaber bist.",
+    "Serve il tuo permesso per contattarti: è l'unico modo per verificare che sei il titolare.": "Wir brauchen deine Erlaubnis, dich zu kontaktieren: Nur so können wir prüfen, dass du der Inhaber bist.",
+    "Ciao, sono :nome (:tel). Sono il titolare di :scheda a :comune e vorrei la scheda: :url. Vi autorizzo a chiamarmi o scrivermi.": "Hallo, ich bin :nome (:tel). Ich bin der Inhaber von :scheda in :comune und möchte den Eintrag: :url. Ihr dürft mich anrufen oder mir schreiben.",
+    "Prima dicci chi sei: ti contattiamo per verificare che sei il titolare.": "Sag uns zuerst, wer du bist: Wir melden uns, um zu prüfen, dass du der Inhaber bist.",
+    "Il tuo cellulare": "Deine Handynummer",
+    "Autorizzo M 3.5 a chiamarmi o scrivermi (anche su WhatsApp) per verificare che sono il titolare.": "Ich erlaube M 3.5, mich anzurufen oder mir zu schreiben (auch per WhatsApp), um zu prüfen, dass ich der Inhaber bin.",
+    "Ti contattiamo al :tel per verificare che sei il titolare di :nome.": "Wir melden uns unter :tel, um zu prüfen, dass du der Inhaber von :nome bist.",
+    "Così ti rispondiamo prima.": "So antworten wir dir schneller.",
+    "Intanto crea il tuo sito": "Erstelle inzwischen deine Website",
+    "Lo prepari subito: va online quando abbiamo verificato.": "Bereite sie gleich vor: Sie geht online, sobald wir geprüft haben.",
+    "Chi preme «Sei il titolare?» ci lascia nome e cellulare e ci autorizza a chiamarlo o scrivergli, anche su WhatsApp, solo per verificare che è davvero il titolare. Li vede solo M 3.5 e non li mostriamo sulla scheda. Se la richiesta viene rifiutata, li cancelliamo.": "Wer auf «Bist du der Inhaber?» drückt, hinterlässt uns Namen und Handynummer und erlaubt uns, ihn anzurufen oder ihm zu schreiben, auch per WhatsApp, nur um zu prüfen, dass er wirklich der Inhaber ist. Nur M 3.5 sieht sie, und wir zeigen sie nie auf dem Eintrag. Wird die Anfrage abgelehnt, löschen wir sie."
 }

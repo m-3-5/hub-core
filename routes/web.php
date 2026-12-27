@@ -101,6 +101,8 @@ Route::controller(\App\Http\Controllers\SchedePubblicheController::class)->prefi
     Route::get('/{comune}', 'comune')->where('comune', '[a-z0-9-]+')->middleware('throttle:120,1')->name('comune');
     Route::get('/{comune}/{scheda}', 'show')->where(['comune' => '[a-z0-9-]+', 'scheda' => '[0-9]+(-[a-z0-9-]*)?'])->middleware('throttle:120,1')->name('show');
     Route::post('/scheda/{id}/prendi', 'prendi')->whereNumber('id')->middleware('throttle:10,10')->name('prendi');
+    Route::get('/scheda/{id}/richiesta', 'richiesta')->whereNumber('id')->name('richiesta');
+    Route::get('/scheda/{id}/crea-sito', 'continua')->whereNumber('id')->name('continua');
     Route::post('/scheda/{id}/togli', 'togli')->whereNumber('id')->middleware('throttle:5,10')->name('togli');
 });
 // «Sei il titolare?»: il codice WhatsApp arrivato al numero della scheda (Max 27/12/2026)

@@ -63,7 +63,7 @@
                     @foreach ($richieste->get($a->id, []) as $rt)
                         <a href="{{ route('admin.titolari.show', $rt) }}" style="display:block;margin-top:6px;padding:8px 12px;border-radius:12px;background:#fff4e5;color:#8a5a00;text-decoration:none;font-size:.9rem;font-weight:700">
                             🔑 Sei il titolare? {{ $rt->created_at->timezone('Europe/Rome')->format('d/m H:i') }} · {{ implode(', ', $rt->tasti()) ?: 'sito' }} ·
-                            {{ $rt->registrata() ? $rt->tenant->name.' ('.($rt->user?->email ?: '—').')' : ($rt->user ? 'registrazione non finita · '.$rt->user->email : 'anonimo, non registrato') }} → Collega / Rifiuta / Contatta
+                            {{ $rt->registrata() ? $rt->tenant->name.' ('.($rt->user?->email ?: '—').')' : ($rt->nome ? $rt->nome.' · '.$rt->telefono : 'sito non ancora creato') }} → Collega / Rifiuta / Contatta
                         </a>
                     @endforeach
                     @if ($a->cose_cercate)<div style="color:#777;font-size:.85rem">🔎 {{ implode(' · ', array_slice((array) $a->cose_cercate, 0, 5)) }}</div>@endif

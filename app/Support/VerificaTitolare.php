@@ -25,62 +25,71 @@ class VerificaTitolare
     public const TENTATIVI = 5;
 
     /**
-     * Al tocco di «Sei il titolare?» (anche senza essere registrati): la richiesta si salva subito con la scheda e il tasto.
-     * Due tocchi dalla stessa persona (stessa sessione, stessa scheda) restano una sola richiesta.
+     * Al tasto «Sei il titolare?»: chi preme lascia nome, cellulare e il permesso di essere contattato (Max 27/12/2026).
+     * Più tocchi della stessa persona sulla stessa scheda = una richiesta e un solo avviso a Max.
      *
+     * @param  array{nome: string, telefono: string}  $dati
      * @return array{0: RichiestaTitolare, 1: bool} la richiesta e se è nuova
      */
-    public static function alTocco(Request $request, AttivitaTrovata $scheda, string $vuole, ?int $userId): array
+    public static function alTocco(Request $request, AttivitaTrovata $scheda, string $vuole, array $dati, ?int $userId): array
     {
-        $prima = RichiestaTitolare::find($request->session()->get('richiesta_anonima'));
+        $prima = RichiestaTitolare::find($request->session()->get('richiesta_tocco'));
         $nuova = ! ($prima && $prima->attivita_trovata_id === $scheda->id && ! $prima->registrata() && $prima->aperta());
-        $r = $nuova ? RichiestaTitolare::create(['attivita_trovata_id' => $scheda->id, 'user_id' => $userId, 'stato' => 'in_attesa']) : $prima;
-        $r->update(['vuole' => implode(',', array_unique([...$r->tasti(), $vuole])), 'user_id' => $r->user_id ?? $userId]);
-        $request->session()->put('richiesta_anonima', $r->id);
+        $r = $nuova ? new RichiestaTitolare(['attivita_trovata_id' => $scheda->id, 'stato' => 'in_attesa']) : $prima;
+        $r->fill([
+            'nome' => $dati['nome'], 'telefono' => $dati['telefono'], 'consenso_at' => now(),
+            'user_id' => $r->user_id ?? $userId, 'vuole' => implode(',', array_values(array_unique([...$r->tasti(), $vuole]))),
+        ])->save();
+        $request->session()->put('richiesta_tocco', $r->id);
 
         return [$r, $nuova];
     }
 
-    /** Dopo la registrazione col sito veloce: se in sessione c'è una scheda presa, apre la richiesta. */
+    /** Dopo la registrazione col sito veloce: se in sessione c'è una scheda presa, apre la richiesta (con i tasti premuti). */
     public static function daSessione(Request $request, Tenant $tenant): ?RichiestaTitolare
     {
         $id = $request->session()->pull('scheda_presa');
+        $vuole = (array) $request->session()->pull('scheda_vuole', []);
+        $tocco = $request->session()->pull('richiesta_tocco');
         $scheda = $id ? AttivitaTrovata::find($id) : null;
-        $anonima = $request->session()->pull('richiesta_anonima');
         if (! $scheda || ! $scheda->pubblica()) {
             return null;
         }
 
-        $r = self::apri($scheda, $tenant, $request->user()?->id, $anonima ? (int) $anonima : null);
+        $r = self::apri($scheda, $tenant, $request->user()?->id, $vuole, $tocco ? (int) $tocco : null);
         $request->session()->put('richiesta_titolare', $r->id);
 
         return $r;
     }
 
-    /** $anonima: la richiesta salvata al tocco, che ora diventa di questa attività (così Max vede un'unica riga). */
-    public static function apri(AttivitaTrovata $scheda, Tenant $tenant, ?int $userId, ?int $anonima = null): RichiestaTitolare
+    /**
+     * Una richiesta per (scheda, attività): niente doppioni, niente email ripetute a Max.
+     * $tocco: la richiesta lasciata col tasto (nome e cellulare), che ora diventa di questa attività: per Max resta una riga sola.
+     *
+     * @param  list<string>  $vuole  i tasti premuti (sito, promo, prodotti…)
+     */
+    public static function apri(AttivitaTrovata $scheda, Tenant $tenant, ?int $userId, array $vuole = [], ?int $tocco = null): RichiestaTitolare
     {
-        $tocco = $anonima ? RichiestaTitolare::find($anonima) : null;
-        $tocco = $tocco && $tocco->attivita_trovata_id === $scheda->id && ! $tocco->registrata() && $tocco->aperta() ? $tocco : null;
+        $t = $tocco ? RichiestaTitolare::find($tocco) : null;
+        $t = $t && $t->attivita_trovata_id === $scheda->id && ! $t->registrata() && $t->aperta() ? $t : null;
 
         $r = RichiestaTitolare::where(['attivita_trovata_id' => $scheda->id, 'tenant_id' => $tenant->id, 'stato' => 'in_attesa'])->first();
-        if ($r) {
-            if ($tocco) {
-                $r->update(['vuole' => implode(',', array_unique([...$r->tasti(), ...$tocco->tasti()]))]);
-                $tocco->delete();
-            }
-
-            return $r;
-        }
-
-        if ($tocco) {
-            $tocco->update(['tenant_id' => $tenant->id, 'user_id' => $userId ?? $tocco->user_id]);
-            $r = $tocco;
-        } else {
+        $nuova = false;
+        if (! $r && $t) {
+            $t->update(['tenant_id' => $tenant->id, 'user_id' => $userId ?? $t->user_id]);
+            [$r, $t, $nuova] = [$t, null, true];
+        } elseif (! $r) {
             $r = RichiestaTitolare::create(['attivita_trovata_id' => $scheda->id, 'tenant_id' => $tenant->id, 'user_id' => $userId, 'stato' => 'in_attesa']);
+            $nuova = true;
         }
-        self::mandaCodice($r);
-        self::avvisaMax($r);
+        $tasti = array_values(array_unique([...$r->tasti(), ...($t?->tasti() ?? []), ...$vuole]));
+        $r->update(array_filter(['vuole' => implode(',', $tasti) ?: null, 'nome' => $r->nome ?? $t?->nome, 'telefono' => $r->telefono ?? $t?->telefono, 'consenso_at' => $r->consenso_at ?? $t?->consenso_at]));
+        $t?->delete();
+
+        if ($nuova) {
+            self::mandaCodice($r);
+            self::avvisaMax($r);
+        }
 
         return $r;
     }
@@ -162,7 +171,7 @@ class VerificaTitolare
     public static function rifiuta(RichiestaTitolare $r): void
     {
         if ($r->aperta()) {
-            $r->update(['stato' => 'rifiutata', 'come' => 'max', 'deciso_at' => now(), 'codice_hash' => null]);
+            $r->update(['stato' => 'rifiutata', 'come' => 'max', 'deciso_at' => now(), 'codice_hash' => null, 'nome' => null, 'telefono' => null]); // privacy: rifiutata = dati di chi ha chiesto cancellati
         }
     }
 
@@ -184,29 +193,44 @@ class VerificaTitolare
             'Quando: '.$r->created_at->timezone('Europe/Rome')->format('d/m/Y H:i'),
             'Scheda: '.$r->scheda->nome.' ('.$r->scheda->comune.')'.($r->scheda->telefono ? ' · tel. della scheda '.$r->scheda->telefono : ''),
             'Tasti premuti: '.(implode(', ', $r->tasti()) ?: 'sito'),
+            ...($r->nome ? ['Chi: '.$r->nome.' · cellulare '.$r->telefono.' · ti autorizza a chiamarlo o scrivergli (anche su WhatsApp) dal '.$r->consenso_at?->timezone('Europe/Rome')->format('d/m/Y H:i')] : []),
             $r->registrata()
                 ? 'Attività registrata: '.$r->tenant->name.' · email: '.($r->user?->email ?: '—')
-                : ($r->user ? 'Non ha ancora finito la registrazione del sito · account: '.$r->user->email : 'ANONIMO: non è registrato e non ha ancora lasciato email o telefono. Se finisce la registrazione ti arriva un\'altra email con i suoi dati.'),
+                : 'Sito non ancora creato: se finisce la registrazione ti arriva un\'altra email.',
         ];
     }
 
-    /** Al tocco: email a Max con tutto quello che si sa (anche «anonimo»). */
+    /** Al tasto: avviso a Max (email con chi è; su WhatsApp con CallMeBot solo scheda e link). */
     public static function avvisaMaxTocco(RichiestaTitolare $r): void
     {
+        $s = $r->scheda;
+        WhatsApp::aMax('🔑 Richiesta «Sei il titolare?» per '.$s->nome.' ('.$s->comune.').'."\nApri: ".route('admin.titolari.show', $r));
         $to = config('mail.leads_monitor_email');
         if (! $to) {
             return;
         }
         try {
             Notification::route('mail', $to)->notify((new AvvisoPrenotazioneNotification(
-                '[Schede] Qualcuno ha premuto «Sei il titolare?»: '.$r->scheda->nome,
-                [...self::chi($r), 'La richiesta è salvata: la vedi in «Sei il titolare?» e in Attività trovate. Finché non approvi, nessuno prende la scheda.'],
-                'Apri la richiesta',
-                route('admin.titolari.show', $r),
+                '[Schede] '.$r->nome.' chiede la scheda di '.$s->nome,
+                self::chi($r), 'Apri la richiesta', route('admin.titolari.show', $r),
             ))->locale('it'));
         } catch (\Throwable $e) {
             report($e);
         }
+    }
+
+    /** Il messaggio WhatsApp che chi chiede manda a Max col suo telefono. */
+    public static function linkWhatsAppMax(RichiestaTitolare $r): ?string
+    {
+        $max = preg_replace('/\D/', '', (string) config('landing.whatsapp'));
+        if ($max === '') {
+            return null;
+        }
+        $testo = __('Ciao, sono :nome (:tel). Sono il titolare di :scheda a :comune e vorrei la scheda: :url. Vi autorizzo a chiamarmi o scrivermi.', [
+            'nome' => $r->nome, 'tel' => $r->telefono, 'scheda' => $r->scheda->nome, 'comune' => $r->scheda->comune, 'url' => $r->scheda->urlPubblico(),
+        ]);
+
+        return 'https://wa.me/'.$max.'?text='.rawurlencode($testo);
     }
 
     private static function scriviAMax(string $testo, RichiestaTitolare $r): void

@@ -20,7 +20,7 @@
     .sc-box { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin: 16px 0; }
     .sc-box h2 { margin: 0 0 6px; font-size: 1.1rem; }
     .sc-box form { margin: 0; }
-    .sc-box textarea, .sc-box input[type=email] { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font: inherit; margin: 6px 0; }
+    .sc-box textarea, .sc-box input[type=email], .sc-box input[type=text], .sc-box input[type=tel] { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font: inherit; margin: 6px 0; }
     .sc-box button { min-height: 48px; border: 0; border-radius: 14px; padding: 12px 18px; font: inherit; font-weight: 800; cursor: pointer; }
     .sc-prendi { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
     .sc-servizi { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
@@ -70,6 +70,14 @@
     <p style="margin:0 0 4px;font-weight:800">{{ __('Vuoi creare un sito web gratis?') }}</p>
     <p class="small">{{ $regalo > 0 ? __('Ricevi :n € di credito in regalo: il sito costa 1 € e lo paghi con quelli. L\'IA lo scrive in 5 minuti partendo da questi dati.', ['n' => $regalo]) : __('Il sito costa 1 €. L\'IA lo scrive in 5 minuti partendo da questi dati.') }}</p>
     <form method="POST" action="{{ route('schede.prendi', $a->id) }}">@csrf
+        <p class="small" style="margin:10px 0 0;font-weight:700">{{ __('Prima dicci chi sei: ti contattiamo per verificare che sei il titolare.') }}</p>
+        <input type="text" name="nome" value="{{ old('nome', auth()->user()?->name) }}" required minlength="3" maxlength="120" autocomplete="name" placeholder="{{ __('Nome e cognome') }}" aria-label="{{ __('Nome e cognome') }}">
+        <input type="tel" name="telefono" value="{{ old('telefono') }}" required maxlength="40" autocomplete="tel" inputmode="tel" placeholder="{{ __('Il tuo cellulare') }}" aria-label="{{ __('Il tuo cellulare') }}">
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px;font-size:.92rem;min-height:44px">
+            <input type="checkbox" name="consenso" value="1" required style="width:24px;height:24px;flex:none;margin-top:2px" @checked(old('consenso'))>
+            <span>{{ __('Autorizzo M 3.5 a chiamarmi o scrivermi (anche su WhatsApp) per verificare che sono il titolare.') }}</span>
+        </label>
+        @if ($errors->any())<p style="color:#991b1b;font-weight:700;margin:0 0 10px">{{ $errors->first() }}</p>@endif
         <button class="sc-prendi" type="submit" name="vuole" value="sito">🌐 {{ __('Crea il sito web gratis') }}</button>
         <p class="small" style="margin:14px 0 6px;font-weight:700">{{ $regalo > 0 ? __('Con i :n € in regalo puoi anche:', ['n' => $regalo]) : __('Puoi anche:') }}</p>
         <div class="sc-servizi">
