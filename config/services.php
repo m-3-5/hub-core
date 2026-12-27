@@ -194,4 +194,18 @@ return [
         'max_cents' => (int) env('GIOCO_BUONI_MAX_CENTESIMI', 500), // un buono non vale più di così
     ],
 
+    // Verifica dei titolari delle schede (Max 27/12/2026).
+    // CallMeBot: avvisi WhatsApp SOLO al numero di Max (gratis). Max attiva il servizio dal suo telefono e scrive qui la chiave.
+    'callmebot' => [
+        'phone' => env('CALLMEBOT_PHONE'),   // es. 393487564418
+        'apikey' => env('CALLMEBOT_APIKEY'),
+    ],
+    // WhatsApp ufficiale di Meta (Cloud API): codice al numero della scheda. Spento finché mancano token e numero.
+    'whatsapp_cloud' => [
+        'token' => env('WHATSAPP_CLOUD_TOKEN'),
+        'phone_id' => env('WHATSAPP_CLOUD_PHONE_ID'),
+        'template' => env('WHATSAPP_CLOUD_TEMPLATE_CODICE', 'codice_verifica'),
+        'lingua' => env('WHATSAPP_CLOUD_TEMPLATE_LINGUA', 'it'),
+    ],
+
 ];

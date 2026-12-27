@@ -24,6 +24,10 @@
 
     <a class="dn-link" href="{{ $url }}" target="_blank" rel="noopener" id="dn-url">{{ $url }}</a>
 
+    @if ($titolare)
+        @include('quick-site._titolare', ['r' => $titolare])
+    @endif
+
     <div class="dn-btns">
         <a class="qs-btn" href="{{ $url }}" target="_blank" rel="noopener">👀 {{ __('Apri il mio sito') }}</a>
         <a class="qs-btn qs-btn--wa" href="https://wa.me/?text={{ rawurlencode(__('Guarda il sito di :nome: :url', ['nome' => $tenant->name, 'url' => $url])) }}" target="_blank" rel="noopener">📲 {{ __('Condividi su WhatsApp') }}</a>

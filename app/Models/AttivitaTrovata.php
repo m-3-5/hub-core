@@ -20,6 +20,12 @@ class AttivitaTrovata extends Model
         return ['social' => 'array', 'fonti' => 'array', 'cose_cercate' => 'array', 'prodotti' => 'array'];
     }
 
+    /** L'attività iscritta che ha preso la scheda («Sei il titolare?», App\Support\VerificaTitolare). */
+    public function tenant(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
     /** Stati che non escono mai: non esiste più, oppure il titolare (o chiunque) ha chiesto di toglierla. */
     public const FUORI = ['non_esiste', 'rimossa'];
 

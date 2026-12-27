@@ -3983,5 +3983,18 @@
     "Via, numero, CAP, città": "Rue, numéro, code postal, ville",
     "La decide il titolare dell'attività dalla sua app.": "C'est le titulaire de l'activité qui décide depuis son application.",
     "Crei la chiave per «:nome»: vale solo per questa attività. Le bozze le approva il titolare.": "Vous créez la clé pour «:nome» : elle ne vaut que pour cette activité. Les brouillons sont approuvés par le titulaire.",
-    "La chiave la crea il titolare dell'attività.": "La clé est créée par le titulaire de l'activité."
+    "La chiave la crea il titolare dell'attività.": "La clé est créée par le titulaire de l'activité.",
+    "Per questa richiesta non c'è un codice da controllare.": "Il n'y a pas de code à vérifier pour cette demande.",
+    "Codice sbagliato: controlla le 6 cifre arrivate su WhatsApp.": "Code erroné : vérifiez les 6 chiffres reçus sur WhatsApp.",
+    "La scheda di :nome ora è tua": "La fiche de :nome est maintenant à vous",
+    "Abbiamo verificato che sei il titolare: chi cerca :nome su inm35.it e piramide35.com ora trova il tuo sito.": "Nous avons vérifié que vous êtes le titulaire : ceux qui cherchent :nome sur inm35.it et piramide35.com trouvent maintenant votre site.",
+    "Fatto! La scheda di :nome ora è tua.": "C'est fait ! La fiche de :nome est maintenant à vous.",
+    "Ti abbiamo mandato un nuovo codice su WhatsApp.": "Nous vous avons envoyé un nouveau code sur WhatsApp.",
+    "Aspetta un paio di minuti e riprova, oppure lascia fare a noi: ti avvisiamo per email.": "Attendez quelques minutes et réessayez, ou laissez-nous faire : nous vous préviendrons par e-mail.",
+    "Abbiamo ricevuto la richiesta per la scheda di :nome: la controlliamo e ti avvisiamo per email.": "Nous avons reçu votre demande pour la fiche de :nome : nous la vérifions et vous prévenons par e-mail.",
+    "Sei il titolare di :nome?": "Êtes-vous le titulaire de :nome ?",
+    "Ti abbiamo mandato un codice su WhatsApp al numero della scheda (finisce con :fine). Scrivilo qui:": "Nous avons envoyé un code sur WhatsApp au numéro de la fiche (se termine par :fine). Saisissez-le ici :",
+    "Conferma il codice": "Confirmer le code",
+    "Non è arrivato? Mandane un altro": "Pas reçu ? Envoyez-en un autre",
+    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Nous le vérifions nous-mêmes (en général par un appel au numéro de la fiche) et vous prévenons par e-mail."
 }

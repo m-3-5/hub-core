@@ -24,6 +24,7 @@ use M35\HubSitebuilder\Services\SiteContent;
 use M35\HubSitebuilder\Services\SiteCopyWriter;
 use M35\HubSitebuilder\Services\SiteTranslations;
 use M35\HubSitebuilder\Services\SiteGuard;
+use App\Support\VerificaTitolare;
 use M35\HubSitebuilder\Services\SiteOwners;
 
 /**
@@ -304,6 +305,8 @@ class QuickSiteController extends Controller
             'credit' => PayPerUse::enabled() ? PayPerUse::spendableCents($tenant) : null,
             // «Completa il tuo sito»: foto, orari, marchi, vendite, promo e «Chiedi a Max», con ✓ quando fatti.
             'items' => SiteCompletion::items($tenant, $tenant->generatedSite),
+            // «Sei il titolare?»: il riquadro del codice WhatsApp (o «lo controlliamo noi»)
+            'titolare' => \App\Models\RichiestaTitolare::with('scheda')->where('user_id', $request->user()->id)->find($request->session()->get('richiesta_titolare')),
         ]);
     }
 
@@ -312,6 +315,8 @@ class QuickSiteController extends Controller
     {
         $site = $tenant->generatedSite;
         $request->session()->put('quick_site_tenant', $tenant->id);
+        // «Sei il titolare?»: se è partito da una scheda, apre la richiesta (codice WhatsApp o «Approva» di Max)
+        VerificaTitolare::daSessione($request, $tenant);
 
         if (! $site) {
             return redirect()->route('app.home', $tenant);

@@ -103,6 +103,11 @@ Route::controller(\App\Http\Controllers\SchedePubblicheController::class)->prefi
     Route::post('/scheda/{id}/prendi', 'prendi')->whereNumber('id')->middleware('throttle:10,10')->name('prendi');
     Route::post('/scheda/{id}/togli', 'togli')->whereNumber('id')->middleware('throttle:5,10')->name('togli');
 });
+// «Sei il titolare?»: il codice WhatsApp arrivato al numero della scheda (Max 27/12/2026)
+Route::middleware('auth')->prefix('titolare')->name('titolare.')->group(function () {
+    Route::post('/{richiesta}/codice', [\App\Http\Controllers\TitolareController::class, 'codice'])->middleware('throttle:10,10')->name('codice');
+    Route::post('/{richiesta}/nuovo-codice', [\App\Http\Controllers\TitolareController::class, 'nuovoCodice'])->middleware('throttle:3,10')->name('nuovo-codice');
+});
 Route::get('/quanto-ti-cercano/a/{attivita}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'show'])->middleware(['signed', 'throttle:60,1'])->whereNumber('attivita')->name('quanto-ti-cercano.show');
 Route::get('/quanto-ti-cercano/{paese}', [\App\Http\Controllers\QuantoTiCercanoController::class, 'paese'])->where('paese', '[a-z0-9-]+')->name('quanto-ti-cercano.paese');
 Route::view('/guida/app', 'guides.app')->name('guides.app');
@@ -367,6 +372,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Schede per la ricerca nel comune (solo Max): comune/settore di tutti e schede «solo ricerca» senza account
         // Attività trovate dalla ricerca (mappa e web): offline, non pubbliche, verificate da Max
         Route::get('/attivita-trovate', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'index'])->name('attivita-trovate.index');
+        // Richieste «Sei il titolare?» (Max 27/12/2026): il link arriva su WhatsApp e per email
+        Route::get('/titolari', [\App\Http\Controllers\Admin\RichiesteTitolareController::class, 'index'])->name('titolari.index');
+        Route::get('/titolari/{richiesta}', [\App\Http\Controllers\Admin\RichiesteTitolareController::class, 'show'])->name('titolari.show');
+        Route::post('/titolari/{richiesta}/approva', [\App\Http\Controllers\Admin\RichiesteTitolareController::class, 'approva'])->name('titolari.approva');
+        Route::post('/titolari/{richiesta}/rifiuta', [\App\Http\Controllers\Admin\RichiesteTitolareController::class, 'rifiuta'])->name('titolari.rifiuta');
         Route::get('/attivita-trovate/excel', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'csv'])->name('attivita-trovate.csv');
         Route::post('/attivita-trovate/{attivita}/prodotto', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'prodotto'])->name('attivita-trovate.prodotto');
         Route::post('/attivita-trovate/{attivita}/stato', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'stato'])->name('attivita-trovate.stato');

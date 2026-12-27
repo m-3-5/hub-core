@@ -43,6 +43,12 @@ class SchedePubblicheController extends Controller
 
     public function show(string $comune, string $scheda): View|RedirectResponse
     {
+        // Scheda presa dal titolare (VerificaTitolare): chi la apre da Google va al suo sito.
+        $presa = AttivitaTrovata::find((int) Str::before($scheda, '-'));
+        if ($presa?->tenant_id && $presa->tenant?->generatedSite?->isLive()) {
+            return redirect()->route('site.public.show', $presa->tenant, 301);
+        }
+
         $a = $this->trova($scheda);
         if ($scheda !== $a->id.'-'.Str::slug($a->nome) || $comune !== Str::slug($a->comune)) {
             return redirect()->to($a->urlPubblico(), 301);
@@ -66,9 +72,19 @@ class SchedePubblicheController extends Controller
         $vuole = in_array($request->input('vuole'), self::VUOLE, true) ? $request->input('vuole') : 'sito';
         $this->avvisaMax('[Schede] Qualcuno vuole prendere la scheda: '.$a->nome, [
             'Scheda: '.$a->nome.' ('.$a->comune.')',
-            'Ha premuto «Sei il titolare?» → '.$vuole.': ora sta creando il sito. Quando è registrato, controlla che sia davvero il titolare e collega la scheda.',
+            'Ha premuto «Sei il titolare?» → '.$vuole.'. Quando finisce la registrazione ti arriva la richiesta con «Approva / Rifiuta» (o la prende da solo col codice WhatsApp).',
         ], $a);
         $request->session()->put('scheda_presa', $a->id);
+
+        // Già dentro con la sua attività: la richiesta parte subito, senza rifare il sito.
+        $tenant = $request->user() && ! \App\Services\GuestAccount::isGuestUser($request->user()) && ! $request->user()->isSuperAdmin()
+            ? $request->user()->accessibleTenants()->first(fn ($t) => in_array($t->type ?: 'azienda', ['azienda', 'ente'], true))
+            : null;
+        if ($tenant) {
+            \App\Support\VerificaTitolare::daSessione($request, $tenant);
+
+            return redirect()->route('app.home', $tenant)->with('success', __('Abbiamo ricevuto la richiesta per la scheda di :nome: la controlliamo e ti avvisiamo per email.', ['nome' => $a->nome]));
+        }
 
         return redirect()->route('site.start', ['ref' => 'campagna-scheda'])->withInput(array_filter([
             'name' => $a->nome,
