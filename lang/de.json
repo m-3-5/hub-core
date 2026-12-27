@@ -3987,7 +3987,7 @@
     "Per questa richiesta non c'è un codice da controllare.": "Für diese Anfrage gibt es keinen Code zu prüfen.",
     "Codice sbagliato: controlla le 6 cifre arrivate su WhatsApp.": "Falscher Code: prüfe die 6 Ziffern, die du per WhatsApp bekommen hast.",
     "La scheda di :nome ora è tua": "Der Eintrag von :nome gehört jetzt dir",
-    "Abbiamo verificato che sei il titolare: chi cerca :nome su inm35.it e piramide35.com ora trova il tuo sito.": "Wir haben geprüft, dass du der Inhaber bist: Wer auf inm35.it und piramide35.com nach :nome sucht, findet jetzt deine Website.",
+    "Abbiamo verificato che sei il titolare: il tuo sito ora è online e chi cerca :nome su inm35.it e piramide35.com lo trova.": "Wir haben geprüft, dass du der Inhaber bist: Deine Website ist jetzt online und wer auf inm35.it und piramide35.com nach :nome sucht, findet sie.",
     "Fatto! La scheda di :nome ora è tua.": "Fertig! Der Eintrag von :nome gehört jetzt dir.",
     "Ti abbiamo mandato un nuovo codice su WhatsApp.": "Wir haben dir einen neuen Code per WhatsApp geschickt.",
     "Aspetta un paio di minuti e riprova, oppure lascia fare a noi: ti avvisiamo per email.": "Warte ein paar Minuten und versuche es erneut, oder überlass es uns: Wir melden uns per E-Mail.",
@@ -3996,5 +3996,7 @@
     "Ti abbiamo mandato un codice su WhatsApp al numero della scheda (finisce con :fine). Scrivilo qui:": "Wir haben einen Code per WhatsApp an die Nummer des Eintrags geschickt (endet auf :fine). Gib ihn hier ein:",
     "Conferma il codice": "Code bestätigen",
     "Non è arrivato? Mandane un altro": "Nicht angekommen? Neuen senden",
-    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Wir prüfen das selbst (meist mit einem Anruf bei der Nummer des Eintrags) und melden uns per E-Mail."
+    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Wir prüfen das selbst (meist mit einem Anruf bei der Nummer des Eintrags) und melden uns per E-Mail.",
+    "Il tuo sito è pronto!": "Deine Website ist fertig!",
+    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "Du kannst sie schon ändern: Sie geht online, sobald wir bestätigt haben, dass du der Inhaber bist."
 }

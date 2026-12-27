@@ -100,7 +100,7 @@ class VerificaTitolare
 
     public static function approva(RichiestaTitolare $r, string $come = 'max'): void
     {
-        if (! $r->aperta()) {
+        if ($r->stato === 'approvata') {
             return;
         }
         $r->update(['stato' => 'approvata', 'come' => $come, 'deciso_at' => now(), 'codice_hash' => null]);
@@ -114,7 +114,7 @@ class VerificaTitolare
             try {
                 Notification::send($owners, new AvvisoPrenotazioneNotification(
                     __('La scheda di :nome ora è tua', ['nome' => $r->scheda->nome]),
-                    [__('Abbiamo verificato che sei il titolare: chi cerca :nome su inm35.it e piramide35.com ora trova il tuo sito.', ['nome' => $r->scheda->nome])],
+                    [__('Abbiamo verificato che sei il titolare: il tuo sito ora è online e chi cerca :nome su inm35.it e piramide35.com lo trova.', ['nome' => $r->scheda->nome])],
                     __('Vai alla tua app'),
                     route('app.home', $r->tenant),
                 ));

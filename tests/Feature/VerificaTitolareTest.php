@@ -79,6 +79,23 @@ class VerificaTitolareTest extends TestCase
         $this->assertFalse($scheda->fresh()->pubblica(), 'una scheda presa non è più libera');
     }
 
+    public function test_il_sito_si_prepara_ma_non_si_vede_finche_max_non_approva(): void
+    {
+        [$scheda, $tenant, $user] = $this->richiedente();
+        $site = \M35\HubSitebuilder\Models\GeneratedSite::create(['tenant_id' => $tenant->id, 'status' => 'published', 'published_at' => now(), 'answers' => [], 'content' => []]);
+        $this->assertTrue($site->fresh()->isLive());
+
+        $r = VerificaTitolare::apri($scheda, $tenant, $user->id);
+        $this->assertFalse($site->fresh()->isLive(), 'in attesa: nessuno lo vede');
+
+        VerificaTitolare::rifiuta($r);
+        $this->assertFalse($site->fresh()->isLive(), 'rifiutata: resta nascosto');
+
+        VerificaTitolare::approva($r->fresh());
+        $this->assertTrue($site->fresh()->isLive(), 'approvata: online');
+        $this->get($scheda->fresh()->urlPubblico())->assertRedirect(route('site.public.show', $tenant));
+    }
+
     public function test_max_rifiuta_e_la_scheda_resta_libera(): void
     {
         [$scheda, $tenant, $user] = $this->richiedente();

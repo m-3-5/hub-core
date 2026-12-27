@@ -108,6 +108,7 @@ class GeneratedSite extends Model
 
     public function isLive(): bool
     {
-        return $this->isPublished() && ! $this->isOffline() && $this->tenant && ! $this->tenant->isGuestPending() && ! $this->tenant->isClosing();
+        return $this->isPublished() && ! $this->isOffline() && $this->tenant && ! $this->tenant->isGuestPending() && ! $this->tenant->isClosing()
+            && ! (method_exists($this->tenant, 'isWaitingOwnerCheck') && $this->tenant->isWaitingOwnerCheck());
     }
 }

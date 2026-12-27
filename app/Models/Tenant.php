@@ -84,6 +84,19 @@ class Tenant extends Model
         return $this->guest_verified_at === null;
     }
 
+    /** @var bool|null risposta già calcolata per questa richiesta */
+    private ?bool $attesaTitolare = null;
+
+    /**
+     * «Sei il titolare?» non ancora confermato (Max 27/12/2026): il sito si può fare e cambiare, ma nessuno lo vede
+     * finché Max non approva o il titolare non scrive il codice. Anche una richiesta rifiutata lo tiene nascosto.
+     */
+    public function isWaitingOwnerCheck(): bool
+    {
+        return $this->attesaTitolare ??= \App\Models\RichiestaTitolare::where('tenant_id', $this->id)->whereIn('stato', ['in_attesa', 'rifiutata'])->exists()
+            && ! \App\Models\RichiestaTitolare::where('tenant_id', $this->id)->where('stato', 'approvata')->exists();
+    }
+
     public function onTrial(): bool
     {
         return $this->subscription_status === 'trialing'

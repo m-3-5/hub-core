@@ -43,14 +43,15 @@
         </ol>
     </details>
 
-    @if ($r->aperta())
+    @if ($r->stato !== 'approvata')
+        <p style="color:#666;margin:0 0 6px">Finché non approvi, il sito di {{ $r->tenant->name }} si può preparare e cambiare ma <strong>non si vede online</strong>.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;bottom:0;background:#fff;padding:10px 0">
             <form method="POST" action="{{ route('admin.titolari.approva', $r) }}" onsubmit="return confirm('La scheda passa a {{ addslashes($r->tenant->name) }}. Confermi?')">@csrf
                 <button class="btn" type="submit" style="width:100%;min-height:56px;font-size:1.1rem">✅ Approva</button>
             </form>
-            <form method="POST" action="{{ route('admin.titolari.rifiuta', $r) }}">@csrf
+            @if ($r->aperta())<form method="POST" action="{{ route('admin.titolari.rifiuta', $r) }}">@csrf
                 <button class="btn btn-secondary" type="submit" style="width:100%;min-height:56px;font-size:1.1rem">❌ Rifiuta</button>
-            </form>
+            </form>@endif
         </div>
     @endif
 </div>

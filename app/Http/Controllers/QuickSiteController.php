@@ -295,7 +295,9 @@ class QuickSiteController extends Controller
     {
         $id = $request->session()->get('quick_site_tenant');
         $tenant = $id ? $request->user()->tenants()->whereKey($id)->first() : null;
-        if (! $tenant?->generatedSite?->isLive()) {
+        // In attesa della verifica del titolare il sito è pronto ma non si vede: la pagina lo dice.
+        $attesa = $tenant && $tenant->generatedSite?->isPublished() && $tenant->isWaitingOwnerCheck();
+        if (! $attesa && ! $tenant?->generatedSite?->isLive()) {
             return redirect()->route('site.start');
         }
 
@@ -306,6 +308,7 @@ class QuickSiteController extends Controller
             // «Completa il tuo sito»: foto, orari, marchi, vendite, promo e «Chiedi a Max», con ✓ quando fatti.
             'items' => SiteCompletion::items($tenant, $tenant->generatedSite),
             // «Sei il titolare?»: il riquadro del codice WhatsApp (o «lo controlliamo noi»)
+            'attesa' => $attesa,
             'titolare' => \App\Models\RichiestaTitolare::with('scheda')->where('user_id', $request->user()->id)->find($request->session()->get('richiesta_titolare')),
         ]);
     }

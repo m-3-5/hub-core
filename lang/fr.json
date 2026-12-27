@@ -3987,7 +3987,7 @@
     "Per questa richiesta non c'è un codice da controllare.": "Il n'y a pas de code à vérifier pour cette demande.",
     "Codice sbagliato: controlla le 6 cifre arrivate su WhatsApp.": "Code erroné : vérifiez les 6 chiffres reçus sur WhatsApp.",
     "La scheda di :nome ora è tua": "La fiche de :nome est maintenant à vous",
-    "Abbiamo verificato che sei il titolare: chi cerca :nome su inm35.it e piramide35.com ora trova il tuo sito.": "Nous avons vérifié que vous êtes le titulaire : ceux qui cherchent :nome sur inm35.it et piramide35.com trouvent maintenant votre site.",
+    "Abbiamo verificato che sei il titolare: il tuo sito ora è online e chi cerca :nome su inm35.it e piramide35.com lo trova.": "Nous avons vérifié que vous êtes le titulaire : votre site est maintenant en ligne et ceux qui cherchent :nome sur inm35.it et piramide35.com le trouvent.",
     "Fatto! La scheda di :nome ora è tua.": "C'est fait ! La fiche de :nome est maintenant à vous.",
     "Ti abbiamo mandato un nuovo codice su WhatsApp.": "Nous vous avons envoyé un nouveau code sur WhatsApp.",
     "Aspetta un paio di minuti e riprova, oppure lascia fare a noi: ti avvisiamo per email.": "Attendez quelques minutes et réessayez, ou laissez-nous faire : nous vous préviendrons par e-mail.",
@@ -3996,5 +3996,7 @@
     "Ti abbiamo mandato un codice su WhatsApp al numero della scheda (finisce con :fine). Scrivilo qui:": "Nous avons envoyé un code sur WhatsApp au numéro de la fiche (se termine par :fine). Saisissez-le ici :",
     "Conferma il codice": "Confirmer le code",
     "Non è arrivato? Mandane un altro": "Pas reçu ? Envoyez-en un autre",
-    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Nous le vérifions nous-mêmes (en général par un appel au numéro de la fiche) et vous prévenons par e-mail."
+    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Nous le vérifions nous-mêmes (en général par un appel au numéro de la fiche) et vous prévenons par e-mail.",
+    "Il tuo sito è pronto!": "Votre site est prêt !",
+    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "Vous pouvez déjà le modifier : il sera en ligne dès que nous aurons confirmé que vous êtes le titulaire."
 }

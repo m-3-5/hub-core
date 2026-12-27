@@ -3987,7 +3987,7 @@
     "Per questa richiesta non c'è un codice da controllare.": "There is no code to check for this request.",
     "Codice sbagliato: controlla le 6 cifre arrivate su WhatsApp.": "Wrong code: check the 6 digits you got on WhatsApp.",
     "La scheda di :nome ora è tua": "The :nome listing is now yours",
-    "Abbiamo verificato che sei il titolare: chi cerca :nome su inm35.it e piramide35.com ora trova il tuo sito.": "We checked that you are the owner: people searching for :nome on inm35.it and piramide35.com now find your website.",
+    "Abbiamo verificato che sei il titolare: il tuo sito ora è online e chi cerca :nome su inm35.it e piramide35.com lo trova.": "We checked that you are the owner: your website is now online and people searching for :nome on inm35.it and piramide35.com find it.",
     "Fatto! La scheda di :nome ora è tua.": "Done! The :nome listing is now yours.",
     "Ti abbiamo mandato un nuovo codice su WhatsApp.": "We sent you a new code on WhatsApp.",
     "Aspetta un paio di minuti e riprova, oppure lascia fare a noi: ti avvisiamo per email.": "Wait a couple of minutes and try again, or leave it to us: we will let you know by email.",
@@ -3996,5 +3996,7 @@
     "Ti abbiamo mandato un codice su WhatsApp al numero della scheda (finisce con :fine). Scrivilo qui:": "We sent a code on WhatsApp to the listing's number (ending in :fine). Type it here:",
     "Conferma il codice": "Confirm the code",
     "Non è arrivato? Mandane un altro": "Didn't get it? Send another one",
-    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "We will check it ourselves (usually with a call to the listing's number) and let you know by email."
+    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "We will check it ourselves (usually with a call to the listing's number) and let you know by email.",
+    "Il tuo sito è pronto!": "Your website is ready!",
+    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "You can already change it: it goes online as soon as we confirm you are the owner."
 }

@@ -18,9 +18,15 @@
 <main class="qs dn">
     <div class="qs-brand"><a href="{{ route('welcome') }}">inm35.it</a></div>
 
-    <div class="dn-party" aria-hidden="true">🎉</div>
-    <h1>{{ __('Il tuo sito è online!') }}</h1>
-    <p class="qs-sub">{{ __('Mandalo ai tuoi clienti.') }}</p>
+    @if ($attesa)
+        <div class="dn-party" aria-hidden="true">🔑</div>
+        <h1>{{ __('Il tuo sito è pronto!') }}</h1>
+        <p class="qs-sub">{{ __('Puoi già cambiarlo: va online appena confermiamo che sei il titolare.') }}</p>
+    @else
+        <div class="dn-party" aria-hidden="true">🎉</div>
+        <h1>{{ __('Il tuo sito è online!') }}</h1>
+        <p class="qs-sub">{{ __('Mandalo ai tuoi clienti.') }}</p>
+    @endif
 
     <a class="dn-link" href="{{ $url }}" target="_blank" rel="noopener" id="dn-url">{{ $url }}</a>
 

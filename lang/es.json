@@ -3987,7 +3987,7 @@
     "Per questa richiesta non c'è un codice da controllare.": "No hay ningún código que comprobar para esta solicitud.",
     "Codice sbagliato: controlla le 6 cifre arrivate su WhatsApp.": "Código incorrecto: revisa los 6 dígitos que te llegaron por WhatsApp.",
     "La scheda di :nome ora è tua": "La ficha de :nome ahora es tuya",
-    "Abbiamo verificato che sei il titolare: chi cerca :nome su inm35.it e piramide35.com ora trova il tuo sito.": "Hemos comprobado que eres el titular: quien busque :nome en inm35.it y piramide35.com ahora encuentra tu web.",
+    "Abbiamo verificato che sei il titolare: il tuo sito ora è online e chi cerca :nome su inm35.it e piramide35.com lo trova.": "Hemos comprobado que eres el titular: tu web ya está online y quien busque :nome en inm35.it y piramide35.com la encuentra.",
     "Fatto! La scheda di :nome ora è tua.": "¡Hecho! La ficha de :nome ahora es tuya.",
     "Ti abbiamo mandato un nuovo codice su WhatsApp.": "Te hemos enviado un código nuevo por WhatsApp.",
     "Aspetta un paio di minuti e riprova, oppure lascia fare a noi: ti avvisiamo per email.": "Espera un par de minutos y vuelve a intentarlo, o déjalo en nuestras manos: te avisamos por email.",
@@ -3996,5 +3996,7 @@
     "Ti abbiamo mandato un codice su WhatsApp al numero della scheda (finisce con :fine). Scrivilo qui:": "Te hemos enviado un código por WhatsApp al número de la ficha (termina en :fine). Escríbelo aquí:",
     "Conferma il codice": "Confirmar el código",
     "Non è arrivato? Mandane un altro": "¿No te ha llegado? Envía otro",
-    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Lo comprobamos nosotros (normalmente con una llamada al número de la ficha) y te avisamos por email."
+    "Lo controlliamo noi (di solito con una telefonata al numero della scheda) e ti avvisiamo per email.": "Lo comprobamos nosotros (normalmente con una llamada al número de la ficha) y te avisamos por email.",
+    "Il tuo sito è pronto!": "¡Tu web está lista!",
+    "Puoi già cambiarlo: va online appena confermiamo che sei il titolare.": "Ya puedes cambiarla: se publica en cuanto confirmemos que eres el titular."
 }
