@@ -6,8 +6,14 @@
 @php
     $statoLab = ['nascosta' => ['da verificare', '#f4f4f8', '#555'], 'esiste' => ['verificata', '#e8f8ef', '#14653a'], 'non_esiste' => ['non esiste', '#fde8e8', '#8a1c1c'], 'rimossa' => ['tolta da chi l\'ha chiesto', '#fff4e5', '#8a5a00']];
 @endphp
+@php
+    $richieste = \App\Models\RichiestaTitolare::with(['tenant', 'user'])->where('stato', 'in_attesa')
+        ->whereIn('attivita_trovata_id', $gruppi->flatten()->pluck('id'))->latest()->get()->groupBy('attivita_trovata_id');
+    $aperteTutte = \App\Models\RichiestaTitolare::where('stato', 'in_attesa')->count();
+@endphp
 <div class="card" style="max-width:860px;margin:0 auto">
     <h1 style="margin:0 0 6px">🧭 Attività trovate</h1>
+    @if ($aperteTutte)<a class="btn" href="{{ route('admin.titolari.index') }}" style="min-height:48px;display:inline-grid;place-items:center;margin:0 0 10px">🔑 Sei il titolare? {{ $aperteTutte }} {{ $aperteTutte == 1 ? 'richiesta da decidere' : 'richieste da decidere' }}</a>@endif
     <p style="color:#666;margin:0 0 14px">Le attività che la ricerca nel paese ha trovato sulla mappa libera e sul web. Sono <strong>offline</strong>: non pubbliche e non iscritte,
         ma escono nelle ricerche dei cittadini. Il magazzino generico (macro e reparti) viene dal loro tipo. Email e telefono servono per l'invito futuro: da qui non parte nessuna email. «📣 Contatta» prepara il messaggio con i numeri veri del paese e i tasti WhatsApp, Facebook e Instagram: lo mandi tu, uno a uno.</p>
 
@@ -32,7 +38,7 @@
                 <div style="padding:10px 0;border-top:1px solid #f0f0f4">
                     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
                         <strong>{{ $a->nome }}</strong>
-                        <span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:#eef;color:#446">offline · non pubblica</span>
+                        @if ($a->pubblica())<span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:#e8f8ef;color:#14653a">pubblica · libera</span>@elseif (! $a->tenant_id)<span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:#eef;color:#446">offline · non pubblica</span>@endif
                         <span style="font-size:.78rem;padding:2px 8px;border-radius:99px;background:{{ $sb }};color:{{ $sc }}">{{ $sl }}</span>
                         @if ($a->volte_trovata)<span style="font-size:.78rem;color:#777">trovata {{ $a->volte_trovata }} volte</span>@endif
                         @if ($a->feedback_si || $a->feedback_no)<span style="font-size:.78rem;color:#777">👍 {{ $a->feedback_si }} · 👎 {{ $a->feedback_no }}</span>@endif
@@ -53,6 +59,12 @@
                             @endif
                             <button name="azione" value="togli" class="btn btn-secondary" type="submit" style="min-height:30px;padding:2px 10px">🗑️</button>
                         </form>
+                    @endforeach
+                    @foreach ($richieste->get($a->id, []) as $rt)
+                        <a href="{{ route('admin.titolari.show', $rt) }}" style="display:block;margin-top:6px;padding:8px 12px;border-radius:12px;background:#fff4e5;color:#8a5a00;text-decoration:none;font-size:.9rem;font-weight:700">
+                            🔑 Sei il titolare? {{ $rt->created_at->timezone('Europe/Rome')->format('d/m H:i') }} · {{ implode(', ', $rt->tasti()) ?: 'sito' }} ·
+                            {{ $rt->registrata() ? $rt->tenant->name.' ('.($rt->user?->email ?: '—').')' : ($rt->user ? 'registrazione non finita · '.$rt->user->email : 'anonimo, non registrato') }} → Collega / Rifiuta / Contatta
+                        </a>
                     @endforeach
                     @if ($a->cose_cercate)<div style="color:#777;font-size:.85rem">🔎 {{ implode(' · ', array_slice((array) $a->cose_cercate, 0, 5)) }}</div>@endif
                     {{-- Fase 4: bozza del sito per chi ha detto sì; il link privato lo manda Max --}}

@@ -153,7 +153,9 @@ class SchedePubblicheTest extends TestCase
         // Ogni tasto dei servizi parte dal sito già compilato; un valore inventato vale «sito».
         $this->post(route('schede.prendi', $a->id), ['vuole' => 'promo'])->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
         $this->post(route('schede.prendi', $a->id), ['vuole' => '<script>'])->assertRedirect(route('site.start', ['ref' => 'campagna-scheda']));
-        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 2);
+        // Stessa persona, stessa scheda: una sola richiesta e una sola email a Max, con i tasti premuti.
+        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
+        $this->assertSame(['promo', 'sito'], \App\Models\RichiestaTitolare::sole()->tasti());
     }
 
     /** Legge il primo blocco di dati strutturati della pagina. */

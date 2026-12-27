@@ -71,7 +71,7 @@ class VerificaTitolareTest extends TestCase
         $this->actingAs($user)->get(route('admin.titolari.show', $r))->assertForbidden();
         $this->actingAs($user)->post(route('admin.titolari.approva', $r))->assertForbidden();
         $max = User::factory()->create(['is_super_admin' => true]);
-        $this->actingAs($max)->get(route('admin.titolari.show', $r))->assertOk()->assertSee('0973 000000')->assertSee('titolare@esempio.it')->assertSee('Approva');
+        $this->actingAs($max)->get(route('admin.titolari.show', $r))->assertOk()->assertSee('0973 000000')->assertSee('titolare@esempio.it')->assertSee('Collega la scheda');
         $this->actingAs($max)->post(route('admin.titolari.approva', $r))->assertRedirect(route('admin.titolari.show', $r));
 
         $this->assertSame('approvata', $r->fresh()->stato);
@@ -158,5 +158,37 @@ class VerificaTitolareTest extends TestCase
 
         $this->actingAs($user)->post(route('schede.prendi', $scheda->id))->assertRedirect(route('app.home', $tenant));
         $this->assertSame(1, RichiestaTitolare::where('attivita_trovata_id', $scheda->id)->where('tenant_id', $tenant->id)->count());
+    }
+
+    /** Caso DRAM (Junior 27/12/2026): chi preme senza registrarsi lascia comunque una richiesta che Max vede, con «anonimo». */
+    public function test_anche_senza_registrazione_la_richiesta_si_salva_e_max_vede_chi(): void
+    {
+        [$scheda, $tenant, $user] = $this->richiedente();
+
+        $this->post(route('schede.prendi', $scheda->id), ['vuole' => 'promo'])->assertRedirect();
+        $this->post(route('schede.prendi', $scheda->id), ['vuole' => 'prodotti'])->assertRedirect();
+
+        $r = RichiestaTitolare::sole();
+        $this->assertNull($r->tenant_id);
+        $this->assertSame(['promo', 'prodotti'], $r->tasti());
+        $this->assertTrue($r->aperta());
+        $mail = fn ($n) => (new \ReflectionProperty($n, 'righe'))->getValue($n);
+        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 1);
+        Notification::assertSentOnDemand(AvvisoPrenotazioneNotification::class, fn ($n) => str_contains(implode(' ', $mail($n)), 'ANONIMO'));
+
+        $max = User::factory()->create(['is_super_admin' => true]);
+        $this->actingAs($max)->get(route('admin.titolari.show', $r))->assertOk()->assertSee('Anonimo')->assertSee('promo, prodotti')->assertSee('Chiama la scheda')->assertDontSee('Collega la scheda');
+        $this->actingAs($max)->post(route('admin.titolari.approva', $r))->assertStatus(422);
+        $this->actingAs($max)->get(route('admin.attivita-trovate.index', ['comune' => 'Senise']))->assertOk()->assertSee('Sei il titolare?')->assertSee('anonimo, non registrato')->assertSee('pubblica · libera');
+        $this->actingAs($max)->get(route('admin.notifiche'))->assertOk()->assertSee('Ricambi Prova');
+
+        // Finisce la registrazione: è la stessa richiesta, ora con l'attività e l'email, e Max riceve la seconda email.
+        $dopo = VerificaTitolare::apri($scheda, $tenant, $user->id, $r->id);
+        $this->assertTrue($dopo->is($r));
+        $this->assertSame($tenant->id, $r->fresh()->tenant_id);
+        $this->assertSame(1, RichiestaTitolare::count());
+        Notification::assertSentOnDemandTimes(AvvisoPrenotazioneNotification::class, 2);
+        Notification::assertSentOnDemand(AvvisoPrenotazioneNotification::class, fn ($n) => str_contains(implode(' ', $mail($n)), 'titolare@esempio.it'));
+        $this->actingAs($max)->get(route('admin.titolari.show', $r))->assertSee('Collega la scheda')->assertSee('titolare@esempio.it');
     }
 }

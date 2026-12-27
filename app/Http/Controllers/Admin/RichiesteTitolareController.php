@@ -31,6 +31,7 @@ class RichiesteTitolareController extends Controller
     public function approva(Request $request, RichiestaTitolare $richiesta): RedirectResponse
     {
         abort_unless($request->user()->isSuperAdmin(), 403);
+        abort_unless($richiesta->registrata(), 422, 'Deve prima finire la registrazione.');
         VerificaTitolare::approva($richiesta);
 
         return redirect()->route('admin.titolari.show', $richiesta)->with('success', '✅ Approvata: la scheda ora è di '.$richiesta->tenant->name.'.');

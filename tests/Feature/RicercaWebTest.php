@@ -187,7 +187,7 @@ class RicercaWebTest extends TestCase
         $a = AttivitaTrovata::registra(['nome' => 'Ferramenta Rossi', 'tipo' => 'negozio', 'categoria' => 'Ferramenta', 'categoria_chiave' => 'hardware', 'email' => 'f@r.it'], 'Senise', 'osm:node/1');
 
         $this->actingAs($max)->get(route('admin.attivita-trovate.index', ['comune' => 'Senise']))->assertOk()
-            ->assertSee('Ferramenta Rossi')->assertSee('offline · non pubblica')->assertSee('Casa e fai da te')->assertSee('Negozi');
+            ->assertSee('Ferramenta Rossi')->assertSee('pubblica · libera')->assertSee('Casa e fai da te')->assertSee('Negozi');
         $this->actingAs($max)->get(route('admin.attivita-trovate.csv', ['comune' => 'Senise']))->assertOk();
         $this->actingAs($max)->post(route('admin.attivita-trovate.stato', $a), ['stato' => 'non_esiste'])->assertRedirect();
         $this->assertSame('non_esiste', $a->fresh()->stato);

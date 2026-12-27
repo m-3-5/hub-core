@@ -6,6 +6,12 @@
 <h1 style="font-size:1.35rem;margin:0 0 4px">{{ __('Avvisi e ricevute') }}</h1>
 <p style="color:#64748b;margin:0 0 16px">{{ __('La sera ti arriva una sola email con tutto.') }}</p>
 
+@if (auth()->user()->isSuperAdmin() && ($titolari = \App\Models\RichiestaTitolare::with('scheda')->where('stato', 'in_attesa')->latest()->limit(10)->get())->isNotEmpty())
+    <a href="{{ route('admin.titolari.index') }}" style="display:block;margin:0 0 12px;padding:14px;border-radius:16px;background:#fff4e5;color:#8a5a00;text-decoration:none;font-weight:700">
+        🔑 Sei il titolare? {{ $titolari->count() }} da decidere: {{ $titolari->map(fn ($t) => $t->scheda->nome)->unique()->implode(', ') }} →
+    </a>
+@endif
+
 @if ($righe->isEmpty())
     <div class="nt-vuoto">@include('layouts.partials.icon', ['name' => 'bell', 'size' => 34])<p>{{ __('Nessun avviso, per ora.') }}</p></div>
 @else

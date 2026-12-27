@@ -26,9 +26,17 @@
         </div>
         <div style="border:1px solid #e5e5ee;border-radius:16px;padding:12px 14px">
             <div style="color:#666;font-size:.85rem">CHI DICE DI ESSERE IL TITOLARE</div>
-            <div><strong>{{ $r->tenant->name }}</strong></div>
+            @if ($r->registrata())
+                <div><strong>{{ $r->tenant->name }}</strong> · sito {{ $r->tenant->isWaitingOwnerCheck() ? 'pronto ma nascosto finché approvi' : 'creato' }}</div>
+            @elseif ($r->user)
+                <div><strong>Non ha ancora finito la registrazione del sito</strong></div>
+            @else
+                <div><strong>👤 Anonimo: non è registrato</strong></div>
+                <div style="color:#666;font-size:.9rem">Ha solo premuto il tasto, senza lasciare email o telefono. Se finisce la registrazione, qui compaiono i suoi dati e ti arriva un'altra email.</div>
+            @endif
             @if ($r->user)<div>✉️ {{ $r->user->email }}</div>@endif
-            @if ($r->tenant->phone ?? null)<div>📱 {{ $r->tenant->phone }}</div>@endif
+            @if ($r->tenant?->phone)<div>📱 {{ $r->tenant->phone }}</div>@endif
+            <div>Ha premuto: <strong>{{ implode(', ', $r->tasti()) ?: 'sito' }}</strong></div>
             <div style="color:#666;font-size:.9rem">Richiesta del {{ $r->created_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}</div>
             <div style="color:#666;font-size:.9rem">{{ $r->codice_inviato_at ? 'Codice WhatsApp mandato al numero della scheda: se lo scrive giusto, la scheda passa da sola.' : 'Nessun codice mandato (numero fisso o WhatsApp di Meta non collegato).' }}</div>
         </div>
@@ -43,12 +51,25 @@
         </ol>
     </details>
 
+    @php($cell = \App\Support\WhatsApp::cellulare($s->telefono))
+    @if ($s->telefono || $r->user)
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px">
+            @if ($s->telefono)<a class="btn btn-secondary" href="tel:{{ preg_replace('/[^\d+]/', '', $s->telefono) }}" style="min-height:48px;display:inline-grid;place-items:center">📞 Chiama la scheda</a>@endif
+            @if ($cell)<a class="btn btn-secondary" href="https://wa.me/{{ $cell }}" target="_blank" rel="noopener" style="min-height:48px;display:inline-grid;place-items:center">💬 WhatsApp alla scheda</a>@endif
+            @if ($r->user)<a class="btn btn-secondary" href="mailto:{{ $r->user->email }}" style="min-height:48px;display:inline-grid;place-items:center">✉️ Scrivi a chi ha chiesto</a>@endif
+        </div>
+    @endif
+
     @if ($r->stato !== 'approvata')
+        @if ($r->registrata())
         <p style="color:#666;margin:0 0 6px">Finché non approvi, il sito di {{ $r->tenant->name }} si può preparare e cambiare ma <strong>non si vede online</strong>.</p>
+        @else
+        <p style="color:#8a5a00;margin:0 0 6px">Per collegare la scheda deve prima finire la registrazione: ora puoi solo rifiutarla (es. uno scherzo).</p>
+        @endif
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;bottom:0;background:#fff;padding:10px 0">
-            <form method="POST" action="{{ route('admin.titolari.approva', $r) }}" onsubmit="return confirm('La scheda passa a {{ addslashes($r->tenant->name) }}. Confermi?')">@csrf
-                <button class="btn" type="submit" style="width:100%;min-height:56px;font-size:1.1rem">✅ Approva</button>
-            </form>
+            @if ($r->registrata())<form method="POST" action="{{ route('admin.titolari.approva', $r) }}" onsubmit="return confirm('La scheda passa a {{ addslashes($r->tenant->name) }}. Confermi?')">@csrf
+                <button class="btn" type="submit" style="width:100%;min-height:56px;font-size:1.1rem">✅ Collega la scheda</button>
+            </form>@endif
             @if ($r->aperta())<form method="POST" action="{{ route('admin.titolari.rifiuta', $r) }}">@csrf
                 <button class="btn btn-secondary" type="submit" style="width:100%;min-height:56px;font-size:1.1rem">❌ Rifiuta</button>
             </form>@endif

@@ -70,16 +70,17 @@ class SchedePubblicheController extends Controller
         $a = $this->trova((string) $id);
         // Quale tasto ha premuto (Max 21/12/2026): il sito o un servizio da usare con i 15 € in regalo. Si parte sempre dal sito.
         $vuole = in_array($request->input('vuole'), self::VUOLE, true) ? $request->input('vuole') : 'sito';
-        $this->avvisaMax('[Schede] Qualcuno vuole prendere la scheda: '.$a->nome, [
-            'Scheda: '.$a->nome.' ('.$a->comune.')',
-            'Ha premuto «Sei il titolare?» → '.$vuole.'. Quando finisce la registrazione ti arriva la richiesta con «Approva / Rifiuta» (o la prende da solo col codice WhatsApp).',
-        ], $a);
         $request->session()->put('scheda_presa', $a->id);
+        $utente = $request->user() && ! \App\Services\GuestAccount::isGuestUser($request->user()) && ! $request->user()->isSuperAdmin() ? $request->user() : null;
 
         // Già dentro con la sua attività: la richiesta parte subito, senza rifare il sito.
-        $tenant = $request->user() && ! \App\Services\GuestAccount::isGuestUser($request->user()) && ! $request->user()->isSuperAdmin()
-            ? $request->user()->accessibleTenants()->first(fn ($t) => in_array($t->type ?: 'azienda', ['azienda', 'ente'], true))
-            : null;
+        $tenant = $utente?->accessibleTenants()->first(fn ($t) => in_array($t->type ?: 'azienda', ['azienda', 'ente'], true));
+
+        // La richiesta si salva già adesso, anche da chi non è registrato (Max 27/12/2026, caso DRAM): Max vede chi, quando e cosa.
+        [$richiesta, $nuova] = \App\Support\VerificaTitolare::alTocco($request, $a, $vuole, $utente?->id);
+        if ($nuova && ! $tenant) {
+            \App\Support\VerificaTitolare::avvisaMaxTocco($richiesta);
+        }
         if ($tenant) {
             \App\Support\VerificaTitolare::daSessione($request, $tenant);
 

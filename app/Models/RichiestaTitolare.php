@@ -10,7 +10,7 @@ class RichiestaTitolare extends Model
 {
     protected $table = 'richieste_titolare';
 
-    protected $fillable = ['attivita_trovata_id', 'tenant_id', 'user_id', 'stato', 'come', 'codice_hash', 'codice_tentativi', 'codice_inviato_at', 'deciso_at'];
+    protected $fillable = ['attivita_trovata_id', 'tenant_id', 'user_id', 'vuole', 'stato', 'come', 'codice_hash', 'codice_tentativi', 'codice_inviato_at', 'deciso_at'];
 
     protected $hidden = ['codice_hash'];
 
@@ -32,6 +32,18 @@ class RichiestaTitolare extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Chi ha premuto ha già finito la registrazione (c'è la sua attività). */
+    public function registrata(): bool
+    {
+        return $this->tenant_id !== null;
+    }
+
+    /** @return list<string> i tasti premuti: sito, promo, prodotti… */
+    public function tasti(): array
+    {
+        return array_values(array_filter(explode(',', (string) $this->vuole)));
     }
 
     public function aperta(): bool
