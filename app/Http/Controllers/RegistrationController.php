@@ -171,7 +171,8 @@ class RegistrationController extends Controller
 
         $settings = array_filter([
             'first_module' => self::moduleFor($type, $firstModule),
-            'source' => $source,
+            // senza ref nel link vale la campagna da cui è arrivato (anche se prima ha guardato le schede)
+            'source' => $source ?? \App\Support\Campagne::attuale(),
             // Solo chi si registra con il periodo gratuito riceve il promemoria dell'euro di lancio.
             'free_week' => $isPrivato ? null : true,
         ]);

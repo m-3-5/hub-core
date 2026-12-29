@@ -384,6 +384,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/attivita-trovate/{attivita}/stato', [\App\Http\Controllers\Admin\AttivitaTrovateController::class, 'stato'])->name('attivita-trovate.stato');
         Route::post('/attivita-trovate/{attivita}/bozza', [\App\Http\Controllers\BozzaSitoController::class, 'prepara'])->middleware('throttle:10,1')->name('attivita-trovate.bozza');
         Route::get('/classifica-ricerche', \App\Http\Controllers\Admin\ClassificaRicercheController::class)->name('classifica-ricerche.index');
+        Route::get('/campagne', \App\Http\Controllers\Admin\CampagneController::class)->name('campagne.index');
         Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
         Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');
         Route::post('/schede-ricerca/mestieri/{chiave}/{azione}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'mestiere'])->whereIn('azione', ['approva', 'scarta'])->name('schede-ricerca.mestiere');

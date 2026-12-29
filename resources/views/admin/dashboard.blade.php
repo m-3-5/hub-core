@@ -100,6 +100,7 @@
         <a class="tile" href="{{ route('admin.attivita-trovate.index') }}"><span class="ti">🧭</span>Attività trovate</a>
         <a class="tile" href="{{ route('admin.titolari.index') }}"><span class="ti">🔑</span>Sei il titolare?</a>
         <a class="tile" href="{{ route('admin.classifica-ricerche.index') }}"><span class="ti">📊</span>Parole più cercate</a>
+        <a class="tile" href="{{ route('admin.campagne.index') }}"><span class="ti">📣</span>Campagne</a>
         <a class="tile" href="{{ route('admin.prenotazioni.index') }}"><span class="ti">🛒</span>Prenotazioni e chat@php $prAttesa = \App\Models\Prenotazione::where('stato', 'in_attesa')->count(); @endphp @if ($prAttesa) ({{ $prAttesa }})@endif</a>
         <a class="tile" href="{{ route('pricing.show') }}" target="_blank"><span class="ti">🏷️</span>Listino prezzi</a>
     </div>

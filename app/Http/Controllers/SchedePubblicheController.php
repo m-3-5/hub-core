@@ -123,7 +123,8 @@ class SchedePubblicheController extends Controller
     {
         $a = $this->trova((string) $id);
 
-        return redirect()->route('site.start', ['ref' => 'campagna-scheda'])->withInput(array_filter([
+        // la campagna da cui è arrivato resta (si conta con i suoi iscritti); senza, «campagna-scheda»
+        return redirect()->route('site.start', ['ref' => \App\Support\Campagne::attuale() ?? 'campagna-scheda'])->withInput(array_filter([
             'name' => $a->nome,
             'comune' => $a->comune,
             'address' => $a->indirizzo,

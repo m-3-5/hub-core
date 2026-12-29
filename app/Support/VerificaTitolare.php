@@ -39,6 +39,7 @@ class VerificaTitolare
         $r->fill([
             'nome' => $dati['nome'], 'telefono' => $dati['telefono'], 'consenso_at' => now(),
             'user_id' => $r->user_id ?? $userId, 'vuole' => implode(',', array_values(array_unique([...$r->tasti(), $vuole]))),
+            'campagna' => $r->campagna ?? Campagne::attuale($request),
         ])->save();
         $request->session()->put('richiesta_tocco', $r->id);
 
