@@ -3,6 +3,7 @@
 namespace M35\HubSitebuilder\Http\Controllers;
 
 use App\Models\Tenant;
+use App\Support\ModificheTitolare;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -26,6 +27,9 @@ use M35\HubSitebuilder\Services\SiteTranslations;
  */
 class SiteCompleteController extends Controller
 {
+    /** Strada C: chi ha preso una scheda e cambia dati da controllare. */
+    private const ATTESA = 'Modifica inviata a Max: va online appena la controlla. Ti scriviamo per email.';
+
     // ── Dall'app (titolare registrato) ──────────────────────────────────────────
 
     public function index(Tenant $tenant): View
@@ -50,9 +54,17 @@ class SiteCompleteController extends Controller
     public function save(Request $request, Tenant $tenant, string $part, SiteGuard $guard): RedirectResponse
     {
         abort_unless(in_array($part, SiteCompletion::PARTS, true) && $part !== 'vendi', 404);
+        if ($bloccato = ModificheTitolare::bloccato($tenant, $request->user())) {
+            return back()->withInput()->withErrors(['complete' => $bloccato]);
+        }
+        $prima = $part !== 'max' && ModificheTitolare::sorvegliato($tenant) ? ModificheTitolare::foto($tenant) : null;
+        $errore = $this->store($request, $tenant, $this->liveSite($tenant), $part, $guard);
+        if ($errore) {
+            return $errore;
+        }
+        $attesa = $prima && ModificheTitolare::dopo($tenant, $prima, $request->user());
 
-        return $this->store($request, $tenant, $this->liveSite($tenant), $part, $guard)
-            ?? redirect()->route('admin.site-complete.index', $tenant)->with('success', $this->okMessage($part));
+        return redirect()->route('admin.site-complete.index', $tenant)->with('success', $attesa ? __(self::ATTESA) : $this->okMessage($part));
     }
 
     // ── Dal link segreto per email (nessun account) ─────────────────────────────
@@ -69,9 +81,14 @@ class SiteCompleteController extends Controller
     {
         abort_unless(in_array($part, SiteCompletion::TOKEN_PARTS, true), 404);
         $site = $this->tokenSite($token);
+        $prima = $part !== 'max' && ModificheTitolare::sorvegliato($site->tenant) ? ModificheTitolare::foto($site->tenant) : null;
+        $errore = $this->store($request, $site->tenant, $site, $part, $guard);
+        if ($errore) {
+            return $errore;
+        }
+        $attesa = $prima && ModificheTitolare::dopo($site->tenant, $prima, null, 'link');
 
-        return $this->store($request, $site->tenant, $site, $part, $guard)
-            ?? redirect()->route('site.edit.show', $token)->with('saved', $this->okMessage($part));
+        return redirect()->route('site.edit.show', $token)->with('saved', $attesa ? __(self::ATTESA) : $this->okMessage($part));
     }
 
     // ── Comune ──────────────────────────────────────────────────────────────────
@@ -160,7 +177,9 @@ class SiteCompleteController extends Controller
         $this->persist($site, $answers);
 
         // Via dal disco le foto tolte e il logo sostituito.
-        $disk->delete(array_values(array_diff(array_filter([$old['logo'] ?? null, ...$oldPhotos]), array_filter([$logo, ...$photos]))));
+        if (! ModificheTitolare::sorvegliato($tenant)) { // chi ha preso una scheda: le foto di prima servono per annullare
+            $disk->delete(array_values(array_diff(array_filter([$old['logo'] ?? null, ...$oldPhotos]), array_filter([$logo, ...$photos]))));
+        }
 
         // Logo nuovo: il sito prende i suoi colori, e la figura in alto si rifà con quei colori (gratis, senza IA).
         if ($newLogo && ($color = SiteContent::logoColor($disk->path($newLogo))) && $color !== $tenant->primary_color) {
@@ -260,7 +279,9 @@ class SiteCompleteController extends Controller
         $answers['brands'] = $brands;
         $answers['brand_logos'] = $logos;
         $this->persist($site, $answers);
-        $disk->delete(array_values(array_diff(array_values($oldLogos), array_values($logos))));
+        if (! ModificheTitolare::sorvegliato($tenant)) {
+            $disk->delete(array_values(array_diff(array_values($oldLogos), array_values($logos))));
+        }
 
         return null;
     }

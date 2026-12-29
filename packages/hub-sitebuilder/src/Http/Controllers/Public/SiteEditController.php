@@ -49,7 +49,11 @@ class SiteEditController extends Controller
                 : 'Non posso pubblicare questo sito: '.$check['reason']]);
         }
 
+        $primaDiSalvare = \App\Support\ModificheTitolare::sorvegliato($tenant) ? \App\Support\ModificheTitolare::foto($tenant) : null;
         $site = SiteContent::save($tenant, $answers, draft: ! $site->isPublished());
+        if ($primaDiSalvare && \App\Support\ModificheTitolare::dopo($tenant, $primaDiSalvare, null, 'link')) {
+            return redirect()->route('site.edit.show', $token)->with('saved', __('Modifica inviata a Max: va online appena la controlla. Ti scriviamo per email.'));
+        }
         // Lingue già pagate: si ritraducono da sole (gratis).
         app(\M35\HubSitebuilder\Services\SiteTranslations::class)->refresh($site->fresh());
         app(\M35\HubSitebuilder\Services\SiteAddons::class)->refresh($tenant, $site->fresh());

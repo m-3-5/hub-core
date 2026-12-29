@@ -4012,5 +4012,18 @@
     "Il turno delle farmacie di oggi non lo conosciamo: chiama una di queste farmacie, ti dicono loro chi è di turno.": "No sabemos qué farmacia está de guardia hoy: llama a una de estas farmacias y te dirán cuál está de guardia.",
     "Non conosciamo gli orari di queste attività: chiama prima di andare.": "No conocemos el horario de estos negocios: llama antes de ir.",
     "Aperto ora": "Abierto ahora",
-    "Chiuso ora": "Cerrado ahora"
+    "Chiuso ora": "Cerrado ahora",
+    "Prima di cambiare il sito conferma la tua email: così sappiamo chi fa le modifiche.": "Antes de cambiar tu web, confirma tu email: así sabemos quién hace los cambios.",
+    "La tua modifica al sito è online": "Tu cambio en la web ya está online",
+    "Max ha controllato la modifica che hai fatto: ora tutti la vedono.": "Max ha revisado el cambio que hiciste: ahora todos lo ven.",
+    "La tua modifica al sito non è stata accettata": "Tu cambio en la web no ha sido aceptado",
+    "Max non ha messo online la modifica che hai fatto. Se vuoi sapere perché, scrivigli dalla tua app.": "Max no ha publicado el cambio que hiciste. Si quieres saber por qué, escríbele desde tu app.",
+    "Modifica inviata a Max: va online appena la controlla. Ti scriviamo per email.": "Cambio enviado a Max: se publica en cuanto lo revise. Te escribimos por email.",
+    "Serve il tuo permesso per contattarti: è l'unico modo per verificare chi è il titolare.": "Necesitamos tu permiso para contactarte: es la única forma de verificar quién es el titular.",
+    "Non è la sua attività?": "¿No es su negocio?",
+    "Segnalazione inviata": "Aviso enviado",
+    "Grazie: controlliamo chi è il titolare di :nome e ti chiamiamo se serve. Intanto ogni modifica al sito passa da noi.": "Gracias: comprobamos quién es el titular de :nome y te llamamos si hace falta. Mientras tanto, cada cambio en la web pasa por nosotros.",
+    "Il sito di :nome è stato preso da qualcuno che dice di esserne il titolare. Se non è così, diccelo: controlliamo noi.": "La web de :nome la ha reclamado alguien que dice ser el titular. Si no es así, dínoslo: lo comprobamos.",
+    "Cosa non va (facoltativo)": "Qué está mal (opcional)",
+    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "Os autorizo a llamarme o escribirme (también por WhatsApp) para verificar."
 }

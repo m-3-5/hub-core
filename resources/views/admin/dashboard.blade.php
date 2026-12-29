@@ -101,6 +101,8 @@
         <a class="tile" href="{{ route('admin.titolari.index') }}"><span class="ti">🔑</span>Sei il titolare?</a>
         <a class="tile" href="{{ route('admin.classifica-ricerche.index') }}"><span class="ti">📊</span>Parole più cercate</a>
         <a class="tile" href="{{ route('admin.campagne.index') }}"><span class="ti">📣</span>Campagne</a>
+        @php $modificheDaVedere = \App\Models\ModificaTitolare::where('stato', 'in_attesa')->count() + \App\Models\SegnalazioneTitolare::where('stato', 'aperta')->count(); @endphp
+        <a class="tile" href="{{ route('admin.modifiche.index') }}"><span class="ti">✏️</span>Modifiche titolari @if ($modificheDaVedere)({{ $modificheDaVedere }})@endif</a>
         <a class="tile" href="{{ route('admin.prenotazioni.index') }}"><span class="ti">🛒</span>Prenotazioni e chat@php $prAttesa = \App\Models\Prenotazione::where('stato', 'in_attesa')->count(); @endphp @if ($prAttesa) ({{ $prAttesa }})@endif</a>
         <a class="tile" href="{{ route('pricing.show') }}" target="_blank"><span class="ti">🏷️</span>Listino prezzi</a>
     </div>

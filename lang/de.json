@@ -4012,5 +4012,18 @@
     "Il turno delle farmacie di oggi non lo conosciamo: chiama una di queste farmacie, ti dicono loro chi è di turno.": "Wir kennen den heutigen Apotheken-Notdienst nicht: Ruf eine dieser Apotheken an, dort erfährst du, welche Notdienst hat.",
     "Non conosciamo gli orari di queste attività: chiama prima di andare.": "Wir kennen die Öffnungszeiten dieser Geschäfte nicht: Ruf an, bevor du hingehst.",
     "Aperto ora": "Jetzt geöffnet",
-    "Chiuso ora": "Jetzt geschlossen"
+    "Chiuso ora": "Jetzt geschlossen",
+    "Prima di cambiare il sito conferma la tua email: così sappiamo chi fa le modifiche.": "Bestätige deine E-Mail, bevor du die Website änderst: So wissen wir, wer die Änderungen vornimmt.",
+    "La tua modifica al sito è online": "Deine Änderung an der Website ist online",
+    "Max ha controllato la modifica che hai fatto: ora tutti la vedono.": "Max hat deine Änderung geprüft: Jetzt sehen sie alle.",
+    "La tua modifica al sito non è stata accettata": "Deine Änderung an der Website wurde nicht angenommen",
+    "Max non ha messo online la modifica che hai fatto. Se vuoi sapere perché, scrivigli dalla tua app.": "Max hat deine Änderung nicht veröffentlicht. Wenn du wissen willst warum, schreib ihm über deine App.",
+    "Modifica inviata a Max: va online appena la controlla. Ti scriviamo per email.": "Änderung an Max gesendet: Sie geht online, sobald er sie geprüft hat. Wir schreiben dir per E-Mail.",
+    "Serve il tuo permesso per contattarti: è l'unico modo per verificare chi è il titolare.": "Wir brauchen deine Erlaubnis, dich zu kontaktieren: Nur so können wir prüfen, wer der Inhaber ist.",
+    "Non è la sua attività?": "Nicht sein Geschäft?",
+    "Segnalazione inviata": "Meldung gesendet",
+    "Grazie: controlliamo chi è il titolare di :nome e ti chiamiamo se serve. Intanto ogni modifica al sito passa da noi.": "Danke: Wir prüfen, wem :nome gehört, und rufen dich bei Bedarf an. Bis dahin geht jede Änderung an der Website über uns.",
+    "Il sito di :nome è stato preso da qualcuno che dice di esserne il titolare. Se non è così, diccelo: controlliamo noi.": "Die Website von :nome wurde von jemandem übernommen, der sagt, er sei der Inhaber. Wenn das nicht stimmt, sag es uns: Wir prüfen es.",
+    "Cosa non va (facoltativo)": "Was nicht stimmt (optional)",
+    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "Ich erlaube euch, mich zur Prüfung anzurufen oder mir zu schreiben (auch über WhatsApp)."
 }

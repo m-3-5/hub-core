@@ -104,6 +104,9 @@ Route::controller(\App\Http\Controllers\SchedePubblicheController::class)->prefi
     Route::get('/scheda/{id}/richiesta', 'richiesta')->whereNumber('id')->name('richiesta');
     Route::get('/scheda/{id}/crea-sito', 'continua')->whereNumber('id')->name('continua');
     Route::post('/scheda/{id}/togli', 'togli')->whereNumber('id')->middleware('throttle:5,10')->name('togli');
+    // Strada C (Max 29/12/2026): «Non è la sua attività», per una scheda già presa
+    Route::get('/scheda/{id}/segnala-titolare', 'segnalaTitolare')->whereNumber('id')->name('segnala-titolare');
+    Route::post('/scheda/{id}/segnala-titolare', 'inviaSegnalazione')->whereNumber('id')->middleware('throttle:5,10')->name('segnala-titolare.invia');
 });
 // «Sei il titolare?»: il codice WhatsApp arrivato al numero della scheda (Max 27/12/2026)
 Route::middleware('auth')->prefix('titolare')->name('titolare.')->group(function () {
@@ -385,6 +388,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/attivita-trovate/{attivita}/bozza', [\App\Http\Controllers\BozzaSitoController::class, 'prepara'])->middleware('throttle:10,1')->name('attivita-trovate.bozza');
         Route::get('/classifica-ricerche', \App\Http\Controllers\Admin\ClassificaRicercheController::class)->name('classifica-ricerche.index');
         Route::get('/campagne', \App\Http\Controllers\Admin\CampagneController::class)->name('campagne.index');
+        Route::get('/modifiche', [\App\Http\Controllers\Admin\ModificheTitolareController::class, 'index'])->name('modifiche.index');
+        Route::get('/modifiche/{modifica}', [\App\Http\Controllers\Admin\ModificheTitolareController::class, 'show'])->name('modifiche.show');
+        Route::post('/modifiche/{modifica}/{azione}', [\App\Http\Controllers\Admin\ModificheTitolareController::class, 'decidi'])->whereIn('azione', ['approva', 'rifiuta', 'annulla'])->name('modifiche.decidi');
+        Route::post('/segnalazioni-titolare/{segnalazione}/{azione}', [\App\Http\Controllers\Admin\ModificheTitolareController::class, 'segnalazione'])->whereIn('azione', ['vera', 'falsa'])->name('modifiche.segnalazione');
         Route::get('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'index'])->name('schede-ricerca.index');
         Route::post('/schede-ricerca', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'store'])->name('schede-ricerca.store');
         Route::post('/schede-ricerca/mestieri/{chiave}/{azione}', [\App\Http\Controllers\Admin\SchedeRicercaController::class, 'mestiere'])->whereIn('azione', ['approva', 'scarta'])->name('schede-ricerca.mestiere');

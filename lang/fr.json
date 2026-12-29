@@ -4012,5 +4012,18 @@
     "Il turno delle farmacie di oggi non lo conosciamo: chiama una di queste farmacie, ti dicono loro chi è di turno.": "Nous ne connaissons pas la pharmacie de garde du jour : appelez l'une de ces pharmacies, elle vous dira laquelle est de garde.",
     "Non conosciamo gli orari di queste attività: chiama prima di andare.": "Nous ne connaissons pas les horaires de ces commerces : appelez avant d'y aller.",
     "Aperto ora": "Ouvert maintenant",
-    "Chiuso ora": "Fermé maintenant"
+    "Chiuso ora": "Fermé maintenant",
+    "Prima di cambiare il sito conferma la tua email: così sappiamo chi fa le modifiche.": "Avant de modifier votre site, confirmez votre e-mail : ainsi nous savons qui fait les modifications.",
+    "La tua modifica al sito è online": "Votre modification du site est en ligne",
+    "Max ha controllato la modifica che hai fatto: ora tutti la vedono.": "Max a vérifié votre modification : maintenant tout le monde la voit.",
+    "La tua modifica al sito non è stata accettata": "Votre modification du site n'a pas été acceptée",
+    "Max non ha messo online la modifica che hai fatto. Se vuoi sapere perché, scrivigli dalla tua app.": "Max n'a pas publié votre modification. Si vous voulez savoir pourquoi, écrivez-lui depuis votre application.",
+    "Modifica inviata a Max: va online appena la controlla. Ti scriviamo per email.": "Modification envoyée à Max : elle sera en ligne dès qu'il l'aura vérifiée. Nous vous écrirons par e-mail.",
+    "Serve il tuo permesso per contattarti: è l'unico modo per verificare chi è il titolare.": "Nous avons besoin de votre accord pour vous contacter : c'est le seul moyen de vérifier qui est le propriétaire.",
+    "Non è la sua attività?": "Ce n'est pas son commerce ?",
+    "Segnalazione inviata": "Signalement envoyé",
+    "Grazie: controlliamo chi è il titolare di :nome e ti chiamiamo se serve. Intanto ogni modifica al sito passa da noi.": "Merci : nous vérifions qui est le propriétaire de :nome et nous vous appelons si besoin. En attendant, chaque modification du site passe par nous.",
+    "Il sito di :nome è stato preso da qualcuno che dice di esserne il titolare. Se non è così, diccelo: controlliamo noi.": "Le site de :nome a été pris par quelqu'un qui dit en être le propriétaire. Si ce n'est pas le cas, dites-le-nous : nous vérifions.",
+    "Cosa non va (facoltativo)": "Ce qui ne va pas (facultatif)",
+    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "Je vous autorise à m'appeler ou m'écrire (aussi sur WhatsApp) pour vérifier."
 }

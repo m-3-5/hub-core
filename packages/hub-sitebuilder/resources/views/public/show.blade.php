@@ -780,7 +780,7 @@
             </div>
         </div>
         <div class="legal">
-            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('site.public.privacy', $lang === $base ? [$tenant] : [$tenant, 'lingua' => $lang]) }}">{{ $t('Privacy') }}</a> · <a href="{{ route('site.public.privacy', $lang === $base ? [$tenant] : [$tenant, 'lingua' => $lang]) }}#cookie">{{ $t('Cookie') }}</a> · <a href="{{ route('content-report.create', ['tipo' => 'sito', 'id' => $tenant->slug]) }}" rel="nofollow">{{ $t('Segnala') }}</a></span>
+            <span>© {{ now()->year }} {{ $tenant->name }}@if ($vat) · {{ $t('P.IVA') }} {{ $vat }}@endif · <a href="{{ route('site.public.privacy', $lang === $base ? [$tenant] : [$tenant, 'lingua' => $lang]) }}">{{ $t('Privacy') }}</a> · <a href="{{ route('site.public.privacy', $lang === $base ? [$tenant] : [$tenant, 'lingua' => $lang]) }}#cookie">{{ $t('Cookie') }}</a> · <a href="{{ route('content-report.create', ['tipo' => 'sito', 'id' => $tenant->slug]) }}" rel="nofollow">{{ $t('Segnala') }}</a>@if ($schedaPresa = \App\Models\AttivitaTrovata::where('tenant_id', $tenant->id)->value('id')) · <a href="{{ route('schede.segnala-titolare', $schedaPresa) }}" rel="nofollow">{{ __('Non è la sua attività?') }}</a>@endif</span>
             <a class="made" href="{{ route('site.start', ['ref' => 'sito-'.$tenant->slug]) }}">{{ $t("Sito creato con l'IA di") }} <b>inm35.it</b> · {{ $t('crea il tuo') }}</a>
         </div>
     </div>

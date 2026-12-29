@@ -58,6 +58,13 @@ class SiteBuilderController extends Controller
             return back()->withInput()->withErrors(['tagline' => __('Per oggi non posso controllare altri testi o foto: Max è stato avvisato e guarda il tuo sito di persona.')]);
         }
 
+        if ($bloccato = \App\Support\ModificheTitolare::bloccato($tenant, $request->user())) {
+            return back()->withInput()->withErrors(['tagline' => $bloccato]);
+        }
+        // Strada C: com'era il sito prima, per chi ha preso una scheda (storico, Annulla e modifiche che aspettano Max).
+        $sorvegliato = \App\Support\ModificheTitolare::sorvegliato($tenant);
+        $primaDiSalvare = $sorvegliato ? \App\Support\ModificheTitolare::foto($tenant) : null;
+
         $answers = SiteContent::answers($validated);
         // La lingua del sito: si sceglie finché non è online (poi si aggiungono altre lingue); di base quella del titolare.
         if (! $tenant->generatedSite?->published_at) {
@@ -122,8 +129,11 @@ class SiteBuilderController extends Controller
         $draft = $firstTime && ($request->input('intent') === 'anteprima' || $tenant->generatedSite?->isWithMax());
         $site = SiteContent::save($tenant, $answers, $hero, $draft);
 
-        // Foto e logo sostituiti o tolti: via dal disco.
-        if (isset($answers['media'])) {
+        $inAttesa = $primaDiSalvare && ! $firstTime && ! $draft
+            && \App\Support\ModificheTitolare::dopo($tenant, $primaDiSalvare, $request->user());
+
+        // Foto e logo sostituiti o tolti: via dal disco (non per chi ha preso una scheda: servono per annullare).
+        if (isset($answers['media']) && ! $sorvegliato) {
             $kept = array_filter([$answers['media']['logo'] ?? null, ...($answers['media']['photos'] ?? [])]);
             $gone = array_diff(array_filter([$oldMedia['logo'] ?? null, ...($oldMedia['photos'] ?? [])]), $kept);
             \Illuminate\Support\Facades\Storage::disk('public')->delete(array_values($gone));
@@ -131,6 +141,9 @@ class SiteBuilderController extends Controller
 
         if ($draft) {
             return redirect()->route('admin.sitebuilder.show', $tenant);
+        }
+        if ($inAttesa) {
+            return redirect()->route('admin.sitebuilder.show', $tenant)->with('success', __('Modifica inviata a Max: va online appena la controlla. Ti scriviamo per email.'));
         }
 
         // Manca la carta: il sito resta salvato ma non online; dopo aver salvato la carta va online da solo.

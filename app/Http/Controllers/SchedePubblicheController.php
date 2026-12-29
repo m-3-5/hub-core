@@ -152,6 +152,36 @@ class SchedePubblicheController extends Controller
         return redirect()->route('schede.comune', Str::slug($a->comune))->with('tolta', $a->nome);
     }
 
+    /** «Non è la sua attività» (strada C): solo per una scheda già presa da qualcuno. */
+    public function segnalaTitolare(int $id): View
+    {
+        $a = $this->presa($id);
+
+        return view('schede.segnala-titolare', ['a' => $a]);
+    }
+
+    public function inviaSegnalazione(Request $request, int $id): RedirectResponse
+    {
+        $a = $this->presa($id);
+        $dati = $request->validate([
+            'nome' => ['required', 'string', 'min:3', 'max:120'],
+            'telefono' => ['required', 'string', 'max:40', 'regex:/^\+?[\d\s.\/-]{6,}$/'],
+            'messaggio' => ['nullable', 'string', 'max:1000'],
+            'consenso' => ['accepted'],
+        ], ['consenso.accepted' => __('Serve il tuo permesso per contattarti: è l\'unico modo per verificare chi è il titolare.')]);
+        \App\Support\ModificheTitolare::segnala($a, ['nome' => trim($dati['nome']), 'telefono' => trim($dati['telefono']), 'messaggio' => trim((string) ($dati['messaggio'] ?? '')) ?: null]);
+
+        return redirect()->route('schede.segnala-titolare', $a->id)->with('inviata', true);
+    }
+
+    private function presa(int $id): AttivitaTrovata
+    {
+        $a = AttivitaTrovata::find($id);
+        abort_unless($a && $a->tenant_id !== null && ! in_array($a->stato, AttivitaTrovata::FUORI, true), 404);
+
+        return $a;
+    }
+
     private function trova(string $scheda): AttivitaTrovata
     {
         $a = AttivitaTrovata::find((int) Str::before($scheda, '-'));

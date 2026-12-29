@@ -4012,5 +4012,18 @@
     "Il turno delle farmacie di oggi non lo conosciamo: chiama una di queste farmacie, ti dicono loro chi è di turno.": "We don't know today's pharmacy on duty: call one of these pharmacies and they'll tell you which one is on duty.",
     "Non conosciamo gli orari di queste attività: chiama prima di andare.": "We don't know the opening hours of these places: call before you go.",
     "Aperto ora": "Open now",
-    "Chiuso ora": "Closed now"
+    "Chiuso ora": "Closed now",
+    "Prima di cambiare il sito conferma la tua email: così sappiamo chi fa le modifiche.": "Before changing your website, confirm your email: this way we know who makes the changes.",
+    "La tua modifica al sito è online": "Your website change is live",
+    "Max ha controllato la modifica che hai fatto: ora tutti la vedono.": "Max checked the change you made: now everyone can see it.",
+    "La tua modifica al sito non è stata accettata": "Your website change was not accepted",
+    "Max non ha messo online la modifica che hai fatto. Se vuoi sapere perché, scrivigli dalla tua app.": "Max did not publish the change you made. If you want to know why, write to him from your app.",
+    "Modifica inviata a Max: va online appena la controlla. Ti scriviamo per email.": "Change sent to Max: it goes live as soon as he checks it. We'll email you.",
+    "Serve il tuo permesso per contattarti: è l'unico modo per verificare chi è il titolare.": "We need your permission to contact you: it's the only way to check who the owner is.",
+    "Non è la sua attività?": "Not their business?",
+    "Segnalazione inviata": "Report sent",
+    "Grazie: controlliamo chi è il titolare di :nome e ti chiamiamo se serve. Intanto ogni modifica al sito passa da noi.": "Thank you: we'll check who owns :nome and call you if needed. Meanwhile every change to the website goes through us.",
+    "Il sito di :nome è stato preso da qualcuno che dice di esserne il titolare. Se non è così, diccelo: controlliamo noi.": "The website of :nome was claimed by someone who says they are the owner. If that's not true, tell us: we'll check.",
+    "Cosa non va (facoltativo)": "What's wrong (optional)",
+    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "I allow you to call or message me (also on WhatsApp) to check."
 }
