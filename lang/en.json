@@ -4025,5 +4025,15 @@
     "Grazie: controlliamo chi è il titolare di :nome e ti chiamiamo se serve. Intanto ogni modifica al sito passa da noi.": "Thank you: we'll check who owns :nome and call you if needed. Meanwhile every change to the website goes through us.",
     "Il sito di :nome è stato preso da qualcuno che dice di esserne il titolare. Se non è così, diccelo: controlliamo noi.": "The website of :nome was claimed by someone who says they are the owner. If that's not true, tell us: we'll check.",
     "Cosa non va (facoltativo)": "What's wrong (optional)",
-    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "I allow you to call or message me (also on WhatsApp) to check."
+    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "I allow you to call or message me (also on WhatsApp) to check.",
+    "Usiamo cookie di misura di Google e Facebook per capire quali annunci funzionano. Solo se accetti.": "We use Google and Facebook measurement cookies to see which ads work. Only if you accept.",
+    "Leggi di più": "Read more",
+    "Accetta": "Accept",
+    "Su inm35.it usiamo cookie di misura degli annunci (Google Ads e Facebook) solo se li accetti dal banner.": "On inm35.it we use ad measurement cookies (Google Ads and Facebook) only if you accept them in the banner.",
+    "Sui siti, le promo e le pagine dei clienti usiamo <strong>solo cookie tecnici</strong>. Su inm35.it, oltre a quelli tecnici, usiamo <strong>cookie di misura degli annunci</strong>, ma solo se premi «Accetta» nel banner: prima di allora la pagina non contatta né Google né Facebook.": "On our customers' websites, promos and pages we use <strong>only technical cookies</strong>. On inm35.it, besides technical ones, we use <strong>ad measurement cookies</strong>, but only if you press «Accept» in the banner: until then the page contacts neither Google nor Facebook.",
+    "<strong>Google Ads</strong> (Google Ireland): ci dice quante persone arrivate da un nostro annuncio si iscrivono, creano il sito o chiedono la loro scheda. Cookie _gcl_… e simili, fino a 90 giorni.": "<strong>Google Ads</strong> (Google Ireland): tells us how many people who came from one of our ads sign up, create their website or claim their listing. Cookies _gcl_… and similar, up to 90 days.",
+    "<strong>Pixel di Facebook</strong> (Meta Platforms Ireland): la stessa misura per gli annunci su Facebook e Instagram. Cookie _fbp, fino a 90 giorni.": "<strong>Facebook Pixel</strong> (Meta Platforms Ireland): the same measurement for ads on Facebook and Instagram. Cookie _fbp, up to 90 days.",
+    "<strong>:primo</strong>: ricorda se hai accettato o rifiutato, per 6 mesi.": "<strong>:primo</strong>: remembers whether you accepted or declined, for 6 months.",
+    "Mandiamo solo il nome di quello che è successo (iscrizione, sito online, scheda chiesta), mai il tuo nome, la tua email o il tuo telefono.": "We only send the name of what happened (sign-up, website online, listing claimed), never your name, email or phone.",
+    "Cambia le scelte sui cookie": "Change cookie choices"
 }

@@ -21,6 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Conversione «Sito online» per Google Ads (solo con il consenso, vedi App\Support\Misure).
+        \M35\HubSitebuilder\Models\GeneratedSite::saved(function ($site) {
+            if ($site->wasChanged('published_at') && $site->published_at && ! $site->getOriginal('published_at')) {
+                \App\Support\Misure::segna('sito_online');
+            }
+        });
         // Dati strutturati per Google e per le ricerche con IA, aggiunti alle pagine pubbliche senza toccare i controller.
         View::composer('welcome', fn ($view) => $view->with('jsonLd', SeoSchema::home()));
         View::composer('promo.archive', fn ($view) => $view->with('jsonLd', SeoSchema::promoList(

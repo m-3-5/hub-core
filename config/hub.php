@@ -231,6 +231,18 @@ return [
         ],
     ],
 
+    // Misura degli annunci (Max 29/12/2026, docs/PIANO-CAMPAGNE.md): codici di Google Ads e del Pixel di Facebook.
+    // Vuoti = niente codici esterni e niente banner. Pieni = banner dei cookie, e i codici partono solo dopo «Accetta».
+    'misure' => [
+        'google_ads_id' => env('HUB_GOOGLE_ADS_ID'),            // AW-123456789
+        'google_ads_etichette' => [                             // l'etichetta di ogni conversione creata in Google Ads
+            'iscrizione' => env('HUB_GOOGLE_ADS_ISCRIZIONE'),
+            'sito_online' => env('HUB_GOOGLE_ADS_SITO'),
+            'scheda_chiesta' => env('HUB_GOOGLE_ADS_SCHEDA'),
+        ],
+        'meta_pixel_id' => env('HUB_META_PIXEL_ID'),            // solo cifre
+    ],
+
     // Schede pubbliche delle attività trovate (Max 19/12/2026): elenco del paese e scheda con «Prendila» e «Toglila».
     // Solo i paesi elencati. Su Google da subito (Max 19/12/2026, «non nascondiamole a Google»): HUB_SCHEDE_INDICIZZA=false le rinasconde.
     // Paesi con le schede pubbliche: Senise dal 19/12/2026, gli 11 paesi intorno dal 20/12/2026, Maratea, Matera, Castrovillari e Corigliano-Rossano dal 21/12/2026 (elenchi di Max), Potenza dal 27/12, 26 paesi tra Pollino, costa ionica e Val d'Agri dal 29/12/2026 (ricerche di Max con Gravity).

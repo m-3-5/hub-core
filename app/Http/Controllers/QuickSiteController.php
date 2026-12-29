@@ -286,6 +286,7 @@ class QuickSiteController extends Controller
         }
 
         $request->session()->forget('guest_claim');
+        \App\Support\Misure::segna('iscrizione');
 
         return self::publish($request, $tenant->fresh());
     }

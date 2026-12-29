@@ -42,6 +42,9 @@ class VerificaTitolare
             'campagna' => $r->campagna ?? Campagne::attuale($request),
         ])->save();
         $request->session()->put('richiesta_tocco', $r->id);
+        if ($nuova) {
+            Misure::segna('scheda_chiesta');
+        }
 
         return [$r, $nuova];
     }

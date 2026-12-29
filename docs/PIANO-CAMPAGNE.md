@@ -13,23 +13,34 @@
 Cosa ci fai: dopo 5-7 giorni guardi la tabella. Un annuncio con tante visite e zero iscritti → cambi il testo o la
 parola chiave; uno con iscritti → ci metti più soldi. Le modifiche le fai tu dentro Google Ads, guardando questi numeri.
 
-## Passo 2 — da fare quando la campagna parte: dire a Google chi si iscrive (conversioni)
+## Passo 2 — fatto il codice (29/12/2026): dire a Google chi si iscrive (conversioni)
 
-Così Google impara da solo a mostrare l'annuncio alle persone giuste. Serve:
+Pronto e spento: si accende quando Max scrive i codici nel `.env` di produzione (le chiavi le scrive solo lui).
 
-1. **Da Max:** l'ID di Google Ads (`AW-…`) e l'etichetta della conversione «Iscrizione»; per Facebook l'ID del Pixel.
-   Le chiavi le scrive solo Max nel `.env` di produzione.
-2. **Il banner dei cookie** (obbligatorio per legge appena c'è il codice di Google o di Facebook):
-   - barra in basso, in 5 lingue: «Usiamo cookie di misura per capire quali annunci funzionano» con **Accetta** e **Rifiuta**
-     grandi uguali, e il link alla privacy;
-   - finché uno non accetta, il codice di Google parte in modalità «senza consenso» (Consent Mode v2: niente cookie,
-     Google stima i numeri) e quello di Facebook non parte;
-   - la scelta si ricorda 6 mesi e si cambia da un link «Cookie» in fondo alla pagina.
-3. **Le conversioni** che mandiamo: «Iscrizione» (account creato), «Sito online», «Scheda chiesta». Solo l'evento,
-   mai nome, email o telefono.
-4. **La privacy** (`/privacy`) aggiornata: quali cookie, di chi, per quanto, come si rifiuta.
+```
+HUB_GOOGLE_ADS_ID=AW-123456789
+HUB_GOOGLE_ADS_ISCRIZIONE=etichetta-della-conversione-iscrizione
+HUB_GOOGLE_ADS_SITO=etichetta-della-conversione-sito-online
+HUB_GOOGLE_ADS_SCHEDA=etichetta-della-conversione-scheda-chiesta
+HUB_META_PIXEL_ID=1234567890123
+```
 
-Tempo: circa mezza giornata di lavoro più i test. Si mette online solo dopo il sì di Max.
+Poi `php artisan optimize:clear` (Artisan in Plesk).
+
+Dove si prendono: Google Ads → Obiettivi → Conversioni → «Nuova azione di conversione» → Sito web → «Aggiungi
+manualmente» (una per Iscrizione, Sito online, Scheda chiesta): ognuna ha l'ID `AW-…` (uguale per tutte) e
+un'etichetta diversa (`send_to: AW-…/ETICHETTA`). Il Pixel: Meta Business → Gestione eventi → Origini dati.
+
+Come funziona (`App\Support\Misure`, middleware `InjectConsenso`, `layouts/partials/consenso.blade.php`):
+
+- **Banner** in basso su inm35.it (5 lingue), **Accetta** e **Rifiuta** grandi uguali, link alla privacy. Mai sui siti,
+  le promo e gli annunci dei clienti (`/site`, `/p`, `/a`).
+- **Prima di «Accetta» la pagina non contatta né Google né Facebook** (consenso «di base»: il codice si carica solo dopo).
+- La scelta resta 6 mesi (cookie `inm35_consenso`); «Cambia le scelte sui cookie» nella privacy la cancella.
+- **Conversioni**: Iscrizione (registrazione o sito veloce confermato), Sito online (prima pubblicazione), Scheda chiesta
+  («Sei il titolare?»). Partono alla pagina dopo, una volta sola, solo col consenso: solo il nome dell'evento, mai
+  nome, email o telefono. Su Facebook: CompleteRegistration, SitoOnline, Lead.
+- La **privacy** cambia da sola: senza codici dice «solo cookie tecnici», con i codici elenca Google Ads, Pixel e il cookie della scelta.
 
 ## Passo 3 — dopo 2-4 settimane
 

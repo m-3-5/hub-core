@@ -201,6 +201,8 @@ class RegistrationController extends Controller
 
         $tenant->users()->attach($user->id, ['role' => 'admin']);
 
+        \App\Support\Misure::segna('iscrizione');
+
         return [$tenant, $user];
     }
 

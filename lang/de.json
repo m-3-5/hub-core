@@ -4025,5 +4025,15 @@
     "Grazie: controlliamo chi è il titolare di :nome e ti chiamiamo se serve. Intanto ogni modifica al sito passa da noi.": "Danke: Wir prüfen, wem :nome gehört, und rufen dich bei Bedarf an. Bis dahin geht jede Änderung an der Website über uns.",
     "Il sito di :nome è stato preso da qualcuno che dice di esserne il titolare. Se non è così, diccelo: controlliamo noi.": "Die Website von :nome wurde von jemandem übernommen, der sagt, er sei der Inhaber. Wenn das nicht stimmt, sag es uns: Wir prüfen es.",
     "Cosa non va (facoltativo)": "Was nicht stimmt (optional)",
-    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "Ich erlaube euch, mich zur Prüfung anzurufen oder mir zu schreiben (auch über WhatsApp)."
+    "Vi autorizzo a chiamarmi o scrivermi (anche su WhatsApp) per verificare.": "Ich erlaube euch, mich zur Prüfung anzurufen oder mir zu schreiben (auch über WhatsApp).",
+    "Usiamo cookie di misura di Google e Facebook per capire quali annunci funzionano. Solo se accetti.": "Wir verwenden Mess-Cookies von Google und Facebook, um zu sehen, welche Anzeigen funktionieren. Nur wenn du zustimmst.",
+    "Leggi di più": "Mehr lesen",
+    "Accetta": "Akzeptieren",
+    "Su inm35.it usiamo cookie di misura degli annunci (Google Ads e Facebook) solo se li accetti dal banner.": "Auf inm35.it verwenden wir Cookies zur Anzeigenmessung (Google Ads und Facebook) nur, wenn du sie im Banner akzeptierst.",
+    "Sui siti, le promo e le pagine dei clienti usiamo <strong>solo cookie tecnici</strong>. Su inm35.it, oltre a quelli tecnici, usiamo <strong>cookie di misura degli annunci</strong>, ma solo se premi «Accetta» nel banner: prima di allora la pagina non contatta né Google né Facebook.": "Auf den Websites, Aktionen und Seiten unserer Kunden verwenden wir <strong>nur technische Cookies</strong>. Auf inm35.it verwenden wir zusätzlich <strong>Cookies zur Anzeigenmessung</strong>, aber nur, wenn du im Banner auf «Akzeptieren» tippst: Bis dahin kontaktiert die Seite weder Google noch Facebook.",
+    "<strong>Google Ads</strong> (Google Ireland): ci dice quante persone arrivate da un nostro annuncio si iscrivono, creano il sito o chiedono la loro scheda. Cookie _gcl_… e simili, fino a 90 giorni.": "<strong>Google Ads</strong> (Google Ireland): zeigt uns, wie viele Personen, die über eine unserer Anzeigen kommen, sich anmelden, ihre Website erstellen oder ihren Eintrag beanspruchen. Cookies _gcl_… und ähnliche, bis zu 90 Tage.",
+    "<strong>Pixel di Facebook</strong> (Meta Platforms Ireland): la stessa misura per gli annunci su Facebook e Instagram. Cookie _fbp, fino a 90 giorni.": "<strong>Facebook-Pixel</strong> (Meta Platforms Ireland): dieselbe Messung für Anzeigen auf Facebook und Instagram. Cookie _fbp, bis zu 90 Tage.",
+    "<strong>:primo</strong>: ricorda se hai accettato o rifiutato, per 6 mesi.": "<strong>:primo</strong>: speichert 6 Monate lang, ob du zugestimmt oder abgelehnt hast.",
+    "Mandiamo solo il nome di quello che è successo (iscrizione, sito online, scheda chiesta), mai il tuo nome, la tua email o il tuo telefono.": "Wir senden nur, was passiert ist (Anmeldung, Website online, Eintrag beansprucht), nie deinen Namen, deine E-Mail oder deine Telefonnummer.",
+    "Cambia le scelte sui cookie": "Cookie-Auswahl ändern"
 }

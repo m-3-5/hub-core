@@ -27,7 +27,11 @@
     <li>{!! __('<strong>Pagamenti:</strong> carta, IBAN e dati di pagamento li inserisci tu sulle pagine sicure di Stripe. Noi non vediamo il numero completo della carta: teniamo solo identificativi tecnici e l\'esito dei pagamenti.') !!}</li>
     <li>{!! __('<strong>Dati tecnici:</strong> indirizzo IP, data e ora delle richieste e cookie tecnici indispensabili (per restare collegato), nei registri del server per sicurezza e antispam.') !!}</li>
 </ul>
+@if (\App\Support\Misure::attive())
+<p>{{ __('Su inm35.it usiamo cookie di misura degli annunci (Google Ads e Facebook) solo se li accetti dal banner.') }}</p>
+@else
 <p>{{ __('Non usiamo cookie di profilazione né strumenti di pubblicità che ti seguono.') }}</p>
+@endif
 
 <h2>{{ __('3. Perché e con quale base giuridica') }}</h2>
 <ul>
@@ -91,13 +95,26 @@
 <p>{{ __('Chi preme «Sei il titolare?» ci lascia nome e cellulare e ci autorizza a chiamarlo o scrivergli, anche su WhatsApp, solo per verificare che è davvero il titolare. Li vede solo M 3.5 e non li mostriamo sulla scheda. Se la richiesta viene rifiutata, li cancelliamo.') }}</p>
 
 <h2 id="cookie">{{ __('7. Cookie') }}</h2>
+@if (\App\Support\Misure::attive())
+<p>{!! __('Sui siti, le promo e le pagine dei clienti usiamo <strong>solo cookie tecnici</strong>. Su inm35.it, oltre a quelli tecnici, usiamo <strong>cookie di misura degli annunci</strong>, ma solo se premi «Accetta» nel banner: prima di allora la pagina non contatta né Google né Facebook.') !!}</p>
+<ul>
+    @if (\App\Support\Misure::googleAdsId())<li>{!! __('<strong>Google Ads</strong> (Google Ireland): ci dice quante persone arrivate da un nostro annuncio si iscrivono, creano il sito o chiedono la loro scheda. Cookie _gcl_… e simili, fino a 90 giorni.') !!}</li>@endif
+    @if (\App\Support\Misure::pixelId())<li>{!! __('<strong>Pixel di Facebook</strong> (Meta Platforms Ireland): la stessa misura per gli annunci su Facebook e Instagram. Cookie _fbp, fino a 90 giorni.') !!}</li>@endif
+    <li>{!! __('<strong>:primo</strong>: ricorda se hai accettato o rifiutato, per 6 mesi.', ['primo' => e(\App\Support\Misure::COOKIE)]) !!}</li>
+</ul>
+<p>{{ __('Mandiamo solo il nome di quello che è successo (iscrizione, sito online, scheda chiesta), mai il tuo nome, la tua email o il tuo telefono.') }}</p>
+<p><a href="#cookie" data-cambia-consenso>{{ __('Cambia le scelte sui cookie') }}</a></p>
+@else
 <p>{!! __('Su inm35.it e sui siti, le promo e le pagine dei clienti usiamo <strong>solo cookie tecnici</strong>, quelli che servono a far funzionare le pagine. Per questo non ti chiediamo il consenso con un banner, come prevedono le linee guida del Garante.') !!}</p>
+@endif
 <ul>
     <li>{!! __('<strong>:primo</strong> e <strong>XSRF-TOKEN</strong>: tengono aperto il tuo accesso e proteggono i moduli. Si cancellano quando esci o dopo qualche ora.', ['primo' => e(config('session.cookie'))]) !!}</li>
     <li>{!! __('<strong>remember_web_…</strong>: solo se scegli «Ricordami» all\'accesso, per non dover rientrare ogni volta.') !!}</li>
     <li>{!! __('<strong>Memoria del browser</strong> (localStorage): piccole preferenze, ad esempio se hai già chiuso l\'avviso «Installa l\'app». Resta sul tuo telefono o computer e non ci viene inviata.') !!}</li>
 </ul>
+@unless (\App\Support\Misure::attive())
 <p>{{ __('Non usiamo statistiche, pixel pubblicitari né cookie di profilazione. I caratteri delle pagine sono ospitati sul nostro server, quindi aprendo una pagina il tuo browser non contatta Google.') }}</p>
+@endunless
 <p>{!! __('<strong>Servizi esterni solo se li apri tu:</strong> la mappa di Google nei siti si carica solo quando premi «Mostra la mappa»; le pagine di pagamento sono di Stripe; i tasti «Condividi» aprono WhatsApp, Facebook o gli altri social. Da quel momento valgono i cookie e le regole privacy di quei servizi.') !!}</p>
 <p>{{ __('Puoi cancellare i cookie quando vuoi dalle impostazioni del browser. Senza i cookie tecnici, però, non riesci a restare collegato.') }}</p>
 
