@@ -78,6 +78,10 @@ class SchedeImporta extends Command
         }
 
         $this->info($dati['comune'].': '.$nuove.' schede nuove, '.$gia.' già presenti (completate solo nei campi vuoti).');
+        // Le correzioni di Max (categoria, tipo, parole sbagliate) valgono anche dopo l'import
+        if ($corrette = SchedeCorreggi::applica(soloComune: $dati['comune'])) {
+            $this->line('Corrette secondo database/data/schede-correzioni.json: '.$corrette.'.');
+        }
 
         return self::SUCCESS;
     }

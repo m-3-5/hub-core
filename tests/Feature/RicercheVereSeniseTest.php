@@ -106,6 +106,25 @@ class RicercheVereSeniseTest extends TestCase
         $this->assertCount(2, $gruppi);
     }
 
+    /** Le correzioni di Max (database/data/schede-correzioni.json) valgono anche sulle schede già caricate, una volta sola. */
+    public function test_le_correzioni_di_max_sistemano_le_schede_gia_caricate(): void
+    {
+        AttivitaTrovata::registra(['nome' => 'Consorzio di Tutela del Peperone di Senise I.G.P.', 'categoria' => 'Supermercato e alimentari', 'categoria_chiave' => 'supermarket',
+            'servizi' => ['alimentari', 'peperonediseniseigp']], 'Senise', 'segnalata');
+        AttivitaTrovata::registra(['nome' => 'My car di lista francesco & c. sas', 'categoria' => 'Gommista', 'categoria_chiave' => 'tyres',
+            'servizi' => ['pneumatici', 'olioextravergine']], 'Senise', 'segnalata');
+        $this->assertContains('Consorzio di Tutela del Peperone di Senise I.G.P.', $this->nomi('supermercato'));
+
+        $this->artisan('schede:correggi')->assertSuccessful();
+        $this->artisan('schede:correggi')->expectsOutputToContain('Schede corrette: 0.')->assertSuccessful();
+
+        $c = AttivitaTrovata::where('nome', 'like', 'Consorzio di Tutela%')->sole();
+        $this->assertSame(['Consorzio di tutela del Peperone di Senise IGP', null], [$c->categoria, $c->categoria_chiave]);
+        $this->assertNotContains('Consorzio di Tutela del Peperone di Senise I.G.P.', $this->nomi('supermercato'));
+        $this->assertContains('Consorzio di Tutela del Peperone di Senise I.G.P.', $this->nomi('peperoni'));
+        $this->assertNotContains('My car di lista francesco & c. sas', $this->nomi('olio extravergine'));
+    }
+
     private function chiama(array $body)
     {
         $json = json_encode($body);

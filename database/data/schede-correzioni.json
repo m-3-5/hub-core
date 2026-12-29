@@ -1,0 +1,120 @@
+{
+    "nota": "Correzioni di Max alle schede (29/12/2026): valgono anche sulle schede già caricate e dopo ogni «schede:importa». categoria e categoria_chiave si sovrascrivono (null = senza tipo); «togli» leva quelle parole dai prodotti della scheda.",
+    "Senise": [
+        {
+            "nome": "Consorzio di Tutela del Peperone di Senise I.G.P.",
+            "categoria": "Consorzio di tutela del Peperone di Senise IGP",
+            "categoria_chiave": null,
+            "togli": [
+                "alimentari"
+            ],
+            "perche": "era «Supermercato»: usciva cercando il supermercato"
+        },
+        {
+            "nome": "Consorzio per la tutela e la valorizzazione dell'olio extravergine di oliva e dei prodotti tipici del pollino in breve c.o.pro.ti p. consorzio olivicoltori e pr",
+            "categoria": "Consorzio di tutela dell'olio extravergine del Pollino",
+            "categoria_chiave": null,
+            "togli": [
+                "tabaccheria",
+                "commercio",
+                "negozi",
+                "alimentari"
+            ],
+            "perche": "parole di un negozio (tabaccheria) in un consorzio"
+        },
+        {
+            "nome": "My car di lista francesco & c. sas",
+            "togli": [
+                "olioextravergine",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "perche": "gommista con le parole dell'olio (righe dell'elenco unite per sbaglio)"
+        },
+        {
+            "nome": "Tecno Servizi Agro Industriali S.r.l.",
+            "togli": [
+                "olioextravergine"
+            ],
+            "perche": "officina con «olio extravergine»"
+        },
+        {
+            "nome": "La sinnica carni srl",
+            "categoria": "Macelleria e carni",
+            "categoria_chiave": "butcher",
+            "perche": "macelleria senza tipo o come «Supermercato»"
+        },
+        {
+            "nome": "Centro Carni di Paolo e Pietro Manieri S.N.C.",
+            "categoria": "Macelleria e carni",
+            "categoria_chiave": "butcher",
+            "perche": "macelleria senza tipo o come «Supermercato»"
+        },
+        {
+            "nome": "Centro Carni Tricarico di Tricarico Giuseppe Nicola e C. SAS",
+            "categoria": "Macelleria e carni",
+            "categoria_chiave": "butcher",
+            "perche": "macelleria senza tipo o come «Supermercato»"
+        },
+        {
+            "nome": "Senise Carni di Tricarico Giuseppe Nicola Egidio e C. S.n.c.",
+            "categoria": "Macelleria e carni",
+            "categoria_chiave": "butcher",
+            "perche": "macelleria senza tipo o come «Supermercato»"
+        },
+        {
+            "nome": "Sinnica carni di spagnuolo katharina andrea & c. sas",
+            "categoria": "Macelleria e carni",
+            "categoria_chiave": "butcher",
+            "perche": "macelleria senza tipo o come «Supermercato»"
+        },
+        {
+            "nome": "Tabaccheria Sassone",
+            "categoria": "Tabaccheria",
+            "categoria_chiave": "tobacco",
+            "togli": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "perche": "tabaccheria senza tipo"
+        },
+        {
+            "nome": "Tabacchi Riv. N°1",
+            "categoria": "Tabaccheria",
+            "categoria_chiave": "tobacco",
+            "togli": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "perche": "tabaccheria senza tipo"
+        },
+        {
+            "nome": "Tabacchi Riv. N°4",
+            "categoria": "Tabaccheria",
+            "categoria_chiave": "tobacco",
+            "togli": [
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "perche": "tabaccheria senza tipo"
+        },
+        {
+            "nome": "Mecom srl - meridionale costruzioni meccaniche",
+            "categoria": "Costruzioni meccaniche",
+            "categoria_chiave": null,
+            "togli": [
+                "impresaedile",
+                "edilizia",
+                "ristrutturazioni",
+                "cantieri"
+            ],
+            "perche": "non è un'officina auto né un'impresa edile"
+        }
+    ]
+}
