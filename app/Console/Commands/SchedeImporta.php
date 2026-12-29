@@ -55,7 +55,7 @@ class SchedeImporta extends Command
         $presenti = AttivitaTrovata::whereRaw('LOWER(comune) = ?', [mb_strtolower($dati['comune'])])->get(['id', 'nome', 'telefono'])
             ->map(fn ($a) => ['nome' => $a->nome, 'base' => ElencoAziende::nomeBase($a->nome), 'tel' => ElencoAziende::numero((string) $a->telefono)])->all();
 
-        $nuove = $gia = 0;
+        $nuove = $gia = $saltate = 0;
         foreach ($dati['attivita'] as $x) {
             if (blank($x['nome'] ?? null) || blank($x['fonte'] ?? null)) {
                 continue;
@@ -69,6 +69,14 @@ class SchedeImporta extends Command
                 $x['nome'] = $uguale['nome'];
             }
             $esisteva = AttivitaTrovata::where('chiave', AttivitaTrovata::chiave($x['nome'], $dati['comune']))->exists();
+            // Una voce che completa soltanto (orari, posto) senza tipo, telefono, via, sito, social o servizi non fa una scheda nuova:
+            // il 29/12/2026 «senise-orari» ne aveva create 6 vuote, perché online quelle attività hanno un altro nome
+            if (! $esisteva && blank($x['categoria'] ?? null) && blank($x['telefono'] ?? null) && blank($x['indirizzo'] ?? null) && blank($x['sito'] ?? null)
+                && blank($x['social'] ?? null) && blank($x['servizi'] ?? null)) {
+                $saltate++;
+
+                continue;
+            }
             // «segnalata»: Max conosce l'attività ma non c'è una pagina pubblica da citare (si vede «Segnalata a inm35.it»).
             $a = AttivitaTrovata::registra($x, $dati['comune'], $x['fonte'] === 'segnalata' ? 'segnalata' : 'web:'.$x['fonte']);
             $esisteva ? $gia++ : $nuove++;
@@ -77,7 +85,8 @@ class SchedeImporta extends Command
             }
         }
 
-        $this->info($dati['comune'].': '.$nuove.' schede nuove, '.$gia.' già presenti (completate solo nei campi vuoti).');
+        $this->info($dati['comune'].': '.$nuove.' schede nuove, '.$gia.' già presenti (completate solo nei campi vuoti).'
+            .($saltate ? ' Saltate '.$saltate.' (solo orari o posto, nessuna scheda da completare).' : ''));
         // Le correzioni di Max (categoria, tipo, parole sbagliate) valgono anche dopo l'import
         if ($corrette = SchedeCorreggi::applica(soloComune: $dati['comune'])) {
             $this->line('Corrette secondo database/data/schede-correzioni.json: '.$corrette.'.');

@@ -77,4 +77,23 @@ class OrariSchedeTest extends TestCase
         $this->assertSame(40.14, $voci[0]['lat']);
         $this->assertArrayNotHasKey('orari', $voci[1]);
     }
+
+    public function test_un_file_di_soli_orari_completa_e_non_crea_schede_vuote(): void
+    {
+        AttivitaTrovata::registra(['nome' => 'Ermetelan Viaggi', 'categoria' => 'Agenzia viaggi', 'telefono' => '0973 585735'], 'Senise', 'segnalata');
+        $file = base_path('database/data/schede/prova-orari-test.json');
+        file_put_contents($file, json_encode(['comune' => 'Senise', 'attivita' => [
+            ['nome' => 'Ermetelan Viaggi (Ermete Lan S.r.l.)', 'telefono' => '0973 585735', 'orari' => 'Lun-Ven 9:00-13:00', 'fonte' => 'segnalata'],
+            ['nome' => 'Calzature Che Non Esiste', 'orari' => 'Lun-Sab 9:00-13:00', 'lat' => 40.14, 'lon' => 16.28, 'fonte' => 'segnalata'],
+        ]]));
+        try {
+            $this->artisan('schede:importa prova-orari-test')->expectsOutputToContain('Saltate 1')->assertSuccessful();
+        } finally {
+            @unlink($file);
+        }
+
+        $this->assertSame(1, AttivitaTrovata::count());
+        $this->assertSame('Lun-Ven 9:00-13:00', AttivitaTrovata::sole()->orari);
+    }
 }
+
