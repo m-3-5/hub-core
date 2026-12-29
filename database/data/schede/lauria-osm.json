@@ -1,0 +1,31 @@
+{
+    "comune": "Lauria",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Kartodromo Palazzo",
+            "categoria": "Altre attività",
+            "sito": "http://kartodromopalazzo.it",
+            "lat": 40.032626,
+            "lon": 15.771722,
+            "fonte": "https://www.openstreetmap.org/node/13979020833"
+        },
+        {
+            "nome": "Conad Lauria",
+            "categoria": "Supermercato",
+            "indirizzo": "Via XXV Aprile 24/A, Lauria",
+            "sito": "https://www.conad.it/ricerca-negozi/conad-via-xxv-aprile-24-a-85044-lauria--007543",
+            "fonte": "https://www.conad.it/ricerca-negozi/conad-via-xxv-aprile-24-a-85044-lauria--007543"
+        },
+        {
+            "nome": "Supermercato Coop Lauria",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Caduti 7/9/43 n.58, Lauria",
+            "sito": "https://www.coop.it/spesa-e-servizi/punti-vendita/5936",
+            "fonte": "https://www.coop.it/spesa-e-servizi/punti-vendita/5936"
+        }
+    ]
+}

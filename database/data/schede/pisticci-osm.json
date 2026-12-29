@@ -1,0 +1,24 @@
+{
+    "comune": "Pisticci",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "CRAI Pisticci",
+            "categoria": "Supermercato",
+            "sito": "https://crai.it/negozi-e-volantini/964-crai-pisticci",
+            "orari": "Lun-Sab 08:00-13:30, 16:30-20:00",
+            "fonte": "https://crai.it/negozi-e-volantini/964-crai-pisticci"
+        },
+        {
+            "nome": "Marbe s.r.l.",
+            "categoria": "Ristorante",
+            "indirizzo": "SS 407 Basentana Km 77.500, Pisticci",
+            "telefono": "311212210775",
+            "lat": 40.423197,
+            "lon": 16.541873,
+            "fonte": "https://www.openstreetmap.org/node/10965420364"
+        }
+    ]
+}

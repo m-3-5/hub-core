@@ -1,0 +1,206 @@
+{
+    "comune": "Policoro",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Deichmann Policoro",
+            "categoria": "Calzature",
+            "indirizzo": "SS 106 Jonica Km 422, Policoro",
+            "telefono": "0835 238134",
+            "sito": "https://www.deichmann.com/it-it/storefinder/policoro-strada-statale-106-jonica-km-422-snc-dit177",
+            "orari": "Lun-Dom 09:00-20:30",
+            "fonte": "https://www.deichmann.com/it-it/storefinder/policoro-strada-statale-106-jonica-km-422-snc-dit177"
+        },
+        {
+            "nome": "Libreria Giunti al Punto Policoro",
+            "categoria": "Libreria",
+            "indirizzo": "SS 106 Jonica Km 422, Centro Commerciale Heraclea, Policoro",
+            "telefono": "0835 901053",
+            "sito": "https://giuntialpunto.it/pages/libreria/bosco-soprano---policoro-mt-70311",
+            "orari": "Lun-Sab 09:00-20:30; Dom 10:00-20:30",
+            "fonte": "https://giuntialpunto.it/pages/libreria/bosco-soprano---policoro-mt-70311"
+        },
+        {
+            "nome": "Pennyblack Policoro",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Siris 169, Policoro",
+            "telefono": "0835 877224",
+            "sito": "https://it.pennyblack.com/store/0179008",
+            "orari": "Lun 09:00-13:00, 16:30-20:00",
+            "fonte": "https://it.pennyblack.com/store/0179008"
+        },
+        {
+            "nome": "AW LAB Policoro",
+            "categoria": "Calzature e abbigliamento sportivo",
+            "indirizzo": "SS 106 Jonica Km 422, Centro Commerciale Heraclea, Policoro",
+            "sito": "https://www.aw-lab.com/negozio?storeID=170X_S_78442",
+            "orari": "Lun-Sab 09:00-20:30; Dom 10:00-20:30",
+            "fonte": "https://www.aw-lab.com/negozio?storeID=170X_S_78442"
+        },
+        {
+            "nome": "Bluespirit Gioielleria Policoro",
+            "categoria": "Gioielleria",
+            "categoria_chiave": "jewelry",
+            "indirizzo": "SS 106 Jonica Km 422, Centro Commerciale Heraclea, Policoro",
+            "sito": "https://www.bluespirit.com/negozi/bluespirit-319-policoro.html",
+            "orari": "Lun-Dom 09:00-21:00",
+            "fonte": "https://www.bluespirit.com/negozi/bluespirit-319-policoro.html"
+        },
+        {
+            "nome": "Ricciardulli Pizzeria Contemporanea",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Monte Grappa 21, Policoro",
+            "telefono": "340 244 0437",
+            "sito": "https://www.lericciardulli.it",
+            "orari": "Mar-Dom 19:30-23:30; Lun Chiuso",
+            "fonte": "https://www.lericciardulli.it/"
+        },
+        {
+            "nome": "Centro Commerciale Heraclea",
+            "categoria": "Altre attività",
+            "indirizzo": "SS 106 Jonica Km 422, Policoro",
+            "telefono": "0835 901397",
+            "orari": "Lun-Dom 09:00-21:00",
+            "fonte": "https://giuntialpunto.it/pages/libreria/bosco-soprano---policoro-mt-70311"
+        },
+        {
+            "nome": "OVS Policoro",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Siris 112, Policoro",
+            "sito": "https://www.ovs.it/it/it/stores/italia/basilicata/matera/policoro-via-siris-112",
+            "fonte": "https://www.ovs.it/it/it/stores/italia/basilicata/matera/policoro-via-siris-112"
+        },
+        {
+            "nome": "Bricofer Policoro",
+            "categoria": "Ferramenta",
+            "categoria_chiave": "hardware",
+            "indirizzo": "Via Lazio 5, Policoro",
+            "telefono": "0835 204809",
+            "sito": "https://www.bricofer.it/storesearch/policoro",
+            "fonte": "https://www.bricofer.it/storesearch/policoro"
+        },
+        {
+            "nome": "Hotel Marinagri Resort",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0802 229999",
+            "sito": "https://www.hotelmarinagri.it",
+            "fonte": "https://www.hotelmarinagri.it/"
+        },
+        {
+            "nome": "HaraFit Center Palestra Policoro",
+            "categoria": "Palestra",
+            "telefono": "0835 232292",
+            "sito": "https://www.harafit.it",
+            "fonte": "https://basilicatasport.com/impianti/harafit-center/"
+        },
+        {
+            "nome": "Kinesis Fit Lab",
+            "categoria": "Palestra",
+            "telefono": "328 741 4140",
+            "sito": "https://kinesisfitlab.com",
+            "fonte": "https://basilicatasport.com/impianti/kinesis-fit-lab/"
+        },
+        {
+            "nome": "SiCo Beauty - Parrucchieri & Centro Estetico",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Via Longarone 2, Policoro",
+            "telefono": "351 563 2602",
+            "sito": "https://sicobeauty.com",
+            "fonte": "https://sicobeauty.com/"
+        },
+        {
+            "nome": "Aquarius Policoro",
+            "categoria": "Villaggio turistico",
+            "telefono": "0835 910273",
+            "sito": "https://www.aquariuspolicoro.com",
+            "fonte": "https://www.aquariuspolicoro.com/"
+        },
+        {
+            "nome": "Kalindi Viaggi",
+            "categoria": "Agenzia viaggi",
+            "indirizzo": "Via Salerno 9, Policoro",
+            "telefono": "0835 400918",
+            "sito": "https://www.kalindiviaggi.it",
+            "fonte": "https://www.kalindiviaggi.it/contatti/"
+        },
+        {
+            "nome": "Nuovarredo Store Policoro",
+            "categoria": "Arredamento",
+            "indirizzo": "SS 106 Zona Artigianale, Policoro",
+            "telefono": "0835 973662",
+            "sito": "https://nuovarredo.it/punto-vendita/policoro/",
+            "fonte": "https://nuovarredo.it/punto-vendita/policoro/"
+        },
+        {
+            "nome": "Fiore Srl Officina e Carrozzeria",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "telefono": "0835 901347",
+            "sito": "https://carrozzeriafiore.com",
+            "fonte": "https://carrozzeriafiore.com/"
+        },
+        {
+            "nome": "Officina Cifuni",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "sito": "https://www.officinacifuni.it",
+            "fonte": "https://www.officinacifuni.it/"
+        },
+        {
+            "nome": "Affuso Valerio & C. Ferramenta",
+            "categoria": "Ferramenta",
+            "categoria_chiave": "hardware",
+            "indirizzo": "Via Puglia C.da Oliveto, Policoro",
+            "telefono": "0835 971066",
+            "sito": "http://www.affusovalerio.com",
+            "fonte": "http://www.affusovalerio.com/contatti/"
+        },
+        {
+            "nome": "Visionottica Orlando",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "sito": "https://www.visionotticaorlando.it",
+            "fonte": "https://www.visionotticaorlando.it/"
+        },
+        {
+            "nome": "Interspar Policoro",
+            "categoria": "Supermercato",
+            "telefono": "0835 980599",
+            "sito": "https://www.mydespar.it/pdv/maiora-s-r-l-localita-bosco-soprano-ss106-km422-policoro-1225",
+            "fonte": "https://www.mydespar.it/pdv/maiora-s-r-l-localita-bosco-soprano-ss106-km422-policoro-1225"
+        },
+        {
+            "nome": "Policoro Village",
+            "categoria": "Villaggio turistico e camping",
+            "sito": "https://www.policorovillage.net",
+            "fonte": "https://www.policorovillage.net/"
+        },
+        {
+            "nome": "Bar & Rosticceria Cheers",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Puglia, Policoro",
+            "telefono": "350 810 8911",
+            "fonte": "https://chemagno.com/bar/bar-rosticceria-cheers"
+        },
+        {
+            "nome": "LaLunadiCarta Papermoon Cartolibreria",
+            "categoria": "Libreria e cartoleria",
+            "indirizzo": "Via Puglia 21, Policoro",
+            "telefono": "0835 902222",
+            "fonte": "https://www.illibraio.it/librerie/lalunadicarta-papermoon-cartolibreria-90901747/"
+        },
+        {
+            "nome": "Real Fit Palestra",
+            "categoria": "Palestra",
+            "indirizzo": "Via Giovan Battista Insogna, Policoro",
+            "telefono": "333 697 5541",
+            "fonte": "https://palestre.fitness/it/i/18248-real-fit/"
+        }
+    ]
+}

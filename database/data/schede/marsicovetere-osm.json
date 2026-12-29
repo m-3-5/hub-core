@@ -1,0 +1,22 @@
+{
+    "comune": "Marsicovetere",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Conad Marsicovetere",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Nazionale 5, Marsicovetere",
+            "sito": "https://www.conad.it/ricerca-negozi/conad-via-nazionale-5-85050-marsicovetere--002438",
+            "orari": "Lun-Sab 08:30-13:30, 16:30-20:00",
+            "fonte": "https://www.conad.it/ricerca-negozi/conad-via-nazionale-5-85050-marsicovetere--002438"
+        },
+        {
+            "nome": "MD Marsicovetere Villa d'Agri",
+            "categoria": "Supermercato",
+            "sito": "https://www.mdspa.it/punti-vendita/Basilicata/PZ-Potenza/756-Marsicovetere-Villa-d%E2%80%99Agri/",
+            "fonte": "https://www.mdspa.it/punti-vendita/Basilicata/PZ-Potenza/756-Marsicovetere-Villa-d%E2%80%99Agri/"
+        }
+    ]
+}

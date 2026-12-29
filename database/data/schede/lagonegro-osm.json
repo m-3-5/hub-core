@@ -1,0 +1,23 @@
+{
+    "comune": "Lagonegro",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Agriturismo ai carconi",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "sito": "http://www.agriturismoaicarconi.it",
+            "lat": 40.155715,
+            "lon": 15.740621,
+            "fonte": "https://www.openstreetmap.org/node/7599016314"
+        },
+        {
+            "nome": "BHotel Lagonegro",
+            "categoria": "Hotel",
+            "sito": "https://www.bhotelspa.it",
+            "fonte": "https://www.bhotelspa.it/"
+        }
+    ]
+}

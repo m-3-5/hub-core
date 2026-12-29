@@ -1,0 +1,16 @@
+{
+    "comune": "Trebisacce",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Conad Trebisacce",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Dublino snc, Trebisacce",
+            "sito": "https://www.conad.it/ricerca-negozi/conad-via-dublino-snc-87075-trebisacce--010707",
+            "orari": "Lun-Dom 07:30-20:30",
+            "fonte": "https://www.conad.it/ricerca-negozi/conad-via-dublino-snc-87075-trebisacce--010707"
+        }
+    ]
+}

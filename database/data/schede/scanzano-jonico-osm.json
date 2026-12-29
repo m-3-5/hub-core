@@ -1,0 +1,22 @@
+{
+    "comune": "Scanzano Jonico",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "CRAI Scanzano Jonico",
+            "categoria": "Supermercato",
+            "sito": "https://crai.it/negozi-e-volantini/961-crai-scanzano-jonico",
+            "fonte": "https://crai.it/negozi-e-volantini/961-crai-scanzano-jonico"
+        },
+        {
+            "nome": "Tipico Cash&Carry Scanzano Jonico",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "telefono": "0835 1825599",
+            "sito": "https://www.tipicocash.it",
+            "fonte": "https://www.tipicocash.it/"
+        }
+    ]
+}

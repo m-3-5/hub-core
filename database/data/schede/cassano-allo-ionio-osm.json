@@ -1,0 +1,24 @@
+{
+    "comune": "Cassano allo Ionio",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Conad City Cassano allo Ionio",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Marco Polo snc, Cassano allo Ionio",
+            "sito": "https://www.conad.it/ricerca-negozi/conad-city-via-marco-polo-snc-87011-cassano-allo-ionio--010229",
+            "orari": "Lun-Sab 08:00-13:15, 16:45-20:30",
+            "fonte": "https://www.conad.it/ricerca-negozi/conad-city-via-marco-polo-snc-87011-cassano-allo-ionio--010229"
+        },
+        {
+            "nome": "Terme Sibarite",
+            "categoria": "Centro termale e benessere",
+            "indirizzo": "Via delle Terme 2, Cassano allo Ionio",
+            "telefono": "0981 71376",
+            "sito": "https://www.termesibarite.it",
+            "fonte": "https://www.termesibarite.it/contatti/"
+        }
+    ]
+}
