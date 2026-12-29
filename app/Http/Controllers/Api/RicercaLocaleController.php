@@ -57,6 +57,10 @@ class RicercaLocaleController extends Controller
                 isset($d['lat'], $d['lon']) ? (float) $d['lat'] : null, isset($d['lat'], $d['lon']) ? (float) $d['lon'] : null, isset($d['km']) ? (float) $d['km'] : null));
         }
 
+        // Risposta onesta per «farmacia di turno» e «aperto ora» senza orari (28/12/2026)
+        $risposta['avviso'] = ($risposta['attivita'] || $risposta['trovate'])
+            ? \App\Support\Orari::avviso($testo, [...$risposta['attivita'], ...$risposta['trovate']], $d['lingua'] ?? null) : null;
+
         // Grande città senza raggio: si chiede prima «cerco entro X km da te?». Ricerca non ancora fatta, niente da salvare.
         if (! ($d['salva'] ?? true) || ! empty($risposta['zona_ampia'])) {
             return response()->json($risposta);

@@ -24,6 +24,17 @@
         <p style="color:#666">Nessuna ricerca in questo periodo.</p>
     @else
         <details open style="border:1px solid #e5e5ee;border-radius:16px;padding:10px 14px;margin-bottom:12px">
+            <summary style="cursor:pointer;font-weight:800;min-height:32px">🧩 Senza risultato, per significato ({{ count($c['senza_gruppi']) }})</summary>
+            <p style="color:#666;font-size:.85rem;margin:4px 0 8px">Le stesse richieste scritte in modi o lingue diverse, insieme: qui conviene aggiungere parole alle schede o cercare aziende.</p>
+            @forelse ($c['senza_gruppi'] as $g)
+                <div style="{{ $riga }}"><strong style="flex:1">{{ $g['significato'] }}</strong><span>×{{ $g['volte'] }}</span>{!! $tipo($g['tipi']) ? '' : $manca !!}</div>
+                <div style="font-size:.8rem;color:#777;margin:-6px 0 4px">«{{ implode('» · «', array_slice($g['esempi'], 0, 4)) }}»@if ($g['comuni']) · {{ collect($g['comuni'])->map(fn ($n, $c) => $c.($n > 1 ? ' ×'.$n : ''))->implode(', ') }}@endif</div>
+            @empty
+                <p style="color:#666;margin:6px 0">Nessuna ricerca senza risultato. 👍</p>
+            @endforelse
+        </details>
+
+        <details open style="border:1px solid #e5e5ee;border-radius:16px;padding:10px 14px;margin-bottom:12px">
             <summary style="cursor:pointer;font-weight:800;min-height:32px">❌ Mai trovate ({{ count($c['mancanti']) }})</summary>
             @forelse ($c['mancanti'] as $f)
                 <div style="{{ $riga }}"><strong style="flex:1">«{{ $f['testo'] }}»</strong><span>×{{ $f['volte'] }}</span>{!! $tipo($f['tipi']) ? '' : $manca !!}</div>

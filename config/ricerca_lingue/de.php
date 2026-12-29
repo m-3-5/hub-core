@@ -17,4 +17,7 @@ return [
     'fotograf' => 'fotografo', 'wein' => 'vino', 'honig' => 'miele', 'brot' => 'pane', 'fleisch' => 'carne', 'obst' => 'frutta', 'kaese' => 'formaggio',
     'moebel' => 'mobili', 'kleidung' => 'abbigliamento', 'schuhe' => 'scarpe', 'spielzeug' => 'giocattoli', 'geschenke' => 'regali',
     'umzug' => 'traslochi', 'putzfirma' => 'pulizie',
+    // 28/12/2026 (ricerche vere a Senise): prodotti del territorio, asporto, turni, ricambi
+    'zum mitnehmen' => 'asporto', 'olivenol' => 'olio', 'neues olivenol' => 'olio nuovo', 'paprika' => 'peperoni',
+    'notdienst' => 'di turno', 'notapotheke' => 'farmacia di turno', 'ersatzteile' => 'ricambi', 'autoteile' => 'ricambi auto',
 ];

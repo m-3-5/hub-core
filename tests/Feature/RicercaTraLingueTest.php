@@ -24,7 +24,7 @@ class RicercaTraLingueTest extends TestCase
 
     public function test_varianti_in_italiano_e_nelle_altre_lingue(): void
     {
-        $this->assertContains('farmacia de garde', RicercaLingue::varianti('Pharmacie de garde'));
+        $this->assertContains('farmacia di turno', RicercaLingue::varianti('Pharmacie de garde')); // «de garde» = «di turno» (28/12/2026)
         $this->assertContains('panificio', RicercaLingue::varianti('Bäckerei'));
         $this->assertContains('agenzia immobiliare', RicercaLingue::varianti('agence immobilière'));
         $v = RicercaLingue::varianti('farmacia');

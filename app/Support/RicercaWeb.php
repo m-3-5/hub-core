@@ -77,7 +77,9 @@ class RicercaWeb
     public static function trova(string $testo, string $comune, ?float $lat = null, ?float $lon = null, ?float $km = null): array
     {
         $vuoto = ['trovate' => [], 'google' => null];
-        $radici = RicercaLocale::radici($testo);
+        // Le schede e la mappa sono in italiano: «pharmacy on duty» si cerca come «farmacia on duty» (28/12/2026)
+        $italiano = RicercaLingue::inItaliano($testo);
+        $radici = ($italiano ? RicercaLocale::radici($italiano) : []) ?: RicercaLocale::radici($testo);
         if (! config('hub.ricerca.web') || ! $radici || mb_strlen($comune) < 2) {
             return $vuoto;
         }
@@ -317,10 +319,11 @@ class RicercaWeb
             ->mapWithKeys(fn ($p) => [Str::slug($p['nome']) => $p['orari']])->all();
 
         return AttivitaTrovata::query()->whereRaw('LOWER(comune) = ?', [mb_strtolower($comune)])->whereNotIn('stato', AttivitaTrovata::FUORI)->whereNull('tenant_id')
-            ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->limit(300)->get()
+            // tutte: con il limite di 300 a Senise (444 schede) alcune non uscivano mai (28/12/2026)
+            ->orderByDesc('feedback_si')->orderByDesc('volte_trovata')->get()
             // Punteggio (Max 19/12/2026: per «idraulico» uscivano prima le ferramenta): la parola nel nome, nella categoria
             // o nei servizi della scheda vale di più delle parole simili della categoria; a parità resta l'ordine di prima.
-            ->map(fn (AttivitaTrovata $a) => ['a' => $a, 'punti' => self::punteggio($a, $radici, $tipi, $principale)])->filter(fn (array $x) => $x['punti'] > 0)->sortByDesc('punti')->pluck('a')->take($aperto || $da !== null ? 40 : 5)
+            ->map(fn (AttivitaTrovata $a) => ['a' => $a, 'punti' => self::punteggio($a, $radici, $tipi, $principale)])->pipe(fn ($c) => self::soloBuone($c))->pluck('a')->take($aperto || $da !== null ? 40 : 5)
             ->map(fn (AttivitaTrovata $a) => ['a' => $a] + Orari::stato(Orari::daOsm($orari[Str::slug($a->nome)] ?? null))
                 + ($da !== null && $a->lat !== null && $a->lon !== null ? ['metri' => MappaLocale::metri($da[0], $da[1], (float) $a->lat, (float) $a->lon)] : []))
             ->pipe(fn ($c) => collect($aperto || $da !== null ? Orari::ordina($c->all(), $aperto) : $c->all()))->take(5)
@@ -339,12 +342,13 @@ class RicercaWeb
         if ($principale === null) {
             return 0;
         }
-        $diretto = Str::lower(Str::ascii($a->nome.' '.$a->categoria.' '.$a->paroleProdotti()));
+        $nome = RicercaLocale::senzaPuntiniSigle(Str::lower(Str::ascii($a->nome)));
+        $diretto = $nome.' '.Str::lower(Str::ascii($a->categoria.' '.$a->paroleProdotti()));
         $simili = Str::lower(Str::ascii(implode(' ', (array) $a->cose_cercate).' '.self::paroleDi($a->categoria).' '.CatalogoGenerico::parole($a->categoria_chiave).' '.config('ricerca_sinonimi.'.$a->categoria_chiave, '')));
         $quante = fn (string $t) => count(array_filter($radici, fn ($r) => str_contains($t, $r)));
 
         return match (true) {
-            str_contains(Str::lower(Str::ascii($a->nome.' '.$a->categoria)), $principale) => 12 + $quante($diretto),
+            str_contains($nome.' '.Str::lower(Str::ascii((string) $a->categoria)), $principale) => 12 + $quante($diretto),
             str_contains($diretto, $principale) => 10 + $quante($diretto),
             $quante($diretto) >= 2 => 8 + $quante($diretto),
             $a->categoria_chiave && in_array($a->categoria_chiave, $tipi, true) => 6,
@@ -370,16 +374,35 @@ class RicercaWeb
             }
             $tipi = self::categorie($radici);
 
-            return $schede->map(fn (AttivitaTrovata $a) => ['a' => $a, 'punti' => self::punteggio($a, $radici, $tipi)])
-                ->filter(fn ($x) => $x['punti'] > 0)->sortByDesc('punti')->take($quante)->pluck('a')->values();
+            return self::soloBuone($schede->map(fn (AttivitaTrovata $a) => ['a' => $a, 'punti' => self::punteggio($a, $radici, $tipi)]))
+                ->take($quante)->pluck('a')->values();
         };
 
-        $trovate = $trova($testo);
+        // Le schede sono in italiano: «pizza takeaway» si cerca come «pizzeria asporto», «new olive oil» come «olio nuovo».
+        // Prima la frase tradotta (così «olive» non trova «Oliver»), poi quella scritta.
+        $italiano = RicercaLingue::inItaliano($testo);
+        $trovate = $italiano ? $trova($italiano) : collect();
+        $trovate = $trovate->isNotEmpty() ? $trovate : $trova($testo);
         if ($trovate->isEmpty() && $schede->isNotEmpty() && ($corretta = Correttore::correggi($testo, $comune))) {
             return ['schede' => $trova($corretta), 'corretta' => $corretta];
         }
 
         return ['schede' => $trovate, 'corretta' => null];
+    }
+
+    /**
+     * In ordine di punti, senza quelle che somigliano appena quando ce ne sono di buone (28/12/2026: «supermarket» dava anche
+     * il Consorzio del Peperone): se la migliore ha la parola nel nome o nella categoria (10+), via quelle sotto 6.
+     *
+     * @param  Collection<int, array{a: AttivitaTrovata, punti: int}>  $c
+     * @return Collection<int, array{a: AttivitaTrovata, punti: int}>
+     */
+    public static function soloBuone(Collection $c): Collection
+    {
+        $c = $c->filter(fn ($x) => $x['punti'] > 0)->sortByDesc('punti')->values();
+        $migliore = (int) ($c->first()['punti'] ?? 0);
+
+        return $migliore >= 10 ? $c->filter(fn ($x) => $x['punti'] >= 6)->values() : $c;
     }
 
     /** @return array{distanza?: string} «350 m», «2,4 km» */

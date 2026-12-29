@@ -41,7 +41,7 @@ class AdminOggi
             ['📋', __('Annunci da controllare'), fn () => ClassifiedAd::where('status', 'review')->count(), fn () => route('admin.classified-review.index'), false],
             ['🚩', __('Chat segnalate'), fn () => CustomerTicket::whereNull('review_closed_at')->where(fn ($q) => $q->whereNotNull('reported_at')->orWhereNotNull('suspicious_at'))->count(), fn () => route('admin.segnalazioni.index'), true],
             ['🛒', __('Prenotazioni in attesa'), fn () => Prenotazione::where('stato', 'in_attesa')->count(), fn () => route('admin.prenotazioni.index'), false],
-            ['🔍', __('Ricerche senza risultato (7 giorni)'), fn () => RichiestaRicerca::where('created_at', '>=', now()->subDays(7))->where('trovati', 0)->count(), fn () => route('admin.classifica-ricerche.index'), false],
+            ['🔍', __('Ricerche senza risultato (7 giorni)'), fn () => RichiestaRicerca::where('created_at', '>=', now()->subDays(7))->senzaRisultato()->count(), fn () => route('admin.classifica-ricerche.index'), false],
         ];
 
         $out = [];

@@ -84,6 +84,18 @@ class RicercaLingue
         return array_values(array_filter(array_unique($varianti), fn ($v) => $v !== $originale && $v !== ''));
     }
 
+    /** La frase in italiano («pizza takeaway» → «pizzeria asporto»), o null se era già italiana. Le schede sono scritte in italiano. */
+    public static function inItaliano(string $testo): ?string
+    {
+        $originale = self::normale($testo);
+        $italiano = $originale;
+        foreach (self::dizionari() as $voci) {
+            $italiano = self::sostituisci($italiano, $voci);
+        }
+
+        return $italiano !== $originale && $italiano !== '' ? $italiano : null;
+    }
+
     /** Sostituisce parole intere (anche al plurale con -s) usando segnaposto, così una parola tradotta non si ritraduce. */
     private static function sostituisci(string $testo, array $voci): string
     {

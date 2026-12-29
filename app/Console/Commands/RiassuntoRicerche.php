@@ -35,9 +35,10 @@ class RiassuntoRicerche extends Command
 
         $riassunto = [
             'totale' => $ricerche->count(),
-            'trovate' => $ricerche->where('trovati', '>', 0)->count(),
-            'non_trovate' => self::raggruppa($ricerche->where('trovati', 0)),
-            'trovate_elenco' => self::raggruppa($ricerche->where('trovati', '>', 0)),
+            // «trovata» anche quando sono uscite solo le schede del paese (prima contavano solo le attività dell'app)
+            'trovate' => $ricerche->filter->haRisultato()->count(),
+            'non_trovate' => self::raggruppa($ricerche->reject->haRisultato()),
+            'trovate_elenco' => self::raggruppa($ricerche->filter->haRisultato()),
             'dopo' => $dopo->map(fn ($r) => '«'.$r->testo.'» · '.($r->comune ?: '?'))->all(),
             'si' => $si->map(fn ($d) => ($d->tenant?->name ?? '?').': «'.($d->richiesta?->testo ?? '?').'» · '.($d->richiesta?->comune ?: '?'))->all(),
             // Fase 7: le cose da controllare che prima arrivavano una per una

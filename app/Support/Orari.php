@@ -26,9 +26,38 @@ class Orari
     /** La ricerca chiede chi è aperto («farmacia di turno», «gommista aperto ora», «orari supermercato»)? */
     public static function vuoleAperto(string $testo): bool
     {
-        $parole = preg_split('/[^a-z0-9]+/', Str::lower(Str::ascii($testo)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        // anche tradotta: «pharmacy on duty» → «farmacia di turno» (28/12/2026)
+        $parole = preg_split('/[^a-z0-9]+/', Str::lower(Str::ascii($testo.' '.RicercaLingue::inItaliano($testo))), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
         return (bool) array_intersect($parole, self::PAROLE_APERTO) || str_contains(Str::lower($testo), '24/7');
+    }
+
+    /** Parole del turno («di turno», «de garde», «on duty», «de guardia», «Notdienst»). */
+    private const PAROLE_TURNO = ['turno', 'garde', 'duty', 'guardia', 'notdienst', 'notapotheke'];
+
+    /**
+     * Una risposta onesta quando non possiamo promettere niente (Junior 28/12/2026): il turno delle farmacie non lo conosciamo,
+     * e se nessun risultato ha gli orari non diciamo «aperto». null = niente da dire.
+     *
+     * @param  iterable<array{aperto?: ?bool}>  $risultati
+     */
+    public static function avviso(string $testo, iterable $risultati, ?string $lingua = null): ?string
+    {
+        if (! self::vuoleAperto($testo)) {
+            return null;
+        }
+        $parole = preg_split('/[^a-z0-9]+/', Str::lower(Str::ascii($testo.' '.RicercaLingue::inItaliano($testo))), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $farmacia = str_contains(Str::lower(Str::ascii((string) (RicercaLingue::inItaliano($testo) ?? $testo))), 'farmac');
+        if ($farmacia && array_intersect($parole, self::PAROLE_TURNO)) {
+            return __('Il turno delle farmacie di oggi non lo conosciamo: chiama una di queste farmacie, ti dicono loro chi è di turno.', [], $lingua);
+        }
+        foreach ($risultati as $r) {
+            if (($r['aperto'] ?? null) !== null) {
+                return null;
+            }
+        }
+
+        return __('Non conosciamo gli orari di queste attività: chiama prima di andare.', [], $lingua);
     }
 
     /**

@@ -32,6 +32,7 @@
 </form>
 
 @if ($q !== '')
+    @if ($avviso ?? null)<p class="small" style="background:#fef9c3;color:#854d0e;border-radius:12px;padding:10px 12px;font-weight:700">ℹ️ {{ $avviso }}</p>@endif
     @if ($corretta)<p class="small">{{ __('Forse cercavi «:parola»: ecco cosa abbiamo trovato.', ['parola' => $corretta]) }}</p>@endif
     @if ($trovate->isEmpty())
         <p>{{ __('Nessuna attività trovata per «:q».', ['q' => $q]) }} <a href="{{ route('search', ['q' => $q, 'paese' => $comune]) }}">{{ __('Cerca anche tra le attività iscritte e gli annunci') }}</a></p>

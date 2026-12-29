@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -15,6 +16,21 @@ class RichiestaRicerca extends Model
     protected function casts(): array
     {
         return ['trovate' => 'array', 'aziende' => 'array'];
+    }
+
+    /**
+     * Ha trovato qualcosa: attività dell'app, annunci o schede del paese (Junior 28/12/2026: prima contavano solo le attività
+     * dell'app, così a Senise sembrava «0 con risultato» anche quando le schede uscivano).
+     */
+    public function haRisultato(): bool
+    {
+        return (int) $this->trovati > 0 || ! empty($this->trovate);
+    }
+
+    /** Le ricerche che non hanno trovato proprio niente. */
+    public function scopeSenzaRisultato(Builder $q): Builder
+    {
+        return $q->where('trovati', 0)->where(fn ($w) => $w->whereNull('trovate')->orWhere('trovate', '[]'));
     }
 
     public function domande(): HasMany

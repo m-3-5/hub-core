@@ -26,4 +26,8 @@ return [
     'vin' => 'vino', 'cave' => 'enoteca', 'huile' => 'olio', 'miel' => 'miele', 'pain' => 'pane', 'viande' => 'carne', 'legumes' => 'verdura',
     'fruits' => 'frutta', 'fromage' => 'formaggio', 'meubles' => 'mobili', 'vetements' => 'abbigliamento', 'chaussures' => 'scarpe',
     'jouets' => 'giocattoli', 'cadeaux' => 'regali', 'taxi' => 'taxi', 'demenagement' => 'traslochi', 'nettoyage' => 'pulizie',
+    // 28/12/2026 (ricerche vere a Senise): prodotti del territorio, asporto, turni, ricambi
+    'a emporter' => 'asporto', 'emporter' => 'asporto', 'huile d olive' => 'olio', 'huile nouvelle' => 'olio nuovo',
+    'poivron sec' => 'peperoni cruschi', 'poivron' => 'peperoni', 'de garde' => 'di turno',
+    'station service' => 'distributore', 'station essence' => 'distributore', 'pieces auto' => 'ricambi auto', 'pieces detachees' => 'ricambi',
 ];

@@ -47,9 +47,15 @@ class RicercaLocale
      *
      * @return array<int, string>
      */
+    /** «d.r.a.m. snc» → «dram snc», «s.n.c.» → «snc»: le sigle coi puntini si cercano come una parola (caso D.R.A.M., 28/12/2026). */
+    public static function senzaPuntiniSigle(string $testo): string
+    {
+        return (string) preg_replace_callback('/(?<![a-z0-9])(?:[a-z0-9]\.\s?){2,}[a-z0-9]?(?![a-z0-9])/', fn ($m) => str_replace(['.', ' '], '', $m[0]).' ', $testo);
+    }
+
     public static function radici(string $testo): array
     {
-        $parole = preg_split('/[^a-z0-9]+/', Str::lower(Str::ascii($testo)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $parole = preg_split('/[^a-z0-9]+/', self::senzaPuntiniSigle(Str::lower(Str::ascii($testo))), -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $radici = [];
         foreach ($parole as $p) {
             // «aperto», «adesso», «di turno», «orari» non dicono cosa si cerca: diventano l'ordine «prima chi è aperto» (Orari)

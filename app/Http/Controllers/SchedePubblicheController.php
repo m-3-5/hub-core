@@ -38,6 +38,8 @@ class SchedePubblicheController extends Controller
             'q' => $q,
             'trovate' => $trovate['schede'],
             'corretta' => $trovate['corretta'],
+            // le schede non hanno orari: per «aperto ora» e «di turno» lo diciamo invece di promettere
+            'avviso' => $trovate['schede']->isNotEmpty() ? \App\Support\Orari::avviso($q, []) : null,
         ]);
     }
 

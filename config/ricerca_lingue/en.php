@@ -20,4 +20,9 @@ return [
     'honey' => 'miele', 'bread' => 'pane', 'meat' => 'carne', 'vegetables' => 'verdura', 'fruit' => 'frutta', 'cheese' => 'formaggio',
     'furniture' => 'mobili', 'clothes' => 'abbigliamento', 'clothing' => 'abbigliamento', 'shoes' => 'scarpe', 'toys' => 'giocattoli',
     'gifts' => 'regali', 'taxi' => 'taxi', 'removals' => 'traslochi', 'cleaning' => 'pulizie',
+    // 28/12/2026 (ricerche vere a Senise): prodotti del territorio, asporto, turni, ricambi
+    'olive oil' => 'olio', 'new olive oil' => 'olio nuovo', 'new oil' => 'olio nuovo', 'extra virgin' => 'extravergine',
+    'crusco pepper' => 'peperoni cruschi', 'dried pepper' => 'peperoni cruschi', 'pepper' => 'peperoni',
+    'takeaway' => 'asporto', 'take away' => 'asporto', 'takeout' => 'asporto', 'on duty' => 'di turno',
+    'gas station' => 'distributore', 'petrol station' => 'distributore', 'car parts' => 'ricambi auto', 'spare parts' => 'ricambi',
 ];
