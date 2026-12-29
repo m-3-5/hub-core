@@ -1,0 +1,56 @@
+{
+    "comune": "Corigliano-Rossano",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Acquapark Odissea 2000",
+            "categoria": "Turismo, Viaggi e Tempo Libero",
+            "indirizzo": "Contrada Zolfara, Villaggio Nausicaa, Corigliano-Rossano",
+            "telefono": "0983 569323",
+            "sito": "https://odissea2000.it/",
+            "servizi": [
+                "mareespiagge",
+                "turismo",
+                "mare",
+                "sport",
+                "sibaritide",
+                "calabria"
+            ],
+            "fonte": "https://odissea2000.it/"
+        },
+        {
+            "nome": "Aparthotel Codex",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Viale Sant'Angelo, Corigliano-Rossano",
+            "telefono": "388 7591019",
+            "sito": "https://www.aparthotelcodex.it/",
+            "servizi": [
+                "hotel",
+                "ospitalita",
+                "ristorazione",
+                "barecaffetteria",
+                "sibaritide",
+                "calabria"
+            ],
+            "fonte": "https://www.aparthotelcodex.it/"
+        },
+        {
+            "nome": "Tenuta Ciminata Greco",
+            "categoria": "Ristorazione, Bar e Ospitalità",
+            "indirizzo": "Contrada Ciminata di Greco 13, Corigliano-Rossano",
+            "telefono": "339 7322129",
+            "servizi": [
+                "clementineigp",
+                "bnb",
+                "ospitalita",
+                "ristorazione",
+                "sibaritide",
+                "calabria"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

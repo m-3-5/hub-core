@@ -1,0 +1,507 @@
+{
+    "comune": "Senise",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Agri Sinni",
+            "categoria": "Macchine agricole e officina",
+            "categoria_chiave": "agrarian",
+            "indirizzo": "Contrada Pianizzi, Senise",
+            "telefono": "0973 584631",
+            "servizi": [
+                "autofficina",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Balcanbeauty Sm",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Corso Guglielmo Marconi, Senise",
+            "telefono": "388 850 7037",
+            "servizi": [
+                "centroestetico",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "orari": "Lun-Ven 8:00-18:30; Sab 8:00-13:00",
+            "lat": 40.146089,
+            "lon": 16.289116,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Bottega Lucana",
+            "categoria": "Caseificio",
+            "categoria_chiave": "cheese",
+            "indirizzo": "Corso Vittorio Emanuele 193, Senise",
+            "telefono": "348 7186247",
+            "sito": "http://bottegalucanaso.it/",
+            "servizi": [
+                "peperonediseniseigp",
+                "caseificio",
+                "ortofrutta",
+                "agroalimentare",
+                "prodottitipici"
+            ],
+            "orari": "Lun-Sab 8:30-12:30, 16:30-19:30; Dom 9:00-12:00",
+            "lat": 40.144053,
+            "lon": 16.286586,
+            "fonte": "http://bottegalucanaso.it/"
+        },
+        {
+            "nome": "Brico OK Senise",
+            "categoria": "Ferramenta",
+            "categoria_chiave": "hardware",
+            "indirizzo": "Contrada Chianizzi 178, Senise",
+            "telefono": "0973 686800",
+            "sito": "https://www.bricook.it/",
+            "servizi": [
+                "ferramenta",
+                "lavorazionelegno",
+                "commercio",
+                "negozi",
+                "shopping"
+            ],
+            "orari": "Lun-Sab 8:30-13:30, 14:30-20:30; Dom 8:00-13:00, 14:00-20:00",
+            "lat": 40.137903,
+            "lon": 16.312413,
+            "fonte": "https://www.bricook.it/"
+        },
+        {
+            "nome": "C.g Demolizioni di Albano Carmine",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Via Aldo Moro 51, Senise",
+            "telefono": "348 956 7005",
+            "servizi": [
+                "impresaedile",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Cinema Santa Lucia",
+            "categoria": "Cinema",
+            "indirizzo": "Via Tenente Pansardi, Senise",
+            "telefono": "0973 585048",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Da Zio Michele di Petruccelli Michele",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "SS 653 Km 437, Senise",
+            "telefono": "379 171 7641",
+            "social": [
+                "https://www.instagram.com/_da_zio_michele/"
+            ],
+            "servizi": [
+                "ristorante",
+                "pizzeria",
+                "ristorazione",
+                "ospitalita",
+                "bar"
+            ],
+            "orari": "Lun-Sab 12:00-15:00, 19:30-24:00; Dom 19:30-24:00",
+            "lat": 40.139809,
+            "lon": 16.310031,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Divini Sapori Senise",
+            "categoria": "Enoteca e wine bar",
+            "categoria_chiave": "wine",
+            "indirizzo": "Via S. Francesco, Senise",
+            "telefono": "320 2759032",
+            "servizi": [
+                "vinoecantine",
+                "barecaffetteria",
+                "caseificio",
+                "carniesalumi",
+                "agroalimentare"
+            ],
+            "lat": 40.143593,
+            "lon": 16.290187,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Euro Frutta di Castronuovo Francesco",
+            "categoria": "Frutta e verdura",
+            "indirizzo": "Corso Giuseppe Garibaldi, Senise",
+            "telefono": "347 5190951",
+            "servizi": [
+                "ortofrutta",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "orari": "Lun-Sab 8:30-13:30, 16:30-20:00 circa",
+            "lat": 40.141821,
+            "lon": 16.29215,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Eurocarrozzeria di Tuzio Salvatore",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Contrada Cappuccini, Senise",
+            "telefono": "347 3475802",
+            "servizi": [
+                "carrozzeria",
+                "automotive",
+                "autoricambi",
+                "officina",
+                "mobilita"
+            ],
+            "orari": "Lun-Ven 8:30-13:00, 14:30-18:30; Sab 8:30-13:00",
+            "lat": 40.141512,
+            "lon": 16.297403,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Gio' Coffee di Garofano Giovanna",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Corso Vittorio Emanuele 109, Senise",
+            "telefono": "389 2661489",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "orari": "Lun-Sab 8:30-13:00, 16:00-20:00",
+            "lat": 40.14377,
+            "lon": 16.288352,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Golden Glamour di Roseti Antonella",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Via Mancini 31, Senise",
+            "telefono": "392 3426859",
+            "servizi": [
+                "centroestetico",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Happy Style di Taccogna Rosa",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Giorgio Amendola 5, Senise",
+            "telefono": "346 2877035",
+            "servizi": [
+                "abbigliamento",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "orari": "Lun 16:30-20:00; Mar-Sab 9:00-13:00, 16:30-20:00",
+            "lat": 40.148921,
+            "lon": 16.288341,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Happy Walk di Pietro Retta",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Corso Garibaldi 136, Senise",
+            "telefono": "0973 585731",
+            "servizi": [
+                "calzature",
+                "commercio",
+                "negozi",
+                "shopping",
+                "dettaglio"
+            ],
+            "orari": "Lun 16:00-20:00; Mar-Sab 9:00-13:00, 16:00-20:00",
+            "lat": 40.142898,
+            "lon": 16.290573,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Le Orme di Ghera",
+            "categoria": "Toelettatura animali",
+            "indirizzo": "Corso Garibaldi 53, Senise",
+            "telefono": "344 2664956",
+            "sito": "https://www.leormedighera.it/",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "orari": "Mar-Sab 9:00-13:00, 15:00-19:00; Dom-Lun chiuso",
+            "lat": 40.14149,
+            "lon": 16.292771,
+            "fonte": "https://www.leormedighera.it/"
+        },
+        {
+            "nome": "Longo Pubblicità",
+            "categoria": "Pubblicità e insegne",
+            "indirizzo": "Contrada Mercato 26, Senise",
+            "telefono": "0973 686786",
+            "sito": "https://www.longopubblicita.it",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "orari": "Lun-Ven 8:00-18:30; Sab 8:00-13:00",
+            "lat": 40.132861,
+            "lon": 16.313683,
+            "fonte": "https://www.longopubblicita.it"
+        },
+        {
+            "nome": "Lucania Volantinaggio",
+            "categoria": "Volantinaggio e pubblicità",
+            "indirizzo": "Rione F.lli Mattei 3/d, Senise",
+            "telefono": "389 0298304",
+            "sito": "https://lucaniavolantinaggio.webnode.it/",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "https://lucaniavolantinaggio.webnode.it/"
+        },
+        {
+            "nome": "Masseria Di Sanzo",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Contrada Santa Lucia snc, Senise",
+            "telefono": "340 9263318",
+            "social": [
+                "https://facebook.com/106118520917056"
+            ],
+            "servizi": [
+                "allevamento",
+                "agricoltura",
+                "aziendaagricola"
+            ],
+            "lat": 40.163226,
+            "lon": 16.285631,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Mega System",
+            "categoria": "Informatica",
+            "indirizzo": "Via Sergente Palazzo Serafino 28, Senise",
+            "telefono": "338 4201933",
+            "servizi": [
+                "informaticaetelefonia",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "orari": "Lun-Ven 8:30-13:00, 15:00-19:00; Sab 8:30-13:00",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Natura è Bellezza",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Via Alcide De Gasperi 26, Senise",
+            "telefono": "339 6511786",
+            "servizi": [
+                "parrucchiere",
+                "centroestetico",
+                "serviziallapersona",
+                "benessere",
+                "estetica"
+            ],
+            "orari": "Lun-Ven 9:00-18:00",
+            "lat": 40.150357,
+            "lon": 16.285091,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Ortopedia Sanitaria Dinamica",
+            "categoria": "Ortopedia / sanitaria",
+            "indirizzo": "Via Giorgio Amendola 65, Senise",
+            "telefono": "0973 444187",
+            "servizi": [
+                "salute",
+                "sanita",
+                "benessere",
+                "assistenza"
+            ],
+            "orari": "Lun-Ven 9:00-13:30, 16:30-20:00; Sab 9:00-13:00, 16:30-19:30",
+            "lat": 40.148231,
+            "lon": 16.2903,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pescheria S.Rocco",
+            "categoria": "Pescheria",
+            "indirizzo": "Via Madonna D'Anglona, Senise",
+            "telefono": "333 5093924",
+            "social": [
+                "https://www.facebook.com/Pescheria-San-Rocco-Senise-103198739114835"
+            ],
+            "servizi": [
+                "pescheria",
+                "agroalimentare",
+                "prodottitipici",
+                "food",
+                "qualitalocale"
+            ],
+            "orari": "Mar-Ven 8:00-14:00",
+            "lat": 40.144885,
+            "lon": 16.286963,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Pet Planet",
+            "categoria": "Cura animali / toelettatura",
+            "indirizzo": "Contrada Rotalupo 54, Senise",
+            "telefono": "328 2143215",
+            "sito": "https://pet-planet--toelettatura.cms.webnode.it/",
+            "servizi": [
+                "impreselocali",
+                "servizilocali",
+                "artigianatoecommercio"
+            ],
+            "orari": "Lun 16:00-20:00; Mar-Sab 8:30-13:00, 16:00-20:30",
+            "lat": 40.14231,
+            "lon": 16.285305,
+            "fonte": "https://pet-planet--toelettatura.cms.webnode.it/"
+        },
+        {
+            "nome": "Prendici Gusto",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada Rotalupo 5, Senise",
+            "telefono": "375 7988663",
+            "servizi": [
+                "pizzeria",
+                "sportefitness",
+                "ristorazione",
+                "ospitalita",
+                "bar"
+            ],
+            "orari": "Lun,Mer-Sab 9:30-14:30, 17:30-22:30; Dom 17:30-22:30; Mar chiuso",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "S.O.S. Smartphone Senise",
+            "categoria": "Telefonia e informatica",
+            "indirizzo": "Via Giorgio Amendola 25, Senise",
+            "telefono": "328 402 8779",
+            "sito": "https://www.sos-smartphonesenise.com/",
+            "servizi": [
+                "informaticaetelefonia",
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "orari": "Lun-Ven 9:00-13:00, 17:00-20:30; Sab 9:00-13:00, 17:00-20:00",
+            "lat": 40.148436,
+            "lon": 16.288723,
+            "fonte": "https://www.sos-smartphonesenise.com/"
+        },
+        {
+            "nome": "SinniCafe",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "telefono": "348 4012773",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "lat": 40.137853,
+            "lon": 16.310256,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Sunset Italian Coffee",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Viale Giorgio Amendola 1, Senise",
+            "telefono": "375 851 9881",
+            "servizi": [
+                "barecaffetteria",
+                "ristorazione",
+                "ospitalita",
+                "bar",
+                "enogastronomia"
+            ],
+            "orari": "Lun, Mer-Dom 6:00-00:00; Mar chiuso",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Tanta Roba Tattoo",
+            "categoria": "Tatuaggi e piercing",
+            "categoria_chiave": "tattoo",
+            "indirizzo": "Zona Industriale snc, c/o Centro Commerciale Il Girasole, Senise",
+            "telefono": "346 070 6013",
+            "social": [
+                "https://instagram.com/alessandro.dipierro"
+            ],
+            "servizi": [
+                "tattoo",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "lat": 40.137668,
+            "lon": 16.313204,
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Trend & Style di Policicchio Biagio",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Via Madonna di Viggiano 170, Senise",
+            "telefono": "0973 584362",
+            "servizi": [
+                "parrucchiere",
+                "serviziallapersona",
+                "benessere",
+                "estetica",
+                "artigianato"
+            ],
+            "orari": "Mar-Sab 9:00-19:00; Lun chiuso",
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "FG Pro Solutions di Bastanzio Domenico",
+            "categoria": "Consulenza sicurezza sul lavoro",
+            "indirizzo": "Viale Europa 38, Senise",
+            "servizi": [
+                "servizi",
+                "consulenza",
+                "professionisti"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

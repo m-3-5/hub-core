@@ -42,6 +42,7 @@
                 <a class="sc-voce" href="{{ $a->urlPubblico() }}">
                     <b>{{ $a->nome }}</b>
                     <span>{{ implode(' · ', array_filter([$a->categoria, $a->indirizzo])) }}</span>
+                    @include('schede.partials.aperto', ['stato' => $stati[$a->id] ?? null])
                 </a>
             @endforeach
         </div>

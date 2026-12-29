@@ -32,14 +32,20 @@ class SchedePubblicheController extends Controller
         $q = Str::limit(trim(strip_tags((string) $request->query('q', ''))), 80, '');
         // La stessa ricerca di piramide35 e di /cerca: sinonimi («pane» → panificio) ed errori di battitura (20/12/2026)
         $trovate = $q === '' ? ['schede' => collect(), 'corretta' => null] : RicercaWeb::schedePubbliche($q, $prima->comune);
+        // Gli orari delle schede (29/12/2026): «Aperto ora · chiude alle 13:00»; per «aperto ora» prima chi è aperto, poi chi non si sa
+        $stati = $trovate['schede']->mapWithKeys(fn ($a) => [$a->id => \App\Support\Orari::stato(\App\Support\Orari::leggi($a->orari))]);
+        if ($q !== '' && \App\Support\Orari::vuoleAperto($q)) {
+            $trovate['schede'] = $trovate['schede']->sortBy(fn ($a) => match ($stati[$a->id]['aperto']) { true => 0, null => 1, false => 2 })->values();
+        }
 
         return view('schede.comune', [
             'comune' => $prima->comune,
             'q' => $q,
             'trovate' => $trovate['schede'],
             'corretta' => $trovate['corretta'],
-            // le schede non hanno orari: per «aperto ora» e «di turno» lo diciamo invece di promettere
-            'avviso' => $trovate['schede']->isNotEmpty() ? \App\Support\Orari::avviso($q, []) : null,
+            'stati' => $stati,
+            // per «aperto ora» e «di turno» senza orari lo diciamo invece di promettere
+            'avviso' => $trovate['schede']->isNotEmpty() ? \App\Support\Orari::avviso($q, $stati->values()) : null,
         ]);
     }
 

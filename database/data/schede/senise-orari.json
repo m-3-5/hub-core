@@ -1,0 +1,990 @@
+{
+    "comune": "Senise",
+    "raccolte_il": "2026-12-29",
+    "nota": "Orari e posto delle schede di Senise già caricate, dall'elenco arricchito di Max (29/12/2026). Riempiono solo i campi vuoti; gli orari entrano solo se si capiscono tutti.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Commerciale Lucana",
+            "fonte": "https://www.commercialelucana.com/",
+            "orari": "Lun-Ven 9:00-18:00",
+            "lat": 40.136091,
+            "lon": 16.313637
+        },
+        {
+            "nome": "Automeccanica Lucana",
+            "fonte": "https://www.automeccanicalucana.it/contatti.html",
+            "orari": "Lun-Ven 9:00-13:00, 15:30-19:00",
+            "lat": 40.137701,
+            "lon": 16.315947
+        },
+        {
+            "nome": "Azzurra SRL",
+            "fonte": "https://www.azzurramultiserviceviaggi.it/contact/",
+            "orari": "Lun-Ven 9:00-13:00, 15:00-19:00; Sab 9:00-13:00",
+            "lat": 40.140775,
+            "lon": 16.296065
+        },
+        {
+            "nome": "R.g.s. pneumatici srl",
+            "fonte": "https://centri.firststop.it/gommista/ps002772/first-stop-rgs-pneumatici",
+            "orari": "Lun-Ven 7:30-17:30",
+            "lat": 40.138357,
+            "lon": 16.313802
+        },
+        {
+            "nome": "Denval S.r.l. - Forniture Dentali",
+            "fonte": "https://www.informazione-aziende.it/Azienda_DENVAL-SRL",
+            "lat": 40.150699,
+            "lon": 16.284387
+        },
+        {
+            "nome": "Global Legno S.r.l.",
+            "fonte": "https://globallegno.it/",
+            "orari": "Lun-Sab 7:00-12:30; Lun-Ven 14:00-17:30"
+        },
+        {
+            "nome": "Eurolegno Rossi e Guerriero S.r.l. Gruppo R&G",
+            "fonte": "https://www.rossieguerriero.com/",
+            "orari": "Lun-Ven 8:00-13:00, 15:00-18:00; Sab 8:00-13:00",
+            "lat": 40.13381,
+            "lon": 16.314483
+        },
+        {
+            "nome": "Villa del Lago Srl",
+            "fonte": "http://www.villadellago.it/contacts.html",
+            "lat": 40.133701,
+            "lon": 16.312457
+        },
+        {
+            "nome": "Tecno Servizi Agro Industriali S.r.l.",
+            "fonte": "https://meta.ai?place_id=1118187088733812",
+            "lat": 40.141576,
+            "lon": 16.292511
+        },
+        {
+            "nome": "La sinnica carni srl",
+            "fonte": "https://www.cylex-italia.it/senise/la-sinnica-carni-srl-11114306.html",
+            "orari": "Lun-Sab 8:30-13:00, 14:30-18:30",
+            "lat": 40.1148,
+            "lon": 16.289748
+        },
+        {
+            "nome": "Egidio Gioielli",
+            "fonte": "https://www.instagram.com/gioielleriaegidio",
+            "orari": "Mar-Sab 9:30-13:00, 16:30-20:00; Lun 16:30-20:00",
+            "lat": 40.1493796,
+            "lon": 16.2873568
+        },
+        {
+            "nome": "Medicea srl",
+            "fonte": "https://www.instagram.com/medicea_centromedico",
+            "orari": "Lun-Ven 8:30-19:30; Sab 8:30-13:00",
+            "lat": 40.137514,
+            "lon": 16.313288
+        },
+        {
+            "nome": "Fisiosinni",
+            "fonte": "https://fisiosinni.it/",
+            "orari": "Lun-Ven 8:30-13:00, 14:00-17:00",
+            "lat": 40.141993,
+            "lon": 16.286282
+        },
+        {
+            "nome": "Ermetelan Viaggi (Ermete Lan S.r.l.)",
+            "fonte": "https://www.azzurramultiserviceviaggi.it/contact/",
+            "orari": "Lun-Ven 9:00-13:00, 15:00-19:00; Sab 9:00-13:00"
+        },
+        {
+            "nome": "Assifutura",
+            "fonte": "https://www.facebook.com/AssiFutura/",
+            "orari": "Lun-Ven 8:30-12:30, 16:00-18:00",
+            "lat": 40.143631,
+            "lon": 16.290045
+        },
+        {
+            "nome": "San.Id.Af. S.r.l.",
+            "fonte": "https://www.paginebianche.it/senise/san-id-af-s-r-l_23371808",
+            "orari": "Lun-Ven 7:30-12:30, 14:30-18:00; Sab 7:30-12:30",
+            "lat": 40.113623,
+            "lon": 16.287478
+        },
+        {
+            "nome": "Consorzio Revisud - Centro Revisione Autoveicoli e Motoveicoli",
+            "fonte": "https://www.revisud.it/",
+            "orari": "Lun-Ven 9:00-13:00, 15:00-18:00; Sab 8:30-12:30",
+            "lat": 40.137993,
+            "lon": 16.314256
+        },
+        {
+            "nome": "Emmebi Power",
+            "fonte": "https://www.paginegialle.it/senise-pz/computer/emmebi-power-s-r-l",
+            "orari": "Lun-Ven 8:30-18:00",
+            "lat": 40.139871,
+            "lon": 16.297078
+        },
+        {
+            "nome": "Odontoiatria funzionale dott.tartaglione srl",
+            "fonte": "https://www.informazione-aziende.it/Azienda_ODONTOIATRIA-FUNZIONALE-DOTTTARTAGLIONE-SRL",
+            "orari": "Lun 9:00-19:00; Gio-Ven 9:00-20:00",
+            "lat": 40.147893,
+            "lon": 16.286874
+        },
+        {
+            "nome": "Agenzia san rocco di calcagno nicola",
+            "fonte": "https://aci.gov.it/poi/autoscuola-san-rocco-di-calcagno-nicola/",
+            "orari": "Autoscuola (Via Rocco Scotellaro 11/13): Lun, Mer, Ven 16:30-19:30; Sab 13:00-17:00",
+            "lat": 40.147802,
+            "lon": 16.290391
+        },
+        {
+            "nome": "Amendolara Assicura",
+            "fonte": "https://www.paginegialle.it/amendolaraassicuradiamendolararoccodomenico-senise",
+            "orari": "Lun-Ven 9:00-13:00, 16:00-19:00",
+            "lat": 40.141992,
+            "lon": 16.287201
+        },
+        {
+            "nome": "Andreotta ceramiche e marmi S.a.s. di andreotta antonio salvatore",
+            "fonte": "https://www.paginegialle.it/andreottaceramicheemarmisas-senise",
+            "lat": 40.133339,
+            "lon": 16.31088
+        },
+        {
+            "nome": "Auto Spaltro (Spaltro Giuseppe)",
+            "fonte": "https://exa.ai/library/place/qnslm1vbjrt",
+            "lat": 40.143764,
+            "lon": 16.27084
+        },
+        {
+            "nome": "Autocarrozzeria di tuzio rocco",
+            "fonte": "https://unicaitalia.it/eurorepar-tuzio-rocco/",
+            "orari": "Lun-Sab 8:00-19:00",
+            "lat": 40.133068,
+            "lon": 16.314034
+        },
+        {
+            "nome": "Autodemolizioni Rossi S.r.l.",
+            "fonte": "https://www.paginebianche.it/autodemolizionirossi-senise-8c03c839-04f3-44a3-bf5c-12d93c104401",
+            "orari": "Lun-Ven 8:00-12:30, 14:00-18:00; Sab 8:00-12:30; Dom chiuso"
+        },
+        {
+            "nome": "Autogril Siris di Perretta Francesco & C. Sas",
+            "fonte": "https://autonoleggiosiris.com/",
+            "orari": "Distributore presidiato Lun-Dom 6:00-20:00 (fonte prezzi carburanti); autonoleggio dichiarato h24 sul sito"
+        },
+        {
+            "nome": "Autoricambi e autoaccessori di vincenzo ambrosino S.r.l.",
+            "fonte": "https://exa.ai/library/place/5h2zclx44lw",
+            "orari": "Lun-Ven 9:00-13:00, 15:30-18:00",
+            "lat": 40.148332,
+            "lon": 16.293924
+        },
+        {
+            "nome": "Autotrasporti fratelli capalbo di capalbo giuseppe & c. S.n.c.",
+            "fonte": "https://www.cylex-italia.it/senise/autotrasporti-fratelli-capalbo-di-capalbo-giuseppe-e-c--s-n-c--15371466.html",
+            "orari": "Lun-Sab 8:00-18:00"
+        },
+        {
+            "nome": "Autotrasporti spagnuolo S.r.l.",
+            "fonte": "https://www.europages.it/AUTOTRASPORTI-SPAGNUOLO-SRL/SEAC005012063-001.html",
+            "lat": 40.150488,
+            "lon": 16.288567
+        },
+        {
+            "nome": "Azienda agricola cardoncello lucano di azzollini giuseppe",
+            "fonte": "https://www.cardoncellolucano.it/contatti/",
+            "lat": 40.131989,
+            "lon": 16.289615
+        },
+        {
+            "nome": "Azienda Agricola Gazzaneo Egidio - Sole Rosso",
+            "fonte": "http://www.viaherculia.it/vh/page/1/1836/1/2014/Azienda_Agricola_Gazzaneo_Egidio_-_Trasformatore_Confezionatore",
+            "lat": 40.14906,
+            "lon": 16.287503
+        },
+        {
+            "nome": "Azienda Agricola Vivai di Pennella Giuseppe",
+            "fonte": "https://www.campagnamica.it/la-nostra-rete/fattorie/azienda-agricola-vivai-di-pennella-giuseppe/",
+            "orari": "Lun-Ven 8:00-13:00, 14:00-17:00"
+        },
+        {
+            "nome": "B&B Senise Rosso Paprika",
+            "fonte": "segnalata",
+            "lat": 40.145976,
+            "lon": 16.289173
+        },
+        {
+            "nome": "Bar - Ristorante - Gelateria Al Papillon",
+            "fonte": "segnalata",
+            "lat": 40.1503149,
+            "lon": 16.2852674
+        },
+        {
+            "nome": "Bar Botero",
+            "fonte": "segnalata",
+            "lat": 40.1497632,
+            "lon": 16.2860575
+        },
+        {
+            "nome": "Bar Eurobar di Bellusci Rocco",
+            "fonte": "segnalata",
+            "orari": "Dom, Lun, Mar, Gio, Ven, Sab 7:00-13:30, 15:30-24:00",
+            "lat": 40.1502144,
+            "lon": 16.2873682
+        },
+        {
+            "nome": "Bar Italia",
+            "fonte": "segnalata",
+            "lat": 40.1436709,
+            "lon": 16.2893385
+        },
+        {
+            "nome": "Bar Pizzeria Tavola Calda",
+            "fonte": "segnalata",
+            "lat": 40.139851,
+            "lon": 16.309651
+        },
+        {
+            "nome": "Bar Primo Pino",
+            "fonte": "segnalata",
+            "lat": 40.1353903,
+            "lon": 16.3044733
+        },
+        {
+            "nome": "Bar Tabacchi Palermo Nicola",
+            "fonte": "segnalata",
+            "lat": 40.145391,
+            "lon": 16.287395
+        },
+        {
+            "nome": "Beauty of Image",
+            "fonte": "https://beautyofimage.com/",
+            "orari": "Mar-Sab 9:00-19:00",
+            "lat": 40.140609,
+            "lon": 16.296606
+        },
+        {
+            "nome": "Fiori e Piante Pennella di Bellusci Angela",
+            "fonte": "https://www.paginegialle.it/senise-pz/fiori-e-piante/fiori-piante-pennella-bellusci-angela",
+            "orari": "Lun 16:30-20:00; Mar-Sab 8:30-13:00, 16:30-20:00; Dom 9:00-12:30",
+            "lat": 40.144378,
+            "lon": 16.286267
+        },
+        {
+            "nome": "Biomedical Center",
+            "fonte": "segnalata",
+            "orari": "Lun-Ven 7:30-16:30",
+            "lat": 40.149576,
+            "lon": 16.28766
+        },
+        {
+            "nome": "Biomedical Center S.A.S. di Giuseppe Roseti",
+            "fonte": "https://biomedicalcentersenise.it/",
+            "orari": "Lun-Ven 7:30-12:30, 14:00-17:00",
+            "lat": 40.149576,
+            "lon": 16.28766
+        },
+        {
+            "nome": "Mini Market Discount",
+            "fonte": "https://www.paginegialle.it/senise-pz/ristoranti/calycanthus-ristorante-pizzeria",
+            "orari": "Lun-Dom 12:00-23:30",
+            "lat": 40.14352,
+            "lon": 16.2909
+        },
+        {
+            "nome": "Car Service & Vendita Auto Mario Guaragnone",
+            "fonte": "https://exa.ai/library/place/x0yhmv0rt3v",
+            "orari": "Lun-Ven 8:00-12:30, 15:00-19:00; Sab 8:00-13:00",
+            "lat": 40.136097,
+            "lon": 16.303386
+        },
+        {
+            "nome": "Casata del lago Lolivia",
+            "fonte": "segnalata",
+            "lat": 40.1435659,
+            "lon": 16.3164631
+        },
+        {
+            "nome": "Caseificio San Rocco",
+            "fonte": "segnalata",
+            "lat": 40.1373049,
+            "lon": 16.3023331
+        },
+        {
+            "nome": "Centro Carni di Paolo e Pietro Manieri S.N.C.",
+            "fonte": "https://www.reteimprese.it/macellerie/senise/azienda/1755873",
+            "lat": 40.146929,
+            "lon": 16.289429
+        },
+        {
+            "nome": "Centro Carni Tricarico di Tricarico Giuseppe Nicola e C. SAS",
+            "fonte": "https://www.zupermar.com/IT/Senise/101073805117219/Centro-Carni-Tricarico-di-G.-Nicola-Tricarico",
+            "orari": "Lun-Ven 7:00-13:00, 16:00-20:45; Sab 7:00-13:00, 16:00-21:00"
+        },
+        {
+            "nome": "Centro Ferramenta Di Scarpino",
+            "fonte": "https://www.informazione-aziende.it/Azienda_CENTRO-FERRAMENTA-DI-SCARPINO-SRL",
+            "orari": "Lun-Ven 7:30-20:00; Sab 7:30-13:00",
+            "lat": 40.132518,
+            "lon": 16.313258
+        },
+        {
+            "nome": "Centro Scuola",
+            "fonte": "https://www.instagram.com/centroscuolasenise",
+            "orari": "Lun, Mar, Gio, Ven 7:30-13:00, 16:00-20:00; Mer 9:00-20:00; Sab 7:00-13:00, 16:00-20:00",
+            "lat": 40.149146,
+            "lon": 16.287929
+        },
+        {
+            "nome": "Centro Scuola di Falcone Angela Maria Rosaria",
+            "fonte": "https://www.cylex-italia.it/senise/centro-scuola-di-falcone-angela-m-r--7797270.html",
+            "orari": "Lun-Sab 7:30-13:15, 16:30-20:30",
+            "lat": 40.149128,
+            "lon": 16.287952
+        },
+        {
+            "nome": "D.R.A.M. S.n.c. Distribuzione Ricambi Auto Messuti",
+            "fonte": "https://www.coobiz.it/azienda/senise-commercio-dettaglio/co8403128",
+            "lat": 40.137846,
+            "lon": 16.315194
+        },
+        {
+            "nome": "De donato vincenzo e c. sas",
+            "fonte": "https://www.informazione-aziende.it/Azienda_DE-DONATO-VINCENZO-7F519",
+            "orari": "Lun-Ven 8:00-13:00, 15:30-20:00; Sab 8:00-13:00",
+            "lat": 40.137753,
+            "lon": 16.302273
+        },
+        {
+            "nome": "Ferramenta De Donato",
+            "fonte": "https://ferramentadedonato.com/",
+            "orari": "Lun-Ven 8:00-13:00, 15:30-20:00; Sab 8:00-13:00",
+            "lat": 40.137753,
+            "lon": 16.302273
+        },
+        {
+            "nome": "Dolcemania",
+            "fonte": "segnalata",
+            "lat": 40.14907,
+            "lon": 16.2880408
+        },
+        {
+            "nome": "Edil Center",
+            "fonte": "http://www.edilcentersas.it/",
+            "lat": 40.133107,
+            "lon": 16.309682
+        },
+        {
+            "nome": "Edil Ferro di Roseti Egidio & C. S.n.c.",
+            "fonte": "https://www.ansag.org/aziende-associate/",
+            "orari": "Lun-Ven 7:00-17:00; Sab 7:00-13:00",
+            "lat": 40.140212,
+            "lon": 16.315745
+        },
+        {
+            "nome": "Edil Star Pro S.r.l. Semplificata",
+            "fonte": "https://www.edilnet.it/pro/edil-star-pro-srl-211020",
+            "orari": "Lun 16:30-20:00; Mar-Sab 9:30-13:00, 16:30-20:00",
+            "lat": 40.137809,
+            "lon": 16.31385
+        },
+        {
+            "nome": "Eldorado Pub (Eldorado S.r.l.s.)",
+            "fonte": "https://www.paginegialle.it/senise-pz/ristoranti/eldorado-srls",
+            "orari": "Dom, Mar-Sab 20:30-02:00",
+            "lat": 40.148304,
+            "lon": 16.289944
+        },
+        {
+            "nome": "Elettronica Rossi di Carmine Rossi",
+            "fonte": "https://www.elettronicarossi.it/contatti.html",
+            "lat": 40.149168,
+            "lon": 16.283063
+        },
+        {
+            "nome": "Emporio di Valentino Rodolfo",
+            "fonte": "segnalata",
+            "orari": "Lun 17:00-20:00; Mar-Sab 9:00-13:00, 17:00-20:00",
+            "lat": 40.150235,
+            "lon": 16.28766
+        },
+        {
+            "nome": "Erboristeria Cosmesi - Riccio Fiorella Annamaria",
+            "fonte": "https://www.paginebianche.it/scheda/senise/riccio-fiorella-annamaria.8931283",
+            "orari": "Lun-Sab 9:00-13:00, 16:00-19:30; Dom chiuso"
+        },
+        {
+            "nome": "Erre Emme Impianti di Rossi Michele",
+            "fonte": "https://www.facebook.com/impiantierremme/",
+            "orari": "Lun-Sab 7:30-18:30",
+            "lat": 40.147206,
+            "lon": 16.293691
+        },
+        {
+            "nome": "Telefonia Marino",
+            "fonte": "https://www.vinifratellimarino.it/wp/contatti/",
+            "orari": "Lun-Gio 17:00-20:00; Ven 17:00-20:30; Sab 12:00-13:00, 16:30-18:00",
+            "lat": 40.145671,
+            "lon": 16.288708
+        },
+        {
+            "nome": "Farmacia Mele",
+            "fonte": "https://farmaciamelesenise.it/?page_id=103",
+            "orari": "Lun-Sab 7:45-13:30, 16:30-20:30",
+            "lat": 40.14186,
+            "lon": 16.28558
+        },
+        {
+            "nome": "Farmacia Pisano-Petruzzelli",
+            "fonte": "https://www.farmaciapisanopetruzzelli.it/",
+            "orari": "Lun-Ven 8:00-12:30, 16:30-20:30; Sab 8:30-12:30, 16:30-20:30; Dom 8:00-12:30, 16:30-20:30",
+            "lat": 40.1455853,
+            "lon": 16.287446
+        },
+        {
+            "nome": "Ferramenta Avvitasvita",
+            "fonte": "https://www.instagram.com/explore/locations/341354426381585",
+            "orari": "Lun-Ven 8:00-13:00, 15:00-20:00; Sab 8:00-13:00, 15:30-20:00",
+            "lat": 40.1457858,
+            "lon": 16.2870298
+        },
+        {
+            "nome": "Fiori e Piante Garden Flowers",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 9:00-13:00, 16:30-19:30",
+            "lat": 40.1503263,
+            "lon": 16.2850813
+        },
+        {
+            "nome": "Foto-Ottica Santa Lucia di Carluccio Pasquale e C. S.a.s.",
+            "fonte": "https://www.amplifon.com/it/cerca-centro-amplifon/apparecchi-acustici-potenza/foto-ottica-santa-lucia-p4093",
+            "lat": 40.148874,
+            "lon": 16.288354
+        },
+        {
+            "nome": "Frama Ponteggi S.r.l.s.",
+            "fonte": "https://www.facebook.com/share/16H7m9fbLy/?mibextid=wwXIfr",
+            "orari": "Lun-Ven 7:30-19:00",
+            "lat": 40.148902,
+            "lon": 16.277801
+        },
+        {
+            "nome": "Franchino Arredamenti",
+            "fonte": "https://exa.ai/library/place/snsk3kvmdyk",
+            "orari": "Lun-Sab 9:00-13:00, 16:30-20:30",
+            "lat": 40.146752,
+            "lon": 16.287306
+        },
+        {
+            "nome": "FT Calzature & Accessori di Francesca Terracina",
+            "fonte": "segnalata",
+            "orari": "Lun 17:30-20:00; Mar-Sab 9:30-13:00, 17:30-20:00",
+            "lat": 40.143553,
+            "lon": 16.288076
+        },
+        {
+            "nome": "Gieffe Services di Fucci Gerardo Maria",
+            "fonte": "https://www.cylex-italia.it/senise/gieffe-services-di-fucci-gerardo-maria-15294864.html",
+            "lat": 40.143985,
+            "lon": 16.287042
+        },
+        {
+            "nome": "Gioielleria Lo Smeraldo",
+            "fonte": "segnalata",
+            "orari": "Lun 16:30-20:00; Mar-Sab 8:45-12:45, 16:30-20:00",
+            "lat": 40.143839,
+            "lon": 16.287892
+        },
+        {
+            "nome": "Gran Bar Tuzio",
+            "fonte": "segnalata",
+            "lat": 40.1438561,
+            "lon": 16.2883419
+        },
+        {
+            "nome": "Hotel Villa del Lago",
+            "fonte": "segnalata",
+            "lat": 40.1336985,
+            "lon": 16.312243
+        },
+        {
+            "nome": "Idea Casa di Bellusci Rocco",
+            "fonte": "https://www.cylex-italia.it/senise/idea-casa-s-a-s--12653134.html",
+            "orari": "Lun-Ven 7:30-12:45, 15:00-19:30; Sab 7:30-12:45",
+            "lat": 40.150222,
+            "lon": 16.284412
+        },
+        {
+            "nome": "Ingeotest sas di le rose luigi de donato giuseppe & c.",
+            "fonte": "https://www.reteimprese.it/promozione-industriale-enti/senise/azienda/2623001",
+            "lat": 40.140354,
+            "lon": 16.296975
+        },
+        {
+            "nome": "Italgraniti snc dei fratelli latronico giancarlo e francesco p.",
+            "fonte": "https://www.italgranitisrl.com/contacts/",
+            "orari": "Lun-Ven 8:30-18:00; Sab 8:30-12:30",
+            "lat": 40.13897,
+            "lon": 16.315885
+        },
+        {
+            "nome": "La digagomme sas di cuccarese pasquale",
+            "fonte": "https://www.paginegialle.it/senise-pz/ricambi-auto/la-diga-gomme-s-a-s-di-cuccarese-pasquale",
+            "orari": "Lun-Ven 8:00-12:30, 14:30-18:00; Sab 8:00-12:30",
+            "lat": 40.134274,
+            "lon": 16.31065
+        },
+        {
+            "nome": "La lanterna sas di pietro antonio ciancia",
+            "fonte": "https://www.parks.it/parco.nazionale.pollino/ristoratore.php?progressivooperatore=637",
+            "lat": 40.150045,
+            "lon": 16.28277
+        },
+        {
+            "nome": "La Parafarmacia Santo",
+            "fonte": "https://www.laparafarmaciasanto.it/",
+            "orari": "Lun-Sab 9:00-13:00, 16:30-20:00",
+            "lat": 40.137225,
+            "lon": 16.313437
+        },
+        {
+            "nome": "Lavanderia caputo di caputo egidio",
+            "fonte": "https://www.paginebianche.it/senise/lavanderia-caputo_T11444006",
+            "lat": 40.137032,
+            "lon": 16.302865
+        },
+        {
+            "nome": "Lc Senise",
+            "fonte": "http://www.lcsenise.it/",
+            "orari": "Lun-Ven 8:00-12:30, 16:30-19:30; Sab 8:00-12:30",
+            "lat": 40.14874,
+            "lon": 16.288745
+        },
+        {
+            "nome": "Ristorante Pizzeria Le Macine",
+            "fonte": "https://m.facebook.com/RistorantePizzeriaLeMacineSenise/",
+            "orari": "Mar-Dom 19:00-24:00; Lun chiuso",
+            "lat": 40.146497,
+            "lon": 16.289303
+        },
+        {
+            "nome": "Lucio Lab",
+            "fonte": "segnalata",
+            "orari": "Mar-Sab 9:00-19:00",
+            "lat": 40.143559,
+            "lon": 16.288461
+        },
+        {
+            "nome": "Macelleria Panzardi",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 8:00-13:00, 16:00-20:00",
+            "lat": 40.146862,
+            "lon": 16.286891
+        },
+        {
+            "nome": "Marino tech srl",
+            "fonte": "https://www.cylex-italia.it/senise/marino-tech-15770566.html",
+            "orari": "Lun-Sab 9:00-13:00, 16:30-20:30",
+            "lat": 40.149755,
+            "lon": 16.286767
+        },
+        {
+            "nome": "Mediasinni s.r.l.s.",
+            "fonte": "https://www.tastiereadesive.it/contatti/",
+            "lat": 40.145214,
+            "lon": 16.274423
+        },
+        {
+            "nome": "My car di lista francesco & c. sas",
+            "fonte": "https://www.autos1000.org/IT/Senise/258660644317648/My-Car-di-Lista-Francesco-%26-C.-Sas",
+            "orari": "Lun-Ven 8:30-19:00; Sab 8:30-13:00"
+        },
+        {
+            "nome": "Nautilus Christmas & Garden",
+            "fonte": "segnalata",
+            "orari": "Mo-Su 09:00-13:00,16:00-20:30",
+            "lat": 40.1138688,
+            "lon": 16.2875337
+        },
+        {
+            "nome": "Officina Bellusci Pasquale",
+            "fonte": "segnalata",
+            "lat": 40.141773,
+            "lon": 16.278242
+        },
+        {
+            "nome": "Officina FIAT Roseti",
+            "fonte": "segnalata",
+            "orari": "Lun-Ven 8:30-13:00, 15:00-18:45",
+            "lat": 40.147897,
+            "lon": 16.294435
+        },
+        {
+            "nome": "Officina FIAT Roseti di Vincenzo Roseti",
+            "fonte": "https://maps24.it/officina-autoriparazioni/basilicata/218263",
+            "orari": "Lun-Ven 8:30-13:00, 15:00-18:45; Sab-Dom chiuso",
+            "lat": 40.147897,
+            "lon": 16.294435
+        },
+        {
+            "nome": "Ottica e Gioielleria Marilù",
+            "fonte": "https://www.instagram.com/gioiotticamarilu_",
+            "orari": "Lun 17:00-20:00; Mar-Sab 10:00-13:00, 17:00-20:00",
+            "lat": 40.143812,
+            "lon": 16.288643
+        },
+        {
+            "nome": "Ottica e gioielleria marilu' di puppo maria lucia & c. snc",
+            "fonte": "https://www.instagram.com/gioiotticamarilu_",
+            "orari": "Lun 17:00-20:00; Mar-Sab 10:00-13:00, 17:00-20:00",
+            "lat": 40.143812,
+            "lon": 16.288643
+        },
+        {
+            "nome": "Panificio Germano (Germano Alessandro Antonio)",
+            "fonte": "https://www.cylex-italia.it/senise/panificio-germano-14853063.html",
+            "orari": "Lun-Sab 8:00-13:30, 17:00-20:30",
+            "lat": 40.149769,
+            "lon": 16.287988
+        },
+        {
+            "nome": "Parafarmacia De Marco",
+            "fonte": "https://www.instagram.com/parafarmacia_marta_de_marco",
+            "orari": "Lun-Sab 9:00-13:00, 17:00-20:00",
+            "lat": 40.148578,
+            "lon": 16.288771
+        },
+        {
+            "nome": "Parafarmacia de marco di marta de marco",
+            "fonte": "https://www.instagram.com/parafarmacia_marta_de_marco",
+            "orari": "Lun-Sab 9:00-13:00, 17:00-20:00",
+            "lat": 40.148578,
+            "lon": 16.288771
+        },
+        {
+            "nome": "Parrucchiera Pina",
+            "fonte": "segnalata",
+            "lat": 40.143711,
+            "lon": 16.289322
+        },
+        {
+            "nome": "Parrucchiere hair fashion dattoli pino",
+            "fonte": "https://www.reteimprese.it/parrucchieri/senise/azienda/3334746",
+            "lat": 40.147734,
+            "lon": 16.290615
+        },
+        {
+            "nome": "Parrucchiere Immagine Donna Haico",
+            "fonte": "segnalata",
+            "orari": "Mar-Sab 9:00-13:00, 15:00-20:00",
+            "lat": 40.150516,
+            "lon": 16.288494
+        },
+        {
+            "nome": "Parrucchiere Uomo Andrea Amendolara",
+            "fonte": "segnalata",
+            "orari": "Mar-Sab 7:00-12:00, 14:30-18:30",
+            "lat": 40.144855,
+            "lon": 16.286875
+        },
+        {
+            "nome": "Parrucchiere Uomo Francesco",
+            "fonte": "segnalata",
+            "lat": 40.147025,
+            "lon": 16.289619
+        },
+        {
+            "nome": "Parrucchiere Uomo Vincenzo Sassone",
+            "fonte": "segnalata",
+            "orari": "Mar-Sab 7:30-12:30, 14:45-19:30; Dom 7:30-12:30",
+            "lat": 40.143709,
+            "lon": 16.287728
+        },
+        {
+            "nome": "Pasticceria Giulia",
+            "fonte": "segnalata",
+            "orari": "Lun, Mer-Sab 7:30-13:30, 16:00-20:00; Dom 7:30-13:30",
+            "lat": 40.143486,
+            "lon": 16.2850776
+        },
+        {
+            "nome": "Pasticceria Tuzio",
+            "fonte": "segnalata",
+            "orari": "Dom, Lun, Mar, Mer, Ven, Sab 8:15-13:15 e 17:00-20:00 (Dom solo mattina)",
+            "lat": 40.1435239,
+            "lon": 16.2892876
+        },
+        {
+            "nome": "Pasticceria Tuzio - Gelateria",
+            "fonte": "https://chemagno.com/gelateria/pasticceria-tuzio",
+            "orari": "Lun-Mer, Ven-Sab 8:15-13:15, 17:00-20:00; Gio chiuso; Dom 8:15-13:15"
+        },
+        {
+            "nome": "Pastificio Panificio Roseti",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 8:00-13:30, 17:00-20:00",
+            "lat": 40.1418761,
+            "lon": 16.2904422
+        },
+        {
+            "nome": "Pastificio Gusto Fantastico",
+            "fonte": "segnalata",
+            "orari": "Lun-Ven 9:00-17:00",
+            "lat": 40.140019,
+            "lon": 16.315541
+        },
+        {
+            "nome": "Patrizia's Bar Stop",
+            "fonte": "segnalata",
+            "orari": "Dom, Lun, Mer, Gio, Ven, Sab 6:00-24:00",
+            "lat": 40.1490146,
+            "lon": 16.288191
+        },
+        {
+            "nome": "Pc93 ict srl",
+            "fonte": "https://www.pc93ict.com/it/termini-condizioni.html",
+            "orari": "Lun-Ven 9:00-17:00",
+            "lat": 40.148368,
+            "lon": 16.287649
+        },
+        {
+            "nome": "Peperoni Gazzaneo - Gazzaneo Azienda Agricola di Giuseppe Luca",
+            "fonte": "https://www.reteimprese.it/aziende-agricole/senise/azienda/3433211",
+            "lat": 40.140002,
+            "lon": 16.303455
+        },
+        {
+            "nome": "Petruzzelli Moda (Mirage)",
+            "fonte": "http://www.petruzzellimoda.it/",
+            "orari": "Lun-Sab 9:30-13:00, 17:00-21:00",
+            "lat": 40.145757,
+            "lon": 16.287761
+        },
+        {
+            "nome": "Pizzeria santa rita di iannotta antonio",
+            "fonte": "https://www.informazione-aziende.it/Azienda_PIZZERIA-SANTA-RITA-DI-IANNOTTA-ANTONIO",
+            "lat": 40.149153,
+            "lon": 16.285917
+        },
+        {
+            "nome": "Poste mediterranee b&l services srl semplificata",
+            "fonte": "https://www.fermopoint.it/punto-di-ritiro-e-di-spedizione-pacchi/poste-mediterranee-senise-2400",
+            "orari": "Lun-Ven 8:30-13:00, 15:30-19:00; Sab 8:30-13:00",
+            "lat": 40.143792,
+            "lon": 16.288716
+        },
+        {
+            "nome": "Power training studio di accattato valentino",
+            "fonte": "https://www.facebook.com/Powervaleron",
+            "orari": "Lun-Ven 8:30-22:00; Sab 8:30-18:00 (orari variabili nelle fonti)",
+            "lat": 40.150426,
+            "lon": 16.287237
+        },
+        {
+            "nome": "Raimondi Calzature",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 9:00-13:00, 17:00-20:30",
+            "lat": 40.149165,
+            "lon": 16.2878974
+        },
+        {
+            "nome": "Retta Domenico E C. Sas",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 9:00-13:00, 16:30-20:00",
+            "lat": 40.148291,
+            "lon": 16.29058
+        },
+        {
+            "nome": "Ristorante Pizzeria da Vincenzo «A bomb»",
+            "fonte": "http://www.facebook.com/davincenzoabomb/",
+            "orari": "Tutti i giorni 12:45-15:00, 19:45-23:30",
+            "lat": 40.144611,
+            "lon": 16.278322
+        },
+        {
+            "nome": "Ristorante Pizzeria La Lanterna",
+            "fonte": "segnalata",
+            "lat": 40.1500437,
+            "lon": 16.2827529
+        },
+        {
+            "nome": "Ristorante-Pizzeria da Vincenzo A Bomb (Amendolara Vincenzo)",
+            "fonte": "https://www.paginegialle.it/senise-pz/ristoranti/ristorante-pizzeria-da-vincenzo-a-bomb",
+            "orari": "Tutti i giorni 12:45-15:00, 19:45-23:30",
+            "lat": 40.144533,
+            "lon": 16.278327
+        },
+        {
+            "nome": "Senise Carni di Tricarico Giuseppe Nicola Egidio e C. S.n.c.",
+            "fonte": "https://meta.ai?place_id=938040177300011",
+            "orari": "Lun-Sab 7:00-20:15; Dom chiuso",
+            "lat": 40.142418,
+            "lon": 16.285619
+        },
+        {
+            "nome": "Sindiam S.r.l.",
+            "fonte": "https://meta.ai?place_id=3310092825949101",
+            "orari": "Lun-Ven 8:00-18:00",
+            "lat": 40.133898,
+            "lon": 16.30916
+        },
+        {
+            "nome": "Sinnica Carburanti",
+            "fonte": "https://www.paginegialle.it/senise-pz/stazioni-di-servizio/eni-stazione-servizio",
+            "lat": 40.138066,
+            "lon": 16.310502
+        },
+        {
+            "nome": "Sly di Scarpino Mariarosa & C. S.a.s. (Benetton/Sisley)",
+            "fonte": "https://www.paginegialle.it/senise-pz/abbigliamento-bambino/united-colors-of-benetton",
+            "orari": "Lun-Sab 9:00-13:00, 17:00-20:30; Dom chiuso",
+            "lat": 40.1503,
+            "lon": 16.28399
+        },
+        {
+            "nome": "SpeSì",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 8:30-13:30, 16:30-20:30; Dom 9:00-13:00",
+            "lat": 40.1370963,
+            "lon": 16.3031563
+        },
+        {
+            "nome": "Studio Arredo di Scarpino Rocco & C. S.a.s.",
+            "fonte": "https://meta.ai?place_id=1321358950031486",
+            "orari": "Lun-Sab 8:30-13:00, 16:00-20:30",
+            "lat": 40.132396,
+            "lon": 16.313131
+        },
+        {
+            "nome": "Studio Medico Convenzionato Lofrano",
+            "fonte": "segnalata",
+            "lat": 40.14145,
+            "lon": 16.2870318
+        },
+        {
+            "nome": "Supermercato Ferraiuolo Vincenzo",
+            "fonte": "http://supermercatoferraiuolovincenzo.blogspot.com/",
+            "orari": "Lun-Sab 8:30-13:30, 16:30-20:30",
+            "lat": 40.1433035,
+            "lon": 16.2869136
+        },
+        {
+            "nome": "Tabaccheria Sassone",
+            "fonte": "https://www.cylex-italia.it/senise/ploom-reseller-tabaccheria-sassone-15701307.html",
+            "orari": "Lun-Sab 8:30-13:00, 16:30-21:00; Dom chiuso",
+            "lat": 40.148929,
+            "lon": 16.288272
+        },
+        {
+            "nome": "Tenuta Fortunato",
+            "fonte": "https://www.italia.it/it/basilicata/senise/dove-mangiare/tenuta-fortunato",
+            "lat": 40.1899647,
+            "lon": 16.351617
+        },
+        {
+            "nome": "Termoidraulica Bellusci",
+            "fonte": "http://www.termoidraulicabellusci.com/",
+            "orari": "Lun-Ven 8:00-19:00",
+            "lat": 40.143348,
+            "lon": 16.28293
+        },
+        {
+            "nome": "Tre Emme Auto S.n.c.",
+            "fonte": "https://www.treemmeautosnc.com/",
+            "orari": "Lun-Ven 9:00-13:00, 15:00-19:30; Sab 9:00-13:00"
+        },
+        {
+            "nome": "Tutto Piaggio - Centro Moto e Scooter",
+            "fonte": "https://www.paginebianche.it/scheda/senise/elefante-amendolara-tutto-piaggio.1160752",
+            "lat": 40.136408,
+            "lon": 16.303326
+        },
+        {
+            "nome": "Alimentari e Diversi di Amendolara Rosario",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 8:00-13:00, 16:00-20:30",
+            "lat": 40.142841,
+            "lon": 16.289038
+        },
+        {
+            "nome": "Bar Belvedere",
+            "fonte": "segnalata",
+            "lat": 40.148227,
+            "lon": 16.285744
+        },
+        {
+            "nome": "Bar Centrale",
+            "fonte": "segnalata",
+            "lat": 40.1437148,
+            "lon": 16.2888316
+        },
+        {
+            "nome": "Calzature Matrone",
+            "fonte": "segnalata",
+            "lat": 40.140982,
+            "lon": 16.296298
+        },
+        {
+            "nome": "Caseificio Fattoria Valle Dell'Andro",
+            "fonte": "segnalata",
+            "lat": 40.149291,
+            "lon": 16.28752
+        },
+        {
+            "nome": "Edicola Cartoleria Carigliano",
+            "fonte": "segnalata",
+            "lat": 40.1496961,
+            "lon": 16.2862099
+        },
+        {
+            "nome": "Fenice Bar-Shop",
+            "fonte": "segnalata",
+            "lat": 40.13994,
+            "lon": 16.29891
+        },
+        {
+            "nome": "Macelleria Degese Rocco",
+            "fonte": "segnalata",
+            "lat": 40.143502,
+            "lon": 16.288777
+        },
+        {
+            "nome": "Macelleria Fratelli Manieri",
+            "fonte": "segnalata",
+            "lat": 40.1469335,
+            "lon": 16.2893353
+        },
+        {
+            "nome": "Macelleria P&D Carni",
+            "fonte": "segnalata",
+            "orari": "Lun-Sab 8:00-13:00, 16:30-20:30",
+            "lat": 40.143074,
+            "lon": 16.287861
+        },
+        {
+            "nome": "Parrucchiere Uomo Giovanni",
+            "fonte": "segnalata",
+            "lat": 40.1438865,
+            "lon": 16.2880906
+        },
+        {
+            "nome": "Supermercato De Salvo",
+            "fonte": "segnalata",
+            "lat": 40.124175,
+            "lon": 16.2200944
+        },
+        {
+            "nome": "Tabacchi Riv. N°1",
+            "fonte": "segnalata",
+            "lat": 40.1436953,
+            "lon": 16.2889302
+        },
+        {
+            "nome": "Tabacchi Riv. N°4",
+            "fonte": "segnalata",
+            "lat": 40.1469869,
+            "lon": 16.2896481
+        }
+    ]
+}

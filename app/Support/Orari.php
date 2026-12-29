@@ -61,6 +61,38 @@ class Orari
     }
 
     /**
+     * Gli orari delle schede, scritti in italiano negli elenchi di Max (29/12/2026): «Lun-Ven 9:00-13:00, 15:30-19:00; Sab 9:00-13:00;
+     * Dom chiuso», «Tutti i giorni 7:00-21:00», «h24»; vanno bene anche quelli della mappa. Se una parte non si capisce
+     * («Autoscuola (via…): Lun…», «su appuntamento») null: un orario a metà direbbe «chiuso» a chi è aperto.
+     *
+     * @return array{settimana: array<int, array<int, array{0: int, 1: int}>>, festivi: ?array}|null
+     */
+    public static function leggi(?string $testo): ?array
+    {
+        $t = trim((string) preg_replace('/\s+/', ' ', Str::lower(Str::ascii(trim((string) $testo)))));
+        if ($t === '' || mb_strlen($t) > 255) {
+            return null;
+        }
+        $t = trim((string) preg_replace('/\s*\bcirca\b\s*/', ' ', $t), ' .');
+        if (preg_match('/^(h ?24|24 ?h|24\/7|(aperto )?24 ore su 24)$/', $t)) {
+            return self::daOsm('24/7');
+        }
+        $giorni = ['lunedi' => 'mo', 'martedi' => 'tu', 'mercoledi' => 'we', 'giovedi' => 'th', 'venerdi' => 'fr', 'sabato' => 'sa', 'domenica' => 'su',
+            'lun' => 'mo', 'mar' => 'tu', 'mer' => 'we', 'gio' => 'th', 'ven' => 'fr', 'sab' => 'sa', 'dom' => 'su', 'festivi' => 'ph'];
+        $t = (string) preg_replace('/\btutti i giorni\b/', 'mo-su', $t);
+        $t = (string) preg_replace_callback('/\b('.implode('|', array_keys($giorni)).')\b\.?/', fn ($m) => $giorni[$m[1]], $t);
+        $t = (string) preg_replace(['/\bchius[oa]\b/', '/\b(\d{1,2})\.(\d{2})\b/'], ['off', '$1:$2'], $t);
+        $g = '(?:mo|tu|we|th|fr|sa|su|ph)(?:\s*-\s*(?:mo|tu|we|th|fr|sa|su))?';
+        $ore = '\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}';
+        $regola = "(?:{$g}(?:\s*,\s*{$g})*\s+)?(?:off|{$ore}(?:\s*,\s*{$ore})*)";
+        if (! preg_match("/^{$regola}(?:\s*;\s*{$regola})*$/", $t)) {
+            return null;
+        }
+        // nel formato della mappa le regole si separano col «;»: la virgola resta solo tra le fasce e tra i giorni
+        return self::daOsm($t);
+    }
+
+    /**
      * Gli orari della mappa (opening_hours) letti nei casi comuni: «24/7», «Mo-Fr 08:00-13:00,16:00-20:00; Sa 08:00-13:00», «PH off»,
      * «Su off», fasce oltre la mezzanotte. Se una regola non si capisce (mesi, settimane, «su appuntamento»…) si salta;
      * se non resta niente, null: meglio «orari non indicati» che un orario sbagliato.

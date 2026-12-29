@@ -1,0 +1,91 @@
+{
+    "comune": "Potenza",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Aparthotel Parkho",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via dell'Ateneo Lucano (Multipiano Ospedale San Carlo), Potenza",
+            "telefono": "320 2441900",
+            "sito": "https://hotelparkho.it/",
+            "servizi": [
+                "hoteleospitalita",
+                "ospitalita",
+                "hotel",
+                "ristorazione"
+            ],
+            "fonte": "https://hotelparkho.it/"
+        },
+        {
+            "nome": "Art Restaurant",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via San Vincenzo de Paoli 46, Potenza",
+            "telefono": "0971 35834",
+            "servizi": [
+                "ristorazione",
+                "ospitalita",
+                "hotel",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Farmacia Diamante di Farmacia Vicario Srl",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Pretoria 165, Potenza",
+            "servizi": [
+                "farmacia",
+                "salute",
+                "sanita",
+                "assistenza"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Labofit Fitness & Benessere",
+            "categoria": "Palestra e fitness",
+            "telefono": "379 1408711",
+            "servizi": [
+                "sportefitness",
+                "turismo",
+                "cultura",
+                "sport"
+            ],
+            "fonte": "segnalata",
+            "categoria_chiave": "fitness_centre"
+        },
+        {
+            "nome": "Sobremesa - Grill & Restaurant",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Carlo Lepore 3, Potenza",
+            "telefono": "0971 286715",
+            "servizi": [
+                "ristorazione",
+                "ospitalita",
+                "hotel",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        },
+        {
+            "nome": "Torii Sushi Restaurant",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Nazario Sauro 104-106, Potenza",
+            "telefono": "0971 471241",
+            "servizi": [
+                "ristorazione",
+                "ospitalita",
+                "hotel",
+                "gastronomia"
+            ],
+            "fonte": "segnalata"
+        }
+    ]
+}

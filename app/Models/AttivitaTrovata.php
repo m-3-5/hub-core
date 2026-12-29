@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\CatalogoGenerico;
+use App\Support\Orari;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -12,7 +13,7 @@ class AttivitaTrovata extends Model
 {
     protected $table = 'attivita_trovate';
 
-    protected $fillable = ['chiave', 'nome', 'comune', 'categoria', 'tipo', 'categoria_chiave', 'indirizzo', 'telefono', 'email', 'sito', 'social', 'fonti', 'cose_cercate', 'prodotti', 'lat', 'lon',
+    protected $fillable = ['chiave', 'nome', 'comune', 'categoria', 'tipo', 'categoria_chiave', 'indirizzo', 'telefono', 'orari', 'email', 'sito', 'social', 'fonti', 'cose_cercate', 'prodotti', 'lat', 'lon',
         'volte_trovata', 'feedback_si', 'feedback_no', 'stato', 'tenant_id'];
 
     protected function casts(): array
@@ -89,6 +90,10 @@ class AttivitaTrovata extends Model
         }
         if (blank($a->email) && filter_var($d['email'] ?? null, FILTER_VALIDATE_EMAIL)) {
             $a->email = Str::lower(Str::limit((string) $d['email'], 190, ''));
+        }
+        // gli orari solo se si capiscono tutti (Orari::leggi), altrimenti meglio «orari non indicati»
+        if (blank($a->orari) && filled($d['orari'] ?? null) && Orari::leggi((string) $d['orari']) !== null) {
+            $a->orari = Str::limit(trim((string) $d['orari']), 255, '');
         }
         if ($a->lat === null && is_numeric($d['lat'] ?? null) && is_numeric($d['lon'] ?? null)) {
             [$a->lat, $a->lon] = [round((float) $d['lat'], 7), round((float) $d['lon'], 7)];

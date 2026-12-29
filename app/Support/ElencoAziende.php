@@ -16,7 +16,8 @@ use Illuminate\Support\Str;
 class ElencoAziende
 {
     /** Parole che dicono che il nome è un'attività e non solo una persona. */
-    private const INSEGNA = '/\b(bar\b|caff|pizz|ristor|tratt|osteria|farmac|parafarm|market|supermerc|discount|alimentar|macell|panific|forno|pasticc|gelat|pastific|caseific|ferrament|ottica|gioiell|fior(i|ai|eri|ist)|piante|garden|agricol|agritur|cantin|vini|oleific|frant|azienda|studio|centro|tabacch|emporio|officina|carrozz|gomm|pneumat|ricambi|auto|moto|hotel|albergo|b&b|b & b|bed|casa|villa\b|residence|cartoler|edicol|elettr|impiant|idraul|termo|trasport|logistic|edil|costruz|calcestr|infiss|serrament|falegn|arred|mobili|parrucch|barbier|estetic|beauty|lab\b|laborator|shop|store|moda|abbigliam|calzat|boutique|ingross|commerc|servic|service|serviz|distribu|carbur|petrol|assicur|agenzia|immobil|viaggi|palestra|scuola|lavanderia|tipograf|grafic|informatic|telefon|onoranze|funebr|consorzio|coop|societ|s\.?r\.?l\b|s\.?n\.?c\b|s\.?a\.?s\b|s\.?p\.?a\b|srls\b)/iu';
+    // 29/12/2026: anche brico, bottega, cinema, «… beauty» attaccato, «Da Zio …» (insegne vere scartate come nomi di persona)
+    private const INSEGNA = '/\b(bar\b|caff|pizz|ristor|tratt|osteria|farmac|parafarm|market|supermerc|discount|alimentar|macell|panific|forno|pasticc|gelat|pastific|caseific|ferrament|ottica|gioiell|fior(i|ai|eri|ist)|piante|garden|agricol|agritur|cantin|vini|oleific|frant|azienda|studio|centro|tabacch|emporio|officina|carrozz|gomm|pneumat|ricambi|auto|moto|hotel|albergo|b&b|b & b|bed|casa|villa\b|residence|cartoler|edicol|elettr|impiant|idraul|termo|trasport|logistic|edil|costruz|calcestr|infiss|serrament|falegn|arred|mobili|parrucch|barbier|estetic|beauty|lab\b|laborator|shop|store|moda|abbigliam|calzat|boutique|ingross|commerc|servic|service|serviz|distribu|carbur|petrol|assicur|agenzia|immobil|viaggi|palestra|scuola|lavanderia|tipograf|grafic|informatic|telefon|onoranze|funebr|consorzio|coop|societ|s\.?r\.?l\b|s\.?n\.?c\b|s\.?a\.?s\b|s\.?p\.?a\b|srls\b|brico|bottega|cinema|teatro|bistr|pub\b|nail|rooms|restaurant|grill|acquapark|fitness|wellness|aparthotel|\w*beauty|da zio|center|forniture|sapori|erborist|carni|pescher|smartphone|\w*caf(e|è)\b|coffee|tattoo|tenuta|masseria|\w*tipograf|\w*carrozz|pubblicit|ortoped|sanitari|toelett)/iu';
 
     /** Professionisti e persone: niente schede (regola delle schede pubbliche). */
     private const PERSONA = '/(^|\s)(avv|notai|notaio|notarile|dott|dr|d\.ssa|dssa|geom|ing|arch|rag|prof)\.?(\s|$)/iu';
@@ -120,7 +121,10 @@ class ElencoAziende
         if (preg_match(self::PERSONA, $nome)) {
             return $this->scarta('professionista o persona');
         }
-        if (! preg_match(self::INSEGNA, $nome)) {
+        // «Happy Walk di Retta Pietro», «Golden Glamour di Roseti Antonella»: prima del «di» c'è l'insegna (almeno due parole,
+        // così «Marino di Appella Gina», cognome di cognome, resta fuori) (29/12/2026)
+        $insegnaDi = preg_match('/^(\S+\s+\S.*?)\s+di\s+\S+/iu', $nome, $m) && ! preg_match(self::PERSONA, $m[1]);
+        if (! preg_match(self::INSEGNA, $nome) && ! $insegnaDi) {
             return $this->scarta('solo nome e cognome, senza insegna');
         }
         // Solo la parola del mestiere («Alimentari», «Cartoleria»): non si capisce quale negozio sia (Max 21/12/2026).
@@ -156,6 +160,10 @@ class ElencoAziende
             'sito' => $sito,
             'social' => $social,
             'servizi' => self::servizi((string) ($r['Hashtag'] ?? ''), $comune),
+            // orari e posto, se l'elenco li ha (29/12/2026): gli orari solo se si capiscono tutti
+            'orari' => Orari::leggi((string) ($r['Orari'] ?? '')) !== null ? trim((string) $r['Orari']) : null,
+            'lat' => is_numeric($r['Latitudine'] ?? null) && is_numeric($r['Longitudine'] ?? null) ? round((float) $r['Latitudine'], 7) : null,
+            'lon' => is_numeric($r['Latitudine'] ?? null) && is_numeric($r['Longitudine'] ?? null) ? round((float) $r['Longitudine'], 7) : null,
             // Con un sito si cita il sito; altrimenti l'attività viene dagli elenchi di Max («Segnalata a inm35.it»).
             'fonte' => $sito ?? 'segnalata',
             '_comune' => $comune,

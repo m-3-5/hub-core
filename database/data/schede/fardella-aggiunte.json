@@ -1,0 +1,24 @@
+{
+    "comune": "Fardella",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Home Restaurant La Casetta dei Raskatielli",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada San Vito 2, Fardella",
+            "telefono": "333 4495842",
+            "sito": "http://fardellahomerestaurant.com/",
+            "servizi": [
+                "homerestaurant",
+                "raskatielli",
+                "cucinalucana",
+                "km0",
+                "pollino"
+            ],
+            "fonte": "http://fardellahomerestaurant.com/"
+        }
+    ]
+}

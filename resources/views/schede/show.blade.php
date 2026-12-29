@@ -38,6 +38,8 @@
 
 <div class="sc-dati">
     @if ($a->indirizzo)<div>📍 <span>{{ $a->indirizzo }} · <a href="{{ $a->mappa() }}" target="_blank" rel="noopener nofollow">{{ __('Portami lì') }}</a></span></div>@endif
+    {{-- gli orari della scheda (29/12/2026): quelli scritti e se adesso è aperto --}}
+    @if ($a->orari)<div>🕒 <span>{{ $a->orari }} @include('schede.partials.aperto', ['stato' => \App\Support\Orari::stato(\App\Support\Orari::leggi($a->orari))])</span></div>@endif
     @if ($a->telefono)<div>📞 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $a->telefono) }}">{{ $a->telefono }}</a></div>@endif
     {{-- Max 21/12/2026: il tasto per uscire dice dove si va: «🌐 Sito ufficiale ↗» oppure «Facebook ↗» col pallino --}}
     @if ($esterno = \App\Support\LinkEsterno::tasto($a->link(), 'sc-esterno'))<div>{!! $esterno !!}</div>@endif

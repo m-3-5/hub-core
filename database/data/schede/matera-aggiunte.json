@@ -1,0 +1,22 @@
+{
+    "comune": "Matera",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dagli elenchi di aziende raccolti da Max (M 3.5) da fonti pubbliche. Solo attività attive con almeno un contatto di lavoro; doppioni uniti; niente persone senza insegna, fatturato, email o partita IVA. «fonte»: il sito dell'attività, oppure «segnalata» (elenco di Max). Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Tenuta Danesi",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "sito": "https://www.tenutadanesimatera.it/",
+            "servizi": [
+                "ristorante",
+                "ospitalita",
+                "ristorazione",
+                "turismo",
+                "enogastronomia"
+            ],
+            "fonte": "https://www.tenutadanesimatera.it/"
+        }
+    ]
+}

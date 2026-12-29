@@ -314,7 +314,7 @@ class RicercaWeb
     private static function daiProfili(array $radici, string $comune, string $testo, array $tipi = [], bool $aperto = false, ?array $da = null): array
     {
         $principale = collect($radici)->sortByDesc(fn ($r) => strlen($r))->first();
-        // i profili non hanno gli orari: si prendono dalla mappa del paese (file del comune), cercando lo stesso nome
+        // gli orari della scheda (elenchi di Max, 29/12/2026); se non ci sono, quelli della mappa del paese (file del comune), cercando lo stesso nome
         $orari = collect(MappaLocale::punti($comune) ?? [])->filter(fn ($p) => filled($p['orari'] ?? null))
             ->mapWithKeys(fn ($p) => [Str::slug($p['nome']) => $p['orari']])->all();
 
@@ -324,7 +324,7 @@ class RicercaWeb
             // Punteggio (Max 19/12/2026: per «idraulico» uscivano prima le ferramenta): la parola nel nome, nella categoria
             // o nei servizi della scheda vale di più delle parole simili della categoria; a parità resta l'ordine di prima.
             ->map(fn (AttivitaTrovata $a) => ['a' => $a, 'punti' => self::punteggio($a, $radici, $tipi, $principale)])->pipe(fn ($c) => self::soloBuone($c))->pluck('a')->take($aperto || $da !== null ? 40 : 5)
-            ->map(fn (AttivitaTrovata $a) => ['a' => $a] + Orari::stato(Orari::daOsm($orari[Str::slug($a->nome)] ?? null))
+            ->map(fn (AttivitaTrovata $a) => ['a' => $a] + Orari::stato(Orari::leggi($a->orari) ?? Orari::daOsm($orari[Str::slug($a->nome)] ?? null))
                 + ($da !== null && $a->lat !== null && $a->lon !== null ? ['metri' => MappaLocale::metri($da[0], $da[1], (float) $a->lat, (float) $a->lon)] : []))
             ->pipe(fn ($c) => collect($aperto || $da !== null ? Orari::ordina($c->all(), $aperto) : $c->all()))->take(5)
             ->map(fn (array $x) => AttivitaTrovata::registra(['nome' => $x['a']->nome], $x['a']->comune, 'ricerca', $testo)->perRisposta($x['a']->fonte(), 'paese', $radici)
