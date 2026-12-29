@@ -1,0 +1,57 @@
+{
+    "comune": "Terranova di Pollino",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Farmacia Labanca",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Piazza Generale Virgallita 6, Terranova di Pollino",
+            "telefono": "0973 93081",
+            "orari": "Lun-Ven 08:30-13:00, 16:30-20:30; Sab 08:30-13:00, 17:00-20:00",
+            "fonte": "https://www.comuni-italiani.it/076/020/farmacie/"
+        },
+        {
+            "nome": "Ristorante Tipico Luna Rossa",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Guglielmo Marconi 18, Terranova di Pollino",
+            "telefono": "0973 93254",
+            "orari": "Lun-Mar, Gio-Dom 11:30-15:00, 17:00-22:00; Mer Chiuso",
+            "lat": 39.977352,
+            "lon": 16.297256,
+            "fonte": "https://www.finedininglovers.it/ristoranti/luna-rossa"
+        },
+        {
+            "nome": "Centro sci di Fondo - Piano Giumenta",
+            "categoria": "Altre attività",
+            "telefono": "347 017 7694",
+            "sito": "https://pollinosci.it",
+            "lat": 39.942342,
+            "lon": 16.253881,
+            "fonte": "https://www.openstreetmap.org/way/1004407351"
+        },
+        {
+            "nome": "Hotel Picchio Nero",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Mulino 1, Terranova di Pollino",
+            "telefono": "348 292 0273",
+            "sito": "https://hotelpicchionero.com",
+            "lat": 39.975187,
+            "lon": 16.299308,
+            "fonte": "https://www.openstreetmap.org/node/7728760412"
+        },
+        {
+            "nome": "Lb Sport",
+            "categoria": "Articoli sportivi",
+            "indirizzo": "Via Convento 1, Terranova di Pollino",
+            "telefono": "329 417 3498",
+            "lat": 39.979322,
+            "lon": 16.295908,
+            "fonte": "https://www.openstreetmap.org/node/7371126485"
+        }
+    ]
+}

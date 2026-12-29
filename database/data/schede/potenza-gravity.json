@@ -1,0 +1,1277 @@
+{
+    "comune": "Potenza",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Le4uadre urban poetry",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Famiglia Caporella 9a, Potenza",
+            "telefono": "340 242 4754",
+            "sito": "https://www.lequadre.com",
+            "lat": 40.637797,
+            "lon": 15.802323,
+            "fonte": "https://www.openstreetmap.org/node/7302106685"
+        },
+        {
+            "nome": "ReDandy",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Famiglia Caporella 3, Potenza",
+            "telefono": "340 238 4578",
+            "sito": "https://www.redandy.it",
+            "lat": 40.637753,
+            "lon": 15.802054,
+            "fonte": "https://www.openstreetmap.org/node/7302122385"
+        },
+        {
+            "nome": "Bicicló",
+            "categoria": "Corriere",
+            "telefono": "328 785 8076",
+            "sito": "http://biciclopz.it",
+            "lat": 40.644776,
+            "lon": 15.788353,
+            "fonte": "https://www.openstreetmap.org/node/4716720003"
+        },
+        {
+            "nome": "Comicstore",
+            "categoria": "Libreria",
+            "indirizzo": "Via Giuseppe Mazzini 119, Potenza",
+            "telefono": "351 145 8691",
+            "sito": "http://www.fumettiegiochi.it",
+            "orari": "Lun, Dom 17:00-20:00; Mar-Sab 09:30-13:00, 17:00-20:00",
+            "lat": 40.639759,
+            "lon": 15.802425,
+            "fonte": "https://www.openstreetmap.org/node/8952385041"
+        },
+        {
+            "nome": "FitActive",
+            "categoria": "Palestra",
+            "indirizzo": "Via Pierre De Coubertin 4, Potenza",
+            "telefono": "389 911 5561",
+            "sito": "https://fitactive.it/i-club/Potenza.php",
+            "orari": "Lun-Ven 10:00-21:00; Sab 09:00-17:00; Dom 09:00-13:00",
+            "lat": 40.655965,
+            "lon": 15.800622,
+            "fonte": "https://www.openstreetmap.org/node/14177729296"
+        },
+        {
+            "nome": "Infanzia \"via Ionio\"",
+            "categoria": "Altre attività",
+            "indirizzo": "Via Ionio 48, Potenza",
+            "telefono": "0971 594030",
+            "sito": "https://icmilanipz.edu.it/index.php/infanzia-2",
+            "lat": 40.633662,
+            "lon": 15.79085,
+            "fonte": "https://www.openstreetmap.org/way/350428794"
+        },
+        {
+            "nome": "Le fiamme",
+            "categoria": "Altre attività",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada Santo Spirito 4, Potenza",
+            "telefono": "0971 421440",
+            "sito": "https://www.lefiamme.it",
+            "orari": "Mar-Dom 12:00-24:00",
+            "lat": 40.576474,
+            "lon": 15.77896,
+            "fonte": "https://www.openstreetmap.org/node/1654334569"
+        },
+        {
+            "nome": "Godesk",
+            "categoria": "Coworking",
+            "indirizzo": "via della Tecnica 18, Potenza",
+            "telefono": "0971 53172",
+            "sito": "http://www.godesk.it",
+            "orari": "Lun-Sab 09:00-18:00",
+            "lat": 40.622046,
+            "lon": 15.796601,
+            "fonte": "https://www.openstreetmap.org/node/4561912090"
+        },
+        {
+            "nome": "Smd Service Assistenza Samsung",
+            "categoria": "Riparazioni elettroniche",
+            "indirizzo": "Via del Seminario Maggiore 39 C, Potenza",
+            "telefono": "0971 441652",
+            "sito": "https://www.smdservice.it",
+            "orari": "Lun-Sab 09:00-18:00",
+            "lat": 40.640124,
+            "lon": 15.776446,
+            "fonte": "https://www.openstreetmap.org/node/6694487362"
+        },
+        {
+            "nome": "Unieuro",
+            "categoria": "Elettronica",
+            "indirizzo": "Via della Tecnica 1, Potenza",
+            "telefono": "0971 473814",
+            "sito": "http://siem.euronics.it",
+            "lat": 40.625148,
+            "lon": 15.798313,
+            "fonte": "https://www.openstreetmap.org/node/4498628190"
+        },
+        {
+            "nome": "Paesit Srl",
+            "categoria": "Ingegneria",
+            "indirizzo": "Via dela Tecnica 24, Potenza",
+            "telefono": "0971 1652848",
+            "sito": "http://www.paesit.eu",
+            "lat": 40.621886,
+            "lon": 15.796071,
+            "fonte": "https://www.openstreetmap.org/node/3734060325"
+        },
+        {
+            "nome": "DE.MA Immobiliare",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "indirizzo": "Via Due Torri 3, Potenza",
+            "sito": "https://www.demaimmobiliare.it",
+            "lat": 40.639376,
+            "lon": 15.804846,
+            "fonte": "https://www.openstreetmap.org/node/5835051868"
+        },
+        {
+            "nome": "Farmaceutica Territoriale - ASP Potenza",
+            "categoria": "Farmacia",
+            "indirizzo": "Via San Remo 78, Potenza",
+            "telefono": "0971 440107",
+            "sito": "https://www.aspbasilicata.it/servizi/farmaceutica-territoriale",
+            "lat": 40.654792,
+            "lon": 15.797317,
+            "fonte": "https://www.openstreetmap.org/node/4989511021"
+        },
+        {
+            "nome": "Farmacia Figliola",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Pretoria 285, Potenza",
+            "telefono": "0971 24945",
+            "sito": "http://www.farmaciafigliola.it",
+            "lat": 40.639677,
+            "lon": 15.807858,
+            "fonte": "https://www.openstreetmap.org/node/1325468665"
+        },
+        {
+            "nome": "Farmacia Savino",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Francesco Petrarca 5, Potenza",
+            "telefono": "0971 25447",
+            "sito": "https://www.farmaciasavino.com",
+            "orari": "Lun-Ven 09:00-13:30, 17:00-20:30; Sab 09:00-13:30",
+            "lat": 40.636276,
+            "lon": 15.806247,
+            "fonte": "https://www.openstreetmap.org/node/4929005195"
+        },
+        {
+            "nome": "Parafarmacia Dott.ssa Stigliani",
+            "categoria": "Parafarmacia",
+            "categoria_chiave": "chemist",
+            "indirizzo": "Via del Gallitello 261, Potenza",
+            "telefono": "0971 746552",
+            "sito": "https://www.parafarmaciaeuropea.it",
+            "lat": 40.639841,
+            "lon": 15.78203,
+            "fonte": "https://www.openstreetmap.org/node/4959751673"
+        },
+        {
+            "nome": "Trotta Bus Service",
+            "categoria": "Trasporti",
+            "indirizzo": "Via San Luca 29, Potenza",
+            "telefono": "0971 479769",
+            "sito": "https://www.trotta.it/rp.aspx?p=potenza",
+            "lat": 40.642088,
+            "lon": 15.836823,
+            "fonte": "https://www.openstreetmap.org/node/5085736922"
+        },
+        {
+            "nome": "Hotel Miramonti",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Caserma Lucana 30, Potenza",
+            "telefono": "0971 411623",
+            "sito": "https://www.miramontipotenza.it",
+            "lat": 40.639778,
+            "lon": 15.804822,
+            "fonte": "https://www.openstreetmap.org/node/14121828942"
+        },
+        {
+            "nome": "Hotel Vittoria",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Sandro Pertini 19, Potenza",
+            "telefono": "0971 56632",
+            "sito": "http://www.hotelvittoriapz.it",
+            "lat": 40.621852,
+            "lon": 15.798433,
+            "fonte": "https://www.openstreetmap.org/node/3734061525"
+        },
+        {
+            "nome": "Park Hotel Potenza",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0971 472284",
+            "sito": "https://www.parkhotelpotenza.com",
+            "lat": 40.635297,
+            "lon": 15.828328,
+            "fonte": "https://www.openstreetmap.org/node/2683140503"
+        },
+        {
+            "nome": "Happy Casa",
+            "categoria": "Casalinghi",
+            "indirizzo": "Via della Tecnica 8, Potenza",
+            "telefono": "0971 57214",
+            "sito": "http://happycasastore.it",
+            "lat": 40.623586,
+            "lon": 15.795452,
+            "fonte": "https://www.openstreetmap.org/node/4498605890"
+        },
+        {
+            "nome": "Kiria",
+            "categoria": "Libreria",
+            "indirizzo": "Viale Dante 88, Potenza",
+            "telefono": "0971 1800803",
+            "sito": "https://libreriakiria.it",
+            "orari": "Lun-Sab 10:00-13:15, 17:00-20:30",
+            "lat": 40.635559,
+            "lon": 15.801424,
+            "fonte": "https://www.openstreetmap.org/node/8915107117"
+        },
+        {
+            "nome": "Libreria Ubik",
+            "categoria": "Libreria",
+            "indirizzo": "Via Pretoria 50, Potenza",
+            "telefono": "0971 34880",
+            "sito": "https://potenza.ubiklibri.it/home.html",
+            "orari": "Lun-Sab 09:00-13:00, 17:00-20:30; Dom 11:00-13:00, 18:30-20:30",
+            "lat": 40.637611,
+            "lon": 15.801133,
+            "fonte": "https://www.openstreetmap.org/node/9945174552"
+        },
+        {
+            "nome": "Firefly Audio Strumenti Musicali e Audio Video",
+            "categoria": "Strumenti musicali",
+            "indirizzo": "Viale del Basento 118, Potenza",
+            "telefono": "0971 52019",
+            "sito": "https://www.fireflyaudio.it",
+            "orari": "Lun-Sab 08:30-13:30, 16:00-20:00",
+            "lat": 40.632629,
+            "lon": 15.813463,
+            "fonte": "https://www.openstreetmap.org/node/5448777321"
+        },
+        {
+            "nome": "IdMakers",
+            "categoria": "Ufficio",
+            "indirizzo": "Via della Tecnica 24, Potenza",
+            "telefono": "0971 1653431",
+            "sito": "http://idmakers.it",
+            "lat": 40.62172,
+            "lon": 15.796225,
+            "fonte": "https://www.openstreetmap.org/node/4696998890"
+        },
+        {
+            "nome": "La nuova del Sud",
+            "categoria": "Ufficio",
+            "indirizzo": "Via della tecnica 18, Potenza",
+            "telefono": "0971 476552",
+            "sito": "https://www.nuovadelsud.it",
+            "lat": 40.622158,
+            "lon": 15.79733,
+            "fonte": "https://www.openstreetmap.org/node/4680068600"
+        },
+        {
+            "nome": "Wemapp",
+            "categoria": "Ufficio",
+            "indirizzo": "Via della Tecnica 24 scala B, Potenza",
+            "telefono": "0971 1652848",
+            "sito": "https://wemapp.eu",
+            "lat": 40.621823,
+            "lon": 15.796217,
+            "fonte": "https://www.openstreetmap.org/node/4456201990"
+        },
+        {
+            "nome": "Baffo Italian Pub",
+            "categoria": "Pub e birreria",
+            "indirizzo": "Via Orazio Petruccelli 18, Potenza",
+            "telefono": "0971 1708194",
+            "sito": "https://www.thinksmartmenu.it/menu/AZ40B73R7U",
+            "orari": "Lun-Sab 18:00-02:00",
+            "lat": 40.637765,
+            "lon": 15.802144,
+            "fonte": "https://www.openstreetmap.org/node/5468868761"
+        },
+        {
+            "nome": "Agriturismo Zia Elena",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "S.S 598 Val D’Agri Km 64,900, Potenza",
+            "telefono": "0971 751381",
+            "sito": "http://www.agriturismoziaelena.it",
+            "orari": "Sab-Gio 13:00-15:30, 20:00-23:30",
+            "lat": 40.259079,
+            "lon": 16.090599,
+            "fonte": "https://www.openstreetmap.org/node/5931162704"
+        },
+        {
+            "nome": "Ristorante da Mimì",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Achille Rosica 20, Potenza",
+            "telefono": "0971 281178",
+            "sito": "https://mimi-ristorante-gastronomia.metro.bar/?lang=it",
+            "orari": "Mar-Sab 12:30-15:00, 19:30-22:30; Dom 12:30-15:30",
+            "lat": 40.637415,
+            "lon": 15.800041,
+            "fonte": "https://www.openstreetmap.org/node/3583842006"
+        },
+        {
+            "nome": "ScamBioLoGiCo",
+            "categoria": "Supermercato",
+            "telefono": "0971 1930077",
+            "sito": "https://www.scambiologico.it",
+            "orari": "Lun-Dom 09:30-14:30, 17:00-21:00",
+            "lat": 40.645347,
+            "lon": 15.802043,
+            "fonte": "https://www.openstreetmap.org/node/9754374442"
+        },
+        {
+            "nome": "Istar viaggi",
+            "categoria": "Agenzia viaggi",
+            "indirizzo": "Corso Giuseppe Garibaldi 83, Potenza",
+            "telefono": "0971 23400",
+            "sito": "https://www.istarviaggi.com",
+            "lat": 40.637976,
+            "lon": 15.805786,
+            "fonte": "https://www.openstreetmap.org/node/8933990717"
+        },
+        {
+            "nome": "Telesca centro gomme",
+            "categoria": "Gommista",
+            "indirizzo": "Via Giuseppe Mazzini 94, Potenza",
+            "telefono": "0971 23103",
+            "sito": "https://www.telescacentrogomme.it",
+            "orari": "Lun-Ven 08:00-13:00, 15:00-19:30; Sab 08:00-13:00",
+            "lat": 40.640305,
+            "lon": 15.804336,
+            "fonte": "https://www.openstreetmap.org/node/8952419120"
+        },
+        {
+            "nome": "Lavanderia il pinguino",
+            "categoria": "Lavanderia",
+            "indirizzo": "Via Parigi 128, Potenza",
+            "telefono": "345 779 3830",
+            "lat": 40.646702,
+            "lon": 15.787004,
+            "fonte": "https://www.openstreetmap.org/node/7380335385"
+        },
+        {
+            "nome": "Estetica Mania",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Via Oscar Romero 5, Potenza",
+            "telefono": "0971 1800255",
+            "social": [
+                "https://www.facebook.com/p/Estetica-Mania-100068214369617"
+            ],
+            "orari": "Lun-Sab 09:00-19:00; Mer Chiuso",
+            "lat": 40.659336,
+            "lon": 15.808632,
+            "fonte": "https://www.openstreetmap.org/way/1568283360"
+        },
+        {
+            "nome": "Alimathà Viaggi",
+            "categoria": "Agenzia viaggi",
+            "indirizzo": "Piazza Bologna 18, Potenza",
+            "telefono": "0971 444975",
+            "lat": 40.644844,
+            "lon": 15.797977,
+            "fonte": "https://www.openstreetmap.org/node/12329403918"
+        },
+        {
+            "nome": "Villa GiaDa",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "Via degli Olmi 1, Potenza",
+            "telefono": "351 915 4708",
+            "sito": "https://villa-giada-bb.business.site",
+            "lat": 40.633509,
+            "lon": 15.799875,
+            "fonte": "https://www.openstreetmap.org/node/9886423493"
+        },
+        {
+            "nome": "#STREETFOOD Ricercatori del Gusto",
+            "categoria": "Bar e caffè",
+            "indirizzo": "Via Nicola Vaccaro 6, Potenza",
+            "telefono": "379 112 4791",
+            "sito": "https://www.canva.com/design/DAFG8_upivU/3zkwA0Z9QrCaVcP8J0ylFg/view#1",
+            "orari": "Lun, Mer, Ven 12:30-14:30, 19:00-21:30; Mar, Gio 12:30-14:30; Sab 18:30-22:00",
+            "lat": 40.637066,
+            "lon": 15.801803,
+            "fonte": "https://www.openstreetmap.org/node/12896504801"
+        },
+        {
+            "nome": "Depify Potenza - Depilazione Laser",
+            "categoria": "Centro estetico",
+            "indirizzo": "Via Appia 208b, Potenza",
+            "telefono": "348 440 0624",
+            "sito": "https://depify.it/sedi/potenza",
+            "orari": "Mar-Sab 09:30-18:30",
+            "lat": 40.64428,
+            "lon": 15.835572,
+            "fonte": "https://www.openstreetmap.org/node/14507564937"
+        },
+        {
+            "nome": "Tekne.it Informatica",
+            "categoria": "Informatica",
+            "indirizzo": "Via Nazario Sauro 6, Potenza",
+            "telefono": "347 483 6296",
+            "sito": "https://tekneinformatica.wordpress.com",
+            "orari": "Lun-Ven 09:30-13:30, 16:00-20:00",
+            "lat": 40.635197,
+            "lon": 15.806261,
+            "fonte": "https://www.openstreetmap.org/node/9667697663"
+        },
+        {
+            "nome": "Parafarmacia Biocosmo",
+            "categoria": "Parafarmacia",
+            "categoria_chiave": "chemist",
+            "indirizzo": "Via Isca del Pioppo 27g, Potenza",
+            "telefono": "320 752 8139",
+            "sito": "https://bio-cosmo.it",
+            "lat": 40.63564,
+            "lon": 15.783884,
+            "fonte": "https://www.openstreetmap.org/node/5327048721"
+        },
+        {
+            "nome": "Il boccale duepuntozero",
+            "categoria": "Pub e birreria",
+            "indirizzo": "Via Alfredo Viviani 15, Potenza",
+            "telefono": "345 775 6489",
+            "sito": "https://www.ilboccale2.it",
+            "orari": "Lun-Mar 12:00-15:00, 19:30-00:00; Mer 12:00-15:00; Gio-Ven 12:00-15:00, 19:30-00:00; Sab-Dom 19:30-00:00",
+            "lat": 40.634399,
+            "lon": 15.805979,
+            "fonte": "https://www.openstreetmap.org/node/9944363673"
+        },
+        {
+            "nome": "Accademia musicale lucana",
+            "categoria": "Studio",
+            "indirizzo": "Via Francesco Baracca 68, Potenza",
+            "telefono": "333 434 8730",
+            "sito": "https://www.accml.it",
+            "lat": 40.634226,
+            "lon": 15.809322,
+            "fonte": "https://www.openstreetmap.org/node/9956485730"
+        },
+        {
+            "nome": "Polisan",
+            "categoria": "Altre attività",
+            "indirizzo": "Via Ponte Nove Luci 18/b, Potenza",
+            "telefono": "0971 472221",
+            "sito": "https://www.polisan.it",
+            "orari": "Lun-Ven 07:30-13:00, 15:00-17:30; Sab 07:30-13:00",
+            "lat": 40.637953,
+            "lon": 15.821944,
+            "fonte": "https://www.openstreetmap.org/node/9143882053"
+        },
+        {
+            "nome": "Bata",
+            "categoria": "Calzature",
+            "indirizzo": "Via della Tecnica 1, Potenza",
+            "telefono": "0971 601330",
+            "sito": "http://bata.it",
+            "lat": 40.624919,
+            "lon": 15.797898,
+            "fonte": "https://www.openstreetmap.org/node/4498628191"
+        },
+        {
+            "nome": "A.S.D. Cus Potenza",
+            "categoria": "Centro sportivo",
+            "indirizzo": "Viale dell'Ateneo Lucano 4, Potenza",
+            "telefono": "0971 205007",
+            "sito": "http://www.cuspotenza.it",
+            "lat": 40.647973,
+            "lon": 15.804998,
+            "fonte": "https://www.openstreetmap.org/way/349821260"
+        },
+        {
+            "nome": "Neapolis",
+            "categoria": "Centro sportivo",
+            "indirizzo": "Via della Chimica , Potenza",
+            "telefono": "0971 476533",
+            "sito": "https://neapolis.business.site",
+            "orari": "Lun-Ven 09:00-22:00",
+            "lat": 40.632178,
+            "lon": 15.812196,
+            "fonte": "https://www.openstreetmap.org/node/9971796445"
+        },
+        {
+            "nome": "Acqua & Sapone",
+            "categoria": "Parafarmacia",
+            "indirizzo": "Via della Tecnica 6, Potenza",
+            "sito": "http://acquaesapone.it",
+            "lat": 40.623544,
+            "lon": 15.796025,
+            "fonte": "https://www.openstreetmap.org/node/4498628289"
+        },
+        {
+            "nome": "Enecom",
+            "categoria": "Energia",
+            "indirizzo": "Viale Guglielmo Marconi 113, Potenza",
+            "telefono": "0971 594400",
+            "sito": "https://www.enecom.it",
+            "orari": "Lun-Ven 09:00-13:00, 16:00-20:00; Sab 09:00-13:00",
+            "lat": 40.63515,
+            "lon": 15.80523,
+            "fonte": "https://www.openstreetmap.org/node/2311467866"
+        },
+        {
+            "nome": "Italiana 1 immobiliare",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "indirizzo": "Via Nicola Vaccaro 346-350, Potenza",
+            "telefono": "0971 508124",
+            "sito": "https://www.italiana1immobiliare.com",
+            "orari": "Lun-Ven 09:00-13:00, 16:30-20:00",
+            "lat": 40.630664,
+            "lon": 15.803931,
+            "fonte": "https://www.openstreetmap.org/node/8917653117"
+        },
+        {
+            "nome": "Farmacia Giacovazzo",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Fratelli Perito 1/3/5, Potenza",
+            "telefono": "0971 420250",
+            "sito": "http://www.farmaciagiacovazzo.it/farmacia",
+            "lat": 40.574176,
+            "lon": 15.783824,
+            "fonte": "https://www.openstreetmap.org/node/2641502073"
+        },
+        {
+            "nome": "Farmacia Mallamo",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Enrico Toti 9, Potenza",
+            "telefono": "0971 473447",
+            "sito": "http://farmaciamallamo.com",
+            "lat": 40.63441,
+            "lon": 15.807582,
+            "fonte": "https://www.openstreetmap.org/node/3571571014"
+        },
+        {
+            "nome": "Gelateria Caruso",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "indirizzo": "Via Unità d'Italia 67,69, Potenza",
+            "telefono": "0971 650744",
+            "sito": "https://www.gelateriacaruso.com",
+            "lat": 40.640972,
+            "lon": 15.789844,
+            "fonte": "https://www.openstreetmap.org/node/7366007685"
+        },
+        {
+            "nome": "Giunti al Punto",
+            "categoria": "Libreria",
+            "indirizzo": "Via Pretoria 67/69, Potenza",
+            "telefono": "0971 21876",
+            "sito": "https://giuntialpunto.it",
+            "orari": "Lun-Ven 10:00-13:00, 17:30-20:00; Sab 10:00-13:00, 17:30-20:30; Dom 10:00-13:30, 17:30-20:30",
+            "lat": 40.637862,
+            "lon": 15.801363,
+            "fonte": "https://www.openstreetmap.org/node/5468835024"
+        },
+        {
+            "nome": "Panificio Ciarly",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Roma , Potenza",
+            "sito": "https://www.panificiociarly.it",
+            "lat": 40.642153,
+            "lon": 15.802225,
+            "fonte": "https://www.openstreetmap.org/way/349811331"
+        },
+        {
+            "nome": "Goblins",
+            "categoria": "Pub e birreria",
+            "indirizzo": "Piazza Mario Pagano 9, Potenza",
+            "telefono": "0971 21001",
+            "sito": "https://www.goblinspub.com",
+            "orari": "Lun-Ven 09:00-16:00, 19:00-01:00; Sab 19:00-01:00",
+            "lat": 40.638433,
+            "lon": 15.801952,
+            "fonte": "https://www.openstreetmap.org/node/3743170225"
+        },
+        {
+            "nome": "Fandango - Potenza",
+            "categoria": "Ristorante",
+            "indirizzo": "Via dei Molinari 37, Potenza",
+            "telefono": "0971 281157",
+            "sito": "https://www.fandangopizzeria.it",
+            "orari": "Mar-Dom 12:00-14:30, 19:00-23:45",
+            "lat": 40.641908,
+            "lon": 15.780554,
+            "fonte": "https://www.openstreetmap.org/node/11410842170"
+        },
+        {
+            "nome": "Fratelli La Bufala",
+            "categoria": "Ristorante",
+            "indirizzo": "Via del Seminario Maggiore , Potenza",
+            "telefono": "0971 1800726",
+            "sito": "https://www.fratellilabufala.eu",
+            "orari": "18:30-23:45; 10:30-16:00",
+            "lat": 40.640362,
+            "lon": 15.777253,
+            "fonte": "https://www.openstreetmap.org/node/2264440274"
+        },
+        {
+            "nome": "Le follie dello chef",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Ponte Nove Luci 44, Potenza",
+            "telefono": "0971 1563581",
+            "sito": "https://www.lefolliedellochef.com",
+            "lat": 40.637514,
+            "lon": 15.821891,
+            "fonte": "https://www.openstreetmap.org/node/3585615671"
+        },
+        {
+            "nome": "Pizza Taxi S.R.L.",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Giuseppe Mazzini 103, Potenza",
+            "telefono": "0971 410101",
+            "sito": "http://www.pizzataxipotenza.it",
+            "lat": 40.639673,
+            "lon": 15.802046,
+            "fonte": "https://www.openstreetmap.org/node/3585501698"
+        },
+        {
+            "nome": "Pizzeria - Bar la Frasca",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Giovanni XXIII 155, Potenza",
+            "telefono": "0971 36947",
+            "sito": "https://www.pizzerialafrasca.it",
+            "lat": 40.646585,
+            "lon": 15.827598,
+            "fonte": "https://www.openstreetmap.org/node/3585369327"
+        },
+        {
+            "nome": "Pizzeria Sapori In Corso Potenza",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Cavour , Potenza",
+            "telefono": "0971 25224",
+            "sito": "http://www.saporiincorso.it",
+            "lat": 40.642474,
+            "lon": 15.808469,
+            "fonte": "https://www.openstreetmap.org/node/3585501699"
+        },
+        {
+            "nome": "Ristorante Il Cortile",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via del Seminario Maggiore , Potenza",
+            "telefono": "0971 59324",
+            "sito": "http://www.ristoranteilcortile.com",
+            "lat": 40.641384,
+            "lon": 15.775486,
+            "fonte": "https://www.openstreetmap.org/node/3585501700"
+        },
+        {
+            "nome": "Ristorante La Tettoia",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Due Torri 1, Potenza",
+            "telefono": "0971 24123",
+            "sito": "http://www.ristorantelatettoia.it",
+            "lat": 40.639477,
+            "lon": 15.80472,
+            "fonte": "https://www.openstreetmap.org/node/3583755382"
+        },
+        {
+            "nome": "Ristorante Pizzeria I Briganti",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Della Elettronica 10, Potenza",
+            "telefono": "0971 473212",
+            "sito": "https://www.ibriganti2013.it",
+            "lat": 40.633597,
+            "lon": 15.82301,
+            "fonte": "https://www.openstreetmap.org/node/3585501701"
+        },
+        {
+            "nome": "Singapore Sling wine bar",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Giovanni XXIII , Potenza",
+            "telefono": "0971 418112",
+            "sito": "http://www.singaporesling.eu",
+            "lat": 40.653227,
+            "lon": 15.818985,
+            "fonte": "https://www.openstreetmap.org/node/3583755383"
+        },
+        {
+            "nome": "Trattoria Da Mimmo Il Ciclista",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Nicola Vaccaro 210-212, Potenza",
+            "telefono": "0971 54840",
+            "social": [
+                "https://www.facebook.com/Trattoriadalciclista"
+            ],
+            "lat": 40.631183,
+            "lon": 15.803293,
+            "fonte": "https://www.openstreetmap.org/node/3583842007"
+        },
+        {
+            "nome": "McDonald's",
+            "categoria": "Ristorazione veloce",
+            "indirizzo": "Via Pretoria 134, Potenza",
+            "telefono": "0971 1562752",
+            "sito": "https://www.mcdonalds.it/ristorante/basilicata/potenza/potenza-via-pretoria",
+            "orari": "Lun-Gio 07:30-00:00; Ven-Sab 00:00-03:00, 07:30-00:00; Dom 00:00-01:00, 07:30-00:00",
+            "lat": 40.63822,
+            "lon": 15.802954,
+            "fonte": "https://www.openstreetmap.org/node/12778172420"
+        },
+        {
+            "nome": "Coop",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Nazario Sauro 1B, Potenza",
+            "telefono": "0971 58772",
+            "sito": "https://www.coopmasterpuglia.it",
+            "orari": "Lun-Sab 08:30-20:30",
+            "lat": 40.635222,
+            "lon": 15.806542,
+            "fonte": "https://www.openstreetmap.org/node/8909478018"
+        },
+        {
+            "nome": "Spesamica",
+            "categoria": "Supermercato",
+            "sito": "https://www.spesa-amica.it",
+            "lat": 40.637276,
+            "lon": 15.809177,
+            "fonte": "https://www.openstreetmap.org/node/14192114248"
+        },
+        {
+            "nome": "Fantastico mondo",
+            "categoria": "Agenzia viaggi",
+            "indirizzo": "Viale Dante 43, Potenza",
+            "telefono": "0971 472299",
+            "sito": "https://www.fantasticomondo.com",
+            "lat": 40.635025,
+            "lon": 15.801329,
+            "fonte": "https://www.openstreetmap.org/node/8921361225"
+        },
+        {
+            "nome": "Renudo - Gerrard Sartoria",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Giuseppe Mazzini 125, Potenza",
+            "telefono": "339 526 3317",
+            "lat": 40.639823,
+            "lon": 15.802608,
+            "fonte": "https://www.openstreetmap.org/node/10982638511"
+        },
+        {
+            "nome": "85centro",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "Via Giuseppe Mazzini 85, Potenza",
+            "telefono": "329 589 6700",
+            "lat": 40.639263,
+            "lon": 15.801097,
+            "fonte": "https://www.openstreetmap.org/node/9049965717"
+        },
+        {
+            "nome": "Coffee bar da Gerry",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Francesco Baracca 59, Potenza",
+            "telefono": "329 802 0370",
+            "orari": "Lun-Sab 07:00-21:00",
+            "lat": 40.634997,
+            "lon": 15.807053,
+            "fonte": "https://www.openstreetmap.org/node/8949655517"
+        },
+        {
+            "nome": "Camelia",
+            "categoria": "Boutique",
+            "indirizzo": "Piazza Emanuele Gianturco 30, Potenza",
+            "telefono": "348 414 3683",
+            "lat": 40.637598,
+            "lon": 15.814616,
+            "fonte": "https://www.openstreetmap.org/node/7401658685"
+        },
+        {
+            "nome": "Marceria creativa La Coccinella",
+            "categoria": "Tessuti",
+            "indirizzo": "Piazza Emanuele Gianturco 7, Potenza",
+            "telefono": "347 006 2400",
+            "lat": 40.637635,
+            "lon": 15.814616,
+            "fonte": "https://www.openstreetmap.org/node/7358005187"
+        },
+        {
+            "nome": "Idea Fiori",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Via Tirreno 71, Potenza",
+            "telefono": "349 391 1524",
+            "lat": 40.633519,
+            "lon": 15.791749,
+            "fonte": "https://www.openstreetmap.org/node/10147616838"
+        },
+        {
+            "nome": "Surgel",
+            "categoria": "Surgelati",
+            "indirizzo": "Corso Umberto I 49, Potenza",
+            "telefono": "327 095 1468",
+            "orari": "Lun-Sab 09:00-14:00, 17:00-20:30",
+            "lat": 40.636784,
+            "lon": 15.800875,
+            "fonte": "https://www.openstreetmap.org/node/8418635223"
+        },
+        {
+            "nome": "Centro carni",
+            "categoria": "Macelleria",
+            "indirizzo": "Viale Dante 47, Potenza",
+            "telefono": "351 842 1297",
+            "orari": "Lun 08:30-13:00; Mar-Sab 08:00-14:00, 17:00-20:00",
+            "lat": 40.634961,
+            "lon": 15.801298,
+            "fonte": "https://www.openstreetmap.org/node/9036988381"
+        },
+        {
+            "nome": "L'angolo della bellezza",
+            "categoria": "Parrucchiere",
+            "indirizzo": "Via Francesco Baracca 93, Potenza",
+            "telefono": "349 388 6396",
+            "lat": 40.635014,
+            "lon": 15.807558,
+            "fonte": "https://www.openstreetmap.org/node/8949666150"
+        },
+        {
+            "nome": "Élite Barber Shop",
+            "categoria": "Parrucchiere",
+            "indirizzo": "Via Papa Giovanni XXIII 6, Potenza",
+            "telefono": "347 283 2789",
+            "orari": "09:00 - 21:00",
+            "lat": 40.660271,
+            "lon": 15.806553,
+            "fonte": "https://www.openstreetmap.org/node/14283985502"
+        },
+        {
+            "nome": "La dolce Vita",
+            "categoria": "Pasticceria",
+            "indirizzo": "Piazza della Costituzione Italiana 48, Potenza",
+            "telefono": "347 618 8349",
+            "lat": 40.642752,
+            "lon": 15.789944,
+            "fonte": "https://www.openstreetmap.org/node/5053383422"
+        },
+        {
+            "nome": "Pizzeria Avenue",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Viale Dante 130, Potenza",
+            "telefono": "389 899 1512",
+            "orari": "Lun-Dom 18:00-23:00",
+            "lat": 40.632949,
+            "lon": 15.80201,
+            "fonte": "https://www.openstreetmap.org/node/9073720736"
+        },
+        {
+            "nome": "La rapida",
+            "categoria": "Calzolaio",
+            "indirizzo": "Viale Dante 56, Potenza",
+            "telefono": "329 417 2177",
+            "social": [
+                "https://www.facebook.com/Calzoleria-La-Rapida-Potenza-101359041801289"
+            ],
+            "lat": 40.636466,
+            "lon": 15.802784,
+            "fonte": "https://www.openstreetmap.org/node/9105820646"
+        },
+        {
+            "nome": "Ciciriello",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Viale Dante 92, Potenza",
+            "telefono": "0971 53266",
+            "lat": 40.635358,
+            "lon": 15.801313,
+            "fonte": "https://www.openstreetmap.org/node/9073858760"
+        },
+        {
+            "nome": "Lord Abbigliamento",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Viale Vincenzo Verrastro 3b, Potenza",
+            "telefono": "0971 1560065",
+            "lat": 40.63951,
+            "lon": 15.785714,
+            "fonte": "https://www.openstreetmap.org/node/7528305885"
+        },
+        {
+            "nome": "der Abbigliamento",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Pretoria 214, Potenza",
+            "telefono": "0971 21690",
+            "orari": "09:30-13:30, 17:00-20:45",
+            "lat": 40.638784,
+            "lon": 15.804693,
+            "fonte": "https://www.openstreetmap.org/node/5422302822"
+        },
+        {
+            "nome": "Officina Meccanica F.lli Ciampi",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via del Gallitello 100, Potenza",
+            "telefono": "0971 57166",
+            "lat": 40.637181,
+            "lon": 15.78443,
+            "fonte": "https://www.openstreetmap.org/node/4841690921"
+        },
+        {
+            "nome": "B&B Hara",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Ettore Ciccotti 2, Potenza",
+            "telefono": "0971 442959",
+            "lat": 40.660379,
+            "lon": 15.800744,
+            "fonte": "https://www.openstreetmap.org/node/4219588094"
+        },
+        {
+            "nome": "Gran Caffè Italia",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Pretoria 108, Potenza",
+            "telefono": "0971 36783",
+            "orari": "07:00-00:00",
+            "lat": 40.63805,
+            "lon": 15.802304,
+            "fonte": "https://www.openstreetmap.org/node/2264411587"
+        },
+        {
+            "nome": "Milk & Caffè",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Ancona 8, Potenza",
+            "telefono": "0971 51504",
+            "lat": 40.648647,
+            "lon": 15.793165,
+            "fonte": "https://www.openstreetmap.org/node/3733707625"
+        },
+        {
+            "nome": "Evangelista",
+            "categoria": "Boutique",
+            "indirizzo": "Via Francesco Baracca 69, Potenza",
+            "telefono": "0971 473006",
+            "lat": 40.634893,
+            "lon": 15.807183,
+            "fonte": "https://www.openstreetmap.org/node/8919249513"
+        },
+        {
+            "nome": "Caseificio Mazzarelli",
+            "categoria": "Caseificio",
+            "categoria_chiave": "cheese",
+            "indirizzo": "Via Nicola Vaccaro 82, Potenza",
+            "telefono": "0971 37710",
+            "lat": 40.63411,
+            "lon": 15.799941,
+            "fonte": "https://www.openstreetmap.org/node/4653459190"
+        },
+        {
+            "nome": "Farmacia Blasone",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Piazza San Giovanni Bosco 12, Potenza",
+            "telefono": "0971 1941935",
+            "lat": 40.647222,
+            "lon": 15.796515,
+            "fonte": "https://www.openstreetmap.org/node/3654455707"
+        },
+        {
+            "nome": "Farmacia Capizzi - Brienza",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Piazza Europa 12, Potenza",
+            "telefono": "0971 444822",
+            "lat": 40.647273,
+            "lon": 15.802795,
+            "fonte": "https://www.openstreetmap.org/node/3571571010"
+        },
+        {
+            "nome": "Farmacia Diamante",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Pretoria 165, Potenza",
+            "telefono": "0971 22532",
+            "lat": 40.638825,
+            "lon": 15.804661,
+            "fonte": "https://www.openstreetmap.org/node/1325468310"
+        },
+        {
+            "nome": "Farmacia Peluso",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Nicola Vaccaro 326, Potenza",
+            "telefono": "0971 54517",
+            "lat": 40.630888,
+            "lon": 15.80411,
+            "fonte": "https://www.openstreetmap.org/node/1325468568"
+        },
+        {
+            "nome": "Nido dei fiori",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Viale Dante 154, Potenza",
+            "telefono": "0971 473388",
+            "lat": 40.632501,
+            "lon": 15.802036,
+            "fonte": "https://www.openstreetmap.org/node/8928816709"
+        },
+        {
+            "nome": "Gioielleria Idee Preziose di Fasano Luciano",
+            "categoria": "Gioielleria",
+            "categoria_chiave": "jewelry",
+            "indirizzo": "Via Domenico Di Giura 249, Potenza",
+            "telefono": "0971 444471",
+            "lat": 40.651873,
+            "lon": 15.797115,
+            "fonte": "https://www.openstreetmap.org/node/4927107267"
+        },
+        {
+            "nome": "Magic fresh",
+            "categoria": "Lavanderia",
+            "indirizzo": "Corso Giuseppe Garibaldi 67, Potenza",
+            "telefono": "0971 23226",
+            "lat": 40.637819,
+            "lon": 15.805591,
+            "fonte": "https://www.openstreetmap.org/node/8933999317"
+        },
+        {
+            "nome": "Edicola di Giuzio Vito",
+            "categoria": "Edicola",
+            "indirizzo": "Via Pretoria 108, Potenza",
+            "telefono": "0971 36904",
+            "lat": 40.638105,
+            "lon": 15.802086,
+            "fonte": "https://www.openstreetmap.org/node/5422412521"
+        },
+        {
+            "nome": "La Spiga S.R.L.",
+            "categoria": "Panificio",
+            "indirizzo": "Via Giuseppe Mazzini 191, Potenza",
+            "telefono": "0971 411142",
+            "lat": 40.641757,
+            "lon": 15.804596,
+            "fonte": "https://www.openstreetmap.org/node/2446400613"
+        },
+        {
+            "nome": "Le Spighe",
+            "categoria": "Panificio",
+            "indirizzo": "via di giura 79/b, Potenza",
+            "telefono": "0971 444980",
+            "lat": 40.650843,
+            "lon": 15.797378,
+            "fonte": "https://www.openstreetmap.org/node/2264421606"
+        },
+        {
+            "nome": "Aladin",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Domenico Di Giura 1, Potenza",
+            "telefono": "0971 441939",
+            "lat": 40.649671,
+            "lon": 15.795464,
+            "fonte": "https://www.openstreetmap.org/node/4498933192"
+        },
+        {
+            "nome": "Casarsa",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Alfredo Viviani 1-3, Potenza",
+            "telefono": "0971 56022",
+            "lat": 40.635316,
+            "lon": 15.804552,
+            "fonte": "https://www.openstreetmap.org/node/3585369328"
+        },
+        {
+            "nome": "Centola",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Edera , Potenza",
+            "telefono": "0971 57395",
+            "lat": 40.631408,
+            "lon": 15.802315,
+            "fonte": "https://www.openstreetmap.org/node/4503816689"
+        },
+        {
+            "nome": "Duepi S.A.S. Di Rossella Dipino & C.",
+            "categoria": "Ristorante",
+            "indirizzo": "Contrada Costa Della Gaveta , Potenza",
+            "telefono": "0971 493632",
+            "lat": 40.65178,
+            "lon": 15.834389,
+            "fonte": "https://www.openstreetmap.org/node/3585369323"
+        },
+        {
+            "nome": "Il Peperoncino Srl",
+            "categoria": "Ristorante",
+            "indirizzo": "Largo Pignatari 1, Potenza",
+            "telefono": "0971 34118",
+            "lat": 40.639519,
+            "lon": 15.805761,
+            "fonte": "https://www.openstreetmap.org/node/3585369324"
+        },
+        {
+            "nome": "Il Pizzicotto",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Sicilia 23, Potenza",
+            "telefono": "0971 25508",
+            "social": [
+                "https://www.facebook.com/ilpizzicottopz"
+            ],
+            "lat": 40.645301,
+            "lon": 15.803387,
+            "fonte": "https://www.openstreetmap.org/node/3583625384"
+        },
+        {
+            "nome": "Lo Spuntino",
+            "categoria": "Ristorante",
+            "indirizzo": "Viale del Basento , Potenza",
+            "telefono": "0971 476418",
+            "lat": 40.631743,
+            "lon": 15.811484,
+            "fonte": "https://www.openstreetmap.org/node/3585501695"
+        },
+        {
+            "nome": "Mister Tagliata Di Antonio Rocco De Rosa",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Parigi , Potenza",
+            "telefono": "0971 469087",
+            "lat": 40.643034,
+            "lon": 15.785626,
+            "fonte": "https://www.openstreetmap.org/node/3585369325"
+        },
+        {
+            "nome": "Pizza House",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Manhes 3/5, Potenza",
+            "telefono": "0971 36649",
+            "orari": "13:00-15:00; 19:30-24:00",
+            "lat": 40.640345,
+            "lon": 15.805513,
+            "fonte": "https://www.openstreetmap.org/node/3585369326"
+        },
+        {
+            "nome": "Pizzeria \"La Bella Napoli\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Alfredo Viviani , Potenza",
+            "telefono": "0971 1800403",
+            "lat": 40.635178,
+            "lon": 15.804239,
+            "fonte": "https://www.openstreetmap.org/node/3585615673"
+        },
+        {
+            "nome": "Ponte delle Tavole",
+            "categoria": "Ristorante",
+            "indirizzo": "Contrada Molino di Capo 13, Potenza",
+            "telefono": "0971 420181",
+            "lat": 40.578938,
+            "lon": 15.764734,
+            "fonte": "https://www.openstreetmap.org/way/731927065"
+        },
+        {
+            "nome": "Ristorante Fuori Le Mura Srl",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via IV Novembre 34, Potenza",
+            "telefono": "0971 25409",
+            "lat": 40.638575,
+            "lon": 15.800915,
+            "fonte": "https://www.openstreetmap.org/node/3583755381"
+        },
+        {
+            "nome": "Ristorante Monticchio",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "0971 24880",
+            "lat": 40.639957,
+            "lon": 15.804565,
+            "fonte": "https://www.openstreetmap.org/node/3583842004"
+        },
+        {
+            "nome": "Ristorante Pizzeria Valentino",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Viale Guglielmo Marconi 192, Potenza",
+            "telefono": "0971 57298",
+            "lat": 40.629818,
+            "lon": 15.804692,
+            "fonte": "https://www.openstreetmap.org/node/3585369331"
+        },
+        {
+            "nome": "Ristorante Taverna Oraziana Di Teresa De Pierro E C. Sas",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Orazio Flacco 2, Potenza",
+            "telefono": "0971 273233",
+            "lat": 40.63666,
+            "lon": 15.79983,
+            "fonte": "https://www.openstreetmap.org/node/3583842005"
+        },
+        {
+            "nome": "Sottapera S.R.L.",
+            "categoria": "Ristorante",
+            "indirizzo": "Via del Popolo 115, Potenza",
+            "telefono": "0971 37151",
+            "lat": 40.638327,
+            "lon": 15.804478,
+            "fonte": "https://www.openstreetmap.org/node/3583755384"
+        },
+        {
+            "nome": "Trattoria Sarricchio Di Gentile Generoso",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "0971 444072",
+            "lat": 40.645868,
+            "lon": 15.799279,
+            "fonte": "https://www.openstreetmap.org/node/3583842009"
+        },
+        {
+            "nome": "La Tecnica Eliografica",
+            "categoria": "Cartoleria",
+            "indirizzo": "Via del Popolo 65, Potenza",
+            "telefono": "0971 411534",
+            "lat": 40.637787,
+            "lon": 15.802591,
+            "fonte": "https://www.openstreetmap.org/node/5287375923"
+        },
+        {
+            "nome": "Crai",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Messina 269, Potenza",
+            "telefono": "0971 306163",
+            "lat": 40.649636,
+            "lon": 15.793514,
+            "fonte": "https://www.openstreetmap.org/node/2217367031"
+        },
+        {
+            "nome": "Supermercato Dok",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Contrada Ciciniello 10, Potenza",
+            "telefono": "0971 58276",
+            "lat": 40.623786,
+            "lon": 15.791631,
+            "fonte": "https://www.openstreetmap.org/node/2264417151"
+        },
+        {
+            "nome": "Tabaccheria De Canio Pasquale",
+            "categoria": "Tabaccheria",
+            "indirizzo": "Via Nicola Vaccaro 70, Potenza",
+            "telefono": "0971 34534",
+            "lat": 40.634265,
+            "lon": 15.799772,
+            "fonte": "https://www.openstreetmap.org/node/4653461789"
+        }
+    ]
+}

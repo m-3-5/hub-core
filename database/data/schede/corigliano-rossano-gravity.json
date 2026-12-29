@@ -1,0 +1,223 @@
+{
+    "comune": "Corigliano-Rossano",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Azienda agricola L'Idaeale",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Via Domenico Maglione 15, Corigliano-Rossano",
+            "telefono": "327 151 8823",
+            "sito": "https://www.giardinodigitale.it",
+            "lat": 39.602944,
+            "lon": 16.624889,
+            "fonte": "https://www.openstreetmap.org/node/4856400721"
+        },
+        {
+            "nome": "Marina di Rossano Village Club",
+            "categoria": "Campeggio",
+            "telefono": "0983 20516054",
+            "sito": "https://www.marinadirossano.it",
+            "lat": 39.616656,
+            "lon": 16.650603,
+            "fonte": "https://www.openstreetmap.org/way/1175009342"
+        },
+        {
+            "nome": "Il Portico",
+            "categoria": "Ristorante",
+            "indirizzo": "Via degli Iris 37, Corigliano-Rossano",
+            "telefono": "0983 030882",
+            "sito": "https://pizzeriailportico.it.gg",
+            "orari": "Lun-Dom 18:30-24:00",
+            "lat": 39.649054,
+            "lon": 16.53649,
+            "fonte": "https://www.openstreetmap.org/node/7473023672"
+        },
+        {
+            "nome": "Lido Aurora",
+            "categoria": "Ristorante",
+            "telefono": "0983 851341",
+            "sito": "https://www.lidoaurora.it",
+            "lat": 39.701858,
+            "lon": 16.5257,
+            "fonte": "https://www.openstreetmap.org/way/625005221"
+        },
+        {
+            "nome": "Carrozzeria Autopiu'",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via Michelangelo Buonarroti , Corigliano-Rossano",
+            "telefono": "328 473 9128",
+            "sito": "https://autopiucarrozzeria.wordpress.com",
+            "orari": "Lun-Ven 08:00-19:30",
+            "lat": 39.65603,
+            "lon": 16.45042,
+            "fonte": "https://www.openstreetmap.org/node/12273291080"
+        },
+        {
+            "nome": "Casa Madeo",
+            "categoria": "Ristorante",
+            "indirizzo": "Corso Girolamo de Rada 19, Corigliano-Rossano",
+            "telefono": "324 615 2608",
+            "sito": "https://www.prosciutteriacasamadeo.it",
+            "orari": "Ven-Sab 19:00-22:30; Dom 12:00-15:00",
+            "lat": 39.580125,
+            "lon": 16.381324,
+            "fonte": "https://www.openstreetmap.org/node/13167916954"
+        },
+        {
+            "nome": "B&B Palazzo Policastri",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via San Francesco 68, Corigliano-Rossano",
+            "sito": "https://www.palazzopolicastrisuites.it",
+            "lat": 39.594162,
+            "lon": 16.519483,
+            "fonte": "https://www.openstreetmap.org/way/824208995"
+        },
+        {
+            "nome": "Villa Francesca",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "Corso Girolamo de Rada 8, Corigliano-Rossano",
+            "sito": "https://www.adricezioni.it",
+            "lat": 39.578185,
+            "lon": 16.380451,
+            "fonte": "https://www.openstreetmap.org/way/1432590071"
+        },
+        {
+            "nome": "Hotel Roscianum",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Momena 4, Corigliano-Rossano",
+            "telefono": "0983 530335",
+            "sito": "https://www.hotelroscianum.it",
+            "lat": 39.613969,
+            "lon": 16.612697,
+            "fonte": "https://www.openstreetmap.org/way/1351561540"
+        },
+        {
+            "nome": "I Portali",
+            "categoria": "Centro commerciale",
+            "sito": "https://www.iportali.com",
+            "orari": "Lun-Ven 08:30-21:30; Sab 08:30-21:00; Dom 09:00-20:00; Festivi 09:00-20:00",
+            "lat": 39.673406,
+            "lon": 16.505056,
+            "fonte": "https://www.openstreetmap.org/way/263932574"
+        },
+        {
+            "nome": "Cisalfa Sport",
+            "categoria": "Articoli sportivi",
+            "sito": "https://www.cisalfasport.it",
+            "lat": 39.673976,
+            "lon": 16.504487,
+            "fonte": "https://www.openstreetmap.org/node/8953296061"
+        },
+        {
+            "nome": "Decathlon",
+            "categoria": "Articoli sportivi",
+            "indirizzo": "Strada Statale 106 Jonica Km.18, Corigliano-Rossano",
+            "sito": "https://www.decathlon.it",
+            "orari": "Lun-Dom 09:30-20:00",
+            "lat": 39.672255,
+            "lon": 16.507657,
+            "fonte": "https://www.openstreetmap.org/node/2916174673"
+        },
+        {
+            "nome": "EuroSpin",
+            "categoria": "Supermercato",
+            "sito": "https://www.eurospin.it",
+            "lat": 39.604882,
+            "lon": 16.639451,
+            "fonte": "https://www.openstreetmap.org/way/1110592616"
+        },
+        {
+            "nome": "Casa Vacanze Arberia",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Mazzini , Corigliano-Rossano",
+            "telefono": "338 351 4580",
+            "lat": 39.582108,
+            "lon": 16.453351,
+            "fonte": "https://www.openstreetmap.org/node/7204560713"
+        },
+        {
+            "nome": "Concordia",
+            "categoria": "Bar e caffè",
+            "indirizzo": "Via Concordia 41, Corigliano-Rossano",
+            "telefono": "329 312 2383",
+            "orari": "Dom-Ven 05:00-23:30; Sab 05:00-11:30",
+            "lat": 39.580319,
+            "lon": 16.38043,
+            "fonte": "https://www.openstreetmap.org/node/5546567840"
+        },
+        {
+            "nome": "G I O I A Pizza Contemporanea",
+            "categoria": "Ristorante",
+            "indirizzo": "Contrada Ralla , Corigliano-Rossano",
+            "telefono": "327 365 6312",
+            "orari": "Mer-Lun 19:00-23:30",
+            "lat": 39.617476,
+            "lon": 16.519039,
+            "fonte": "https://www.openstreetmap.org/node/13415180501"
+        },
+        {
+            "nome": "Casa di riposo Santi Cosma e Damiano",
+            "categoria": "Altre attività",
+            "indirizzo": "Via Santuario 56, Corigliano-Rossano",
+            "telefono": "0983 889254",
+            "orari": "Lun-Dom 10:00-12:00, 16:00-18:00",
+            "lat": 39.584962,
+            "lon": 16.417443,
+            "fonte": "https://www.openstreetmap.org/node/11349813039"
+        },
+        {
+            "nome": "Splendidi e Splendenti",
+            "categoria": "Parafarmacia",
+            "indirizzo": "Via Nazionale 95, Corigliano-Rossano",
+            "telefono": "0983 526071",
+            "lat": 39.625291,
+            "lon": 16.515916,
+            "fonte": "https://www.openstreetmap.org/node/13720170716"
+        },
+        {
+            "nome": "NGV Group S.R.L.",
+            "categoria": "Telefonia",
+            "indirizzo": "Via Santo Stefano 54, Corigliano-Rossano",
+            "telefono": "0983 201490",
+            "orari": "Lun-Dom 09:00-20:00",
+            "lat": 39.630931,
+            "lon": 16.51913,
+            "fonte": "https://www.openstreetmap.org/node/13720164726"
+        },
+        {
+            "nome": "Il Caciucco",
+            "categoria": "Ristorante",
+            "telefono": "0983 878868",
+            "lat": 39.648676,
+            "lon": 16.547287,
+            "fonte": "https://www.openstreetmap.org/node/10173625721"
+        },
+        {
+            "nome": "Ristorante Il Graticcio",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Piazza Dante 22, Corigliano-Rossano",
+            "telefono": "0983 510605",
+            "orari": "Lun-Dom 10:30-22:30",
+            "lat": 39.596705,
+            "lon": 16.632814,
+            "fonte": "https://www.openstreetmap.org/node/11833932669"
+        },
+        {
+            "nome": "Ipercoop",
+            "categoria": "Supermercato",
+            "telefono": "0983 899800",
+            "orari": "Lun-Ven 09:00-20:30; Sab, Dom 09:00-21:00",
+            "lat": 39.673318,
+            "lon": 16.504785,
+            "fonte": "https://www.openstreetmap.org/node/4867818055"
+        }
+    ]
+}

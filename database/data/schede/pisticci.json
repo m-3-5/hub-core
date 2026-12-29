@@ -1,0 +1,100 @@
+{
+    "comune": "Pisticci",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Teatro dei calanchi",
+            "categoria": "Teatro",
+            "sito": "http://www.teatrodeicalanchi.com",
+            "orari": "Lun-Dom 00:00-24:00",
+            "lat": 40.372243,
+            "lon": 16.544558,
+            "fonte": "https://www.openstreetmap.org/way/1448713981"
+        },
+        {
+            "nome": "Antico Forno Pisticci",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Giulio Cesare 13, Pisticci",
+            "telefono": "328 353 7486",
+            "social": [
+                "https://www.facebook.com/AnticoFornoPisticci"
+            ],
+            "orari": "Lun-Sab 07:00-14:00, 17:30-20:30",
+            "lat": 40.391275,
+            "lon": 16.555172,
+            "fonte": "https://www.openstreetmap.org/node/14002957501"
+        },
+        {
+            "nome": "Caffè della Piazza",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "telefono": "328 674 1824",
+            "orari": "Lun-Mer 06:30-22:00; Gio Chiuso; Ven-Dom 06:30-22:00",
+            "lat": 40.390302,
+            "lon": 16.557861,
+            "fonte": "https://www.openstreetmap.org/node/12014794075"
+        },
+        {
+            "nome": "Incontro",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Risorgimento 2, Pisticci",
+            "telefono": "0835 582467",
+            "orari": "Mar-Dom 12:00-15:00, 19:00-23:00",
+            "lat": 40.390179,
+            "lon": 16.552338,
+            "fonte": "https://www.openstreetmap.org/node/5009811622"
+        },
+        {
+            "nome": "Napul'è",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Mario Pagano 28, Pisticci",
+            "telefono": "0835 581074",
+            "orari": "Lun Chiuso; Mar-Dom 19:00-24:00",
+            "lat": 40.390473,
+            "lon": 16.558198,
+            "fonte": "https://www.openstreetmap.org/node/2581122505"
+        },
+        {
+            "nome": "Villa Caporotondo holiday rental",
+            "categoria": "Chalet",
+            "indirizzo": "Via Cavone 132, Pisticci",
+            "telefono": "31653171736",
+            "sito": "https://www.airbnb.com/rooms/53305417",
+            "lat": 40.358453,
+            "lon": 16.604469,
+            "fonte": "https://www.openstreetmap.org/node/9346274415"
+        },
+        {
+            "nome": "Farmacia Lo Franco Antonietta",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Corso Margherita di Savoia 55, Pisticci",
+            "telefono": "0835 581230",
+            "lat": 40.38993,
+            "lon": 16.556322,
+            "fonte": "https://www.openstreetmap.org/node/9470081283"
+        },
+        {
+            "nome": "Agriturismo Il Calanco",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Santa Lucia , Pisticci",
+            "telefono": "0835 462191",
+            "lat": 40.392736,
+            "lon": 16.525992,
+            "fonte": "https://www.openstreetmap.org/node/5923944865"
+        },
+        {
+            "nome": "Despar",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Francesco Crispi 15, Pisticci",
+            "telefono": "0835 411331",
+            "lat": 40.360417,
+            "lon": 16.690617,
+            "fonte": "https://www.openstreetmap.org/node/6015219485"
+        }
+    ]
+}

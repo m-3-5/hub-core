@@ -1,0 +1,17 @@
+{
+    "comune": "San Paolo Albanese",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Farmacia Clemente",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Alessandro Smilari 52, San Paolo Albanese",
+            "telefono": "0973 94336",
+            "orari": "Lun-Ven 09:00-12:30, 16:30-19:00",
+            "fonte": "https://www.farmaciediturno.org/orariofarmacia.asp?idf=13602"
+        }
+    ]
+}

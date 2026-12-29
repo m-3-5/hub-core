@@ -1,0 +1,132 @@
+{
+    "comune": "Bernalda",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Memphis Pub Pizzeria",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Anacreonte 6, Bernalda",
+            "telefono": "0835 542931",
+            "sito": "https://www.memphispub.com",
+            "orari": "Lun-Dom 18:00-03:00",
+            "lat": 40.408327,
+            "lon": 16.688402,
+            "fonte": "https://www.openstreetmap.org/node/8828026236"
+        },
+        {
+            "nome": "Lunati",
+            "categoria": "Farmacia",
+            "indirizzo": "Via San Giovanni Bosco 2, Bernalda",
+            "telefono": "0835 416047",
+            "sito": "https://www.farmacialunati.it",
+            "orari": "Lun-Dom 08:30-13:00, 17:00-20:30",
+            "lat": 40.363128,
+            "lon": 16.687888,
+            "fonte": "https://www.openstreetmap.org/node/8406634300"
+        },
+        {
+            "nome": "Boutique della carne CARLUCCI Antonio",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Eduardo De Filippo 25, Bernalda",
+            "telefono": "392 297 8809",
+            "orari": "Lun-Dom 07:30-13:00, 17:00-23:00",
+            "lat": 40.409689,
+            "lon": 16.686588,
+            "fonte": "https://www.openstreetmap.org/node/7062984915"
+        },
+        {
+            "nome": "Spesì",
+            "categoria": "Supermercato",
+            "indirizzo": "Viale Jonio 123, Bernalda",
+            "telefono": "0835 580248",
+            "orari": "Lun-Sab 08:00-20:00",
+            "lat": 40.358998,
+            "lon": 16.64746,
+            "fonte": "https://www.openstreetmap.org/node/8418589034"
+        },
+        {
+            "nome": "L'Orchidea",
+            "categoria": "Bar e caffè",
+            "indirizzo": "Corso Umberto Primo 274, Bernalda",
+            "telefono": "333 392 9901",
+            "sito": "https://www.la-scorzetta.it",
+            "lat": 40.413413,
+            "lon": 16.691716,
+            "fonte": "https://www.openstreetmap.org/node/13684573401"
+        },
+        {
+            "nome": "Azienda agrituristica San Marco",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "telefono": "339 888 5800",
+            "sito": "https://www.sanmarcoagriturismo.it",
+            "lat": 40.458181,
+            "lon": 16.759761,
+            "fonte": "https://www.openstreetmap.org/node/1895052179"
+        },
+        {
+            "nome": "Bar Pasticceria del Corso",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Corso Umberto Primo 196, Bernalda",
+            "telefono": "0835 542593",
+            "sito": "http://scorzetta.it",
+            "lat": 40.410761,
+            "lon": 16.689661,
+            "fonte": "https://www.openstreetmap.org/node/8406710105"
+        },
+        {
+            "nome": "Masseria Cardillo",
+            "categoria": "Hotel",
+            "telefono": "0835 748992",
+            "sito": "https://www.masseriacardillo.it",
+            "lat": 40.393521,
+            "lon": 16.756141,
+            "fonte": "https://www.openstreetmap.org/node/13448524245"
+        },
+        {
+            "nome": "Dichio vivai garden Metaponto",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "s.s. 175, Bernalda",
+            "telefono": "0835 745290",
+            "lat": 40.423528,
+            "lon": 16.798885,
+            "fonte": "https://www.openstreetmap.org/node/4000830589"
+        },
+        {
+            "nome": "Cerrotti",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Corso Umberto Primo 162, Bernalda",
+            "telefono": "0835 543221",
+            "lat": 40.40958,
+            "lon": 16.688704,
+            "fonte": "https://www.openstreetmap.org/node/3784815861"
+        },
+        {
+            "nome": "Palumbo",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Corso Umberto Primo 199, Bernalda",
+            "telefono": "0835 543028",
+            "lat": 40.411282,
+            "lon": 16.689649,
+            "fonte": "https://www.openstreetmap.org/node/3784817452"
+        },
+        {
+            "nome": "Ristorante I Pitagorici",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Corso Umberto Primo 93, Bernalda",
+            "telefono": "351 590 4811",
+            "lat": 40.408453,
+            "lon": 16.687624,
+            "fonte": "https://www.openstreetmap.org/node/8425980827"
+        }
+    ]
+}

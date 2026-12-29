@@ -1,0 +1,46 @@
+{
+    "comune": "San Severino Lucano",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "La Selva",
+            "categoria": "Ristorante",
+            "telefono": "0973 577367",
+            "sito": "https://laselvaresortvillage.it",
+            "lat": 40.063903,
+            "lon": 16.150959,
+            "fonte": "https://www.openstreetmap.org/node/7713938177"
+        },
+        {
+            "nome": "I fiori del Pollino",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "C.da CELANI 33, San Severino Lucano",
+            "telefono": "392 924 8484",
+            "sito": "https://www.ifioridelpollino.com",
+            "lat": 40.007346,
+            "lon": 16.164387,
+            "fonte": "https://www.openstreetmap.org/node/12881332196"
+        },
+        {
+            "nome": "Ristorante Mulino Iannarelli",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada Mezzana Salice, San Severino Lucano",
+            "telefono": "0973 570205",
+            "sito": "https://www.mulinoiannarelli.com",
+            "fonte": "https://www.prolocodelpollino.org/?page_id=4"
+        },
+        {
+            "nome": "il piccolo mulino",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "telefono": "339 315 2410",
+            "lat": 40.044663,
+            "lon": 16.189115,
+            "fonte": "https://www.openstreetmap.org/node/12066271469"
+        }
+    ]
+}

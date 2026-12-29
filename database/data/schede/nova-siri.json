@@ -1,0 +1,39 @@
+{
+    "comune": "Nova Siri",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Trattoria dei Poeti",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Vittorio Emanuele 82, Nova Siri",
+            "telefono": "320 794 9693",
+            "orari": "Lun, Mar, Gio-Dom 12:00-14:00, 19:30-22:30",
+            "lat": 40.109653,
+            "lon": 16.579607,
+            "fonte": "https://www.openstreetmap.org/node/13722595306"
+        },
+        {
+            "nome": "Casa Poppi",
+            "categoria": "Case vacanza",
+            "indirizzo": "Contrada Pietrapiana , Nova Siri",
+            "telefono": "353 321 0941",
+            "sito": "https://www.casapoppi.it",
+            "lat": 40.109236,
+            "lon": 16.571852,
+            "fonte": "https://www.openstreetmap.org/way/1513544825"
+        },
+        {
+            "nome": "Sira Resort",
+            "categoria": "Hotel",
+            "indirizzo": "Via Giulietta degli Spiriti , Nova Siri",
+            "telefono": "0835 877002",
+            "sito": "https://www.siraresort.com",
+            "lat": 40.123774,
+            "lon": 16.647336,
+            "fonte": "https://www.openstreetmap.org/way/684956082"
+        }
+    ]
+}

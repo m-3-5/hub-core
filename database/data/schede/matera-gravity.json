@@ -1,0 +1,2769 @@
+{
+    "comune": "Matera",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Giulietta nei Sassi",
+            "categoria": "Case vacanza",
+            "indirizzo": "Via Santa Cesarea 41, Matera",
+            "telefono": "328 919 9772",
+            "sito": "http://www.giuliettaneisassi.it",
+            "lat": 40.669588,
+            "lon": 16.608798,
+            "fonte": "https://www.openstreetmap.org/node/8404829303"
+        },
+        {
+            "nome": "Il Nido dello Striscignl",
+            "categoria": "Case vacanza",
+            "indirizzo": "Via D'Addozio 90, Matera",
+            "telefono": "329 688 8085",
+            "sito": "http://www.ilnidodellostriscignl.it",
+            "lat": 40.668483,
+            "lon": 16.609396,
+            "fonte": "https://www.openstreetmap.org/node/9284300041"
+        },
+        {
+            "nome": "Laboratorio Analisi Cliniche \"A. Montemurro & C sas\"",
+            "categoria": "Altre attività",
+            "indirizzo": "Via Dante 148, Matera",
+            "telefono": "0835 334442",
+            "sito": "https://www.laboratoriomontemurro.it",
+            "lat": 40.677869,
+            "lon": 16.587636,
+            "fonte": "https://www.openstreetmap.org/node/9791639368"
+        },
+        {
+            "nome": "Residenza Assistenziale Mons. Brancaccio",
+            "categoria": "Altre attività",
+            "telefono": "347 715 6129",
+            "sito": "https://ilsicomoro.net/progetti/residenza-brancaccio",
+            "lat": 40.682678,
+            "lon": 16.583146,
+            "fonte": "https://www.openstreetmap.org/way/1083552290"
+        },
+        {
+            "nome": "B&B Fiorentini",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Fiorentini 14, Matera",
+            "telefono": "329 363 9640",
+            "sito": "https://www.bebfiorentini.com",
+            "lat": 40.666577,
+            "lon": 16.608063,
+            "fonte": "https://www.openstreetmap.org/node/6761732376"
+        },
+        {
+            "nome": "B&B Pineta Paducci",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "338 366 2618",
+            "sito": "http://www.pinetapaducci.com",
+            "lat": 40.696648,
+            "lon": 16.585673,
+            "fonte": "https://www.openstreetmap.org/node/2204680617"
+        },
+        {
+            "nome": "Il Geco Affittacamere",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Rione Malve 76, Matera",
+            "telefono": "320 114 4236",
+            "sito": "https://www.ilgecomatera.it",
+            "lat": 40.662898,
+            "lon": 16.611836,
+            "fonte": "https://www.openstreetmap.org/node/2524133804"
+        },
+        {
+            "nome": "La Dolce Vita",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "Rione Malve 51, Matera",
+            "telefono": "328 711 1121",
+            "sito": "https://ladolcevitamatera.it",
+            "lat": 40.663356,
+            "lon": 16.612028,
+            "fonte": "https://www.openstreetmap.org/way/257258454"
+        },
+        {
+            "nome": "Area Camper Masseria Radogna",
+            "categoria": "Campeggio",
+            "telefono": "320 263 6528",
+            "sito": "https://www.ceamatera.it/promozioni/matera-in-camper",
+            "lat": 40.671167,
+            "lon": 16.631491,
+            "fonte": "https://www.openstreetmap.org/node/2523697532"
+        },
+        {
+            "nome": "Eatera specialità lucane",
+            "categoria": "Gastronomia",
+            "indirizzo": "Via Bruno Buozzi 63, Matera",
+            "telefono": "324 597 9478",
+            "sito": "https://www.eatera.net",
+            "orari": "Lun-Dom 09:30-18:00",
+            "lat": 40.663246,
+            "lon": 16.611477,
+            "fonte": "https://www.openstreetmap.org/node/12848238280"
+        },
+        {
+            "nome": "Gelateria Caruso",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "indirizzo": "Via XX Settembre 63, Matera",
+            "telefono": "0971 650744",
+            "sito": "https://www.gelateriacaruso.com",
+            "lat": 40.669324,
+            "lon": 16.606137,
+            "fonte": "https://www.openstreetmap.org/node/9896144816"
+        },
+        {
+            "nome": "Orafo Preziosi Moda",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Giambattista Pentasuglia , Matera",
+            "telefono": "393 212 5680",
+            "sito": "https://www.preziosimoda.it",
+            "lat": 40.67042,
+            "lon": 16.607301,
+            "fonte": "https://www.openstreetmap.org/node/10606436206"
+        },
+        {
+            "nome": "\"Studio Innovazione\" Consulenza & Progettazione",
+            "categoria": "Informatica",
+            "telefono": "320 865 3499",
+            "sito": "http://www.studioinnovazione.com",
+            "lat": 40.675357,
+            "lon": 16.584951,
+            "fonte": "https://www.openstreetmap.org/node/9796535349"
+        },
+        {
+            "nome": "Pianelle Resort",
+            "categoria": "Resort",
+            "indirizzo": "Rione Pianelle 52, Matera",
+            "telefono": "340 316 9062",
+            "sito": "https://pianelleresort.it",
+            "lat": 40.664859,
+            "lon": 16.61169,
+            "fonte": "https://www.openstreetmap.org/node/9903443495"
+        },
+        {
+            "nome": "Margò Ristorante e Ravioleria",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Lucana 178, Matera",
+            "telefono": "351 716 0139",
+            "sito": "https://www.margoristorante.it",
+            "orari": "Lun, Mer-Gio, Sab-Dom 11:30-16:00, 19:00-22:00; Mar Chiuso; Ven 12:30-16:00, 19:00-22:00",
+            "lat": 40.663381,
+            "lon": 16.608205,
+            "fonte": "https://www.openstreetmap.org/node/14201761801"
+        },
+        {
+            "nome": "Oi Marì Ristorante",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Fiorentini 66, Matera",
+            "telefono": "0835 346121",
+            "sito": "https://www.oimari.it",
+            "lat": 40.667311,
+            "lon": 16.610346,
+            "fonte": "https://www.openstreetmap.org/node/4254145903"
+        },
+        {
+            "nome": "Boutique Anna",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via del Corso 17, Matera",
+            "sito": "https://boutiqueanna.com",
+            "lat": 40.665645,
+            "lon": 16.608151,
+            "fonte": "https://www.openstreetmap.org/node/8971560489"
+        },
+        {
+            "nome": "Officine Frida Arts & Craft",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via Casalnuovo 94, Matera",
+            "sito": "https://www.officinefrida.it",
+            "lat": 40.661211,
+            "lon": 16.612028,
+            "fonte": "https://www.openstreetmap.org/node/2504760622"
+        },
+        {
+            "nome": "Autofficina \"Dimarzio\"",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via del Commercio , Matera",
+            "telefono": "0835 409505",
+            "sito": "https://www.autofficinadimarzio.it",
+            "lat": 40.676706,
+            "lon": 16.573826,
+            "fonte": "https://www.openstreetmap.org/node/9804213050"
+        },
+        {
+            "nome": "Rad Colaianni officine srl",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via della Scienza, 20, 7510075100775100 Matera",
+            "telefono": "0835 262484",
+            "sito": "https://www.radcolaianni.com",
+            "fonte": "https://aziende.virgilio.it/autonoleggio/matera-mt/radcolaianni"
+        },
+        {
+            "nome": "B&B Casastella",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Casalnuovo 257, Matera",
+            "telefono": "0835 310272",
+            "sito": "https://www.casastella.it",
+            "lat": 40.658605,
+            "lon": 16.615894,
+            "fonte": "https://www.openstreetmap.org/node/6047327369"
+        },
+        {
+            "nome": "Caffè Ridola",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Domenico Ridola 19, Matera",
+            "telefono": "0835 240434",
+            "sito": "https://www.ridola.com/er",
+            "orari": "Mer-Lun 08:15-23:00",
+            "lat": 40.663974,
+            "lon": 16.60949,
+            "fonte": "https://www.openstreetmap.org/node/2668401144"
+        },
+        {
+            "nome": "Il Rusticone",
+            "categoria": "Ristorante",
+            "indirizzo": "Via San Biagio 5, Matera",
+            "telefono": "0835 1853209",
+            "sito": "https://ilrusticone.com/menu-pizzeria-matera-street-food-il-rusticone",
+            "orari": "Lun Chiuso; Mar-Dom 19:00-23:00",
+            "lat": 40.667202,
+            "lon": 16.607163,
+            "fonte": "https://www.openstreetmap.org/node/13109576401"
+        },
+        {
+            "nome": "Gruppo Maffei Concessionario Fiat",
+            "categoria": "Vendita auto",
+            "categoria_chiave": "car",
+            "telefono": "0835 268161",
+            "sito": "https://www.gruppomaffei.com",
+            "lat": 40.68112,
+            "lon": 16.589073,
+            "fonte": "https://www.openstreetmap.org/way/1089930297"
+        },
+        {
+            "nome": "Pantaleone",
+            "categoria": "Campeggio",
+            "indirizzo": "Contrada China calatañazor, 27 , Matera",
+            "telefono": "0835 335239",
+            "sito": "https://www.agriturismopantaleonematera.it",
+            "lat": 40.652521,
+            "lon": 16.606682,
+            "fonte": "https://www.openstreetmap.org/way/1307479185"
+        },
+        {
+            "nome": "A.S.D \"Circolo Tennis\" Matera",
+            "categoria": "Centro sportivo",
+            "indirizzo": "Viale delle Nazioni Unite , Matera",
+            "telefono": "0835 408009",
+            "sito": "https://www.circolotennismatera.it",
+            "lat": 40.666102,
+            "lon": 16.597897,
+            "fonte": "https://www.openstreetmap.org/way/243129118"
+        },
+        {
+            "nome": "Cisl - Basilicata Matera",
+            "categoria": "Azienda",
+            "telefono": "0835 336431",
+            "sito": "http://www.cislbasilicata.it",
+            "lat": 40.67274,
+            "lon": 16.589003,
+            "fonte": "https://www.openstreetmap.org/node/9874415188"
+        },
+        {
+            "nome": "Digimat Group SPA",
+            "categoria": "Azienda",
+            "sito": "https://www.digimat.it",
+            "lat": 40.681122,
+            "lon": 16.535512,
+            "fonte": "https://www.openstreetmap.org/node/9808308502"
+        },
+        {
+            "nome": "Centro per l'Impiego",
+            "categoria": "Consulenza",
+            "indirizzo": "Via Vincenzo Cappelluti , Matera",
+            "telefono": "0835 263711",
+            "sito": "https://www.agenziaregionalelab.it/centri-per-limpiego",
+            "lat": 40.665274,
+            "lon": 16.603055,
+            "fonte": "https://www.openstreetmap.org/node/9301256615"
+        },
+        {
+            "nome": "LMA Laboratorio Analisi Materano",
+            "categoria": "Studio medico",
+            "indirizzo": "Via Nazionale 158/b, Matera",
+            "telefono": "0835 331853",
+            "sito": "https://www.laboratoriomaterano.it",
+            "lat": 40.675724,
+            "lon": 16.596127,
+            "fonte": "https://www.openstreetmap.org/node/9858315544"
+        },
+        {
+            "nome": "Garofoli SPA",
+            "categoria": "Materiale elettrico",
+            "indirizzo": "Via delle Arti 23, Matera",
+            "telefono": "0835 386998",
+            "sito": "https://www.garofolispa.eu",
+            "lat": 40.673655,
+            "lon": 16.57322,
+            "fonte": "https://www.openstreetmap.org/node/9806022850"
+        },
+        {
+            "nome": "GIASI Emanuele & C. snc",
+            "categoria": "Onoranze funebri",
+            "indirizzo": "Via San Biagio 9, Matera",
+            "telefono": "0835 332043",
+            "sito": "https://www.onoranzefunebrigiasi.com",
+            "lat": 40.667333,
+            "lon": 16.607522,
+            "fonte": "https://www.openstreetmap.org/node/9972320735"
+        },
+        {
+            "nome": "Nuova Arredo",
+            "categoria": "Arredamento",
+            "categoria_chiave": "furniture",
+            "sito": "https://www.nuovarredo.it",
+            "lat": 40.670645,
+            "lon": 16.582613,
+            "fonte": "https://www.openstreetmap.org/node/9909472840"
+        },
+        {
+            "nome": "Albergo del Sedile",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0835 333436",
+            "sito": "https://www.albergodelsedile.it",
+            "lat": 40.665385,
+            "lon": 16.609424,
+            "fonte": "https://www.openstreetmap.org/node/4192062326"
+        },
+        {
+            "nome": "Hotel Dimora Del Monaco",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "via gravina sn, Matera",
+            "telefono": "0835 261920",
+            "sito": "https://www.dimoradelmonaco.it",
+            "lat": 40.684803,
+            "lon": 16.573285,
+            "fonte": "https://www.openstreetmap.org/node/8692884149"
+        },
+        {
+            "nome": "Hotel Il Belvedere",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0835 311702",
+            "sito": "https://www.hotelbelvedere.matera.it",
+            "lat": 40.660836,
+            "lon": 16.613132,
+            "fonte": "https://www.openstreetmap.org/node/9986825820"
+        },
+        {
+            "nome": "Hotel Ridola Matera",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0835 231096",
+            "sito": "https://hotelridolamatera.it",
+            "lat": 40.658341,
+            "lon": 16.611386,
+            "fonte": "https://www.openstreetmap.org/node/9982057181"
+        },
+        {
+            "nome": "Locanda di San Martino",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Fiorentini 71, Matera",
+            "telefono": "0835 256600",
+            "sito": "http://www.locandadisanmartino.it",
+            "orari": "Lun-Dom 08:00-13:00, 14:00-21:30",
+            "lat": 40.666716,
+            "lon": 16.608269,
+            "fonte": "https://www.openstreetmap.org/node/6763618364"
+        },
+        {
+            "nome": "Palazzo Viceconte",
+            "categoria": "Hotel",
+            "indirizzo": "Via San Potito 7, Matera",
+            "telefono": "0835 330699",
+            "sito": "https://www.palazzoviceconte.it",
+            "lat": 40.66658,
+            "lon": 16.612216,
+            "fonte": "https://www.openstreetmap.org/node/4191642966"
+        },
+        {
+            "nome": "Palazzo della Fontana Urban Hotel",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Luigi La Vista 14, Matera",
+            "telefono": "0835 1853649",
+            "sito": "https://www.palazzodellafontana.it",
+            "lat": 40.66579,
+            "lon": 16.606034,
+            "fonte": "https://www.openstreetmap.org/node/9964645173"
+        },
+        {
+            "nome": "Sextantio Le Grotte della Civita",
+            "categoria": "Hotel",
+            "indirizzo": "Via Civita 28, Matera",
+            "telefono": "0835 332744",
+            "sito": "https://www.sextantio.it/grotte-civita",
+            "lat": 40.667747,
+            "lon": 16.611926,
+            "fonte": "https://www.openstreetmap.org/node/1936066439"
+        },
+        {
+            "nome": "365 storie",
+            "categoria": "Libreria",
+            "indirizzo": "Via San Biagio 53, Matera",
+            "telefono": "0835 339057",
+            "sito": "https://www.365storie.it",
+            "orari": "Mar-Sab 10:00-19:30",
+            "lat": 40.668187,
+            "lon": 16.608484,
+            "fonte": "https://www.openstreetmap.org/node/9944938404"
+        },
+        {
+            "nome": "Libreria Mondadori",
+            "categoria": "Libreria",
+            "indirizzo": "Piazza Vittorio Veneto 16b, Matera",
+            "telefono": "0835 344062",
+            "sito": "https://www.mondadoristore.it/negozi/punti-vendita/Mondadori-Bookstore-Matera/1360",
+            "orari": "Lun-Sab 09:30-13:00, 16:30-21:00",
+            "lat": 40.666638,
+            "lon": 16.606136,
+            "fonte": "https://www.openstreetmap.org/node/4510351142"
+        },
+        {
+            "nome": "The Sassi Book Store",
+            "categoria": "Libreria",
+            "indirizzo": "Via Lucana 184, Matera",
+            "telefono": "0835 383793",
+            "sito": "https://www.edizionigiannatelli.it",
+            "lat": 40.662976,
+            "lon": 16.608491,
+            "fonte": "https://www.openstreetmap.org/node/2595071631"
+        },
+        {
+            "nome": "Newco SRL",
+            "categoria": "Trasporti",
+            "sito": "https://www.newcologistica.com",
+            "lat": 40.680042,
+            "lon": 16.542183,
+            "fonte": "https://www.openstreetmap.org/node/9794727168"
+        },
+        {
+            "nome": "Panifico Perrone Il Forno Di Gennaro",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Nazionale 52, Matera",
+            "telefono": "0835 385656",
+            "sito": "https://www.ilfornodigennaro.com",
+            "orari": "Lun-Sab 06:30-14:30, 16:30-21:30; Dom Chiuso",
+            "lat": 40.673388,
+            "lon": 16.600527,
+            "fonte": "https://www.openstreetmap.org/node/9276261417"
+        },
+        {
+            "nome": "Perrone Pane e Pace",
+            "categoria": "Panificio",
+            "indirizzo": "Via Santo Stefano 37, Matera",
+            "telefono": "0835 334138",
+            "sito": "https://www.paneepace.it",
+            "lat": 40.671268,
+            "lon": 16.608675,
+            "fonte": "https://www.openstreetmap.org/node/4357505889"
+        },
+        {
+            "nome": "La Focagna",
+            "categoria": "Pub e birreria",
+            "indirizzo": "Via Domenico Ridola 4-11, Matera",
+            "telefono": "0835 344093",
+            "sito": "https://www.lafocagna.com",
+            "orari": "Lun, Mer-Dom 12:30-14:45, 19:00-23:00; Dom 12:30-14:45",
+            "lat": 40.663761,
+            "lon": 16.609636,
+            "fonte": "https://www.openstreetmap.org/node/2506843546"
+        },
+        {
+            "nome": "Agriturismo \"Torre Spagnola\"",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "telefono": "0835 339214",
+            "sito": "https://www.torrespagnola.it",
+            "lat": 40.685377,
+            "lon": 16.667617,
+            "fonte": "https://www.openstreetmap.org/node/9904805068"
+        },
+        {
+            "nome": "Fior di Cucuzza",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Rocco Scotellaro 1, Matera",
+            "telefono": "0835 680665",
+            "sito": "https://www.fiordicucuzza.it",
+            "orari": "Lun-Mer, Ven-Dom 12:30-15:00, 19:30-23:00",
+            "lat": 40.665185,
+            "lon": 16.608433,
+            "fonte": "https://www.openstreetmap.org/node/5272670342"
+        },
+        {
+            "nome": "Masseria Fortificata San Francesco",
+            "categoria": "Ristorante",
+            "indirizzo": "Contrada San Francesco , Matera",
+            "telefono": "0835 234534",
+            "sito": "https://masseriasanfrancesco.com",
+            "lat": 40.643005,
+            "lon": 16.617331,
+            "fonte": "https://www.openstreetmap.org/node/9931870064"
+        },
+        {
+            "nome": "Morgan",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Bruno Buozzi 2, Matera",
+            "telefono": "0835 312233",
+            "sito": "https://www.morganristorante.it",
+            "lat": 40.662032,
+            "lon": 16.610723,
+            "fonte": "https://www.openstreetmap.org/node/2667364217"
+        },
+        {
+            "nome": "Vitantonio Lombardo Ristorante",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Madonna delle Virtù 13, Matera",
+            "telefono": "0835 335475",
+            "sito": "https://www.vlristorante.it",
+            "lat": 40.667248,
+            "lon": 16.612822,
+            "fonte": "https://www.openstreetmap.org/node/9812281047"
+        },
+        {
+            "nome": "Spa Gattini",
+            "categoria": "Sauna",
+            "indirizzo": "Piazza Duomo 13, Matera",
+            "telefono": "0835 332224",
+            "sito": "https://www.palazzogattini.it/it/la-spa",
+            "lat": 40.66645,
+            "lon": 16.611777,
+            "fonte": "https://www.openstreetmap.org/node/4191642969"
+        },
+        {
+            "nome": "Buffetti",
+            "categoria": "Cartoleria",
+            "indirizzo": "Via Lupo Protospata 67, Matera",
+            "telefono": "0835 334272",
+            "sito": "https://www.affiliati.buffetti.it",
+            "lat": 40.671856,
+            "lon": 16.60216,
+            "fonte": "https://www.openstreetmap.org/node/7379838992"
+        },
+        {
+            "nome": "Superemme",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Domenico Ridola 77, Matera",
+            "telefono": "0835 310082",
+            "sito": "https://www.superemme.com",
+            "orari": "Lun-Sab 08:00-13:30, 17:00-20:30; Dom Chiuso",
+            "lat": 40.661649,
+            "lon": 16.610277,
+            "fonte": "https://www.openstreetmap.org/node/2531908402"
+        },
+        {
+            "nome": "Agenzia Viaggi Lionetti",
+            "categoria": "Agenzia viaggi",
+            "categoria_chiave": "travel_agency",
+            "telefono": "0835 334033",
+            "sito": "https://www.viaggilionetti.com",
+            "orari": "Lun-Ven 10:00-13:00, 17:00-19:00",
+            "lat": 40.669082,
+            "lon": 16.604488,
+            "fonte": "https://www.openstreetmap.org/node/9856340159"
+        },
+        {
+            "nome": "Centro Psico Educativo",
+            "categoria": "Altre attività",
+            "indirizzo": "Via Tacito , Matera",
+            "telefono": "338 462 6884",
+            "lat": 40.679921,
+            "lon": 16.583275,
+            "fonte": "https://www.openstreetmap.org/node/9925512536"
+        },
+        {
+            "nome": "Casa Vacanze \"Il sogno e la stella\"",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "328 611 3442",
+            "lat": 40.661052,
+            "lon": 16.612948,
+            "fonte": "https://www.openstreetmap.org/node/9874682228"
+        },
+        {
+            "nome": "Annalisa Boutique",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via delle Beccherie 87, Matera",
+            "telefono": "339 167 3376",
+            "lat": 40.665952,
+            "lon": 16.60943,
+            "fonte": "https://www.openstreetmap.org/node/7405399985"
+        },
+        {
+            "nome": "Wash & Go Autolavaggio Servito Matera",
+            "categoria": "Autolavaggio",
+            "indirizzo": "Via dei Mestieri , Matera",
+            "telefono": "347 062 1645",
+            "social": [
+                "https://www.facebook.com/profile.php"
+            ],
+            "orari": "Lun-Ven 08:30-13:00, 15:30-18:30; Sab 08:30-13:30",
+            "lat": 40.670503,
+            "lon": 16.567697,
+            "fonte": "https://www.openstreetmap.org/node/10020947818"
+        },
+        {
+            "nome": "Kartodromo",
+            "categoria": "Campeggio",
+            "indirizzo": "Strada Statale 7 Appia , Matera",
+            "telefono": "339 109 0996",
+            "lat": 40.680098,
+            "lon": 16.624619,
+            "fonte": "https://www.openstreetmap.org/way/420290983"
+        },
+        {
+            "nome": "ESSEDI Immagina Progetta Realizza",
+            "categoria": "Azienda",
+            "telefono": "329 636 5642",
+            "lat": 40.674857,
+            "lon": 16.590675,
+            "fonte": "https://www.openstreetmap.org/node/9919034332"
+        },
+        {
+            "nome": "Condominio Service",
+            "categoria": "Ufficio",
+            "indirizzo": "Via Lucana 70 , Matera",
+            "telefono": "0835 330565",
+            "lat": 40.666858,
+            "lon": 16.604422,
+            "fonte": "https://www.openstreetmap.org/node/9832833573"
+        },
+        {
+            "nome": "Il Barbiere da Pino",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Via Annunziatella 113, Matera",
+            "telefono": "333 254 4866",
+            "social": [
+                "https://www.facebook.com/pinoilbarbiere"
+            ],
+            "orari": "Mar-Sab 08:30-12:30, 15:30-20:00",
+            "lat": 40.672027,
+            "lon": 16.603193,
+            "fonte": "https://www.openstreetmap.org/node/8719706422"
+        },
+        {
+            "nome": "Cuor di Pasta",
+            "categoria": "Alimentari",
+            "indirizzo": "Via Mario Rosario Greco 6, Matera",
+            "telefono": "0835 682836",
+            "lat": 40.677882,
+            "lon": 16.595028,
+            "fonte": "https://www.openstreetmap.org/node/9945678763"
+        },
+        {
+            "nome": "Autocarrozzeria G3",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via La Martella 61, Matera",
+            "telefono": "0835 382136",
+            "orari": "Lun-Sab 08:00-13:00, 15:00-20:00; Dom 09:00-13:00",
+            "lat": 40.668391,
+            "lon": 16.583156,
+            "fonte": "https://www.openstreetmap.org/node/10020159696"
+        },
+        {
+            "nome": "MANUIA Estetica e Benessere",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "via lucana 297, Matera",
+            "telefono": "0835 1884533",
+            "lat": 40.658893,
+            "lon": 16.61508,
+            "fonte": "https://www.openstreetmap.org/node/9961212517"
+        },
+        {
+            "nome": "Miccolis è la ditta!",
+            "categoria": "Altre attività",
+            "indirizzo": "Via della Scienza sn, Matera",
+            "telefono": "0835 344032",
+            "sito": "http://www.miccolis-spa.it/la-tua-citta/matera",
+            "social": [
+                "https://www.facebook.com/busmiccolismatera"
+            ],
+            "orari": "Lun-Sab 08:45-13:00, 14:30-17:45",
+            "lat": 40.682519,
+            "lon": 16.586116,
+            "fonte": "https://www.openstreetmap.org/node/2509490266"
+        },
+        {
+            "nome": "Studio Odontoiatrico Dott.essa Pistone",
+            "categoria": "Dentista",
+            "indirizzo": "Via dei Messapi 1, Matera",
+            "telefono": "0835 1975149",
+            "social": [
+                "https://www.facebook.com/profile.php"
+            ],
+            "lat": 40.684446,
+            "lon": 16.584384,
+            "fonte": "https://www.openstreetmap.org/node/9968351767"
+        },
+        {
+            "nome": "Affittacamere Piazza Mulino 26",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "351 881 9327",
+            "sito": "http://www.piazzamulino26.it",
+            "lat": 40.666095,
+            "lon": 16.604678,
+            "fonte": "https://www.openstreetmap.org/node/9900180105"
+        },
+        {
+            "nome": "B&B nel muro Sassi di Matera",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "339 167 7280",
+            "sito": "https://www.bbnelmuro.it",
+            "lat": 40.666039,
+            "lon": 16.611659,
+            "fonte": "https://www.openstreetmap.org/node/9857634371"
+        },
+        {
+            "nome": "Casa Vacanze \"Bella Vista\"",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "333 115 6929",
+            "sito": "https://bellavistacasavacanze.com",
+            "lat": 40.666028,
+            "lon": 16.611676,
+            "fonte": "https://www.openstreetmap.org/node/9857631686"
+        },
+        {
+            "nome": "Dimora al Mulino",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Lucana 295 bis, Matera",
+            "telefono": "328 612 6539",
+            "sito": "https://dimora-al-mulino.business.site",
+            "lat": 40.659064,
+            "lon": 16.614893,
+            "fonte": "https://www.openstreetmap.org/node/9986377083"
+        },
+        {
+            "nome": "Hotel Dante",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Fratelli Grimm 5, Matera",
+            "telefono": "333 231 0789",
+            "sito": "https://hoteldante.business.site/?gclid=Cj0KCQjwyOuYBhCGARIsAIdGQRMFgGuYzm00fpbp2HEz8QXiZkw3CwXTWuru-Od5_BugsYfrfGOuj0saAkU5EALw_wcB",
+            "orari": "Lun-Dom 00:00-24:00",
+            "lat": 40.670537,
+            "lon": 16.596176,
+            "fonte": "https://www.openstreetmap.org/node/10011449617"
+        },
+        {
+            "nome": "L'angolo di Frima",
+            "categoria": "B&B e affittacamere",
+            "telefono": "338 462 6884",
+            "sito": "https://www.langolodifrima.it",
+            "lat": 40.665419,
+            "lon": 16.603854,
+            "fonte": "https://www.openstreetmap.org/node/9900220231"
+        },
+        {
+            "nome": "LA VOLTA BUONA Guest House",
+            "categoria": "B&B e affittacamere",
+            "telefono": "320 464 9882",
+            "sito": "http://www.lavoltabuonamatera.it",
+            "lat": 40.6747,
+            "lon": 16.599449,
+            "fonte": "https://www.openstreetmap.org/node/9925174607"
+        },
+        {
+            "nome": "Bar \"La voglia Matta\"",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via dei Bizantini 11 / F, Matera",
+            "telefono": "379 282 5398",
+            "sito": "https://www.lavogliamatta-matera.it",
+            "lat": 40.678549,
+            "lon": 16.587256,
+            "fonte": "https://www.openstreetmap.org/node/9791248451"
+        },
+        {
+            "nome": "A.S.D Circolo \"Tennis Parco degli Ulivi\"",
+            "categoria": "Centro sportivo",
+            "telefono": "0835 332770",
+            "sito": "https://www.volee.it/campi-da-tennis/a-s-d-circolo-tennis-parco-degli-ulivi",
+            "lat": 40.67828,
+            "lon": 16.577054,
+            "fonte": "https://www.openstreetmap.org/node/9893168576"
+        },
+        {
+            "nome": "Studio Cardinale",
+            "categoria": "Clinica e ambulatorio",
+            "telefono": "0835 335361",
+            "sito": "https://www.studiocardinale.com",
+            "lat": 40.665953,
+            "lon": 16.603719,
+            "fonte": "https://www.openstreetmap.org/node/9900262364"
+        },
+        {
+            "nome": "Distributore di benzina \"ESSO\"",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "indirizzo": "Via Nazionale , Matera",
+            "telefono": "388 878 1229",
+            "sito": "https://carburanti.esso.it/it-it/find-station/matera--esso-100107834",
+            "orari": "Lun-Sab 06:00-19:00; Dom 00:00-23:59",
+            "lat": 40.676626,
+            "lon": 16.593716,
+            "fonte": "https://www.openstreetmap.org/way/243482868"
+        },
+        {
+            "nome": "La Fioreria di \"Pantaleo Vasco\"",
+            "categoria": "Fiori e piante",
+            "categoria_chiave": "florist",
+            "indirizzo": "Via Lucana 265, Matera",
+            "telefono": "338 302 3760",
+            "social": [
+                "https://www.facebook.com/la-fioreria-843418222344513"
+            ],
+            "orari": "Lun-Sab 09:00-13:00, 17:00-20:15; Dom 09:00-13:00",
+            "lat": 40.659956,
+            "lon": 16.613347,
+            "fonte": "https://www.openstreetmap.org/node/9274955077"
+        },
+        {
+            "nome": "Bgarte",
+            "categoria": "Articoli da regalo",
+            "indirizzo": "Piazza del Sedile 35, Matera",
+            "telefono": "338 923 9371",
+            "sito": "http://www.bgarte.com",
+            "lat": 40.665395,
+            "lon": 16.609711,
+            "fonte": "https://www.openstreetmap.org/node/5407181922"
+        },
+        {
+            "nome": "B&B Le Tre Civette",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "339 792 4614",
+            "sito": "https://www.letrecivette.it",
+            "lat": 40.660271,
+            "lon": 16.612724,
+            "fonte": "https://www.openstreetmap.org/node/2870522015"
+        },
+        {
+            "nome": "Ostello \"The Rock Hostel\" Matera",
+            "categoria": "Ostello",
+            "indirizzo": "Via Santo Stefano 96, Matera",
+            "telefono": "376 131 4605",
+            "sito": "http://www.therockhostel.it",
+            "orari": "Lun-Dom 15:00-20:30",
+            "lat": 40.672718,
+            "lon": 16.607892,
+            "fonte": "https://www.openstreetmap.org/node/9907226673"
+        },
+        {
+            "nome": "PaneGusto",
+            "categoria": "Panificio",
+            "indirizzo": "Via Gravina 23, Matera",
+            "telefono": "0835 382800",
+            "sito": "https://www.panegusto.it",
+            "orari": "Lun-Sab 06:00-22:00",
+            "lat": 40.681301,
+            "lon": 16.581214,
+            "fonte": "https://www.openstreetmap.org/node/2513641088"
+        },
+        {
+            "nome": "Dalla Padella alla Brace",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Domenico Ridola 71, Matera",
+            "telefono": "389 505 4540",
+            "sito": "https://www.dallapadellaallabrace.com",
+            "orari": "Mar-Sab 12:30-14:30, 19:30-22:30; Dom 12:30-15:00",
+            "lat": 40.661729,
+            "lon": 16.610236,
+            "fonte": "https://www.openstreetmap.org/node/4823926621"
+        },
+        {
+            "nome": "Osteria San Giovanni",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via San Biagio 27, Matera",
+            "telefono": "351 804 4939",
+            "sito": "https://www.tierramatera.com",
+            "lat": 40.667436,
+            "lon": 16.60762,
+            "fonte": "https://www.openstreetmap.org/node/8949033480"
+        },
+        {
+            "nome": "Osteria al Casale",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Madonna delle Virtù 29, Matera",
+            "telefono": "329 802 1190",
+            "sito": "https://www.osterialcasale.it",
+            "lat": 40.668778,
+            "lon": 16.610981,
+            "fonte": "https://www.openstreetmap.org/node/9812257035"
+        },
+        {
+            "nome": "Pizzeria \"Rugantino\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Bari 7, Matera",
+            "telefono": "329 989 5364",
+            "sito": "https://www.ilrugantino.it",
+            "lat": 40.67788,
+            "lon": 16.582594,
+            "fonte": "https://www.openstreetmap.org/node/9858211589"
+        },
+        {
+            "nome": "Ristorante Spaghetteria Miseria e Nobiltà",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Don Giovanni Minzoni 32, Matera",
+            "telefono": "393 916 8110",
+            "sito": "https://www.spaghetteriamiseriaenobilta.it",
+            "orari": "Lun-Mer 12:00-15:30, 19:30-23:00; Gio 12:00-15:30; Ven-Sab 12:00-15:30, 19:30-23:00; Dom 12:00-15:30",
+            "lat": 40.666622,
+            "lon": 16.603046,
+            "fonte": "https://www.openstreetmap.org/node/2531908410"
+        },
+        {
+            "nome": "Pescheria \"Da Ruru\"",
+            "categoria": "Pescheria",
+            "indirizzo": "Via Lucana 265, Matera",
+            "telefono": "329 804 8668",
+            "social": [
+                "https://www.facebook.com/pescheriadaruru"
+            ],
+            "lat": 40.659998,
+            "lon": 16.613261,
+            "fonte": "https://www.openstreetmap.org/node/9791837363"
+        },
+        {
+            "nome": "Di Bitonto",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Piazza Vittorio Veneto 6, Matera",
+            "sito": "http://www.fiorincentro.com",
+            "lat": 40.666305,
+            "lon": 16.606353,
+            "fonte": "https://www.openstreetmap.org/node/4510330795"
+        },
+        {
+            "nome": "L'antincendio Di Colucci Marco",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Viale dei Peucezi , Matera",
+            "telefono": "0835 263244",
+            "sito": "https://www.lantincendio.it",
+            "lat": 40.679941,
+            "lon": 16.588139,
+            "fonte": "https://www.openstreetmap.org/node/2507853660"
+        },
+        {
+            "nome": "C.da Quartarella",
+            "categoria": "Altre attività",
+            "telefono": "0835 344032",
+            "sito": "http://www.miccolis-spa.it/lecce-napoli-da-scoprire/matera",
+            "lat": 40.681024,
+            "lon": 16.590244,
+            "fonte": "https://www.openstreetmap.org/node/2730907033"
+        },
+        {
+            "nome": "Cgil",
+            "categoria": "Altre attività",
+            "indirizzo": "Via Nicola De Ruggieri 3, Matera",
+            "telefono": "0835 334203",
+            "sito": "http://www.cgilmatera.it",
+            "lat": 40.671874,
+            "lon": 16.602841,
+            "fonte": "https://www.openstreetmap.org/way/243616572"
+        },
+        {
+            "nome": "Kartodromo della Palomba",
+            "categoria": "Altre attività",
+            "indirizzo": "Contrada Pedale Della Palomba , Matera",
+            "telefono": "0835 330012",
+            "sito": "https://gokartinpista.it",
+            "lat": 40.68115,
+            "lon": 16.623851,
+            "fonte": "https://www.openstreetmap.org/way/259327270"
+        },
+        {
+            "nome": "Laboratorio ottico \"Tecnolens\"",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "sito": "https://www.tecnolens.it",
+            "lat": 40.676243,
+            "lon": 16.573345,
+            "fonte": "https://www.openstreetmap.org/node/9804041971"
+        },
+        {
+            "nome": "Palazzotto del Casale",
+            "categoria": "Altre attività",
+            "telefono": "0835 256384",
+            "sito": "https://www.matera-basilicata2019.it",
+            "lat": 40.66878,
+            "lon": 16.610255,
+            "fonte": "https://www.openstreetmap.org/way/242364344"
+        },
+        {
+            "nome": "Tomba a grotticella a Doppio Cerchio di Murgia Timone",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "sito": "https://www.basilicatanet.com/ita/web/item.asp?nav=luce_natale_neolitico",
+            "lat": 40.673198,
+            "lon": 16.63192,
+            "fonte": "https://www.openstreetmap.org/node/2518271411"
+        },
+        {
+            "nome": "Villa Schiuma Sala Ricevimenti Matera",
+            "categoria": "Altre attività",
+            "indirizzo": "Contrada Rondinelle , Matera",
+            "telefono": "0835 386901",
+            "sito": "https://www.villaschiuma.it",
+            "lat": 40.694982,
+            "lon": 16.589519,
+            "fonte": "https://www.openstreetmap.org/way/1082733825"
+        },
+        {
+            "nome": "B&B all'Annunziata Vecchia",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "sito": "http://annunziata.matera.it",
+            "lat": 40.667019,
+            "lon": 16.610979,
+            "fonte": "https://www.openstreetmap.org/node/1894975702"
+        },
+        {
+            "nome": "Corte dei Venti",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "Via San Giacomo 20, Matera",
+            "sito": "https://beb.it/cortedeiventi/it",
+            "lat": 40.665537,
+            "lon": 16.611861,
+            "fonte": "https://www.openstreetmap.org/node/12635962809"
+        },
+        {
+            "nome": "La Stufetta",
+            "categoria": "B&B e affittacamere",
+            "sito": "https://stufetta.bedsandhotels.com",
+            "lat": 40.67225,
+            "lon": 16.608109,
+            "fonte": "https://www.openstreetmap.org/node/9907203381"
+        },
+        {
+            "nome": "Residence Nazionale Matera",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0835 204107",
+            "sito": "https://www.residencenazionalematera.com",
+            "lat": 40.665941,
+            "lon": 16.604527,
+            "fonte": "https://www.openstreetmap.org/node/9900209846"
+        },
+        {
+            "nome": "Di Bitonto Cafe luxury shop",
+            "categoria": "Bar e caffè",
+            "indirizzo": "Via Annunziatella 6, Matera",
+            "telefono": "0835 334002",
+            "sito": "https://www.dibitonto.it",
+            "orari": "Lun-Dom 07:30-13:00, 16:00-20:30",
+            "lat": 40.67068,
+            "lon": 16.60583,
+            "fonte": "https://www.openstreetmap.org/node/9301162817"
+        },
+        {
+            "nome": "La gazza ladra",
+            "categoria": "Bar e caffè",
+            "indirizzo": "Via Annunziatella 5, Matera",
+            "social": [
+                "https://m.facebook.com/LaGazzaardaL/?locale2=it_IT"
+            ],
+            "lat": 40.670561,
+            "lon": 16.60564,
+            "fonte": "https://www.openstreetmap.org/node/5299118521"
+        },
+        {
+            "nome": "San Biagio Caffè",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via San Biagio 22, Matera",
+            "telefono": "0835 344166",
+            "social": [
+                "https://www.facebook.com/SanBiagioCaffe"
+            ],
+            "orari": "Lun-Dom 07:30-22:00",
+            "lat": 40.667197,
+            "lon": 16.607346,
+            "fonte": "https://www.openstreetmap.org/node/6761619079"
+        },
+        {
+            "nome": "Sapori di Sicilia",
+            "categoria": "Bar e caffè",
+            "categoria_chiave": "pastry",
+            "indirizzo": "Via Michele Torraca 20, Matera",
+            "telefono": "0835 336059",
+            "sito": "https://www.saporidisiciliamatera.it",
+            "lat": 40.665614,
+            "lon": 16.603782,
+            "fonte": "https://www.openstreetmap.org/node/2583771991"
+        },
+        {
+            "nome": "Goldbet",
+            "categoria": "Agenzia scommesse",
+            "telefono": "0640 400860",
+            "sito": "https://www.goldbet.it",
+            "lat": 40.668893,
+            "lon": 16.599778,
+            "fonte": "https://www.openstreetmap.org/node/9935864727"
+        },
+        {
+            "nome": "Agriturismo Nonna Rosa",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "sito": "https://nonnarosamatera.it/area-camper",
+            "lat": 40.675415,
+            "lon": 16.645964,
+            "fonte": "https://www.openstreetmap.org/node/14141962439"
+        },
+        {
+            "nome": "Palatofino",
+            "categoria": "Catering",
+            "sito": "https://www.palatofinomatera.com",
+            "lat": 40.683864,
+            "lon": 16.576827,
+            "fonte": "https://www.openstreetmap.org/node/9937910595"
+        },
+        {
+            "nome": "Sport Village Matera",
+            "categoria": "Centro sportivo",
+            "telefono": "0835 382697",
+            "sito": "https://www.sportvillagematera.it",
+            "lat": 40.68476,
+            "lon": 16.564958,
+            "fonte": "https://www.openstreetmap.org/node/8063716604"
+        },
+        {
+            "nome": "Acqua & Sapone",
+            "categoria": "Parafarmacia",
+            "indirizzo": "Via Adriano Olivetti 45, Matera",
+            "sito": "https://www.acquaesapone.it",
+            "orari": "Lun-Sab 08:30-21:00; Dom 09:00-13:00",
+            "lat": 40.674334,
+            "lon": 16.589309,
+            "fonte": "https://www.openstreetmap.org/node/9961113712"
+        },
+        {
+            "nome": "CineTeatro Comunale \"Gerardo Guerrieri\"",
+            "categoria": "Cinema",
+            "indirizzo": "Piazza Vittorio Veneto 23, Matera",
+            "telefono": "0835 334116",
+            "sito": "https://www.comingsoon.it/cinema/matera/cinema-comunale-guerrieri/2635",
+            "lat": 40.666958,
+            "lon": 16.605901,
+            "fonte": "https://www.openstreetmap.org/node/2505383729"
+        },
+        {
+            "nome": "Nexive",
+            "categoria": "Corriere",
+            "indirizzo": "Via Rosselli 93/G, Matera",
+            "telefono": "0835 1970364",
+            "sito": "https://www.nexive.it",
+            "lat": 40.672125,
+            "lon": 16.606022,
+            "fonte": "https://www.openstreetmap.org/node/3341325093"
+        },
+        {
+            "nome": "Stazione di Servizio \"IP\"",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "indirizzo": "Contrada Quartarella , Matera",
+            "telefono": "0835 385081",
+            "sito": "https://www.gruppoapi.com",
+            "lat": 40.6833,
+            "lon": 16.590413,
+            "fonte": "https://www.openstreetmap.org/way/243685218"
+        },
+        {
+            "nome": "Pianeta Casa",
+            "categoria": "Agenzia immobiliare",
+            "telefono": "0835 335246",
+            "sito": "https://www.pianetacasafacile.it",
+            "lat": 40.66725,
+            "lon": 16.601485,
+            "fonte": "https://www.openstreetmap.org/node/9840785142"
+        },
+        {
+            "nome": "Masseria Riccardi",
+            "categoria": "Azienda agricola",
+            "sito": "https://www.masseriariccardi.it",
+            "lat": 40.654515,
+            "lon": 16.527879,
+            "fonte": "https://www.openstreetmap.org/node/5153909375"
+        },
+        {
+            "nome": "Farmacia Materana",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Enrico Mattei 76, Matera",
+            "telefono": "0835 309098",
+            "sito": "https://farmacia-materana.business.site",
+            "orari": "Lun-Sab 08:30-13:00, 16:30-20:00; Dom Chiuso",
+            "lat": 40.679042,
+            "lon": 16.580926,
+            "fonte": "https://www.openstreetmap.org/node/5468947887"
+        },
+        {
+            "nome": "Parafarmacia \"Via Dante\"",
+            "categoria": "Parafarmacia",
+            "categoria_chiave": "chemist",
+            "indirizzo": "Via Dante Alighieri , Matera",
+            "telefono": "0835 331721",
+            "sito": "https://www.parafarmaciaviadante.it",
+            "lat": 40.678574,
+            "lon": 16.587223,
+            "fonte": "https://www.openstreetmap.org/node/9791166354"
+        },
+        {
+            "nome": "Parafarmacia Fonte d'Alba",
+            "categoria": "Parafarmacia",
+            "categoria_chiave": "chemist",
+            "indirizzo": "Via Antonio Passarelli 37, Matera",
+            "telefono": "0835 1970161",
+            "sito": "http://www.fontedalba.it",
+            "lat": 40.665171,
+            "lon": 16.604131,
+            "fonte": "https://www.openstreetmap.org/node/2506009587"
+        },
+        {
+            "nome": "I Vizi degli Angeli Laboratorio di Gelateria Artigianale",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "indirizzo": "Via Domenico Ridola 36, Matera",
+            "telefono": "0835 310637",
+            "sito": "https://www.ivizidegliangeli.it",
+            "orari": "Lun-Mar, Gio-Dom 11:00-24:00; Mer 17:00-24:00",
+            "lat": 40.663604,
+            "lon": 16.609544,
+            "fonte": "https://www.openstreetmap.org/node/2516298654"
+        },
+        {
+            "nome": "La grotta di Pinocchio",
+            "categoria": "Articoli da regalo",
+            "indirizzo": "Via Emanuele Duni 10, Matera",
+            "sito": "https://lagrottadipinocchio.it",
+            "lat": 40.662849,
+            "lon": 16.609486,
+            "fonte": "https://www.openstreetmap.org/node/5407068128"
+        },
+        {
+            "nome": "Elisa&Janna Gioielli Scultura",
+            "categoria": "Gioielleria",
+            "categoria_chiave": "jewelry",
+            "indirizzo": "Piazza Sedile 23, Matera",
+            "sito": "https://www.elisajanna.com",
+            "lat": 40.665655,
+            "lon": 16.609883,
+            "fonte": "https://www.openstreetmap.org/node/2625681699"
+        },
+        {
+            "nome": "Sassi in Miniatura",
+            "categoria": "Artigianato",
+            "indirizzo": "Via Fiorentini 82, Matera",
+            "sito": "https://www.materasassiinminiatura.it",
+            "lat": 40.667532,
+            "lon": 16.610328,
+            "fonte": "https://www.openstreetmap.org/node/13290670201"
+        },
+        {
+            "nome": "Alvino 1884",
+            "categoria": "Hotel",
+            "indirizzo": "Via San Vito 28, Matera",
+            "telefono": "0835 1970600",
+            "sito": "https://www.alvino1884.it",
+            "orari": "Lun-Dom 09:00-19:00",
+            "lat": 40.677463,
+            "lon": 16.598783,
+            "fonte": "https://www.openstreetmap.org/node/9294548630"
+        },
+        {
+            "nome": "Hotel Cave Del Sole Resort & Beauty",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "contrada la vaglia , Matera",
+            "telefono": "0835 331586",
+            "sito": "https://www.hotelcavedelsole.it",
+            "lat": 40.683217,
+            "lon": 16.592455,
+            "fonte": "https://www.openstreetmap.org/node/6485246372"
+        },
+        {
+            "nome": "Hotel Mosaico",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Giovanni Battista Pirelli Industrial Area La Martella , Matera",
+            "telefono": "0835 1823211",
+            "sito": "https://www.hotelmosaicomatera.it",
+            "lat": 40.67598,
+            "lon": 16.534882,
+            "fonte": "https://www.openstreetmap.org/node/11145820589"
+        },
+        {
+            "nome": "Hotel Nazionale",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Nazionale 158, Matera",
+            "telefono": "0835 385111",
+            "sito": "https://www.hotelnazionalematera.com",
+            "lat": 40.675949,
+            "lon": 16.596113,
+            "fonte": "https://www.openstreetmap.org/way/243430538"
+        },
+        {
+            "nome": "I tre Portali",
+            "categoria": "Hotel",
+            "sito": "https://www.itreportali.it",
+            "lat": 40.664939,
+            "lon": 16.611786,
+            "fonte": "https://www.openstreetmap.org/node/9903430003"
+        },
+        {
+            "nome": "La Suite Matera Hotel & SPA",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0835 1970204",
+            "sito": "https://www.lasuitematera.com",
+            "lat": 40.664463,
+            "lon": 16.607806,
+            "fonte": "https://www.openstreetmap.org/node/9897542602"
+        },
+        {
+            "nome": "Palazzo degli Abati",
+            "categoria": "Hotel",
+            "indirizzo": "Via San Pietro Barisano 27, Matera",
+            "telefono": "0835 331333",
+            "sito": "http://www.palazzodegliabati.it",
+            "lat": 40.669031,
+            "lon": 16.609371,
+            "fonte": "https://www.openstreetmap.org/node/2521185694"
+        },
+        {
+            "nome": "Sassisuite B&B",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Rosario 7, Matera",
+            "sito": "https://www.sassisuite.it/it/home",
+            "lat": 40.666978,
+            "lon": 16.607364,
+            "fonte": "https://www.openstreetmap.org/node/4895927062"
+        },
+        {
+            "nome": "Lava-asciuga Self service",
+            "categoria": "Lavanderia",
+            "indirizzo": "Via Lanera 23, Matera",
+            "telefono": "0835 386967",
+            "sito": "http://www.dilecce.com",
+            "orari": "Lun-Dom 07:00-23:00",
+            "lat": 40.663208,
+            "lon": 16.606989,
+            "fonte": "https://www.openstreetmap.org/node/10279591010"
+        },
+        {
+            "nome": "Libreria Dell'Arco",
+            "categoria": "Libreria",
+            "indirizzo": "Via delle Beccherie 57, Matera",
+            "telefono": "0835 311111",
+            "sito": "http://www.libreriadellarco.it",
+            "lat": 40.665961,
+            "lon": 16.608565,
+            "fonte": "https://www.openstreetmap.org/node/2505822496"
+        },
+        {
+            "nome": "Sua maestà la carne",
+            "categoria": "Macelleria",
+            "telefono": "0835 263415",
+            "sito": "http://www.suamaestalacarne.com",
+            "orari": "Lun-Dom 12:30-15:00, 19:30-23:45",
+            "lat": 40.678682,
+            "lon": 16.594299,
+            "fonte": "https://www.openstreetmap.org/node/9699327117"
+        },
+        {
+            "nome": "BMD Srl Negozio di arredamenti di Bar e Ristoranti",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "sito": "https://www.bmdmatera.it",
+            "lat": 40.676026,
+            "lon": 16.573252,
+            "fonte": "https://www.openstreetmap.org/node/9804119222"
+        },
+        {
+            "nome": "Happycasa",
+            "categoria": "Centro commerciale",
+            "indirizzo": "Via Carlo Alberto Dalla Chiesa , Matera",
+            "telefono": "0835 381924",
+            "sito": "https://www.happycasastore.it/index.php?gt_p=scheda_pv",
+            "orari": "Lun-Ven 09:00-13:00, 16:30-21:00; Sab 09:00-13:00, 15:00-21:00; Dom 09:30-13:00, 15:00-21:00",
+            "lat": 40.684713,
+            "lon": 16.576185,
+            "fonte": "https://www.openstreetmap.org/way/243484172"
+        },
+        {
+            "nome": "MusiClub",
+            "categoria": "Scuola di musica",
+            "indirizzo": "Largo Alcide De Gasperi 7, Matera",
+            "telefono": "0835 381387",
+            "sito": "http://www.musiclubmatera.it",
+            "lat": 40.674939,
+            "lon": 16.593568,
+            "fonte": "https://www.openstreetmap.org/node/5723671994"
+        },
+        {
+            "nome": "Fish Pub Sapore di Mare",
+            "categoria": "Pub e birreria",
+            "telefono": "0835 1973333",
+            "sito": "https://www.saporedimarematera.it",
+            "lat": 40.672835,
+            "lon": 16.581452,
+            "fonte": "https://www.openstreetmap.org/node/9925126563"
+        },
+        {
+            "nome": "Giù a Sud Bistrot nei Sassi",
+            "categoria": "Ristorante",
+            "indirizzo": "Via d'Addozio 14, Matera",
+            "telefono": "0835 256630",
+            "sito": "https://giuasudmatera.business.site",
+            "orari": "11:00-15:00, 19:00-22:30",
+            "lat": 40.669101,
+            "lon": 16.609582,
+            "fonte": "https://www.openstreetmap.org/node/9986022833"
+        },
+        {
+            "nome": "Il Terrazzino",
+            "categoria": "Ristorante",
+            "indirizzo": "Vico San Giuseppe 7, Matera",
+            "telefono": "0835 332503",
+            "sito": "https://www.ilterrazzino.org",
+            "orari": "Lun-Dom 12:00-15:00, 19:00-24:00; Mar 12:00-15:00",
+            "lat": 40.666344,
+            "lon": 16.60716,
+            "fonte": "https://www.openstreetmap.org/node/2614103176"
+        },
+        {
+            "nome": "Ristorante Pizzeria Paolangelo",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Emanuele Duni 12, Matera",
+            "telefono": "0835 311305",
+            "sito": "http://www.trattoriapaolangelo.com",
+            "lat": 40.662837,
+            "lon": 16.609417,
+            "fonte": "https://www.openstreetmap.org/node/5407055823"
+        },
+        {
+            "nome": "Trattoria Lucana",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Lucana 48, Matera",
+            "telefono": "0835 336117",
+            "sito": "https://trattorialucana.it",
+            "lat": 40.667531,
+            "lon": 16.604535,
+            "fonte": "https://www.openstreetmap.org/node/9506671717"
+        },
+        {
+            "nome": "Trattoria i Due Sassi",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Ospedale Vecchio 1, Matera",
+            "telefono": "0835 238123",
+            "sito": "http://www.trattoriaiduesassi.it",
+            "lat": 40.666386,
+            "lon": 16.613447,
+            "fonte": "https://www.openstreetmap.org/node/6616951410"
+        },
+        {
+            "nome": "Methera",
+            "categoria": "Ristorazione veloce",
+            "indirizzo": "Via Roma 50, Matera",
+            "telefono": "0835 1855478",
+            "sito": "https://www.methera.it",
+            "orari": "Lun-Sab 20:00-23:00",
+            "lat": 40.667245,
+            "lon": 16.604193,
+            "fonte": "https://www.openstreetmap.org/node/2531908405"
+        },
+        {
+            "nome": "Coop",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Montescaglioso 29, Matera",
+            "telefono": "0835 386326",
+            "sito": "https://www.e-coop.it/scegli-il-tuo-negozio/negozi-e-promozioni/5724",
+            "orari": "Lun-Sab 08:30-21:00; Dom 08:30-13:30, 16:30-20:30",
+            "lat": 40.674611,
+            "lon": 16.592217,
+            "fonte": "https://www.openstreetmap.org/node/2507831110"
+        },
+        {
+            "nome": "EuroSpin",
+            "categoria": "Supermercato",
+            "indirizzo": "Viale Italia , Matera",
+            "telefono": "0835 268936",
+            "sito": "https://www.eurospin.it",
+            "orari": "Lun-Sab 08:30-20:30; Dom 09:30-13:00",
+            "lat": 40.673328,
+            "lon": 16.586815,
+            "fonte": "https://www.openstreetmap.org/node/2511829028"
+        },
+        {
+            "nome": "Interspar",
+            "categoria": "Supermercato",
+            "indirizzo": "Via Gaio Sallustio Crispo , Matera",
+            "telefono": "0835 387229",
+            "sito": "https://shop.mydespar.it/spesa-ritiro-negozio/matera-via-gaio-sallustio-crispo",
+            "orari": "Lun-Sab 08:30-20:45; Dom 09:00-13:30, 16:30-20:30",
+            "lat": 40.680822,
+            "lon": 16.577212,
+            "fonte": "https://www.openstreetmap.org/node/9295628347"
+        },
+        {
+            "nome": "Vodafone",
+            "categoria": "Telefonia",
+            "telefono": "0835 1942345",
+            "sito": "https://negozi.vodafone.it/matera/vodafone-store-matera",
+            "lat": 40.667059,
+            "lon": 16.604333,
+            "fonte": "https://www.openstreetmap.org/node/2512908190"
+        },
+        {
+            "nome": "La bottega giù al Nord",
+            "categoria": "Alimentari",
+            "indirizzo": "Via Edmondo de Amicis 43, Matera",
+            "telefono": "320 086 9995",
+            "social": [
+                "https://www.facebook.com/labottegagiualnord"
+            ],
+            "orari": "Mar 09:30-13:30; Lun, Mer-Sab 09:30-13:30, 17:30-20:30",
+            "lat": 40.672002,
+            "lon": 16.590986,
+            "fonte": "https://www.openstreetmap.org/node/10021777966"
+        },
+        {
+            "nome": "Art & Design Loft Suite Matera",
+            "categoria": "Case vacanza",
+            "telefono": "333 643 9239",
+            "lat": 40.672586,
+            "lon": 16.608046,
+            "fonte": "https://www.openstreetmap.org/node/9907235813"
+        },
+        {
+            "nome": "Studio - Fisoterapico - Osteopatico Cantore - Dimarzio",
+            "categoria": "Altre attività",
+            "telefono": "329 361 2997",
+            "lat": 40.667223,
+            "lon": 16.599371,
+            "fonte": "https://www.openstreetmap.org/node/9935669868"
+        },
+        {
+            "nome": "Carrozzeria & Centro Levabolli Muscaridola",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "telefono": "333 131 0181",
+            "social": [
+                "https://www.facebook.com/carrozzeriamuscaridola"
+            ],
+            "orari": "Lun-Ven 08:30-14:00, 15:00-19:30",
+            "lat": 40.663812,
+            "lon": 16.582024,
+            "fonte": "https://www.openstreetmap.org/node/9961797312"
+        },
+        {
+            "nome": "B&B 4u",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "393 442 1115",
+            "lat": 40.671329,
+            "lon": 16.608633,
+            "fonte": "https://www.openstreetmap.org/node/9907330127"
+        },
+        {
+            "nome": "B&B Buon Vento",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Gravina 7, Matera",
+            "telefono": "340 086 9461",
+            "lat": 40.680608,
+            "lon": 16.583644,
+            "fonte": "https://www.openstreetmap.org/node/5424891921"
+        },
+        {
+            "nome": "B&B Le Colombine",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "370 318 0839",
+            "lat": 40.669126,
+            "lon": 16.601325,
+            "fonte": "https://www.openstreetmap.org/node/9936033825"
+        },
+        {
+            "nome": "Casa Festa Room",
+            "categoria": "B&B e affittacamere",
+            "telefono": "391 767 8988",
+            "lat": 40.671665,
+            "lon": 16.608596,
+            "fonte": "https://www.openstreetmap.org/node/9907281807"
+        },
+        {
+            "nome": "Casa Vacanze Macamarda",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via Saragat 12, Matera",
+            "telefono": "392 120 7329",
+            "lat": 40.666434,
+            "lon": 16.598379,
+            "fonte": "https://www.openstreetmap.org/node/9935642992"
+        },
+        {
+            "nome": "Casa Vacanze Nonna Bruna",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "338 230 4555",
+            "lat": 40.671409,
+            "lon": 16.608594,
+            "fonte": "https://www.openstreetmap.org/node/9907311559"
+        },
+        {
+            "nome": "Casanelcuore holiday room",
+            "categoria": "B&B e affittacamere",
+            "telefono": "320 672 9405",
+            "lat": 40.672084,
+            "lon": 16.60839,
+            "fonte": "https://www.openstreetmap.org/node/9907223682"
+        },
+        {
+            "nome": "Grano e Lavanda",
+            "categoria": "B&B e affittacamere",
+            "telefono": "345 323 3712",
+            "lat": 40.641448,
+            "lon": 16.624195,
+            "fonte": "https://www.openstreetmap.org/node/9931082694"
+        },
+        {
+            "nome": "I Sassi da Nonno Ciccio",
+            "categoria": "B&B e affittacamere",
+            "telefono": "327 918 2459",
+            "lat": 40.670927,
+            "lon": 16.608874,
+            "fonte": "https://www.openstreetmap.org/node/9907330750"
+        },
+        {
+            "nome": "IN & OUT Matera b&b",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "328 143 0215",
+            "lat": 40.671782,
+            "lon": 16.608369,
+            "fonte": "https://www.openstreetmap.org/node/9907252804"
+        },
+        {
+            "nome": "Il Peccato Originale Vacanze Matera",
+            "categoria": "B&B e affittacamere",
+            "telefono": "320 036 0878",
+            "lat": 40.671931,
+            "lon": 16.608448,
+            "fonte": "https://www.openstreetmap.org/node/9907232735"
+        },
+        {
+            "nome": "L'Opera dell'Architetto - Suite San Giacomo",
+            "categoria": "B&B e affittacamere",
+            "telefono": "329 712 8175",
+            "lat": 40.666452,
+            "lon": 16.613114,
+            "fonte": "https://www.openstreetmap.org/node/9833934924"
+        },
+        {
+            "nome": "L'affaccio Casa Vacanze",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "329 203 9091",
+            "lat": 40.668371,
+            "lon": 16.608674,
+            "fonte": "https://www.openstreetmap.org/node/9833868708"
+        },
+        {
+            "nome": "SUITE San Placido Matera",
+            "categoria": "B&B e affittacamere",
+            "telefono": "389 118 9315",
+            "lat": 40.668973,
+            "lon": 16.6096,
+            "fonte": "https://www.openstreetmap.org/node/10004376705"
+        },
+        {
+            "nome": "Un posto al sole",
+            "categoria": "B&B e affittacamere",
+            "telefono": "388 583 8994",
+            "lat": 40.645703,
+            "lon": 16.623185,
+            "fonte": "https://www.openstreetmap.org/node/9930307164"
+        },
+        {
+            "nome": "Bar One - Lounge Café",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "telefono": "327 361 8322",
+            "social": [
+                "https://www.facebook.com/baroneloungecafe"
+            ],
+            "lat": 40.668942,
+            "lon": 16.600808,
+            "fonte": "https://www.openstreetmap.org/node/9936012046"
+        },
+        {
+            "nome": "Brunch Bar Ù Ciddar",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Fiorentini 20, Matera",
+            "telefono": "329 619 3797",
+            "social": [
+                "https://www.facebook.com/brunchbaruciddar"
+            ],
+            "orari": "Lun-Dom 10:30-22:30",
+            "lat": 40.666861,
+            "lon": 16.608618,
+            "fonte": "https://www.openstreetmap.org/node/6056152384"
+        },
+        {
+            "nome": "Café La Plaza",
+            "categoria": "Bar e caffè",
+            "telefono": "389 833 5503",
+            "lat": 40.672931,
+            "lon": 16.581601,
+            "fonte": "https://www.openstreetmap.org/node/9925111110"
+        },
+        {
+            "nome": "Pasticceria \"Le delizie di Rita\"",
+            "categoria": "Pasticceria",
+            "categoria_chiave": "pastry",
+            "telefono": "347 696 0506",
+            "lat": 40.665721,
+            "lon": 16.605096,
+            "fonte": "https://www.openstreetmap.org/node/9900167726"
+        },
+        {
+            "nome": "Centro Sportivo \"Scirea\"",
+            "categoria": "Centro sportivo",
+            "telefono": "392 318 3080",
+            "lat": 40.680224,
+            "lon": 16.646776,
+            "fonte": "https://www.openstreetmap.org/way/1424061629"
+        },
+        {
+            "nome": "Caseificio \"La Murgiana\"",
+            "categoria": "Caseificio",
+            "categoria_chiave": "cheese",
+            "telefono": "388 477 9284",
+            "lat": 40.676043,
+            "lon": 16.594967,
+            "fonte": "https://www.openstreetmap.org/node/9858267964"
+        },
+        {
+            "nome": "Enoteca \"Matera DOC\"",
+            "categoria": "Cantina e vini",
+            "categoria_chiave": "wine",
+            "telefono": "338 604 1211",
+            "orari": "Lun-Sab 10:00-13:00; Dom 17:00-21:00",
+            "lat": 40.666061,
+            "lon": 16.603879,
+            "fonte": "https://www.openstreetmap.org/node/9789633077"
+        },
+        {
+            "nome": "La Finestra",
+            "categoria": "Sala eventi",
+            "telefono": "340 377 5584",
+            "lat": 40.670682,
+            "lon": 16.581564,
+            "fonte": "https://www.openstreetmap.org/node/9909460405"
+        },
+        {
+            "nome": "Gelateria Caffè \"Cremeria dell'Angelo\"",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Venti Settembre 5, Matera",
+            "telefono": "380 750 9375",
+            "lat": 40.667538,
+            "lon": 16.605961,
+            "fonte": "https://www.openstreetmap.org/node/9894722747"
+        },
+        {
+            "nome": "Eufemismi",
+            "categoria": "Artigianato",
+            "indirizzo": "Vico Case Nuove 22, Matera",
+            "telefono": "348 868 6298",
+            "orari": "10:00-13:00, 17:00-21:00",
+            "lat": 40.663098,
+            "lon": 16.609733,
+            "fonte": "https://www.openstreetmap.org/node/3646229705"
+        },
+        {
+            "nome": "Palazzo Montemurro Boutique Hotel",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Via Domenico Ridola 49, Matera",
+            "telefono": "320 951 2129",
+            "lat": 40.662434,
+            "lon": 16.610191,
+            "fonte": "https://www.openstreetmap.org/node/9983371107"
+        },
+        {
+            "nome": "Residence Palomba",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Contrada La Palomba , Matera",
+            "telefono": "320 423 1360",
+            "lat": 40.681738,
+            "lon": 16.60853,
+            "fonte": "https://www.openstreetmap.org/node/3201647796"
+        },
+        {
+            "nome": "Camillo - Macelleria Equina",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "indirizzo": "Via Istria 22, Matera",
+            "telefono": "380 681 2171",
+            "lat": 40.674458,
+            "lon": 16.599273,
+            "fonte": "https://www.openstreetmap.org/node/9905437278"
+        },
+        {
+            "nome": "Edicola \"Capolupo Francesco Paolo\"",
+            "categoria": "Edicola",
+            "indirizzo": "Via Domenico Ridola , Matera",
+            "telefono": "333 929 5519",
+            "social": [
+                "https://www.facebook.com/Edicola-Capolupo-via-ridola-110384803865057"
+            ],
+            "lat": 40.664384,
+            "lon": 16.609163,
+            "fonte": "https://www.openstreetmap.org/node/4191859553"
+        },
+        {
+            "nome": "Nonsoloottica",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "indirizzo": "Via Ridola , Matera",
+            "telefono": "340 304 3774",
+            "orari": "09:30-13:00, 17:00-20:30",
+            "lat": 40.664264,
+            "lon": 16.609061,
+            "fonte": "https://www.openstreetmap.org/node/2614115009"
+        },
+        {
+            "nome": "Studio Personal",
+            "categoria": "Palestra",
+            "telefono": "347 092 0364",
+            "lat": 40.673776,
+            "lon": 16.58723,
+            "fonte": "https://www.openstreetmap.org/node/10289438295"
+        },
+        {
+            "nome": "Bar Pasticceria Schiuma",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via XX Settembre 10, Matera",
+            "telefono": "0835 331862",
+            "orari": "Lun-Dom 07:30-13:00, 16:00-20:30",
+            "lat": 40.6678,
+            "lon": 16.606243,
+            "fonte": "https://www.openstreetmap.org/node/9506652717"
+        },
+        {
+            "nome": "Forno Piccolo",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Giacomo Matteotti 13, Matera",
+            "telefono": "328 167 3983",
+            "lat": 40.665166,
+            "lon": 16.601091,
+            "fonte": "https://www.openstreetmap.org/node/6432446049"
+        },
+        {
+            "nome": "Nerone Barber Shop",
+            "categoria": "Parrucchiere",
+            "indirizzo": "Via Leonardo da Vinci 11, Matera",
+            "telefono": "327 783 2479",
+            "orari": "Mar-Dom 08:30-19:30; Lun 15:00-19:30; Dom Chiuso",
+            "lat": 40.676786,
+            "lon": 16.595341,
+            "fonte": "https://www.openstreetmap.org/node/10230687338"
+        },
+        {
+            "nome": "Bollicine Ristorante",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "349 147 5254",
+            "social": [
+                "https://www.facebook.com/BollicineMatera"
+            ],
+            "lat": 40.662289,
+            "lon": 16.610317,
+            "fonte": "https://www.openstreetmap.org/node/9812314797"
+        },
+        {
+            "nome": "Cibinium",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Lombardi 17, Matera",
+            "telefono": "391 382 1788",
+            "lat": 40.666347,
+            "lon": 16.60857,
+            "fonte": "https://www.openstreetmap.org/node/6763613795"
+        },
+        {
+            "nome": "Fuoco di Vino - Botega Culinaria",
+            "categoria": "Ristorante",
+            "indirizzo": "Via San Biagio , Matera",
+            "telefono": "329 391 0506",
+            "social": [
+                "https://www.facebook.com/fuocodivinoristorante"
+            ],
+            "lat": 40.667897,
+            "lon": 16.608274,
+            "fonte": "https://www.openstreetmap.org/node/12565140066"
+        },
+        {
+            "nome": "Genuino Cucina e Bottega",
+            "categoria": "Ristorante",
+            "telefono": "328 682 4684",
+            "lat": 40.661049,
+            "lon": 16.61059,
+            "fonte": "https://www.openstreetmap.org/node/4823926122"
+        },
+        {
+            "nome": "Gran Casale delle Gravine",
+            "categoria": "Ristorante",
+            "telefono": "366 725 9991",
+            "lat": 40.667889,
+            "lon": 16.68658,
+            "fonte": "https://www.openstreetmap.org/node/9904771695"
+        },
+        {
+            "nome": "L'acquasotto Bistrot",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Emanuele Duni 26, Matera",
+            "telefono": "333 114 8000",
+            "lat": 40.662624,
+            "lon": 16.609021,
+            "fonte": "https://www.openstreetmap.org/node/9791884125"
+        },
+        {
+            "nome": "La Grotta nei Sassi",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Rosario 73, Matera",
+            "telefono": "391 003 0007",
+            "lat": 40.667372,
+            "lon": 16.607825,
+            "fonte": "https://www.openstreetmap.org/node/9522535217"
+        },
+        {
+            "nome": "La Locanda del Vicinato",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Casalnuovo 39, Matera",
+            "telefono": "331 137 7908",
+            "orari": "Lun, Mar, Gio-Dom 12:00-16:00, 18:00-23:00; Mer Chiuso",
+            "lat": 40.662397,
+            "lon": 16.610622,
+            "fonte": "https://www.openstreetmap.org/node/2516308151"
+        },
+        {
+            "nome": "Sapori senza glutine",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Tommaso Stigliani 64, Matera",
+            "telefono": "349 460 2115",
+            "orari": "Mar-Sab 10:00-15:00, 19:30-23:00; Dom 10:00-15:00",
+            "lat": 40.66973,
+            "lon": 16.607046,
+            "fonte": "https://www.openstreetmap.org/node/5894262485"
+        },
+        {
+            "nome": "scipipì bistrot",
+            "categoria": "Ristorante",
+            "indirizzo": "Via del Corso 16, Matera",
+            "telefono": "328 217 0626",
+            "orari": "Lun-Dom 11:00-23:00",
+            "lat": 40.665892,
+            "lon": 16.607056,
+            "fonte": "https://www.openstreetmap.org/node/13818073001"
+        },
+        {
+            "nome": "Kebabberia group Matera",
+            "categoria": "Ristorazione veloce",
+            "telefono": "345 178 3246",
+            "lat": 40.666031,
+            "lon": 16.603791,
+            "fonte": "https://www.openstreetmap.org/node/9900183719"
+        },
+        {
+            "nome": "Pescheria \"Lo scoglio\" Matera",
+            "categoria": "Pescheria",
+            "telefono": "379 105 8625",
+            "lat": 40.665645,
+            "lon": 16.604784,
+            "fonte": "https://www.openstreetmap.org/node/9900128704"
+        },
+        {
+            "nome": "L'arte del Calzolaio",
+            "categoria": "Calzolaio",
+            "indirizzo": "Via Don Luigi Sturzo 17 / B, Matera",
+            "telefono": "328 757 2943",
+            "lat": 40.676028,
+            "lon": 16.587797,
+            "fonte": "https://www.openstreetmap.org/node/10088758525"
+        },
+        {
+            "nome": "Delizie e Sapori Lucani",
+            "categoria": "Supermercato",
+            "indirizzo": "Viale dei Peucezi 24n, Matera",
+            "telefono": "327 708 4280",
+            "lat": 40.683341,
+            "lon": 16.585915,
+            "fonte": "https://www.openstreetmap.org/node/2637102861"
+        },
+        {
+            "nome": "Spesa A&O",
+            "categoria": "Supermercato",
+            "telefono": "338 372 4089",
+            "lat": 40.683832,
+            "lon": 16.576837,
+            "fonte": "https://www.openstreetmap.org/node/9937942519"
+        },
+        {
+            "nome": "Etnie",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Vico Venti Settembre 9, Matera",
+            "telefono": "0835 333154",
+            "orari": "Lun 16:30-20:30; Mar-Sab 09:00-13:00, 17:00-20:30",
+            "lat": 40.66831,
+            "lon": 16.606515,
+            "fonte": "https://www.openstreetmap.org/node/14135521400"
+        },
+        {
+            "nome": "Ovs",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Pietro Nenni 38, Matera",
+            "telefono": "0835 331607",
+            "lat": 40.666449,
+            "lon": 16.599208,
+            "fonte": "https://www.openstreetmap.org/node/9935680543"
+        },
+        {
+            "nome": "Carrefour Market",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "telefono": "0835 259552",
+            "lat": 40.679831,
+            "lon": 16.584845,
+            "fonte": "https://www.openstreetmap.org/node/9811063877"
+        },
+        {
+            "nome": "Buongustaio - Salumeria da Samuele",
+            "categoria": "Gastronomia",
+            "indirizzo": "Piazza Vittorio Veneto 1, Matera",
+            "telefono": "0835 331982",
+            "lat": 40.666089,
+            "lon": 16.606652,
+            "fonte": "https://www.openstreetmap.org/node/2513215205"
+        },
+        {
+            "nome": "Imparola Centro Riabilitativo",
+            "categoria": "Altre attività",
+            "indirizzo": "Via Montescaglioso 31/A, Matera",
+            "telefono": "0835 334985",
+            "lat": 40.648293,
+            "lon": 16.617197,
+            "fonte": "https://www.openstreetmap.org/node/10315075581"
+        },
+        {
+            "nome": "Matera Sud",
+            "categoria": "Altre attività",
+            "telefono": "0805 725421",
+            "lat": 40.660442,
+            "lon": 16.60416,
+            "fonte": "https://www.openstreetmap.org/node/767880262"
+        },
+        {
+            "nome": "Studio Podologico",
+            "categoria": "Altre attività",
+            "telefono": "0835 310491",
+            "social": [
+                "https://www.facebook.com/studiopodologicogalantecarbotti"
+            ],
+            "lat": 40.676119,
+            "lon": 16.593169,
+            "fonte": "https://www.openstreetmap.org/node/9970753626"
+        },
+        {
+            "nome": "Temadent SRL",
+            "categoria": "Altre attività",
+            "telefono": "0835 256524",
+            "lat": 40.66879,
+            "lon": 16.600262,
+            "fonte": "https://www.openstreetmap.org/node/9935984079"
+        },
+        {
+            "nome": "Officina Meccanica Bia Eustacchio",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Via Lucana 308, Matera",
+            "telefono": "0835 334854",
+            "lat": 40.657768,
+            "lon": 16.615495,
+            "fonte": "https://www.openstreetmap.org/node/10026293781"
+        },
+        {
+            "nome": "La Passione dei Sassi",
+            "categoria": "B&B e affittacamere",
+            "telefono": "0835 1856461",
+            "lat": 40.671351,
+            "lon": 16.605903,
+            "fonte": "https://www.openstreetmap.org/node/10035873385"
+        },
+        {
+            "nome": "Le Dimore dell'idris",
+            "categoria": "B&B e affittacamere",
+            "telefono": "0835 312613",
+            "lat": 40.664059,
+            "lon": 16.611781,
+            "fonte": "https://www.openstreetmap.org/node/9812638531"
+        },
+        {
+            "nome": "Slow Living B&B",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Via San Francesco da Paola Vecchio , Matera",
+            "telefono": "0835 408831",
+            "lat": 40.662786,
+            "lon": 16.610985,
+            "fonte": "https://www.openstreetmap.org/node/2407238230"
+        },
+        {
+            "nome": "\"Alto\" Café & More",
+            "categoria": "Bar e caffè",
+            "telefono": "0835 1970195",
+            "orari": "07:00-03:00",
+            "lat": 40.661532,
+            "lon": 16.610028,
+            "fonte": "https://www.openstreetmap.org/node/9791893262"
+        },
+        {
+            "nome": "\"Caffe\" Bar Dixy",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Via Vincenzo Cappelluti 78, Matera",
+            "telefono": "0835 336859",
+            "lat": 40.664244,
+            "lon": 16.598465,
+            "fonte": "https://www.openstreetmap.org/node/2514054130"
+        },
+        {
+            "nome": "Caffè Royal",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "telefono": "0835 312320",
+            "lat": 40.64668,
+            "lon": 16.617731,
+            "fonte": "https://www.openstreetmap.org/node/1330800995"
+        },
+        {
+            "nome": "Focacceria del Sedile",
+            "categoria": "Impresa edile",
+            "categoria_chiave": "builder",
+            "indirizzo": "Piazza del Sedile 2, Matera",
+            "telefono": "0835 337337",
+            "lat": 40.665417,
+            "lon": 16.609618,
+            "fonte": "https://www.openstreetmap.org/node/4192062312"
+        },
+        {
+            "nome": "Gran Caffè",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Piazza Vittorio Veneto 3, Matera",
+            "telefono": "0835 332302",
+            "lat": 40.666117,
+            "lon": 16.606587,
+            "fonte": "https://www.openstreetmap.org/node/2505388898"
+        },
+        {
+            "nome": "Roger Cocktail Bar",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Vico Case Nuove 39, Matera",
+            "telefono": "0835 682797",
+            "orari": "Lun, Mer-Dom 11:00-23:00",
+            "lat": 40.663581,
+            "lon": 16.6094,
+            "fonte": "https://www.openstreetmap.org/node/9329584968"
+        },
+        {
+            "nome": "Artestetica",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "indirizzo": "Via San Pardo 8, Matera",
+            "telefono": "0835 262761",
+            "lat": 40.676548,
+            "lon": 16.598185,
+            "fonte": "https://www.openstreetmap.org/node/10088756691"
+        },
+        {
+            "nome": "BBeauty Estetica & Benessere",
+            "categoria": "Estetista",
+            "categoria_chiave": "beauty",
+            "telefono": "0835 336811",
+            "lat": 40.66641,
+            "lon": 16.598434,
+            "fonte": "https://www.openstreetmap.org/node/9935600685"
+        },
+        {
+            "nome": "Palasassi",
+            "categoria": "Centro sportivo",
+            "telefono": "0835 382352",
+            "lat": 40.665779,
+            "lon": 16.596383,
+            "fonte": "https://www.openstreetmap.org/way/1122680318"
+        },
+        {
+            "nome": "Studio Base CED Srl",
+            "categoria": "Consulenza",
+            "telefono": "0835 382301",
+            "lat": 40.6728,
+            "lon": 16.581475,
+            "fonte": "https://www.openstreetmap.org/node/9925103575"
+        },
+        {
+            "nome": "Studio Russo Emanuele Consulenza Fiscale E Del Lavoro",
+            "categoria": "Consulenza",
+            "telefono": "0835 389401",
+            "lat": 40.66822,
+            "lon": 16.599546,
+            "fonte": "https://www.openstreetmap.org/node/9935720615"
+        },
+        {
+            "nome": "La Bottega del Casaro",
+            "categoria": "Caseificio",
+            "indirizzo": "Via Dante Alighieri 70, Matera",
+            "telefono": "0835 1651195",
+            "orari": "Lun-Sab 08:00-14:00, 17:00-21:00",
+            "lat": 40.669238,
+            "lon": 16.599587,
+            "fonte": "https://www.openstreetmap.org/node/5720092741"
+        },
+        {
+            "nome": "Studio Odontoiatria Bradascio e Ferrandina",
+            "categoria": "Dentista",
+            "telefono": "0835 312331",
+            "lat": 40.660015,
+            "lon": 16.608487,
+            "fonte": "https://www.openstreetmap.org/node/9897631321"
+        },
+        {
+            "nome": "Milleidee - Proshop",
+            "categoria": "Grande magazzino",
+            "telefono": "0835 386198",
+            "orari": "Lun-Sab 07:30-13:30, 15:30-20:30",
+            "lat": 40.676169,
+            "lon": 16.599741,
+            "fonte": "https://www.openstreetmap.org/node/13982138101"
+        },
+        {
+            "nome": "Upim",
+            "categoria": "Grande magazzino",
+            "indirizzo": "Via Gaio Sallustio Crispo , Matera",
+            "telefono": "0835 263657",
+            "orari": "Lun-Dom 09:00-13:00, 16:00-20:29",
+            "lat": 40.681236,
+            "lon": 16.576771,
+            "fonte": "https://www.openstreetmap.org/node/2504675505"
+        },
+        {
+            "nome": "G&G Carburanti di Giandomenico",
+            "categoria": "Carburanti",
+            "categoria_chiave": "fuel",
+            "telefono": "0835 261835",
+            "lat": 40.670112,
+            "lon": 16.580718,
+            "fonte": "https://www.openstreetmap.org/node/2508491899"
+        },
+        {
+            "nome": "Emporio del FAI DA TE",
+            "categoria": "Fai da te",
+            "telefono": "0835 388721",
+            "lat": 40.672862,
+            "lon": 16.581916,
+            "fonte": "https://www.openstreetmap.org/node/9925156966"
+        },
+        {
+            "nome": "Centoducati Service",
+            "categoria": "Riparazioni elettroniche",
+            "indirizzo": "Via Nazionale 228, Matera",
+            "telefono": "0835 1973929",
+            "lat": 40.677065,
+            "lon": 16.592822,
+            "fonte": "https://www.openstreetmap.org/node/9945834718"
+        },
+        {
+            "nome": "Farmacia \"Passarelli\"",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via annunziatella 76, Matera",
+            "telefono": "0835 332752",
+            "lat": 40.672244,
+            "lon": 16.603288,
+            "fonte": "https://www.openstreetmap.org/way/1068900339"
+        },
+        {
+            "nome": "Farmacia Dott.sse Miraglia Settani",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via dei Pesci 48, Matera",
+            "telefono": "0835 1975468",
+            "lat": 40.640272,
+            "lon": 16.625186,
+            "fonte": "https://www.openstreetmap.org/node/9928816392"
+        },
+        {
+            "nome": "Farmacia Motta Dott.ssa Antonietta",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Dante Alighieri 33, Matera",
+            "telefono": "0835 330751",
+            "orari": "Lun-Ven 08:30-13:00, 16:30-20:30; Sab 08:30-13:00; Dom Chiuso",
+            "lat": 40.670172,
+            "lon": 16.597199,
+            "fonte": "https://www.openstreetmap.org/node/5468939766"
+        },
+        {
+            "nome": "Farmacia Romeo",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Pasquale Vena 3/bis, Matera",
+            "telefono": "0835 333901",
+            "lat": 40.662058,
+            "lon": 16.60736,
+            "fonte": "https://www.openstreetmap.org/node/3775113544"
+        },
+        {
+            "nome": "Farmacia Uva",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Gravina 40, Matera",
+            "telefono": "0835 264331",
+            "lat": 40.681706,
+            "lon": 16.581486,
+            "fonte": "https://www.openstreetmap.org/node/2508129340"
+        },
+        {
+            "nome": "Farmacia Vivaldi",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Piazza Antonio Vivaldi 29, Matera",
+            "telefono": "0835 1654461",
+            "lat": 40.683976,
+            "lon": 16.576805,
+            "fonte": "https://www.openstreetmap.org/node/9937947537"
+        },
+        {
+            "nome": "Vezzoso",
+            "categoria": "Farmacia",
+            "indirizzo": "Via Lucana 298, Matera",
+            "telefono": "0835 310004",
+            "orari": "Lun-Sab 08:30-13:00, 16:30-20:30; Dom Chiuso",
+            "lat": 40.659698,
+            "lon": 16.613831,
+            "fonte": "https://www.openstreetmap.org/node/3775090441"
+        },
+        {
+            "nome": "FerroElettra",
+            "categoria": "Ferramenta",
+            "telefono": "0835 334712",
+            "orari": "Lun-Ven 08:00-13:00, 16:00-20:00; Sab 08:00-13:00",
+            "lat": 40.673122,
+            "lon": 16.60593,
+            "fonte": "https://www.openstreetmap.org/node/12438453831"
+        },
+        {
+            "nome": "Asfodelo Agenzia Funebre",
+            "categoria": "Onoranze funebri",
+            "categoria_chiave": "funeral_directors",
+            "indirizzo": "Via Antonio Passarelli , Matera",
+            "telefono": "0835 344063",
+            "orari": "Lun-Dom 00:00-24:00",
+            "lat": 40.665061,
+            "lon": 16.603535,
+            "fonte": "https://www.openstreetmap.org/node/2506020185"
+        },
+        {
+            "nome": "Agriturismo Terra dei Sassi",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "telefono": "0835 319987",
+            "lat": 40.639815,
+            "lon": 16.594495,
+            "fonte": "https://www.openstreetmap.org/node/2557009218"
+        },
+        {
+            "nome": "Reale Mutua - Agenzia Matera",
+            "categoria": "Assicurazioni",
+            "indirizzo": "Via Vincenzo Cappelluti 71, Matera",
+            "telefono": "0835 333591",
+            "lat": 40.663714,
+            "lon": 16.598727,
+            "fonte": "https://www.openstreetmap.org/node/10116287292"
+        },
+        {
+            "nome": "Lavanderia Candida",
+            "categoria": "Lavanderia",
+            "indirizzo": "Via Pentasuglia 45, Matera",
+            "telefono": "0835 335300",
+            "lat": 40.670575,
+            "lon": 16.606399,
+            "fonte": "https://www.openstreetmap.org/node/5119934721"
+        },
+        {
+            "nome": "Lavanderia Modena",
+            "categoria": "Lavanderia",
+            "indirizzo": "Via Giovanni Amendola 13, Matera",
+            "telefono": "0835 335065",
+            "lat": 40.66916,
+            "lon": 16.606765,
+            "fonte": "https://www.openstreetmap.org/node/5119338224"
+        },
+        {
+            "nome": "\"Ferrowork\" di Sergio Papapietro",
+            "categoria": "Fabbro",
+            "telefono": "0835 261711",
+            "lat": 40.685546,
+            "lon": 16.545433,
+            "fonte": "https://www.openstreetmap.org/node/9794715270"
+        },
+        {
+            "nome": "Macelleria Cappiello",
+            "categoria": "Macelleria",
+            "categoria_chiave": "butcher",
+            "indirizzo": "Via della Croce 24, Matera",
+            "telefono": "0835 383327",
+            "lat": 40.672935,
+            "lon": 16.599329,
+            "fonte": "https://www.openstreetmap.org/node/10202176325"
+        },
+        {
+            "nome": "Negozio tim",
+            "categoria": "Telefonia",
+            "indirizzo": "piazza matteotti 2, Matera",
+            "telefono": "0835 336245",
+            "orari": "Lun-Ven 09:30-18:00",
+            "lat": 40.666935,
+            "lon": 16.602648,
+            "fonte": "https://www.openstreetmap.org/node/6564229374"
+        },
+        {
+            "nome": "Agos",
+            "categoria": "Finanziaria",
+            "telefono": "0835 346162",
+            "lat": 40.668025,
+            "lon": 16.599672,
+            "fonte": "https://www.openstreetmap.org/node/9935698976"
+        },
+        {
+            "nome": "Ottica Ferorelli",
+            "categoria": "Ottica",
+            "categoria_chiave": "optician",
+            "indirizzo": "Via Lucana 40, Matera",
+            "telefono": "0835 332341",
+            "lat": 40.667715,
+            "lon": 16.604799,
+            "fonte": "https://www.openstreetmap.org/node/10004681601"
+        },
+        {
+            "nome": "Yoga Matha asd",
+            "categoria": "Palestra",
+            "telefono": "0835 333978",
+            "lat": 40.670823,
+            "lon": 16.581761,
+            "fonte": "https://www.openstreetmap.org/node/9909457250"
+        },
+        {
+            "nome": "Il Fornaio \"Perrone\"",
+            "categoria": "Panificio",
+            "indirizzo": "Via Trabaci , Matera",
+            "telefono": "0835 388335",
+            "lat": 40.675466,
+            "lon": 16.584791,
+            "fonte": "https://www.openstreetmap.org/node/2514926927"
+        },
+        {
+            "nome": "Panificio \"da Paoluccio\"",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via del Corso 22, Matera",
+            "telefono": "0835 334071",
+            "orari": "Lun-Sab 07:00-14:00, 17:00-20:30",
+            "lat": 40.665804,
+            "lon": 16.607232,
+            "fonte": "https://www.openstreetmap.org/node/2505948837"
+        },
+        {
+            "nome": "Panificio Perrone SNC di Perrone Giuseppe & C.",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "telefono": "0835 310267",
+            "lat": 40.646705,
+            "lon": 16.623206,
+            "fonte": "https://www.openstreetmap.org/node/9930294171"
+        },
+        {
+            "nome": "Panifico Biscottificio I Panettieri",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "telefono": "0835 382074",
+            "lat": 40.684014,
+            "lon": 16.57691,
+            "fonte": "https://www.openstreetmap.org/node/9937942996"
+        },
+        {
+            "nome": "Paolo Giovannelli \"Panificio\"",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "telefono": "0835 334367",
+            "orari": "Lun-Sab 06:00-14:00",
+            "lat": 40.659254,
+            "lon": 16.605695,
+            "fonte": "https://www.openstreetmap.org/node/9789617964"
+        },
+        {
+            "nome": "Il Poeta Contadino Matera",
+            "categoria": "Ristorante",
+            "telefono": "0835 307688",
+            "lat": 40.662674,
+            "lon": 16.533077,
+            "fonte": "https://www.openstreetmap.org/node/9903855483"
+        },
+        {
+            "nome": "L'angolo del Sapore",
+            "categoria": "Ristorante",
+            "indirizzo": "Via San Pardo 4, Matera",
+            "telefono": "0835 1970465",
+            "orari": "Lun-Sab 12:30-17:00, 19:30-23:00; Dom 12:30-15:30",
+            "lat": 40.676555,
+            "lon": 16.597979,
+            "fonte": "https://www.openstreetmap.org/node/10086906015"
+        },
+        {
+            "nome": "La Gatta Buia",
+            "categoria": "Ristorante",
+            "indirizzo": "Via delle Beccherie 92, Matera",
+            "telefono": "0835 256510",
+            "lat": 40.665814,
+            "lon": 16.609639,
+            "fonte": "https://www.openstreetmap.org/node/6329305369"
+        },
+        {
+            "nome": "Peccati di Gola",
+            "categoria": "Ristorante",
+            "telefono": "0835 204079",
+            "lat": 40.670265,
+            "lon": 16.582442,
+            "fonte": "https://www.openstreetmap.org/node/9909490943"
+        },
+        {
+            "nome": "Pizzeria \"Anema & Core\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Dante Alighieri 79, Matera",
+            "telefono": "0835 262004",
+            "lat": 40.677467,
+            "lon": 16.587347,
+            "fonte": "https://www.openstreetmap.org/node/9791651334"
+        },
+        {
+            "nome": "Pizzeria \"One The Original\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Dante Alighieri , Matera",
+            "telefono": "0835 261729",
+            "social": [
+                "https://www.facebook.com/onetheoriginal"
+            ],
+            "lat": 40.678635,
+            "lon": 16.587174,
+            "fonte": "https://www.openstreetmap.org/node/9791157629"
+        },
+        {
+            "nome": "Ristorante \"Sassapora\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "0835 256724",
+            "lat": 40.662679,
+            "lon": 16.610186,
+            "fonte": "https://www.openstreetmap.org/node/7072143285"
+        },
+        {
+            "nome": "Ristorante - Pizzeria \"San Pardo\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "0835 381774",
+            "lat": 40.678213,
+            "lon": 16.59322,
+            "fonte": "https://www.openstreetmap.org/node/9816927349"
+        },
+        {
+            "nome": "Ristorante Hawaiano \"Ohana\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "0835 1659883",
+            "lat": 40.665851,
+            "lon": 16.604825,
+            "fonte": "https://www.openstreetmap.org/node/9900147545"
+        },
+        {
+            "nome": "Stand - Up!",
+            "categoria": "Ristorante",
+            "telefono": "0835 381830",
+            "orari": "Lun-Sab 22:00-19:00",
+            "lat": 40.675583,
+            "lon": 16.574379,
+            "fonte": "https://www.openstreetmap.org/node/9781212486"
+        },
+        {
+            "nome": "Stano",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Santa Cesarea 67, Matera",
+            "telefono": "0835 344101",
+            "lat": 40.669966,
+            "lon": 16.608815,
+            "fonte": "https://www.openstreetmap.org/node/2519917749"
+        },
+        {
+            "nome": "Blumare PESCHERIA",
+            "categoria": "Pescheria",
+            "telefono": "0835 268883",
+            "social": [
+                "https://www.facebook.com/Blumare-Pescheria-Piatti-Pronti-Dasporto-Friggitoria-1610473539219292"
+            ],
+            "lat": 40.684112,
+            "lon": 16.57716,
+            "fonte": "https://www.openstreetmap.org/node/9937948425"
+        },
+        {
+            "nome": "La Lampara Pescheria Friggitoria",
+            "categoria": "Pescheria",
+            "indirizzo": "Via Cappuccini 64, Matera",
+            "telefono": "0835 1971726",
+            "lat": 40.652155,
+            "lon": 16.618567,
+            "fonte": "https://www.openstreetmap.org/node/9963379394"
+        },
+        {
+            "nome": "Ciesse Distribuzioni di Canzio Stefano",
+            "categoria": "Supermercato",
+            "telefono": "0835 307901",
+            "lat": 40.662647,
+            "lon": 16.533308,
+            "fonte": "https://www.openstreetmap.org/node/9903855484"
+        },
+        {
+            "nome": "Conad",
+            "categoria": "Supermercato",
+            "indirizzo": "Via delle Arti , Matera",
+            "telefono": "0835 409475",
+            "social": [
+                "https://www.facebook.com/Conad"
+            ],
+            "orari": "08:00-20:23",
+            "lat": 40.672701,
+            "lon": 16.573803,
+            "fonte": "https://www.openstreetmap.org/node/9781179336"
+        },
+        {
+            "nome": "Specialità alimentari \"Tornagusto\"",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Roma 51, Matera",
+            "telefono": "0835 335032",
+            "social": [
+                "https://instagram.com/tornagustomatera"
+            ],
+            "lat": 40.667119,
+            "lon": 16.603159,
+            "fonte": "https://www.openstreetmap.org/node/9793364749"
+        },
+        {
+            "nome": "Supermercato \"Divella\"",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via Dante Alighieri 147, Matera",
+            "telefono": "0835 384255",
+            "lat": 40.67767,
+            "lon": 16.587782,
+            "fonte": "https://www.openstreetmap.org/node/9791628106"
+        },
+        {
+            "nome": "Supermercato Dok",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Via San Pardo 57 bis, Matera",
+            "telefono": "0835 385015",
+            "orari": "Lun-Sab 08:30-13:30, 16:30-20:30",
+            "lat": 40.676767,
+            "lon": 16.59612,
+            "fonte": "https://www.openstreetmap.org/node/2513694924"
+        },
+        {
+            "nome": "D.M.G Servizi Globali S.R.L",
+            "categoria": "Ingrosso",
+            "telefono": "0835 332489",
+            "lat": 40.667271,
+            "lon": 16.599151,
+            "fonte": "https://www.openstreetmap.org/node/9935647486"
+        },
+        {
+            "nome": "\"Punto Gomme\" Loperfido Alberto Michele",
+            "categoria": "Gommista",
+            "telefono": "0835 383305",
+            "lat": 40.67875,
+            "lon": 16.594475,
+            "fonte": "https://www.openstreetmap.org/node/9816858663"
+        },
+        {
+            "nome": "Pneumatic Service",
+            "categoria": "Gommista",
+            "categoria_chiave": "tyres",
+            "telefono": "0835 335995",
+            "lat": 40.668897,
+            "lon": 16.601001,
+            "fonte": "https://www.openstreetmap.org/node/9936012051"
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+{
+    "comune": "Castrovillari",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "La bottega del Pollino",
+            "categoria": "Articoli da regalo",
+            "indirizzo": "Via Ferrante 10, Castrovillari",
+            "telefono": "347 374 0743",
+            "sito": "https://labottegadelpollino.it",
+            "orari": "Mar-Dom 09:30-13:00, 15:00-19:00",
+            "lat": 39.844792,
+            "lon": 16.134422,
+            "fonte": "https://www.openstreetmap.org/node/12516933847"
+        },
+        {
+            "nome": "B&B Acquasale",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "telefono": "328 122 1405",
+            "sito": "https://www.trivago.it/it/srl?__wr=4&tc=22&search=100-7757854",
+            "lat": 39.790231,
+            "lon": 16.239619,
+            "fonte": "https://www.openstreetmap.org/node/9991702625"
+        },
+        {
+            "nome": "Circet",
+            "categoria": "Azienda",
+            "indirizzo": "Zona Industriale Cammarata , Castrovillari",
+            "telefono": "390 859 2161",
+            "sito": "https://circet.it",
+            "lat": 39.726649,
+            "lon": 16.254974,
+            "fonte": "https://www.openstreetmap.org/node/14464202760"
+        },
+        {
+            "nome": "L'antico borgo",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Domenico Cappelli 53, Castrovillari",
+            "telefono": "0981 30002",
+            "sito": "https://www.ristoranteanticoborgo.com",
+            "orari": "Mar-Dom 12:30-14:30, 19:30-22:30",
+            "lat": 39.842007,
+            "lon": 16.133609,
+            "fonte": "https://www.openstreetmap.org/node/13791190689"
+        },
+        {
+            "nome": "Emi's",
+            "categoria": "Bar e caffè",
+            "indirizzo": "Largo Caduti sul Lavoro 4 e 5, Castrovillari",
+            "telefono": "350 140 5938",
+            "social": [
+                "https://www.instagram.com/emisbackery_castrovillari"
+            ],
+            "orari": "Mar-Ven 08:00-20:00; Sab-Dom 09:00-21:00",
+            "lat": 39.809374,
+            "lon": 16.207195,
+            "fonte": "https://www.openstreetmap.org/node/13695054001"
+        },
+        {
+            "nome": "Ristorante San Rocco",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada San Rocco , Castrovillari",
+            "telefono": "348 933 6066",
+            "lat": 39.838009,
+            "lon": 16.149425,
+            "fonte": "https://www.openstreetmap.org/node/13791188387"
+        },
+        {
+            "nome": "Pizzeria da asporto Flying Pizza",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "telefono": "347 782 1588",
+            "orari": "19:00-22:00",
+            "lat": 39.842017,
+            "lon": 16.134916,
+            "fonte": "https://www.openstreetmap.org/node/13791190690"
+        },
+        {
+            "nome": "Officina Truck Diesel Service Veicoli Industriali",
+            "categoria": "Officina e carrozzeria",
+            "categoria_chiave": "car_repair",
+            "indirizzo": "Zona Industriale Cammarata , Castrovillari",
+            "telefono": "0981 952166",
+            "lat": 39.725386,
+            "lon": 16.252812,
+            "fonte": "https://www.openstreetmap.org/node/14464202739"
+        },
+        {
+            "nome": "Rabbit...axi S.r.l.",
+            "categoria": "Taxi",
+            "indirizzo": "Via Ietticelle 10, Castrovillari",
+            "telefono": "0981 209034",
+            "lat": 39.815678,
+            "lon": 16.212902,
+            "fonte": "https://www.openstreetmap.org/node/4265658476"
+        }
+    ]
+}

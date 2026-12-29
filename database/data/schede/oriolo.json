@@ -1,0 +1,18 @@
+{
+    "comune": "Oriolo",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Trattoria \"Da Antonio\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Roma 214, Oriolo",
+            "telefono": "379 227 6519",
+            "lat": 40.051773,
+            "lon": 16.444299,
+            "fonte": "https://www.openstreetmap.org/node/13808543003"
+        }
+    ]
+}

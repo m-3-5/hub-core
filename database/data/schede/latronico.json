@@ -1,0 +1,46 @@
+{
+    "comune": "Latronico",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Fellini di Luciana Conte",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Dante Alighieri 90, Latronico",
+            "telefono": "0973 859029",
+            "lat": 40.086707,
+            "lon": 16.013324,
+            "fonte": "https://www.openstreetmap.org/node/7447294486"
+        },
+        {
+            "nome": "Savonarola 45",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "vicolo Savonarola 45, Latronico",
+            "telefono": "335 798 0909",
+            "lat": 40.086959,
+            "lon": 16.013407,
+            "fonte": "https://www.openstreetmap.org/node/14134865366"
+        },
+        {
+            "nome": "Farmacia Corrente",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Provinciale 215, Latronico",
+            "telefono": "0973 851685",
+            "lat": 40.053787,
+            "lon": 16.054164,
+            "fonte": "https://www.openstreetmap.org/node/5600204855"
+        },
+        {
+            "nome": "Panificio Fantasia",
+            "categoria": "Panificio e pastificio",
+            "categoria_chiave": "bakery",
+            "indirizzo": "Via Provinciale 18, Latronico",
+            "telefono": "0973 851483",
+            "lat": 40.057335,
+            "lon": 16.056253,
+            "fonte": "https://www.openstreetmap.org/node/5602028457"
+        }
+    ]
+}

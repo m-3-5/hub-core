@@ -1,0 +1,57 @@
+{
+    "comune": "Scanzano Jonico",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Camping Le Due Barche",
+            "categoria": "Campeggio",
+            "indirizzo": "Via Lido Torre 33, Scanzano Jonico",
+            "telefono": "371 132 0584",
+            "sito": "https://www.leduebarche.com",
+            "lat": 40.247393,
+            "lon": 16.748797,
+            "fonte": "https://www.openstreetmap.org/way/516252075"
+        },
+        {
+            "nome": "Hotel Club Portogreco",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "indirizzo": "Viale C.E. Bernasconi , Scanzano Jonico",
+            "telefono": "0835 953529",
+            "sito": "https://hotelportogreco.it",
+            "lat": 40.261829,
+            "lon": 16.750393,
+            "fonte": "https://www.openstreetmap.org/way/395060570"
+        },
+        {
+            "nome": "Villaggio Torre del Faro",
+            "categoria": "Resort",
+            "indirizzo": "Viale C.E. Bernasconi , Scanzano Jonico",
+            "telefono": "0835 931147",
+            "sito": "https://villaggiotorredelfaro.it",
+            "lat": 40.26478,
+            "lon": 16.753049,
+            "fonte": "https://www.openstreetmap.org/way/395106053"
+        },
+        {
+            "nome": "Alwo",
+            "categoria": "Infissi",
+            "telefono": "0835 954563",
+            "sito": "https://www.cosmetgroup.it",
+            "lat": 40.240161,
+            "lon": 16.694776,
+            "fonte": "https://www.openstreetmap.org/way/1217078506"
+        },
+        {
+            "nome": "Cosmet",
+            "categoria": "Infissi",
+            "telefono": "0835 848907",
+            "sito": "https://www.cosmetinfissi.it",
+            "lat": 40.230104,
+            "lon": 16.690857,
+            "fonte": "https://www.openstreetmap.org/way/1071078745"
+        }
+    ]
+}

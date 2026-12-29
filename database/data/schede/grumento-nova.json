@@ -1,0 +1,37 @@
+{
+    "comune": "Grumento Nova",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Agriturismo Parco Verde",
+            "categoria": "Agriturismo",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Contrada Spineta 50, Grumento Nova",
+            "telefono": "333 572 4074",
+            "sito": "https://agriturismoparcoverde.it/pages/chi-siamo",
+            "lat": 40.280303,
+            "lon": 15.90545,
+            "fonte": "https://www.openstreetmap.org/way/304832839"
+        },
+        {
+            "nome": "Likos",
+            "categoria": "Hotel",
+            "telefono": "0975 350769",
+            "sito": "http://www.likoshotel.it",
+            "lat": 40.312609,
+            "lon": 15.881293,
+            "fonte": "https://www.openstreetmap.org/node/2349843364"
+        },
+        {
+            "nome": "Albergo Grumentum",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "340 400 2080",
+            "lat": 40.280822,
+            "lon": 15.886836,
+            "fonte": "https://www.openstreetmap.org/node/13033685294"
+        }
+    ]
+}

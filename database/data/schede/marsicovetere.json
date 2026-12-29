@@ -1,0 +1,75 @@
+{
+    "comune": "Marsicovetere",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Alba Logic Informatica",
+            "categoria": "Informatica",
+            "indirizzo": "Via Aldo Moro 31, Marsicovetere (Villa d'Agri)",
+            "telefono": "0975 314119",
+            "sito": "https://albalogic.it",
+            "orari": "Lun-Mer 09:00-13:00, 16:30-20:00; Gio 09:00-13:00; Ven-Sab 09:00-13:00, 16:30-20:00; Festivi Chiuso",
+            "lat": 40.355916,
+            "lon": 15.825056,
+            "fonte": "https://www.openstreetmap.org/node/4171995756"
+        },
+        {
+            "nome": "Datacomp Informatica S.r.l.",
+            "categoria": "Informatica",
+            "indirizzo": "Via Provinciale , Marsicovetere (Villa d'Agri)",
+            "telefono": "0975 352186",
+            "sito": "https://www.datacomp.it",
+            "lat": 40.353907,
+            "lon": 15.82538,
+            "fonte": "https://www.openstreetmap.org/node/1990709566"
+        },
+        {
+            "nome": "Costanza profumi",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Grumentina 29, Marsicovetere (Villa d'Agri)",
+            "telefono": "392 603 3320",
+            "lat": 40.354084,
+            "lon": 15.830949,
+            "fonte": "https://www.openstreetmap.org/node/7401703987"
+        },
+        {
+            "nome": "La Primula Abbigliamento",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Aldo Moro 8, Marsicovetere (Villa d'Agri)",
+            "telefono": "338 746 7583",
+            "lat": 40.35536,
+            "lon": 15.824855,
+            "fonte": "https://www.openstreetmap.org/node/7441356686"
+        },
+        {
+            "nome": "Sottosopra",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Via Roma 48, Marsicovetere (Villa d'Agri)",
+            "telefono": "328 444 4119",
+            "lat": 40.3568,
+            "lon": 15.825622,
+            "fonte": "https://www.openstreetmap.org/node/7439476685"
+        },
+        {
+            "nome": "Fantaghió e Marpidò",
+            "categoria": "Libreria",
+            "indirizzo": "Via Provinciale 48, Marsicovetere (Villa d'Agri)",
+            "telefono": "349 606 2483",
+            "lat": 40.355587,
+            "lon": 15.824434,
+            "fonte": "https://www.openstreetmap.org/node/7374597385"
+        },
+        {
+            "nome": "Decimo Group Srl",
+            "categoria": "Ufficio",
+            "indirizzo": "Via Lucania 15, Marsicovetere (Villa d'Agri)",
+            "telefono": "0975 354027",
+            "lat": 40.354439,
+            "lon": 15.832968,
+            "fonte": "https://www.openstreetmap.org/node/7439589786"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "comune": "Amendolara",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Route 106",
+            "categoria": "Bar e caffè",
+            "telefono": "0981 915599",
+            "social": [
+                "https://www.facebook.com/people/Route-106-RistoBar/61572284068160"
+            ],
+            "lat": 39.918427,
+            "lon": 16.584522,
+            "fonte": "https://www.openstreetmap.org/way/1560110224"
+        },
+        {
+            "nome": "Campeggio La Terrazza sul mare",
+            "categoria": "Campeggio",
+            "telefono": "329 289 2188",
+            "social": [
+                "https://www.facebook.com/DomenicoDangelo1992"
+            ],
+            "lat": 39.950288,
+            "lon": 16.617253,
+            "fonte": "https://www.openstreetmap.org/way/1230679664"
+        },
+        {
+            "nome": "Il Gelso",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Nazionale 9, Amendolara",
+            "telefono": "0981 913109",
+            "lat": 39.975683,
+            "lon": 16.617666,
+            "fonte": "https://www.openstreetmap.org/node/13914242086"
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "comune": "Tursi",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Palazzo dei Poeti",
+            "categoria": "Hotel",
+            "indirizzo": "Via Alessandro Manzoni , Tursi",
+            "telefono": "0835 532631",
+            "sito": "https://www.palazzodeipoeti.it",
+            "lat": 40.251816,
+            "lon": 16.470338,
+            "fonte": "https://www.openstreetmap.org/node/9513303949"
+        },
+        {
+            "nome": "An&Gi House",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "via Roma 6, Tursi",
+            "telefono": "333 183 1830",
+            "lat": 40.24501,
+            "lon": 16.474863,
+            "fonte": "https://www.openstreetmap.org/node/14125062376"
+        },
+        {
+            "nome": "Farmacia Camardo",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Roma 85, Tursi",
+            "telefono": "0835 533697",
+            "lat": 40.246418,
+            "lon": 16.469981,
+            "fonte": "https://www.openstreetmap.org/node/9527026213"
+        }
+    ]
+}

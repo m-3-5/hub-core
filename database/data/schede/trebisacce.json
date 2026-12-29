@@ -1,0 +1,42 @@
+{
+    "comune": "Trebisacce",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Bistrot 711",
+            "categoria": "Ristorante",
+            "indirizzo": "Viale della Libertà 164, Trebisacce",
+            "telefono": "389 019 5848",
+            "social": [
+                "https://www.facebook.com/bistrot711"
+            ],
+            "orari": "Lun-Ven 08:00-15:00, 18:00-23:00; Sab 08:00-15:00, 18:00-02:00",
+            "lat": 39.871292,
+            "lon": 16.536051,
+            "fonte": "https://www.openstreetmap.org/node/13686928401"
+        },
+        {
+            "nome": "NicoGiò Moda Più",
+            "categoria": "Abbigliamento",
+            "categoria_chiave": "clothes",
+            "indirizzo": "Via Alfredo Lutri 48/50, Trebisacce",
+            "telefono": "338 407 3637",
+            "orari": "Lun-Sab 09:30-13:00, 17:00-20:00; Dom Chiuso",
+            "lat": 39.865803,
+            "lon": 16.531316,
+            "fonte": "https://www.openstreetmap.org/node/14481563250"
+        },
+        {
+            "nome": "Parnaso",
+            "categoria": "Hotel",
+            "indirizzo": "Via Longo 3, Trebisacce",
+            "telefono": "0981 070400",
+            "sito": "https://www.hotelparnaso.it",
+            "lat": 39.871574,
+            "lon": 16.535688,
+            "fonte": "https://www.openstreetmap.org/node/13686720601"
+        }
+    ]
+}

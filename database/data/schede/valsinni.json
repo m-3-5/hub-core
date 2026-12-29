@@ -1,0 +1,37 @@
+{
+    "comune": "Valsinni",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Ristorante pizzeria \"Alla corte del mangia\"",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada Pardo , Valsinni",
+            "telefono": "347 226 4124",
+            "orari": "Lun-Dom 12:00-15:30, 19:00-23:30",
+            "lat": 40.194646,
+            "lon": 16.426242,
+            "fonte": "https://www.openstreetmap.org/node/14525776901"
+        },
+        {
+            "nome": "Farmacia Persiani",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Viale Vittorio Veneto 2, Valsinni",
+            "telefono": "0835 841188",
+            "orari": "08:30-12:30, 15:30-20:00",
+            "lat": 40.191117,
+            "lon": 16.424457,
+            "fonte": "https://www.openstreetmap.org/node/9552441604"
+        },
+        {
+            "nome": "Mon Cafè Bar Ristorante Tabacchi",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "sito": "https://www.moncafevalsinni.it",
+            "fonte": "https://www.moncafevalsinni.it/"
+        }
+    ]
+}

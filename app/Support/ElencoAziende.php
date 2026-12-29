@@ -124,7 +124,13 @@ class ElencoAziende
         // «Happy Walk di Retta Pietro», «Golden Glamour di Roseti Antonella»: prima del «di» c'è l'insegna (almeno due parole,
         // così «Marino di Appella Gina», cognome di cognome, resta fuori) (29/12/2026)
         $insegnaDi = preg_match('/^(\S+\s+\S.*?)\s+di\s+\S+/iu', $nome, $m) && ! preg_match(self::PERSONA, $m[1]);
-        if (! preg_match(self::INSEGNA, $nome) && ! $insegnaDi) {
+        // Dalla mappa (colonna «Insegna» = si, elenchi di Gravity 29/12/2026) il nome è già quello dell'insegna («Lo Spuntino»,
+        // «Decathlon»): basta che non sembri una persona («Di Colucci Donato Vito», «Enrico Massocchi - Skipper»).
+        $dallaMappa = Str::lower(trim((string) ($r['Insegna'] ?? ''))) === 'si';
+        if ($dallaMappa && self::sembraPersona($nome)) {
+            return $this->scarta('professionista o persona');
+        }
+        if (! $dallaMappa && ! preg_match(self::INSEGNA, $nome) && ! $insegnaDi) {
             return $this->scarta('solo nome e cognome, senza insegna');
         }
         // Solo la parola del mestiere («Alimentari», «Cartoleria»): non si capisce quale negozio sia (Max 21/12/2026).
@@ -165,7 +171,8 @@ class ElencoAziende
             'lat' => is_numeric($r['Latitudine'] ?? null) && is_numeric($r['Longitudine'] ?? null) ? round((float) $r['Latitudine'], 7) : null,
             'lon' => is_numeric($r['Latitudine'] ?? null) && is_numeric($r['Longitudine'] ?? null) ? round((float) $r['Longitudine'], 7) : null,
             // Con un sito si cita il sito; altrimenti l'attività viene dagli elenchi di Max («Segnalata a inm35.it»).
-            'fonte' => $sito ?? 'segnalata',
+            // o la pagina da cui viene la riga (colonna «Fonte», es. la mappa libera: va citata)
+            'fonte' => filter_var(trim((string) ($r['Fonte'] ?? '')), FILTER_VALIDATE_URL) ?: ($sito ?? 'segnalata'),
             '_comune' => $comune,
             '_base' => self::nomeBase($nome),
             '_piva' => preg_replace('/\D/', '', (string) ($r['Partita_IVA'] ?? '')),
@@ -233,6 +240,25 @@ class ElencoAziende
     }
 
     /** Il nome senza forme giuridiche, titoli e parole di collegamento: serve solo a riconoscere i doppioni. */
+    /** Nomi di battesimo comuni: un nome della mappa che ne ha uno, e non comincia come un'insegna («Da Peppe», «Zio Mario»), è una persona. */
+    private const NOMI = ['antonio', 'giuseppe', 'giovanni', 'francesco', 'vincenzo', 'rocco', 'nicola', 'domenico', 'pasquale', 'michele', 'luigi', 'mario',
+        'salvatore', 'angelo', 'carmine', 'donato', 'vito', 'biagio', 'pietro', 'paolo', 'andrea', 'marco', 'luca', 'alessandro', 'roberto', 'stefano',
+        'raffaele', 'gennaro', 'carlo', 'franco', 'enrico', 'tommaso', 'armando', 'egidio', 'leonardo', 'gaetano', 'emanuele', 'fabio', 'massimo',
+        'maria', 'anna', 'angela', 'rosa', 'giovanna', 'teresa', 'carmela', 'lucia', 'francesca', 'antonella', 'margherita', 'rosaria', 'filomena',
+        'graziella', 'giulia', 'laura', 'elena', 'paola', 'barbara', 'daniela', 'patrizia', 'stefania', 'rita', 'carla', 'sara', 'chiara', 'federica'];
+
+    public static function sembraPersona(string $nome): bool
+    {
+        $n = Str::lower(Str::ascii($nome));
+        if (preg_match('/^(da|dal|dalla|zio|zia|nonno|nonna|al|alla|il|lo|la|l|le|i|gli|bar|caffe|pizzeria|ristorante|trattoria|hotel|b&b)\b/u', $n)
+            || preg_match(self::INSEGNA, $nome)) {
+            return false;
+        }
+        $parole = preg_split('/[^a-z]+/', $n, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        return count(array_intersect($parole, self::NOMI)) > 0 && count($parole) <= 6;
+    }
+
     public static function nomeBase(string $nome): string
     {
         $s = Str::lower(Str::ascii($nome));

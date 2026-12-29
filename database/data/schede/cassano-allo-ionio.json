@@ -1,0 +1,28 @@
+{
+    "comune": "Cassano allo Ionio",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Il Ponte del Diavolo",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "Via Cavallotti 21/a, Cassano allo Ionio",
+            "telefono": "339 424 7620",
+            "sito": "https://www.ilpontedeldiavolo.com",
+            "lat": 39.826581,
+            "lon": 16.316173,
+            "fonte": "https://www.openstreetmap.org/node/4811664044"
+        },
+        {
+            "nome": "B&B Il Comignolo",
+            "categoria": "B&B e case vacanza",
+            "categoria_chiave": "guest_house",
+            "indirizzo": "Viale Arberia 64, Cassano allo Ionio",
+            "telefono": "340 514 9030",
+            "lat": 39.825907,
+            "lon": 16.315966,
+            "fonte": "https://www.openstreetmap.org/node/10148946020"
+        }
+    ]
+}

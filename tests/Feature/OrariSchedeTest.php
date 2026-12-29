@@ -95,5 +95,16 @@ class OrariSchedeTest extends TestCase
         $this->assertSame(1, AttivitaTrovata::count());
         $this->assertSame('Lun-Ven 9:00-13:00', AttivitaTrovata::sole()->orari);
     }
+
+    public function test_dalla_mappa_il_nome_e_gia_l_insegna_ma_le_persone_restano_fuori(): void
+    {
+        $riga = fn (string $nome) => ['Insegna' => 'si', 'Comune' => 'Policoro', 'Ragione_Sociale' => $nome, 'Stato' => 'Attiva', 'Settore' => 'Ristoranti',
+            'Telefono' => '0835 0000'.strlen($nome), 'Fonte' => 'https://www.openstreetmap.org/node/1'];
+        $voci = (new ElencoAziende)->pulisci([$riga('Lo Spuntino'), $riga('Da Peppe'), $riga('Di Colucci Donato Vito'), $riga('Enrico Massocchi - Skipper')])['Policoro'];
+
+        $this->assertSame(['Lo Spuntino', 'Da Peppe'], array_column($voci, 'nome'));
+        // la mappa libera va citata: la fonte è la sua pagina
+        $this->assertSame('https://www.openstreetmap.org/node/1', $voci[0]['fonte']);
+    }
 }
 

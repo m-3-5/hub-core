@@ -1,0 +1,70 @@
+{
+    "comune": "Maratea",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Solarium La Secca",
+            "categoria": "Stabilimento balneare",
+            "telefono": "379 185 9437",
+            "sito": "https://laseccamaratea.com",
+            "lat": 39.934403,
+            "lon": 15.74308,
+            "fonte": "https://www.openstreetmap.org/node/12980156534"
+        },
+        {
+            "nome": "Agenzia Immobiliare Maimone",
+            "categoria": "Immobiliare",
+            "categoria_chiave": "estate_agent",
+            "indirizzo": "Via A. Mandarini 6, Maratea",
+            "telefono": "389 439 1913",
+            "sito": "https://marateainvestimenti.com",
+            "orari": "Lun-Sab 09:00-18:00",
+            "lat": 39.992797,
+            "lon": 15.723591,
+            "fonte": "https://www.openstreetmap.org/node/9538827717"
+        },
+        {
+            "nome": "Propathos",
+            "categoria": "Agenzia pubblicitaria",
+            "indirizzo": "Via Campo , Maratea",
+            "sito": "https://propathos.com",
+            "orari": "Lun-Ven 09:00-18:00",
+            "lat": 39.997795,
+            "lon": 15.727092,
+            "fonte": "https://www.openstreetmap.org/node/11026492217"
+        },
+        {
+            "nome": "La Locanda di Nettuno",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Via Citrosello , Maratea",
+            "telefono": "0973 879126",
+            "sito": "http://www.hotelmartino.net/ristorante.html",
+            "lat": 39.953945,
+            "lon": 15.739103,
+            "fonte": "https://www.openstreetmap.org/way/1179953822"
+        },
+        {
+            "nome": "Area Camper Riva Riva",
+            "categoria": "Campeggio",
+            "indirizzo": "Loc. Castrocucco , Maratea",
+            "telefono": "377 347 2852",
+            "social": [
+                "https://www.facebook.com/p/Parcheggio-Chiosco-Bar-Riva-Riva-100063849330131"
+            ],
+            "lat": 39.929346,
+            "lon": 15.754505,
+            "fonte": "https://www.openstreetmap.org/way/1457465122"
+        },
+        {
+            "nome": "Il Rustico",
+            "categoria": "Ristorante",
+            "telefono": "347 996 5318",
+            "lat": 39.937266,
+            "lon": 15.758203,
+            "fonte": "https://www.openstreetmap.org/node/2244984418"
+        }
+    ]
+}

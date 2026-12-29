@@ -1,0 +1,58 @@
+{
+    "comune": "Montalbano Jonico",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Biodelfico",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "c.da sant'elia , Montalbano Jonico",
+            "telefono": "324 958 2367",
+            "sito": "https://biodelfico.com",
+            "lat": 40.27337,
+            "lon": 16.623146,
+            "fonte": "https://www.openstreetmap.org/node/13055496977"
+        },
+        {
+            "nome": "Supermercato Pick Up",
+            "categoria": "Supermercato e alimentari",
+            "categoria_chiave": "supermarket",
+            "indirizzo": "Piazza Martiri di Belfiore , Montalbano Jonico",
+            "telefono": "0835 1821722",
+            "sito": "https://www.pickupsupermercati.it/negozi",
+            "lat": 40.289658,
+            "lon": 16.568646,
+            "fonte": "https://www.openstreetmap.org/node/9474385722"
+        },
+        {
+            "nome": "Impianto Sportivo Don Paolo",
+            "categoria": "Centro sportivo",
+            "telefono": "348 176 5329",
+            "sito": "https://www.donpaolo.net",
+            "lat": 40.28683,
+            "lon": 16.601754,
+            "fonte": "https://www.openstreetmap.org/way/498012218"
+        },
+        {
+            "nome": "Farmacia Ciaccia",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Via Armando Miele 42, Montalbano Jonico",
+            "telefono": "0835 69103",
+            "lat": 40.290207,
+            "lon": 16.566291,
+            "fonte": "https://www.openstreetmap.org/node/9468153419"
+        },
+        {
+            "nome": "Farmacia Torraco",
+            "categoria": "Farmacia",
+            "categoria_chiave": "pharmacy",
+            "indirizzo": "Piazza Vittoria 6, Montalbano Jonico",
+            "telefono": "0835 691352",
+            "lat": 40.29154,
+            "lon": 16.56458,
+            "fonte": "https://www.openstreetmap.org/node/9468038117"
+        }
+    ]
+}

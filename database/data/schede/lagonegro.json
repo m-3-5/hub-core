@@ -1,0 +1,45 @@
+{
+    "comune": "Lagonegro",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "Ristorante pizzeria Nocera",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "indirizzo": "Contrada Vignale PZ 22, Lagonegro",
+            "telefono": "0973 46148",
+            "orari": "Dom, Ven-Sab 19:00-00:00",
+            "lat": 40.089351,
+            "lon": 15.777484,
+            "fonte": "https://www.openstreetmap.org/node/10726807505"
+        },
+        {
+            "nome": "Ai carconi",
+            "categoria": "Ristorante",
+            "categoria_chiave": "guest_house",
+            "sito": "http://www.agriturismoaicarconi.it",
+            "lat": 40.155669,
+            "lon": 15.740896,
+            "fonte": "https://www.openstreetmap.org/node/7599016379"
+        },
+        {
+            "nome": "Ristorante sul Lago Da Mimì",
+            "categoria": "Ristorante e pizzeria",
+            "categoria_chiave": "restaurant",
+            "sito": "http://www.montesirino.com",
+            "lat": 40.091809,
+            "lon": 15.807603,
+            "fonte": "https://www.openstreetmap.org/node/2678802073"
+        },
+        {
+            "nome": "Micromondo, parco tematico sulla geologia",
+            "categoria": "Parco divertimenti",
+            "sito": "https://ilmicromondo.com",
+            "lat": 40.092045,
+            "lon": 15.807371,
+            "fonte": "https://www.openstreetmap.org/node/2678811360"
+        }
+    ]
+}

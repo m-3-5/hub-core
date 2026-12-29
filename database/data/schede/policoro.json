@@ -1,0 +1,155 @@
+{
+    "comune": "Policoro",
+    "raccolte_il": "2026-12-29",
+    "nota": "Dalle ricerche di Max con Gravity (29/12/2026, dati della mappa libera e siti delle attività): solo attività con insegna, niente musei, uffici pubblici, chiese, email o cellulari personali. «fonte»: la pagina da cui viene (la mappa libera va citata), il sito dell'attività o «segnalata». Tutto da verificare.",
+    "esclusioni": [],
+    "attivita": [
+        {
+            "nome": "BasiliCasa",
+            "categoria": "B&B e affittacamere",
+            "indirizzo": "Via Siris 126, Policoro",
+            "sito": "https://airbnb.it/users/show/26988208",
+            "orari": "Lun-Dom 00:00-24:00",
+            "lat": 40.207391,
+            "lon": 16.673579,
+            "fonte": "https://www.openstreetmap.org/node/8639059717"
+        },
+        {
+            "nome": "EuroSpin",
+            "categoria": "Supermercato",
+            "sito": "https://www.eurospin.it",
+            "orari": "Dom 08:30-13:30, 16:00-20:00; Lun-Sab 08:00-21:00",
+            "lat": 40.209899,
+            "lon": 16.673318,
+            "fonte": "https://www.openstreetmap.org/way/507654705"
+        },
+        {
+            "nome": "FèCaffè",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Piazza Francesco Mitidieri 22D, Policoro",
+            "telefono": "340 552 3609",
+            "social": [
+                "https://www.instagram.com/fecaffe2025"
+            ],
+            "lat": 40.205196,
+            "lon": 16.669146,
+            "fonte": "https://www.openstreetmap.org/node/13121234351"
+        },
+        {
+            "nome": "Tammaro Parrucchieri Hair-Spa",
+            "categoria": "Parrucchiere",
+            "categoria_chiave": "hairdresser",
+            "indirizzo": "Via Salvo D'Acquisto 22, Policoro",
+            "telefono": "338 855 0317",
+            "orari": "Mar-Sab 09:00-19:00",
+            "lat": 40.209897,
+            "lon": 16.66579,
+            "fonte": "https://www.openstreetmap.org/node/13971301998"
+        },
+        {
+            "nome": "Calzedonia",
+            "categoria": "Abbigliamento",
+            "telefono": "0835 1830834",
+            "sito": "https://www.calzedonia.com?y_source=1_MTQ4NzIzMDUtNzIxLWxvY2F0aW9uLndlYnNpdGU=",
+            "fonte": "https://aziende.virgilio.it/abbigliamento/policoro-mt/calzedonia_T16626391"
+        },
+        {
+            "nome": "Tezenis",
+            "categoria": "Abbigliamento",
+            "indirizzo": "Strada Statale 106 Jonica Km 422, 7502575025775025 Policoro",
+            "telefono": "0835 1670402",
+            "sito": "https://www.tezenis.com/it/negozi/basilicata/matera/policoro_strada_statale_106_jonica_km_422/TC04.html?y_source=1_MTgxMjA3MjktNzIxLWxvY2F0aW9uLndlYnNpdGU=",
+            "fonte": "https://aziende.virgilio.it/abbigliamento/policoro-mt/tezenis_T16905932"
+        },
+        {
+            "nome": "Area Camper Policoro Autog Manolio",
+            "categoria": "Azienda agricola",
+            "categoria_chiave": "farm",
+            "indirizzo": "Via del Lido 999, Policoro",
+            "telefono": "0835 981327",
+            "sito": "https://www.autogmanolio.com/area-camper",
+            "lat": 40.18805,
+            "lon": 16.713672,
+            "fonte": "https://www.openstreetmap.org/way/325027104"
+        },
+        {
+            "nome": "Heraclea Hotel Residence",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "366 720 2742",
+            "sito": "https://www.hotelheraclea.com",
+            "lat": 40.189042,
+            "lon": 16.712806,
+            "fonte": "https://www.openstreetmap.org/way/403186040"
+        },
+        {
+            "nome": "Marinagri Hotel & SPA",
+            "categoria": "Hotel",
+            "categoria_chiave": "hotel",
+            "telefono": "0835 1845402",
+            "sito": "https://www.hotelmarinagri.it",
+            "lat": 40.201537,
+            "lon": 16.727059,
+            "fonte": "https://www.openstreetmap.org/node/9954350201"
+        },
+        {
+            "nome": "Marina di Policoro",
+            "categoria": "Porto turistico",
+            "telefono": "349 606 2056",
+            "sito": "https://www.marinadipolicoro.it",
+            "lat": 40.20499,
+            "lon": 16.730039,
+            "fonte": "https://www.openstreetmap.org/node/1625493522"
+        },
+        {
+            "nome": "Gioielleria le Gemelle",
+            "categoria": "Gioielleria",
+            "categoria_chiave": "jewelry",
+            "indirizzo": "Viale Salerno 34, Policoro",
+            "telefono": "0835 971308",
+            "social": [
+                "https://www.facebook.com/Gioielleria-Le-Gemelle-318981418885462"
+            ],
+            "lat": 40.213341,
+            "lon": 16.673911,
+            "fonte": "https://www.openstreetmap.org/node/7439593385"
+        },
+        {
+            "nome": "Indipendente",
+            "categoria": "Altre attività",
+            "telefono": "0971 1831164",
+            "lat": 40.206045,
+            "lon": 16.732206,
+            "fonte": "https://www.openstreetmap.org/node/9955258879"
+        },
+        {
+            "nome": "Caffè Lo Spuntino da Elio",
+            "categoria": "Bar",
+            "categoria_chiave": "cafe",
+            "indirizzo": "Viale Salerno 49, Policoro",
+            "telefono": "0835 972457",
+            "lat": 40.213012,
+            "lon": 16.673635,
+            "fonte": "https://www.openstreetmap.org/node/9028595748"
+        },
+        {
+            "nome": "PittaRosso",
+            "categoria": "Calzature",
+            "indirizzo": "Strada Statale 106 Jonica km 422, Policoro",
+            "telefono": "0835 901050",
+            "lat": 40.178844,
+            "lon": 16.656514,
+            "fonte": "https://www.openstreetmap.org/node/11411787022"
+        },
+        {
+            "nome": "Il Trovatore",
+            "categoria": "Ristorante",
+            "indirizzo": "Via Giuseppe Verdi 26, Policoro",
+            "telefono": "338 526 2245",
+            "lat": 40.182797,
+            "lon": 16.679511,
+            "fonte": "https://www.openstreetmap.org/way/1350383650"
+        }
+    ]
+}
